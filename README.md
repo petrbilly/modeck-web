@@ -1,4 +1,4 @@
-# Modeck – web (web.modeck.cz)
+# Modeck – web (web.modeck.cz) a brand manuál (brand.modeck.cz)
 
 Statická verze one pageru Modeck. Netlify ji nasazuje automaticky z větve `main`.
 
@@ -22,3 +22,17 @@ Nový obrázek nebo video z návrhu přidej do `public/assets/` a jeho `/_blob/<
 Build skončí chybou, pokud nějaký asset chybí.
 
 Knihovna morphdom (MIT, © Patrick Steele-Idem) je v `public/morphdom.min.js`.
+
+## Brand manuál (brand.modeck.cz)
+
+Složka `brand/` je samostatný web pro druhý Netlify projekt (Base directory: `brand`).
+
+- `brand/src/project/*.dc.html` – zdroj stránek z návrhu (Úvod, Logo, Online, Fotky, Videa, Kontakt + komponenta Header)
+- `brand/src/build_brand.py` – vygeneruje `brand/public/*.html`
+- `brand/src/downloads.js` – stahování souborů a ZIP balíčků mimo Claude
+- `brand/blobmap.json` – převod `/_blob/<id>` na soubory v `brand/public/assets/`
+
+```
+python3 brand/src/build_brand.py
+git add -A && git commit -m "Brand manuál: aktualizace" && git push
+```

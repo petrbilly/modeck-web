@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+"""Sestaví statický brand manuál Modeck (brand.modeck.cz) z návrhu.
+
+Použití (z kořene repozitáře): python3 brand/src/build_brand.py
+- každá stránka návrhu (Main, Logo, Online, Fotky, Videa, Kontakt) = jeden .html soubor,
+- komponenta Header (<dc-import name="Header">) se vloží do každé stránky,
+- /_blob/<id> se nahradí soubory z brand/public/assets podle brand/blobmap.json,
+- odkazy mezi stránkami (Logo.dc.html …) se přepíšou na logo.html …
+"""
+import json, os, re, shutil
+
+here = os.path.dirname(os.path.abspath(__file__))
+brand = os.path.dirname(here)
+repo = os.path.dirname(brand)
+proj = os.path.join(here, 'project')
+out = os.path.join(brand, 'public')
+blobmap = json.load(open(os.path.join(brand, 'blobmap.json')))
+
+PAGES = {'Main': 'index.html', 'Logo': 'logo.html', 'Online': 'online.html',
+         'Fotky': 'fotky.html', 'Videa': 'videa.html', 'Kontakt': 'kontakt.html'}
+TITLES = {'Main': 'Úvod', 'Logo': 'Logo', 'Online': 'Online', 'Fotky': 'Fotky',
+          'Videa': 'Videa', 'Kontakt': 'Kontakt'}
+COMPONENTS = ['Header']
+
+
+def sub(s):
+    def r(m):
+        k = m.group(1)
+        if k not in blobmap:
+            raise SystemExit('Chybí asset /_blob/%s – přidej ho do brand/blobmap.json' % k)
+        return blobmap[k]
+    s = re.sub(r'/_blob/([0-9a-f]{32})', r, s)
+    for name, fn in PAGES.items():
+        s = s.replace(name + '.dc.html', './' if fn == 'index.html' else fn)
+    return s
+
+
+def parts(name):
+    html = open(os.path.join(proj, name + '.dc.html'), encoding='utf-8').read()
+    head = re.search(r'<head>(.*?)</head>', html, re.S).group(1)
+    scripts = [s for s in re.findall(r'<script src="([^"]+)"></script>', head) if 'support.js' not in s]
+    helmet = re.search(r'<helmet>(.*?)</helmet>', html, re.S).group(1)
+    xdc = re.search(r'<x-dc>(.*?)</x-dc>', html, re.S).group(1)
+    xdc = xdc.replace(re.search(r'<helmet>.*?</helmet>', xdc, re.S).group(0), '')
+    logic = re.search(r'<script type="text/x-dc"[^>]*>(.*?)</script>', html, re.S).group(1)
+    return scripts, helmet, xdc, logic
+
+
+comp = {c: parts(c) for c in COMPONENTS}
+os.makedirs(out, exist_ok=True)
+for name, fn in PAGES.items():
+    scripts, helmet, xdc, logic = parts(name)
+    comp_helmets = '\n'.join(comp[c][1].strip() for c in COMPONENTS)
+    comp_tpls = '\n'.join(f'<template id="tpl-{c}">{comp[c][2]}</template>' for c in COMPONENTS)
+    comp_regs = '\n'.join(
+        f"registerDC('{c}', (function () {{\n{comp[c][3].strip()}\nreturn Component;\n}})(), document.getElementById('tpl-{c}'));"
+        for c in COMPONENTS)
+    script_tags = '\n'.join(f'<script src="{s}"></script>' for s in scripts)
+    page = f'''<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modeck – brand manuál · {TITLES[name]}</title>
+<meta name="description" content="Brand manuál Modeck: logo, barvy, písmo, fotky, videa a podklady ke stažení.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+{script_tags}
+{comp_helmets}
+{helmet.strip()}
+</head>
+<body>
+<div id="app"></div>
+{comp_tpls}
+<template id="tpl">{xdc}</template>
+<script src="downloads.js"></script>
+<script src="morphdom.min.js"></script>
+<script src="runtime.js"></script>
+<script>
+{comp_regs}
+(function () {{
+{logic.strip()}
+mountDC(Component, document.getElementById('tpl'), document.getElementById('app'));
+}})();
+</script>
+</body>
+</html>
+'''
+    open(os.path.join(out, fn), 'w', encoding='utf-8').write(sub(page))
+    print('OK', fn)
+
+shutil.copy(os.path.join(repo, 'src', 'runtime.js'), os.path.join(out, 'runtime.js'))
+shutil.copy(os.path.join(repo, 'src', 'morphdom.min.js'), os.path.join(out, 'morphdom.min.js'))
+shutil.copy(os.path.join(here, 'downloads.js'), os.path.join(out, 'downloads.js'))
+shutil.copy(os.path.join(repo, 'public', 'assets', 'modeck-piktogram.svg'), os.path.join(out, 'favicon.svg'))

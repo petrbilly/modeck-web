@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modeck – brand manuál · Fotky</title>
+<meta name="description" content="Brand manuál Modeck: logo, barvy, písmo, fotky, videa a podklady ke stažení.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script src="assets/js/jszip.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.nv:hover{background:#26211D !important}
+.shop:hover{background:#D9B293 !important}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0D0C0B}
+a{color:#FAF9F7}a:hover{color:#C89D7C}
+.card .ov{opacity:0;transition:opacity .2s}
+.card:hover .ov,.card:focus-within .ov{opacity:1}
+.card .zi{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.card:hover .zi{transform:scale(1.04)}
+.btn:hover{background:#D9B293 !important}
+.gh:hover{background:#26211D !important}
+.chip:hover{background:#FAF9F7 !important;color:#0D0C0B !important}
+.spin{background-image:url('assets/fotky/modeck-360-sprite.webp');background-size:1200% 600%;background-repeat:no-repeat}
+.png-bg{background-color:#1A1715;background-image:linear-gradient(45deg,#201C19 25%,transparent 25%),linear-gradient(-45deg,#201C19 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#201C19 75%),linear-gradient(-45deg,transparent 75%,#201C19 75%);background-size:24px 24px;background-position:0 0,0 12px,12px -12px,-12px 0}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl-Header">
+
+<header style="font-family: Inter, system-ui, sans-serif; color: #FAF9F7; background: rgba(13,12,11,.96); border-bottom: 1px solid #26211D; padding: 16px 48px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; box-sizing: border-box; width: 100%">
+<a href="./" aria-label="Modeck – úvod brand manuálu" style="display: flex; align-items: center; gap: 16px; text-decoration: none; color: #FAF9F7">
+<img src="assets/ostatni/modeck-logo-svetle.svg" alt="Modeck" style="height: 30px; width: auto; display: block">
+<span style="font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: #A3A3A3; border-left: 1px solid #3A332D; padding-left: 16px">Brand manuál</span>
+</a>
+<nav aria-label="Hlavní menu" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px">
+<sc-for list="{{items}}" as="it" hint-placeholder-count="5">
+<a class="nv" href="{{it.href}}" aria-current="{{it.cur}}" style="{{it.style}}">{{it.label}}</a>
+</sc-for>
+</nav>
+<a class="shop" href="https://www.modeck.cz" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 999px; background: #C89D7C; color: #111111; text-decoration: none; font-size: 15px; font-weight: 600">E-shop
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg>
+</a>
+</header>
+</template>
+<template id="tpl">
+
+<div style="font-family: Inter, system-ui, sans-serif; color: #FAF9F7; background: #0D0C0B">
+<dc-import name="Header" active="fotky" hint-size="100%,78px"></dc-import>
+
+
+<sc-if value="{{lightbox}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-label="Náhled fotky" style="position: fixed; inset: 0; z-index: 50; background: rgba(8,7,6,.94); display: flex; align-items: center; justify-content: center; padding: 28px">
+<div style="display: flex; flex-direction: column; gap: 16px; align-items: center; width: min(1200px, 100%)">
+<img src="{{lbSrc}}" alt="{{lbTitle}}" style="max-width: 100%; max-height: 76vh; border-radius: 14px; display: block">
+<span style="font-size: 15px; font-weight: 600">{{lbTitle}} · <span style="color: #A3A3A3; font-weight: 500">{{lbMeta}}</span></span>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center">
+<button type="button" onClick="{{lbGet}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; width: 100%; max-width: 200px; border-radius: 999px; border: 0; background: #FAF9F7; color: #111111; font: 700 13px Inter, sans-serif; cursor: pointer; width: auto; max-width: none; padding: 0 22px; min-height: 48px; font-size: 15px">{{lbLabel}}</button>
+<button type="button" onClick="{{close}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; width: 100%; max-width: 200px; border-radius: 999px; border: 1.5px solid #FAF9F7; background: transparent; color: #FAF9F7; font: 700 13px Inter, sans-serif; cursor: pointer; width: auto; max-width: none; padding: 0 22px; min-height: 48px; font-size: 15px">Zavřít</button>
+</div>
+</div>
+</div>
+</sc-if>
+<div style="max-width: 1344px; margin: 0 auto; padding: 0 48px 88px">
+<section style="padding: 72px 0 36px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 700px">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: #C89D7C">03 · Fotografie</p>
+<h1 style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-size: 72px; line-height: .98; font-weight: 600; letter-spacing: -0.035em; color: #FAF9F7">Fotky</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #BDB6AE">Produkt bez pozadí, setupy, detaily a studiové fotky. Klikni pro zvětšení, najeď myší pro stažení.</p>
+</div>
+<button type="button" class="btn" onClick="{{dlAll}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 999px; border: 0; background: #C89D7C; color: #111111; font: 600 16px Inter, sans-serif; cursor: pointer; text-decoration: none"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="M7 10l5 5 5-5"></path><path d="M5 21h14"></path></svg>{{allLabel}}</button>
+</section>
+
+<div role="tablist" aria-label="Kategorie fotek" style="display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 28px; border-bottom: 1px solid #26211D">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="6">
+<button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button>
+</sc-for>
+</div>
+
+<sc-if value="{{show360}}" hint-placeholder-val="{{ true }}">
+<section style="margin-top: 32px; border: 1px solid #2E2823; border-radius: 24px; padding: 28px; background: #1A1715; display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
+<div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 10px; align-items: center">
+<div class="spin" role="slider" tabindex="0" aria-label="360° pohled na Modeck, otáčej tahem myši nebo šipkami" aria-valuemin="0" aria-valuemax="71" aria-valuenow="{{frame}}" onPointerDown="{{down}}" onPointerMove="{{move}}" onPointerUp="{{up}}" onPointerCancel="{{up}}" onPointerLeave="{{up}}" onKeyDown="{{key}}" style="{{spinStyle}}"></div>
+<span style="font-size: 13px; color: #A3A3A3">360° · otoč tahem myši</span>
+</div>
+<div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 28px; font-weight: 600">Modeck 360°</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #BDB6AE">Sekvence 72 snímků bez pozadí pro 360° prohlížeč na e-shopu nebo pro animace. K tomu jeden obrázek se všemi snímky (sprite) pro web.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<button type="button" class="btn" onClick="{{get360}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 999px; border: 0; background: #C89D7C; color: #111111; font: 600 16px Inter, sans-serif; cursor: pointer; text-decoration: none"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="M7 10l5 5 5-5"></path><path d="M5 21h14"></path></svg>{{l360}}</button>
+<button type="button" class="gh" onClick="{{getSprite}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 999px; border: 1.5px solid #FAF9F7; background: transparent; color: #FAF9F7; font: 600 16px Inter, sans-serif; cursor: pointer; text-decoration: none">{{lSprite}}</button>
+</div>
+<span style="font-size: 13px; color: #A3A3A3">ZIP · 72 × PNG · 20 MB · sprite WEBP 12 × 6</span>
+</div>
+</section>
+</sc-if>
+
+<div style="padding-top: 32px; column-width: 290px; column-gap: 20px">
+<sc-for list="{{photos}}" as="p" hint-placeholder-count="12">
+<div class="card" style="break-inside: avoid; margin-bottom: 22px; display: flex; flex-direction: column; gap: 10px">
+<div class="{{p.bgClass}}" style="position: relative; aspect-ratio: {{p.ar}}; border-radius: 16px; overflow: hidden; background-color: #1A1715">
+<img class="zi" src="{{p.url}}" alt="{{p.title}}" loading="lazy" style="{{p.imgStyle}}">
+<div class="ov" style="position: absolute; inset: 0; background: rgba(13,12,11,.72); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 12px">
+<button type="button" onClick="{{p.open}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; width: 100%; max-width: 200px; border-radius: 999px; border: 1.5px solid #FAF9F7; background: transparent; color: #FAF9F7; font: 700 13px Inter, sans-serif; cursor: pointer">Zvětšit</button>
+<button type="button" onClick="{{p.get}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; width: 100%; max-width: 200px; border-radius: 999px; border: 0; background: #FAF9F7; color: #111111; font: 700 13px Inter, sans-serif; cursor: pointer">{{p.label}}</button>
+</div>
+</div>
+<div style="display: flex; justify-content: space-between; gap: 10px; align-items: baseline"><span style="font-size: 15px; font-weight: 600">{{p.title}}</span><span style="font-size: 12px; color: #A3A3A3; white-space: nowrap">{{p.meta}}</span></div>
+</div>
+</sc-for>
+</div>
+</div><footer style="border-top: 1px solid #26211D; padding: 40px 48px; background: #0D0C0B">
+<div style="max-width: 1248px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; font-size: 14px; color: #A3A3A3">
+<img src="assets/ostatni/modeck-logo-svetle.svg" alt="Modeck" style="height: 26px; width: auto">
+<span>Modeck, s.r.o. · Pekařská 621/7, Praha 5 · +420 774 789 054 · petr@modeck.cz</span>
+<a href="https://www.modeck.cz" target="_blank" rel="noopener" style="font-weight: 600; color: #C89D7C">www.modeck.cz ↗</a>
+</div>
+</footer>
+</div>
+</template>
+<script src="downloads.js"></script>
+<script src="morphdom.min.js"></script>
+<script src="runtime.js"></script>
+<script>
+registerDC('Header', (function () {
+class Component extends DCLogic {
+  renderVals() {
+    var a = this.props.active ?? '';
+    var nav = [['logo', 'Logo', 'logo.html'], ['online', 'Online', 'online.html'], ['fotky', 'Fotky', 'fotky.html'], ['videa', 'Videa', 'videa.html'], ['kontakt', 'Kontakt', 'kontakt.html']];
+    return {
+      items: nav.map(function (n) {
+        var on = n[0] === a;
+        return { label: n[1], href: n[2], cur: on ? 'page' : 'false', style: 'display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; text-decoration: none; font-size: 15px; font-weight: ' + (on ? '600' : '500') + '; color: ' + (on ? '#FAF9F7' : '#BDB6AE') + '; background: ' + (on ? '#26211D' : 'transparent') };
+      })
+    };
+  }
+}
+return Component;
+})(), document.getElementById('tpl-Header'));
+(function () {
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { tab: 'vse', open: -1, frame: 0, busy: '', done: '', err: '', prog: 0 }; this._drag = null; this._hold = false; }
+  componentDidMount() {
+    var self = this;
+    this._t = setInterval(function () { if (!self._drag && !self._hold) self.setState({ frame: (self.state.frame + 1) % 72 }); }, 70);
+  }
+  componentWillUnmount() { clearInterval(this._t); }
+
+  _dl() {
+    if (!this._dlp) {
+      try { this._dlp = (window.claude && window.claude.use) ? window.claude.use('downloads').catch(function () { return null; }) : Promise.resolve(null); }
+      catch (e) { this._dlp = Promise.resolve(null); }
+    }
+    return this._dlp;
+  }
+  async _blob(url) { var r = await fetch(url); if (!r.ok) throw new Error('fetch ' + r.status); return await r.blob(); }
+  async saveFile(url, name, key) {
+    if (this.state.busy) return;
+    this.setState({ busy: key, done: '', err: '' });
+    try {
+      var dl = await this._dl();
+      if (dl) { await dl.save({ filename: name, data: await this._blob(url) }); }
+      else { window.open(url, '_blank', 'noopener'); }
+      this.setState({ busy: '', done: key });
+    } catch (e) { this.setState({ busy: '', err: key }); }
+  }
+  async saveZip(zipName, items, key) {
+    if (this.state.busy) return;
+    this.setState({ busy: key, done: '', err: '', prog: 0 });
+    try {
+      var zip = new window.JSZip();
+      for (var i = 0; i < items.length; i++) {
+        var it = items[i];
+        zip.file(it.name, it.text != null ? it.text : await this._blob(it.url));
+        this.setState({ prog: Math.round((i + 1) / items.length * 100) });
+      }
+      var blob = await zip.generateAsync({ type: 'blob', compression: 'STORE' });
+      var dl = await this._dl();
+      if (dl) { await dl.save({ filename: zipName, data: blob }); }
+      else { window.open(URL.createObjectURL(blob), '_blank'); }
+      this.setState({ busy: '', done: key });
+    } catch (e) { this.setState({ busy: '', err: key }); }
+  }
+  lab(key, base) {
+    var s = this.state;
+    if (s.busy === key) return (s.prog && s.prog < 100) ? 'Připravuji… ' + s.prog + ' %' : 'Připravuji…';
+    if (s.done === key) return 'Staženo ✓';
+    if (s.err === key) return 'Nepovedlo se – zkusit znovu';
+    return base;
+  }
+
+  renderVals() {
+    var self = this, tab = this.state.tab;
+    var P = [{"cat": "produkt", "catName": "Produkt bez pozadí", "title": "Modeck s doplňky", "url": "assets/fotky/modeck-s-doplnky.png", "file": "modeck-s-doplnky.png", "ar": "1772 / 604", "meta": "PNG · 1772 × 604", "png": true}, {"cat": "produkt", "catName": "Produkt bez pozadí", "title": "Modeck – překližka bříza", "url": "assets/fotky/modeck-briza.png", "file": "modeck-briza.png", "ar": "1473 / 673", "meta": "PNG · 1473 × 673", "png": true}, {"cat": "produkt", "catName": "Produkt bez pozadí", "title": "Modeck – překližka černá", "url": "assets/fotky/modeck-cerna.png", "file": "modeck-cerna.png", "ar": "734 / 335", "meta": "PNG · 734 × 335", "png": true}, {"cat": "produkt", "catName": "Produkt bez pozadí", "title": "Modeck – masiv dub", "url": "assets/fotky/modeck-dub.png", "file": "modeck-dub.png", "ar": "1473 / 673", "meta": "PNG · 1473 × 673", "png": true}, {"cat": "produkt", "catName": "Produkt bez pozadí", "title": "Držák na mobil", "url": "assets/fotky/drzak-mobil.png", "file": "drzak-mobil.png", "ar": "800 / 645", "meta": "PNG · 800 × 645", "png": true}, {"cat": "produkt", "catName": "Produkt bez pozadí", "title": "Držák na tablet", "url": "assets/fotky/drzak-tablet.png", "file": "drzak-tablet.png", "ar": "800 / 343", "meta": "PNG · 800 × 343", "png": true}, {"cat": "setup", "catName": "Setupy a interiér", "title": "Celá sestava – černý Modeck", "url": "assets/fotky/setup-cerny-modeck.jpg", "file": "setup-cerny-modeck.jpg", "ar": "1200 / 900", "meta": "JPG · 1200 × 900", "png": false}, {"cat": "setup", "catName": "Setupy a interiér", "title": "Setup programátora", "url": "assets/fotky/setup-programator.jpg", "file": "setup-programator.jpg", "ar": "1400 / 1400", "meta": "JPG · 1400 × 1400", "png": false}, {"cat": "setup", "catName": "Setupy a interiér", "title": "Setup grafika", "url": "assets/fotky/setup-grafik.jpg", "file": "setup-grafik.jpg", "ar": "1400 / 1400", "meta": "JPG · 1400 × 1400", "png": false}, {"cat": "setup", "catName": "Setupy a interiér", "title": "Dub s držákem na mobil", "url": "assets/fotky/modeck-dub-drzak-mobil.jpg", "file": "modeck-dub-drzak-mobil.jpg", "ar": "1600 / 900", "meta": "JPG · 1600 × 900", "png": false}, {"cat": "detail", "catName": "Detaily", "title": "Notebook v bočním držáku", "url": "assets/fotky/detail-notebook.jpg", "file": "detail-notebook.jpg", "ar": "1000 / 747", "meta": "JPG · 1000 × 747", "png": false}, {"cat": "detail", "catName": "Detaily", "title": "Polička v liště", "url": "assets/fotky/detail-policka.jpg", "file": "detail-policka.jpg", "ar": "1000 / 747", "meta": "JPG · 1000 × 747", "png": false}, {"cat": "detail", "catName": "Detaily", "title": "Hrana desky", "url": "assets/fotky/detail-hrana-desky.jpg", "file": "detail-hrana-desky.jpg", "ar": "2400 / 1350", "meta": "JPG · 2400 × 1350", "png": false}, {"cat": "detail", "catName": "Detaily", "title": "Noha a deska", "url": "assets/fotky/detail-noha.jpg", "file": "detail-noha.jpg", "ar": "2400 / 1350", "meta": "JPG · 2400 × 1350", "png": false}, {"cat": "studio", "catName": "Studio", "title": "Mobil a tablet v liště", "url": "assets/fotky/studio-mobil-tablet.jpg", "file": "studio-mobil-tablet.jpg", "ar": "2400 / 1350", "meta": "JPG · 2400 × 1350", "png": false}, {"cat": "studio", "catName": "Studio", "title": "Tablet v držáku", "url": "assets/fotky/studio-tablet.jpg", "file": "studio-tablet.jpg", "ar": "2400 / 1350", "meta": "JPG · 2400 × 1350", "png": false}, {"cat": "studio", "catName": "Studio", "title": "Tablet a notebook", "url": "assets/fotky/studio-tablet-notebook.jpg", "file": "studio-tablet-notebook.jpg", "ar": "2400 / 1350", "meta": "JPG · 2400 × 1350", "png": false}, {"cat": "studio", "catName": "Studio", "title": "Modeck – studio", "url": "assets/fotky/studio-modeck.jpg", "file": "studio-modeck.jpg", "ar": "2400 / 1350", "meta": "JPG · 2400 × 1350", "png": false}, {"cat": "studio", "catName": "Studio", "title": "Poličky", "url": "assets/fotky/studio-policky.jpg", "file": "studio-policky.jpg", "ar": "2400 / 1350", "meta": "JPG · 2400 × 1350", "png": false}], ALL = [{"url": "assets/fotky/modeck-s-doplnky.png", "name": "modeck-fotky/modeck-s-doplnky.png"}, {"url": "assets/fotky/modeck-briza.png", "name": "modeck-fotky/modeck-briza.png"}, {"url": "assets/fotky/modeck-cerna.png", "name": "modeck-fotky/modeck-cerna.png"}, {"url": "assets/fotky/modeck-dub.png", "name": "modeck-fotky/modeck-dub.png"}, {"url": "assets/fotky/drzak-mobil.png", "name": "modeck-fotky/drzak-mobil.png"}, {"url": "assets/fotky/drzak-tablet.png", "name": "modeck-fotky/drzak-tablet.png"}, {"url": "assets/fotky/setup-cerny-modeck.jpg", "name": "modeck-fotky/setup-cerny-modeck.jpg"}, {"url": "assets/fotky/setup-programator.jpg", "name": "modeck-fotky/setup-programator.jpg"}, {"url": "assets/fotky/setup-grafik.jpg", "name": "modeck-fotky/setup-grafik.jpg"}, {"url": "assets/fotky/modeck-dub-drzak-mobil.jpg", "name": "modeck-fotky/modeck-dub-drzak-mobil.jpg"}, {"url": "assets/fotky/detail-notebook.jpg", "name": "modeck-fotky/detail-notebook.jpg"}, {"url": "assets/fotky/detail-policka.jpg", "name": "modeck-fotky/detail-policka.jpg"}, {"url": "assets/fotky/detail-hrana-desky.jpg", "name": "modeck-fotky/detail-hrana-desky.jpg"}, {"url": "assets/fotky/detail-noha.jpg", "name": "modeck-fotky/detail-noha.jpg"}, {"url": "assets/fotky/studio-mobil-tablet.jpg", "name": "modeck-fotky/studio-mobil-tablet.jpg"}, {"url": "assets/fotky/studio-tablet.jpg", "name": "modeck-fotky/studio-tablet.jpg"}, {"url": "assets/fotky/studio-tablet-notebook.jpg", "name": "modeck-fotky/studio-tablet-notebook.jpg"}, {"url": "assets/fotky/studio-modeck.jpg", "name": "modeck-fotky/studio-modeck.jpg"}, {"url": "assets/fotky/studio-policky.jpg", "name": "modeck-fotky/studio-policky.jpg"}, {"url": "assets/fotky/modeck-360-sekvence-png.zip", "name": "modeck-fotky/modeck-360-sekvence-png.zip"}];
+    var T = [['vse', 'Vše'], ['produkt', 'Produkt bez pozadí'], ['setup', 'Setupy a interiér'], ['detail', 'Detaily'], ['studio', 'Studio'], ['360', '360°']];
+    var fr = this.state.frame, col = fr % 12, row = Math.floor(fr / 12);
+    var op = this.state.open;
+    return {
+      allLabel: this.lab('all', 'Stáhnout vše · fotky (ZIP)'),
+      dlAll: function () { self.saveZip('modeck-fotky-komplet.zip', ALL, 'all'); },
+      tabs: T.map(function (t) {
+        var a = t[0] === tab;
+        return { label: t[1], on: a ? 'true' : 'false', pick: function () { self.setState({ tab: t[0] }); },
+          style: 'min-height: 44px; padding: 0 18px; border-radius: 999px; cursor: pointer; font: 600 14px Inter, sans-serif; border: 1.5px solid ' + (a ? '#C89D7C' : '#3A332D') + '; background: ' + (a ? '#C89D7C' : 'transparent') + '; color: ' + (a ? '#111111' : '#FAF9F7') };
+      }),
+      show360: tab === 'vse' || tab === '360',
+      frame: fr,
+      spinStyle: 'width: 100%; max-width: 760px; aspect-ratio: 2 / 1; cursor: grab; touch-action: pan-y; outline: none; background-position: ' + (col / 11 * 100) + '% ' + (row / 5 * 100) + '%',
+      down: function (e) { self._drag = { x: e.clientX, f: self.state.frame }; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (x) {} },
+      move: function (e) { if (!self._drag) return; var d = Math.round((e.clientX - self._drag.x) / 8); self.setState({ frame: ((self._drag.f - d) % 72 + 72) % 72 }); },
+      up: function () { if (self._drag) { self._drag = null; self._hold = true; setTimeout(function () { self._hold = false; }, 2500); } },
+      key: function (e) { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); self._hold = true; self.setState({ frame: (self.state.frame + (e.key === 'ArrowLeft' ? 71 : 1)) % 72 }); } },
+      l360: this.lab('360', 'Stáhnout 72 × PNG (ZIP)'),
+      lSprite: this.lab('spr', 'Stáhnout sprite WEBP'),
+      get360: function () { self.saveFile('assets/fotky/modeck-360-sekvence-png.zip', 'modeck-360-sekvence-png.zip', '360'); },
+      getSprite: function () { self.saveFile('assets/fotky/modeck-360-sprite.webp', 'modeck-360-sprite.webp', 'spr'); },
+      photos: tab === '360' ? [] : P.map(function (p, i) {
+        return Object.assign({}, p, { i: i, bgClass: p.png ? 'png-bg' : '',
+          imgStyle: 'position: absolute; inset: 0; width: 100%; height: 100%; object-fit: ' + (p.png ? 'contain; padding: 18px; box-sizing: border-box' : 'cover'),
+          label: self.lab('p' + i, p.png ? 'Stáhnout PNG' : 'Stáhnout JPG'),
+          get: function () { self.saveFile(p.url, p.file, 'p' + i); },
+          open: function () { self.setState({ open: i }); } });
+      }).filter(function (p) { return tab === 'vse' || p.cat === tab; }),
+      lightbox: op >= 0,
+      lbSrc: op >= 0 ? P[op].url : '', lbTitle: op >= 0 ? P[op].title : '', lbMeta: op >= 0 ? P[op].meta : '',
+      lbLabel: op >= 0 ? this.lab('p' + op, 'Stáhnout v plném rozlišení') : '',
+      lbGet: function () { if (op >= 0) self.saveFile(P[op].url, P[op].file, 'p' + op); },
+      close: function () { self.setState({ open: -1 }); }
+    };
+  }
+}
+mountDC(Component, document.getElementById('tpl'), document.getElementById('app'));
+})();
+</script>
+</body>
+</html>

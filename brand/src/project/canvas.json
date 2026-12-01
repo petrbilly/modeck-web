@@ -1,0 +1,97 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Fotky.dc.html": {
+      "expand": "fill",
+      "h": 2420,
+      "is_interactive": true,
+      "title": "Fotky",
+      "w": 1440,
+      "x": 4560,
+      "y": 0
+    },
+    "Header.dc.html": {
+      "h": 78,
+      "is_interactive": true,
+      "title": "Hlavička (komponenta)",
+      "w": 1440,
+      "x": 0,
+      "y": -260
+    },
+    "Kontakt.dc.html": {
+      "expand": "fill",
+      "h": 1300,
+      "is_interactive": true,
+      "title": "Kontakt",
+      "w": 1440,
+      "x": 7600,
+      "y": 0
+    },
+    "Logo.dc.html": {
+      "expand": "fill",
+      "h": 3700,
+      "is_interactive": true,
+      "title": "Logo",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "Main.dc.html": {
+      "expand": "fill",
+      "h": 2000,
+      "is_interactive": true,
+      "title": "Úvod",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "Online.dc.html": {
+      "expand": "fill",
+      "h": 3750,
+      "is_interactive": true,
+      "title": "Online",
+      "w": 1440,
+      "x": 3040,
+      "y": 0
+    },
+    "Videa.dc.html": {
+      "expand": "fill",
+      "h": 2700,
+      "is_interactive": true,
+      "title": "Videa",
+      "w": 1440,
+      "x": 6080,
+      "y": 0
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-11-25T20:30:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "notes": {
+    "t1": {
+      "kind": "title1",
+      "maxW": 8000,
+      "text": "Brand manuál Modeck",
+      "w": 240,
+      "x": 0,
+      "y": -560
+    }
+  },
+  "order": [
+    "Header.dc.html",
+    "Main.dc.html",
+    "Logo.dc.html",
+    "Online.dc.html",
+    "Fotky.dc.html",
+    "Videa.dc.html",
+    "Kontakt.dc.html"
+  ],
+  "pages": [],
+  "title": "Modeck – brand manuál"
+}

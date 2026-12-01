@@ -17,6 +17,8 @@
     if (cb) cb();
   };
   window.DCLogic = DCLogic;
+  var REG = {};
+  window.registerDC = function (name, C, tpl) { REG[name] = { C: C, tpl: tpl }; };
 
   var HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
   var ONLY = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/;
@@ -66,6 +68,23 @@
           for (i = 0; i < kids.length; i++) build(kids[i], s2, out);
         }
       }
+      return;
+    }
+    if (tag === 'dc-import') {
+      var def = REG[node.getAttribute('name')];
+      if (!def) return;
+      var props = {};
+      for (var pi = 0; pi < node.attributes.length; pi++) {
+        var pa = node.attributes[pi];
+        if (pa.name === 'name' || pa.name.indexOf('hint-') === 0) continue;
+        var pm = ONLY.exec(pa.value);
+        var key = pa.name.replace(/-([a-z])/g, function (_, c) { return c.toUpperCase(); });
+        props[key] = pm ? resolve(pm[1], scope) : pa.value;
+      }
+      var inst = new def.C(props);
+      var iv = inst.renderVals ? inst.renderVals() : {};
+      var ik = def.tpl.content.childNodes;
+      for (i = 0; i < ik.length; i++) build(ik[i], iv, out);
       return;
     }
     if (tag === 'sc-if') {

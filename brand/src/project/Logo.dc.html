@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>Brand manuál Modeck – logo</title>
+<script src="./support.js"></script>
+<script src="/_blob/f70c6236539aba9213dca8a87a0c3437"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0D0C0B}
+a{color:#FAF9F7}a:hover{color:#C89D7C}
+.card .ov{opacity:0;transition:opacity .2s}
+.card:hover .ov,.card:focus-within .ov{opacity:1}
+.card .zi{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.card:hover .zi{transform:scale(1.04)}
+.btn:hover{background:#D9B293 !important}
+.gh:hover{background:#26211D !important}
+.chip:hover{background:#FAF9F7 !important;color:#0D0C0B !important}
+
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #FAF9F7; background: #0D0C0B">
+<dc-import name="Header" active="logo" hint-size="100%,78px"></dc-import>
+<div style="max-width: 1344px; margin: 0 auto; padding: 0 48px 88px">
+<section style="padding: 72px 0 36px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 700px">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: #C89D7C">01 · Identita</p>
+<h1 style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-size: 72px; line-height: .98; font-weight: 600; letter-spacing: -0.035em; color: #FAF9F7">Logo</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #BDB6AE">Logo Modeck jsou slova v závorkách – jako základna, do které se vše vejde. Používej jen tyto soubory, nic nepřekresluj.</p>
+</div>
+<button type="button" class="btn" onClick="{{dlAll}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 999px; border: 0; background: #C89D7C; color: #111111; font: 600 16px Inter, sans-serif; cursor: pointer; text-decoration: none"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="M7 10l5 5 5-5"></path><path d="M5 21h14"></path></svg>{{allLabel}}</button>
+</section>
+
+<section style="padding: 8px 0 48px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px"><h2 style="margin: 0; font-size: 28px; font-weight: 600">Varianty loga</h2><span style="font-size: 14px; color: #A3A3A3">SVG pro tisk a web · PNG s průhledným pozadím</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 20px">
+<sc-for list="{{variants}}" as="v" hint-placeholder-count="6">
+<div class="card" style="border: 1px solid #2E2823; border-radius: 22px; overflow: hidden; background: #1A1715">
+<div style="{{v.box}}">
+<img src="{{v.src}}" alt="{{v.title}}" style="{{v.imgStyle}}">
+<div class="ov" style="position: absolute; inset: 0; background: rgba(13,12,11,.78); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px">
+<span aria-hidden="true" style="width: 50px; height: 50px; border-radius: 50%; border: 1.5px solid #FAF9F7; display: flex; align-items: center; justify-content: center; color: #FAF9F7"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="M7 10l5 5 5-5"></path><path d="M5 21h14"></path></svg></span>
+<button type="button" onClick="{{v.getSvg}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; width: 100%; max-width: 200px; border-radius: 999px; border: 0; background: #FAF9F7; color: #111111; font: 700 13px Inter, sans-serif; cursor: pointer">{{v.svgLabel}}</button>
+<button type="button" onClick="{{v.getPng}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; width: 100%; max-width: 200px; border-radius: 999px; border: 1.5px solid #FAF9F7; background: transparent; color: #FAF9F7; font: 700 13px Inter, sans-serif; cursor: pointer">{{v.pngLabel}}</button>
+</div>
+</div>
+<div style="padding: 18px 20px; display: flex; justify-content: space-between; gap: 12px; align-items: baseline"><span style="font-size: 16px; font-weight: 600">{{v.title}}</span><span style="font-size: 13px; color: #A3A3A3">{{v.note}}</span></div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="padding: 8px 0 48px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px"><h2 style="margin: 0; font-size: 28px; font-weight: 600">Piktogramy</h2><span style="font-size: 14px; color: #A3A3A3">Z logo animace · každý ve 3 barvách, SVG + PNG</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
+<sc-for list="{{icons}}" as="i" hint-placeholder-count="4">
+<div class="card" style="position: relative; border: 1px solid #2E2823; border-radius: 22px; background: #1A1715; aspect-ratio: 1 / 1; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px">
+<img src="{{i.src}}" alt="{{i.name}}" style="height: 100px; width: auto">
+<span style="font-size: 15px; font-weight: 600">{{i.name}}</span>
+<div class="ov" style="position: absolute; inset: 0; background: rgba(13,12,11,.8); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px">
+<span aria-hidden="true" style="width: 50px; height: 50px; border-radius: 50%; border: 1.5px solid #FAF9F7; display: flex; align-items: center; justify-content: center; color: #FAF9F7"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="M7 10l5 5 5-5"></path><path d="M5 21h14"></path></svg></span>
+<button type="button" onClick="{{i.get}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; width: 100%; max-width: 200px; border-radius: 999px; border: 0; background: #FAF9F7; color: #111111; font: 700 13px Inter, sans-serif; cursor: pointer">{{i.label}}</button>
+</div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section class="card" style="margin-bottom: 48px; border: 1px solid #2E2823; border-radius: 22px; overflow: hidden; background: #1A1715; display: flex; flex-wrap: wrap">
+<video src="/_blob/442ca6800af25137b4e19a0456c2de67" autoplay="" muted="" loop="" playsinline="" aria-label="Logo animace Modeck" style="flex: 1 1 560px; min-width: 0; aspect-ratio: 16 / 9; object-fit: cover; background: #000000; display: block"></video>
+<div style="flex: 1 1 320px; padding: 36px; display: flex; flex-direction: column; gap: 14px; justify-content: center">
+<h2 style="margin: 0; font-size: 28px; font-weight: 600">Logo animace</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #BDB6AE">Krátké intro: závorky se otevřou, prostřídají se piktogramy a rozbalí se logo. Na začátek nebo konec videí.</p>
+<button type="button" class="btn" onClick="{{getAnim}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 999px; border: 0; background: #C89D7C; color: #111111; font: 600 16px Inter, sans-serif; cursor: pointer; text-decoration: none; align-self: flex-start"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="M7 10l5 5 5-5"></path><path d="M5 21h14"></path></svg>{{animLabel}}</button>
+<span style="font-size: 13px; color: #A3A3A3">MP4 · 1920 × 1080 · 8 s</span>
+</div>
+</section>
+
+<section style="padding: 0 0 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 20px">
+<div style="border: 1px solid #2E2823; border-radius: 22px; padding: 28px; background: #1A1715; display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-size: 22px; font-weight: 600">Ochranná zóna</h2>
+<div style="background: #0D0C0B; border-radius: 16px; padding: 44px; display: flex; justify-content: center">
+<div style="position: relative; padding: 34px; outline: 2px dashed #C89D7C">
+<img src="/_blob/9039b0483147529b56e7b9e6458d7f68" alt="Logo s ochrannou zónou" style="width: 300px; height: auto; display: block">
+<span style="position: absolute; top: 8px; left: 10px; font-size: 12px; font-weight: 700; color: #C89D7C">x</span>
+</div>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #BDB6AE">Kolem loga nech volné místo alespoň <strong style="color: #FAF9F7">x</strong> = výška písmene M. Do zóny nepatří text, okraj ani jiné logo.</p>
+</div>
+<div style="border: 1px solid #2E2823; border-radius: 22px; padding: 28px; background: #1A1715; display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-size: 22px; font-weight: 600">Minimální velikost</h2>
+<div style="background: #0D0C0B; border-radius: 16px; padding: 44px; display: flex; align-items: end; justify-content: center; gap: 56px; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 12px"><img src="/_blob/9039b0483147529b56e7b9e6458d7f68" alt="Logo na webu" style="width: 120px; height: auto"><span style="font-size: 13px; color: #BDB6AE">Web · 120 px</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 12px"><img src="/_blob/9039b0483147529b56e7b9e6458d7f68" alt="Logo v tisku" style="width: 90px; height: auto"><span style="font-size: 13px; color: #BDB6AE">Tisk · 25 mm</span></div>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #BDB6AE">Menší logo už není čitelné. Na malé plochy (favicon, profilovka) použij symbol se závorkami.</p>
+</div>
+</section>
+
+<section style="padding: 0 0 48px; display: flex; flex-direction: column; gap: 22px">
+<h2 style="margin: 0; font-size: 28px; font-weight: 600">Takhle ne</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
+<sc-for list="{{donts}}" as="d" hint-placeholder-count="4">
+<div style="border: 1px solid #2E2823; border-radius: 22px; overflow: hidden; background: #1A1715">
+<div style="position: relative; aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center; background: {{d.bg}}"><img src="{{d.src}}" alt="" style="{{d.img}}">
+<span aria-hidden="true" style="position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; border-radius: 50%; background: #B4443A; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg></span></div>
+<p style="margin: 0; padding: 16px 20px; font-size: 15px; font-weight: 600">{{d.t}}</p>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="padding: 0 0 48px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px"><h2 style="margin: 0; font-size: 28px; font-weight: 600">Barvy</h2><span style="font-size: 14px; color: #A3A3A3">Klikni na kód a zkopíruj ho</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px">
+<sc-for list="{{colors}}" as="c" hint-placeholder-count="5">
+<div style="border: 1px solid #2E2823; border-radius: 22px; overflow: hidden; background: #1A1715">
+<div style="{{c.sw}}"></div>
+<div style="padding: 16px 18px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 17px; font-weight: 700">{{c.name}}</span>
+<button type="button" class="chip" onClick="{{c.copy}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #4A423B; background: transparent; color: #FAF9F7; font: 700 13px Inter, sans-serif; cursor: pointer; align-self: flex-start">{{c.label}}</button>
+<span style="font-size: 13px; color: #A3A3A3">{{c.rgb}} · {{c.use}}</span></div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 20px">
+<div style="border: 1px solid #2E2823; border-radius: 22px; padding: 30px; background: #1A1715; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 13px; color: #A3A3A3">Nadpisy · 600–700</span>
+<p style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-size: 60px; font-weight: 600; letter-spacing: -0.03em; line-height: 1">Inter Tight</p>
+<p style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-size: 22px; font-weight: 600; color: #BDB6AE">AÁBČDĎEÉĚ aábčdďeéě 0123456789</p>
+<a href="https://fonts.google.com/specimen/Inter+Tight" target="_blank" rel="noopener" style="margin-top: 8px; font-size: 14px; font-weight: 600; color: #C89D7C">Stáhnout z Google Fonts ↗</a>
+</div>
+<div style="border: 1px solid #2E2823; border-radius: 22px; padding: 30px; background: #1A1715; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 13px; color: #A3A3A3">Texty a popisky · 400–600</span>
+<p style="margin: 0; font-size: 50px; font-weight: 500; line-height: 1">Inter</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #BDB6AE">Magnetické doplňky přesuneš nebo vyměníš. Bez vrtání, bez šroubování, bez ničení desky.</p>
+<a href="https://fonts.google.com/specimen/Inter" target="_blank" rel="noopener" style="margin-top: 8px; font-size: 14px; font-weight: 600; color: #C89D7C">Stáhnout z Google Fonts ↗</a>
+</div>
+</section>
+</div>
+<footer style="border-top: 1px solid #26211D; padding: 40px 48px; background: #0D0C0B">
+<div style="max-width: 1248px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; font-size: 14px; color: #A3A3A3">
+<img src="/_blob/9039b0483147529b56e7b9e6458d7f68" alt="Modeck" style="height: 26px; width: auto">
+<span>Modeck, s.r.o. · Pekařská 621/7, Praha 5 · +420 774 789 054 · petr@modeck.cz</span>
+<a href="https://www.modeck.cz" target="_blank" rel="noopener" style="font-weight: 600; color: #C89D7C">www.modeck.cz ↗</a>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3700}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { busy: '', done: '', err: '', prog: 0, copied: '' }; }
+
+  _dl() {
+    if (!this._dlp) {
+      try { this._dlp = (window.claude && window.claude.use) ? window.claude.use('downloads').catch(function () { return null; }) : Promise.resolve(null); }
+      catch (e) { this._dlp = Promise.resolve(null); }
+    }
+    return this._dlp;
+  }
+  async _blob(url) { var r = await fetch(url); if (!r.ok) throw new Error('fetch ' + r.status); return await r.blob(); }
+  async saveFile(url, name, key) {
+    if (this.state.busy) return;
+    this.setState({ busy: key, done: '', err: '' });
+    try {
+      var dl = await this._dl();
+      if (dl) { await dl.save({ filename: name, data: await this._blob(url) }); }
+      else { window.open(url, '_blank', 'noopener'); }
+      this.setState({ busy: '', done: key });
+    } catch (e) { this.setState({ busy: '', err: key }); }
+  }
+  async saveZip(zipName, items, key) {
+    if (this.state.busy) return;
+    this.setState({ busy: key, done: '', err: '', prog: 0 });
+    try {
+      var zip = new window.JSZip();
+      for (var i = 0; i < items.length; i++) {
+        var it = items[i];
+        zip.file(it.name, it.text != null ? it.text : await this._blob(it.url));
+        this.setState({ prog: Math.round((i + 1) / items.length * 100) });
+      }
+      var blob = await zip.generateAsync({ type: 'blob', compression: 'STORE' });
+      var dl = await this._dl();
+      if (dl) { await dl.save({ filename: zipName, data: blob }); }
+      else { window.open(URL.createObjectURL(blob), '_blank'); }
+      this.setState({ busy: '', done: key });
+    } catch (e) { this.setState({ busy: '', err: key }); }
+  }
+  lab(key, base) {
+    var s = this.state;
+    if (s.busy === key) return (s.prog && s.prog < 100) ? 'Připravuji… ' + s.prog + ' %' : 'Připravuji…';
+    if (s.done === key) return 'Staženo ✓';
+    if (s.err === key) return 'Nepovedlo se – zkusit znovu';
+    return base;
+  }
+
+  renderVals() {
+    var self = this;
+    var V = [{"title": "Logo – světlé", "note": "na tmavé pozadí", "bg": "#0D0C0B", "src": "/_blob/9039b0483147529b56e7b9e6458d7f68", "w": "64%", "svg": {"url": "/_blob/9039b0483147529b56e7b9e6458d7f68", "name": "modeck-logo-svetle.svg"}, "png": {"url": "/_blob/218e607cfd3259cc355a5f60b9212984", "name": "modeck-logo-svetle.png"}}, {"title": "Logo – tmavé", "note": "na světlé pozadí", "bg": "#F2EFEB", "src": "/_blob/5d96b05c8fc2f37ba4b3f43ca228c10a", "w": "64%", "svg": {"url": "/_blob/5d96b05c8fc2f37ba4b3f43ca228c10a", "name": "modeck-logo-tmave.svg"}, "png": {"url": "/_blob/fa8785429f36f1de57a8027eefc70102", "name": "modeck-logo-tmave.png"}}, {"title": "Logo – dub", "note": "akcentní verze", "bg": "#0D0C0B", "src": "/_blob/7e58cd7c16ad6f2674d9b6a250c97f22", "w": "64%", "svg": {"url": "/_blob/7e58cd7c16ad6f2674d9b6a250c97f22", "name": "modeck-logo-dub.svg"}, "png": {"url": "/_blob/ce55c801500d66ea241ccb3705e3cf0d", "name": "modeck-logo-dub.png"}}, {"title": "Symbol – závorky – světlé", "note": "na tmavé pozadí", "bg": "#0D0C0B", "src": "/_blob/d521b639d111f7dafd515b24fd17f738", "w": "34%", "svg": {"url": "/_blob/d521b639d111f7dafd515b24fd17f738", "name": "modeck-symbol-svetle.svg"}, "png": {"url": "/_blob/5864078abf31b6ce796b194c72aac1db", "name": "modeck-symbol-svetle.png"}}, {"title": "Symbol – závorky – tmavé", "note": "na světlé pozadí", "bg": "#F2EFEB", "src": "/_blob/74ea769d527c6d8ad45637b2b8b6a01d", "w": "34%", "svg": {"url": "/_blob/74ea769d527c6d8ad45637b2b8b6a01d", "name": "modeck-symbol-tmave.svg"}, "png": {"url": "/_blob/70937192f4ccac3943a3dc9c82053e54", "name": "modeck-symbol-tmave.png"}}, {"title": "Symbol – závorky – dub", "note": "akcentní verze", "bg": "#0D0C0B", "src": "/_blob/83e764a210d4eb9963e6be3bd4975ab7", "w": "34%", "svg": {"url": "/_blob/83e764a210d4eb9963e6be3bd4975ab7", "name": "modeck-symbol-dub.svg"}, "png": {"url": "/_blob/b8189e9b43fc629da15eeb9630d50309", "name": "modeck-symbol-dub.png"}}], I = [{"name": "Strom", "src": "/_blob/8f726bfb24230c15070dbd4ab24b75af", "zip": "modeck-piktogram-strom.zip", "items": [{"url": "/_blob/8f726bfb24230c15070dbd4ab24b75af", "name": "piktogram-strom-svetle.svg"}, {"url": "/_blob/800b6db87c024c0b8a3922b9dbdb8b97", "name": "piktogram-strom-svetle.png"}, {"url": "/_blob/933a3b224383b1619239cf4cf9237ec5", "name": "piktogram-strom-tmave.svg"}, {"url": "/_blob/e3a8d1e69afa2c5bf57d0be23a9918ea", "name": "piktogram-strom-tmave.png"}, {"url": "/_blob/a769c5b7accbf2a565aa8b24cf882283", "name": "piktogram-strom-dub.svg"}, {"url": "/_blob/ed60ac94558bf53581a64802ae1be8f9", "name": "piktogram-strom-dub.png"}]}, {"name": "Pila", "src": "/_blob/48872dec620f67b4b4f725cde176ac7d", "zip": "modeck-piktogram-pila.zip", "items": [{"url": "/_blob/48872dec620f67b4b4f725cde176ac7d", "name": "piktogram-pila-svetle.svg"}, {"url": "/_blob/79954305d38b882e78877b22a4695a84", "name": "piktogram-pila-svetle.png"}, {"url": "/_blob/8b8411f9167420ee260d165cf6fe3671", "name": "piktogram-pila-tmave.svg"}, {"url": "/_blob/9e079a550b223dc4d297177cd6682362", "name": "piktogram-pila-tmave.png"}, {"url": "/_blob/b95f5aa0fdb7b6d4251ed4472eb33c35", "name": "piktogram-pila-dub.svg"}, {"url": "/_blob/6f8f08af5da77349115d0c85020085a0", "name": "piktogram-pila-dub.png"}]}, {"name": "Plus", "src": "/_blob/2e800d8fa50ca526f848a0076c802701", "zip": "modeck-piktogram-plus.zip", "items": [{"url": "/_blob/2e800d8fa50ca526f848a0076c802701", "name": "piktogram-plus-svetle.svg"}, {"url": "/_blob/3926c74bb041954c63559eebf18d47b4", "name": "piktogram-plus-svetle.png"}, {"url": "/_blob/d0147867f0fdb43d3870bbedbad6eb08", "name": "piktogram-plus-tmave.svg"}, {"url": "/_blob/80b1db4196322dd0d26d1b60a4c05689", "name": "piktogram-plus-tmave.png"}, {"url": "/_blob/dd548c69a914d61629a5d3714b196d08", "name": "piktogram-plus-dub.svg"}, {"url": "/_blob/1110d64479c938f834bc928b1d721cd3", "name": "piktogram-plus-dub.png"}]}, {"name": "Monitor", "src": "/_blob/73953e610b22a3dac9373ea0bdb8f1a9", "zip": "modeck-piktogram-monitor.zip", "items": [{"url": "/_blob/73953e610b22a3dac9373ea0bdb8f1a9", "name": "piktogram-monitor-svetle.svg"}, {"url": "/_blob/f213009e4344d5eb7a7bbb5101175d4c", "name": "piktogram-monitor-svetle.png"}, {"url": "/_blob/c4e01597604b4968f4655d9f29ae18e6", "name": "piktogram-monitor-tmave.svg"}, {"url": "/_blob/23f5fdb15a6d1cec4f16e02c529899d2", "name": "piktogram-monitor-tmave.png"}, {"url": "/_blob/2a83eae6800b0ac9f8eb208e956396e1", "name": "piktogram-monitor-dub.svg"}, {"url": "/_blob/4d397aa4ef5d9d6bf128d089d60eb8a9", "name": "piktogram-monitor-dub.png"}]}], ALL = [{"url": "/_blob/442ca6800af25137b4e19a0456c2de67", "name": "modeck-logo-animace.mp4"}, {"url": "/_blob/ce55c801500d66ea241ccb3705e3cf0d", "name": "modeck-logo-dub.png"}, {"url": "/_blob/7e58cd7c16ad6f2674d9b6a250c97f22", "name": "modeck-logo-dub.svg"}, {"url": "/_blob/218e607cfd3259cc355a5f60b9212984", "name": "modeck-logo-svetle.png"}, {"url": "/_blob/9039b0483147529b56e7b9e6458d7f68", "name": "modeck-logo-svetle.svg"}, {"url": "/_blob/fa8785429f36f1de57a8027eefc70102", "name": "modeck-logo-tmave.png"}, {"url": "/_blob/5d96b05c8fc2f37ba4b3f43ca228c10a", "name": "modeck-logo-tmave.svg"}, {"url": "/_blob/b8189e9b43fc629da15eeb9630d50309", "name": "modeck-symbol-dub.png"}, {"url": "/_blob/83e764a210d4eb9963e6be3bd4975ab7", "name": "modeck-symbol-dub.svg"}, {"url": "/_blob/5864078abf31b6ce796b194c72aac1db", "name": "modeck-symbol-svetle.png"}, {"url": "/_blob/d521b639d111f7dafd515b24fd17f738", "name": "modeck-symbol-svetle.svg"}, {"url": "/_blob/70937192f4ccac3943a3dc9c82053e54", "name": "modeck-symbol-tmave.png"}, {"url": "/_blob/74ea769d527c6d8ad45637b2b8b6a01d", "name": "modeck-symbol-tmave.svg"}, {"url": "/_blob/4d397aa4ef5d9d6bf128d089d60eb8a9", "name": "piktogram-monitor-dub.png"}, {"url": "/_blob/2a83eae6800b0ac9f8eb208e956396e1", "name": "piktogram-monitor-dub.svg"}, {"url": "/_blob/f213009e4344d5eb7a7bbb5101175d4c", "name": "piktogram-monitor-svetle.png"}, {"url": "/_blob/73953e610b22a3dac9373ea0bdb8f1a9", "name": "piktogram-monitor-svetle.svg"}, {"url": "/_blob/23f5fdb15a6d1cec4f16e02c529899d2", "name": "piktogram-monitor-tmave.png"}, {"url": "/_blob/c4e01597604b4968f4655d9f29ae18e6", "name": "piktogram-monitor-tmave.svg"}, {"url": "/_blob/6f8f08af5da77349115d0c85020085a0", "name": "piktogram-pila-dub.png"}, {"url": "/_blob/b95f5aa0fdb7b6d4251ed4472eb33c35", "name": "piktogram-pila-dub.svg"}, {"url": "/_blob/79954305d38b882e78877b22a4695a84", "name": "piktogram-pila-svetle.png"}, {"url": "/_blob/48872dec620f67b4b4f725cde176ac7d", "name": "piktogram-pila-svetle.svg"}, {"url": "/_blob/9e079a550b223dc4d297177cd6682362", "name": "piktogram-pila-tmave.png"}, {"url": "/_blob/8b8411f9167420ee260d165cf6fe3671", "name": "piktogram-pila-tmave.svg"}, {"url": "/_blob/1110d64479c938f834bc928b1d721cd3", "name": "piktogram-plus-dub.png"}, {"url": "/_blob/dd548c69a914d61629a5d3714b196d08", "name": "piktogram-plus-dub.svg"}, {"url": "/_blob/3926c74bb041954c63559eebf18d47b4", "name": "piktogram-plus-svetle.png"}, {"url": "/_blob/2e800d8fa50ca526f848a0076c802701", "name": "piktogram-plus-svetle.svg"}, {"url": "/_blob/80b1db4196322dd0d26d1b60a4c05689", "name": "piktogram-plus-tmave.png"}, {"url": "/_blob/d0147867f0fdb43d3870bbedbad6eb08", "name": "piktogram-plus-tmave.svg"}, {"url": "/_blob/ed60ac94558bf53581a64802ae1be8f9", "name": "piktogram-strom-dub.png"}, {"url": "/_blob/a769c5b7accbf2a565aa8b24cf882283", "name": "piktogram-strom-dub.svg"}, {"url": "/_blob/800b6db87c024c0b8a3922b9dbdb8b97", "name": "piktogram-strom-svetle.png"}, {"url": "/_blob/8f726bfb24230c15070dbd4ab24b75af", "name": "piktogram-strom-svetle.svg"}, {"url": "/_blob/e3a8d1e69afa2c5bf57d0be23a9918ea", "name": "piktogram-strom-tmave.png"}, {"url": "/_blob/933a3b224383b1619239cf4cf9237ec5", "name": "piktogram-strom-tmave.svg"}], C = [["Uhel", "#0D0C0B", "RGB 13 12 11", "Hlavní pozadí"], ["Tabák", "#26211D", "RGB 38 33 29", "Plochy, karty"], ["Dub", "#C89D7C", "RGB 200 157 124", "Akcent, tlačítka"], ["Kámen", "#A3A3A3", "RGB 163 163 163", "Doplňkový text"], ["Mléčná", "#FAF9F7", "RGB 250 249 247", "Text na tmavém"]];
+    var LOGO = '/_blob/9039b0483147529b56e7b9e6458d7f68', LOGOD = '/_blob/5d96b05c8fc2f37ba4b3f43ca228c10a';
+    var dbox = function (bg) { return bg; };
+    return {
+      allLabel: this.lab('all', 'Stáhnout vše · logo (ZIP)'),
+      dlAll: function () { self.saveZip('modeck-logo-komplet.zip', ALL, 'all'); },
+      variants: V.map(function (v, i) {
+        return { title: v.title, note: v.note, src: v.src,
+          box: 'position: relative; aspect-ratio: 16 / 10; background: ' + v.bg + '; display: flex; align-items: center; justify-content: center',
+          imgStyle: 'width: ' + v.w + '; height: auto; display: block',
+          svgLabel: self.lab('s' + i, 'Stáhnout SVG'), pngLabel: self.lab('p' + i, 'Stáhnout PNG'),
+          getSvg: function () { self.saveFile(v.svg.url, v.svg.name, 's' + i); },
+          getPng: function () { self.saveFile(v.png.url, v.png.name, 'p' + i); } };
+      }),
+      icons: I.map(function (ic, i) { return { name: ic.name, src: ic.src, label: self.lab('i' + i, 'Stáhnout (SVG + PNG)'), get: function () { self.saveZip(ic.zip, ic.items, 'i' + i); } }; }),
+      animLabel: this.lab('anim', 'Stáhnout MP4'),
+      getAnim: function () { self.saveFile('/_blob/442ca6800af25137b4e19a0456c2de67', 'modeck-logo-animace.mp4', 'anim'); },
+      donts: [
+        { t: 'Nedeformuj', bg: '#0D0C0B', src: LOGO, img: 'width: 58%; height: auto; transform: scaleX(1.45) scaleY(.8)' },
+        { t: 'Neměň barvy', bg: '#0D0C0B', src: LOGO, img: 'width: 58%; height: auto; filter: hue-rotate(150deg) saturate(6) sepia(1)' },
+        { t: 'Nepřidávej stíny ani efekty', bg: '#F2EFEB', src: LOGOD, img: 'width: 58%; height: auto; filter: drop-shadow(8px 8px 4px rgba(0,0,0,.5))' },
+        { t: 'Neotáčej', bg: '#0D0C0B', src: LOGO, img: 'width: 52%; height: auto; transform: rotate(-14deg)' }
+      ],
+      colors: C.map(function (c) {
+        return { name: c[0], rgb: c[2], use: c[3], sw: 'height: 130px; background: ' + c[1] + '; border-bottom: 1px solid #2E2823',
+          label: self.state.copied === c[1] ? 'Zkopírováno ✓' : c[1],
+          copy: function () { try { navigator.clipboard.writeText(c[1]); } catch (e) {} self.setState({ copied: c[1] }); } };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>
