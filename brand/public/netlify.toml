@@ -1,0 +1,10 @@
+# Netlify projekt brand manuálu má Base directory = brand/public,
+# takže se publikuje přímo tahle složka.
+[build]
+  publish = "."
+  command = ""
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
