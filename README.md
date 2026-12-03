@@ -39,7 +39,7 @@ git add -A && git commit -m "Brand manuál: aktualizace" && git push
 
 ## Instagram bio (bio.modeck.cz)
 
-Složka `bio/` je samostatný web pro třetí Netlify projekt (Base directory: `bio/public`).
+Složka `bio/` je samostatný web pro třetí Netlify projekt `modeck-bio` (Base directory: `bio/public`, CNAME `bio` → `modeck-bio.netlify.app`).
 Odkaz do profilu Instagramu: `https://bio.modeck.cz/?utm_source=instagram&utm_medium=social&utm_campaign=link_in_bio`
 
 - `bio/src/project/Main.dc.html` – zdroj stránky z návrhu (Claude Design, „Modeck – Instagram bio“)
