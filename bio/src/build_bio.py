@@ -26,9 +26,37 @@ body = re.sub(r'<sc-if\b.*?</sc-if>', '', body, flags=re.S)  # pomůcky návrhu
 if re.search(r'\{\{|sc-for|sc-if', body):
     raise SystemExit('Návrh obsahuje šablonové prvky – rozšiř build_bio.py')
 
-# 390px plátno -> responzivní stránka
+# 390px plátno -> responzivní stránka (dvh = skutečná výška v prohlížeči Instagramu)
 body = body.replace('width: 390px; min-height: 1260px;',
-                    'width: 100%; max-width: 480px; margin: 0 auto; min-height: 100vh; overflow: hidden;', 1)
+                    'width: 100%; max-width: 480px; margin: 0 auto; min-height: 100vh; min-height: 100dvh; overflow: hidden;', 1)
+
+# Prohlížeč Instagramu na iPhonu je WebKit: rozmazání pod textem potřebuje prefix -webkit-
+body = body.replace('backdrop-filter: blur(6px)', '-webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px)')
+
+# Patička nad domovskou lištou iPhonu (safe area)
+body = body.replace('padding: 40px 20px 30px;', 'padding: 40px 20px calc(30px + env(safe-area-inset-bottom));', 1)
+
+# Hover jen tam, kde je myš (na dotyku by „zamrzl“ po klepnutí), plus vlastní zpětná vazba na klepnutí
+helmet = re.sub(r'\.tile:hover \.tx,\.tile:focus-visible \.tx\{[^}]*\}', '', helmet)
+helmet = re.sub(r'\.sq:hover\{[^}]*\}', '', helmet)
+helmet = re.sub(r'\.btn:hover\{[^}]*\}', '', helmet)
+helmet += '''
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
+a{-webkit-touch-callout:none}
+img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+.tile:focus-visible .tx{background-color:rgba(150,150,150,.55)!important}
+@media (hover:hover){
+.tile:hover .tx{background-color:rgba(150,150,150,.55)!important}
+.sq:hover{transform:translateY(-2px)}
+.btn:hover{filter:brightness(.92)}
+}
+.sq:active,.btn:active{transform:scale(.96)}
+.tile:active .tx{background-color:rgba(150,150,150,.55)!important}
+.btn{transition:transform .1s ease}
+</style>'''
 
 
 def r(m):
