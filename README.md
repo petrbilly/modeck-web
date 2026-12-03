@@ -1,4 +1,4 @@
-# Modeck – web (web.modeck.cz) a brand manuál (brand.modeck.cz)
+# Modeck – web (web.modeck.cz), brand manuál (brand.modeck.cz) a Instagram bio (bio.modeck.cz)
 
 Statická verze one pageru Modeck. Netlify ji nasazuje automaticky z větve `main`.
 
@@ -35,4 +35,18 @@ Složka `brand/` je samostatný web pro druhý Netlify projekt (Base directory: 
 ```
 python3 brand/src/build_brand.py
 git add -A && git commit -m "Brand manuál: aktualizace" && git push
+```
+
+## Instagram bio (bio.modeck.cz)
+
+Složka `bio/` je samostatný web pro třetí Netlify projekt (Base directory: `bio/public`).
+Odkaz do profilu Instagramu: `https://bio.modeck.cz/?utm_source=instagram&utm_medium=social&utm_campaign=link_in_bio`
+
+- `bio/src/project/Main.dc.html` – zdroj stránky z návrhu (Claude Design, „Modeck – Instagram bio“)
+- `bio/src/build_bio.py` – vygeneruje `bio/public/index.html` (statické HTML, bez runtime; pevnou šířku plátna převede na responzivní a ke všem odkazům na modeck.cz přidá UTM)
+- `bio/blobmap.json` – převod `/_blob/<id>` na soubory v `bio/public/assets/`
+
+```
+python3 bio/src/build_bio.py
+git add -A && git commit -m "Bio: aktualizace" && git push
 ```

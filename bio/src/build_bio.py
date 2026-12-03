@@ -1,0 +1,83 @@
+#!/usr/bin/env python3
+"""Sestaví statickou Instagram bio stránku Modeck (bio.modeck.cz) z návrhu.
+
+Použití (z kořene repozitáře): python3 bio/src/build_bio.py
+- vezme bio/src/project/Main.dc.html (export z návrhu v Claude Design),
+- /_blob/<id> nahradí soubory z bio/public/assets podle bio/blobmap.json,
+- odstraní pomocné prvky návrhu (čára „Konec 1. obrazovky“),
+- pevnou šířku 390 px z plátna změní na responzivní (max. 480 px, na středu),
+- přidá UTM parametry ke všem odkazům na modeck.cz,
+- výsledek zapíše do bio/public/index.html.
+Stránka je čistě statická, nepotřebuje runtime.js ani morphdom.
+"""
+import json, os, re
+
+here = os.path.dirname(os.path.abspath(__file__))
+bio = os.path.dirname(here)
+src = os.path.join(here, 'project', 'Main.dc.html')
+out = os.path.join(bio, 'public', 'index.html')
+blobmap = json.load(open(os.path.join(bio, 'blobmap.json')))
+
+html = open(src, encoding='utf-8').read()
+helmet = re.search(r'<helmet>(.*?)</helmet>', html, re.S).group(1)
+body = re.search(r'<x-dc>(.*?)</x-dc>', html, re.S).group(1)
+body = re.sub(r'<helmet>.*?</helmet>', '', body, flags=re.S)
+body = re.sub(r'<sc-if\b.*?</sc-if>', '', body, flags=re.S)  # pomůcky návrhu
+if re.search(r'\{\{|sc-for|sc-if', body):
+    raise SystemExit('Návrh obsahuje šablonové prvky – rozšiř build_bio.py')
+
+# 390px plátno -> responzivní stránka
+body = body.replace('width: 390px; min-height: 1260px;',
+                    'width: 100%; max-width: 480px; margin: 0 auto; min-height: 100vh; overflow: hidden;', 1)
+
+
+def r(m):
+    k = m.group(1)
+    if k not in blobmap:
+        raise SystemExit('Chybí asset /_blob/%s – přidej ho do bio/blobmap.json' % k)
+    path = os.path.join(bio, 'public', blobmap[k])
+    if not os.path.exists(path):
+        raise SystemExit('Soubor %s neexistuje' % path)
+    return blobmap[k]
+
+
+body = re.sub(r'/_blob/([0-9a-f]{32})', r, body)
+
+UTM = '''<script>
+// Ke všem odkazům na modeck.cz přidá UTM, aby bylo v analytice e-shopu vidět, co přišlo z bia.
+(function () {
+  var p = {utm_source: 'instagram', utm_medium: 'social', utm_campaign: 'link_in_bio'};
+  document.querySelectorAll('a[href]').forEach(function (a) {
+    try {
+      var u = new URL(a.href);
+      if (!/(^|\\.)modeck\\.cz$/.test(u.hostname)) return;
+      Object.keys(p).forEach(function (k) { if (!u.searchParams.has(k)) u.searchParams.set(k, p[k]); });
+      a.href = u.toString();
+    } catch (e) {}
+  });
+})();
+</script>'''
+
+page = f'''<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111111">
+<title>Modeck – modulární systém na tvůj stůl</title>
+<meta name="description" content="Modeck – modulární systém na tvůj stůl. Navrženo v Dánsku, vyrobeno v České republice. E-shop, novinky, video a kontakt.">
+<meta property="og:title" content="Modeck – modulární systém na tvůj stůl">
+<meta property="og:description" content="Navrženo v Dánsku · Vyrobeno v České republice">
+<meta property="og:image" content="https://bio.modeck.cz/assets/hlavicka-33a5e93b.webp">
+<meta property="og:url" content="https://bio.modeck.cz/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+{helmet.strip()}
+</head>
+<body>
+{body.strip()}
+{UTM}
+</body>
+</html>
+'''
+open(out, 'w', encoding='utf-8').write(page)
+print('Hotovo:', os.path.relpath(out, os.path.dirname(bio)))
