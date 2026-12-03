@@ -1,4 +1,4 @@
-# Netlify projekt bio stránky má Base directory = bio/public,
+# Netlify projekt modeck-bio (bio.modeck.cz) má Base directory = bio/public,
 # takže se publikuje přímo tahle složka.
 [build]
   publish = "."
