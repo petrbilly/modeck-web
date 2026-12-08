@@ -163,6 +163,7 @@
       window.morphdom(host, frag, {
         childrenOnly: true,
         onBeforeElUpdated: function (from, to) {
+          if (from.localName === 'form') return false; // nepřepsat rozepsanou zprávu
           from.__ev = to.__ev;
           bind(from);
           if (from.localName === 'video' && to.hasAttribute('muted')) from.muted = true;

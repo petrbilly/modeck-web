@@ -43,6 +43,8 @@ head = f'''<!doctype html>
 {sub_blobs(helmet).strip()}
 </head>
 <body>
+<!-- skrytá kopie formuláře, aby ho našlo Netlify Forms -->
+<form name="kontakt" data-netlify="true" data-netlify-honeypot="web" hidden><input name="jmeno"><input type="email" name="email"><input name="telefon"><input name="tema"><textarea name="zprava"></textarea><input name="souhlas"><input name="subject"><input name="web"></form>
 <div id="app"></div>
 <template id="tpl">{sub_blobs(xdc)}</template>
 <script src="morphdom.min.js"></script>
@@ -52,6 +54,7 @@ head = f'''<!doctype html>
 mountDC(Component, document.getElementById('tpl'), document.getElementById('app'));
 </script>
 <script src="mereni.js"></script>
+<script src="web.js"></script>
 </body>
 </html>
 '''
@@ -59,5 +62,6 @@ os.makedirs(out, exist_ok=True)
 open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(head)
 shutil.copy(os.path.join(here, 'runtime.js'), os.path.join(out, 'runtime.js'))
 shutil.copy(os.path.join(here, 'mereni.js'), os.path.join(out, 'mereni.js'))
+shutil.copy(os.path.join(here, 'web.js'), os.path.join(out, 'web.js'))
 shutil.copy(os.path.join(here, 'morphdom.min.js'), os.path.join(out, 'morphdom.min.js'))
 print('OK', os.path.join(out, 'index.html'), len(head), 'B')
