@@ -34,38 +34,55 @@ if (!calm && !(window.CSS && CSS.supports('animation-timeline: view()') && CSS.s
   }, { rootMargin: '0px 0px -30% 0px' }).observe(sheet);
 }
 
-// tlačítka „Nakonfiguruj Modeck“: skok těsně nad konfigurátor a pak plynulý nájezd
-function go() {
-  start();
-  var goal = function () { return sheet.getBoundingClientRect().top + scrollY - hdrH(); };
-  var hdrH = function () { return parseFloat(root.style.getPropertyValue('--hdr')) || 0; };
-  if (calm) { scrollTo({ top: goal(), behavior: 'instant' }); return; }
-  if (Math.abs(goal() - scrollY) > innerHeight) scrollTo({ top: goal() - innerHeight, behavior: 'instant' });
-  var from = scrollY, t0 = null, stop = false;
-  var halt = function () { stop = true; };
+// Odkazy v menu. Sekce, které se skládají až při scrollování, mají cíl posunutý na místo,
+// kde je vidět celý obsah (podíl dráhy přilepené sekce). Na mobilu animace neběží, tam platí začátek sekce.
+var FULL = { 'co-je': .54, 'doplnky': .79, 'video': .2 };
+var moving = 0;
+function start0(id) { // [začátek sekce, kde zastavit]
+  var el = document.getElementById(id), y = el.getBoundingClientRect().top + scrollY;
+  var pinned = FULL[id] && CSS.supports('animation-timeline: view()') && matchMedia('(min-width: 900px) and (max-height: 1600px)').matches;
+  var run = el.offsetHeight - innerHeight;
+  if (pinned && run > innerHeight * .5) return [y, y + run * (id === 'co-je' && innerHeight < 820 ? .315 : FULL[id])]; // na nízkém displeji zastavit, než desky dole překryjí rozpad
+  var h = parseFloat(root.style.getPropertyValue('--hdr')) || 0;
+  if (id === 'konfigurator') return [y - innerHeight, y - h];
+  // pevné menu na mobilu nesmí zakrýt nadpis
+  var pad = parseFloat(getComputedStyle(el).paddingTop) || 0;
+  y -= Math.max(0, hdr.offsetHeight + 16 - pad);
+  return [y, y];
+}
+function go(id) {
+  if (id === 'konfigurator') start();
+  var me = ++moving, g = start0(id);
+  if (calm || g[0] === g[1]) { scrollTo({ top: g[1], behavior: 'instant' }); return; }
+  if (scrollY < g[0] || scrollY > g[1] + innerHeight) scrollTo({ top: g[0], behavior: 'instant' });
+  var from = scrollY, t0 = null, ms = id === 'konfigurator' ? 1300 : 1900;
+  var halt = function () { if (me === moving) moving++; };
   ['wheel', 'touchstart', 'keydown'].forEach(function (n) { addEventListener(n, halt, { passive: true, once: true }); });
   requestAnimationFrame(function step(t) {
-    if (stop) return;
+    if (me !== moving) return;
     if (t0 === null) t0 = t;
-    var p = Math.min(1, (t - t0) / 1300), e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
-    scrollTo({ top: from + (goal() - from) * e, behavior: 'instant' });
+    var p = Math.min(1, (t - t0) / ms), e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+    scrollTo({ top: from + (start0(id)[1] - from) * e, behavior: 'instant' });
     if (p < 1) requestAnimationFrame(step);
   });
 }
 document.addEventListener('click', function (e) {
-  var a = e.target.closest('a[href="#konfigurator"]');
-  if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
-  e.preventDefault(); history.replaceState(null, '', '#konfigurator'); go();
+  var a = e.target.closest('a[href^="#"]'), id = a && a.getAttribute('href').slice(1);
+  if (!id || id === 'hero' || !document.getElementById(id) || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault(); history.pushState(null, '', '#' + id); go(id);
 });
-if (location.hash === '#konfigurator') addEventListener('load', function () { setTimeout(go, 150); });
+var h0 = location.hash.slice(1);
+if (h0 && document.getElementById(h0)) addEventListener('load', function () { setTimeout(function () { go(h0); }, 150); });
 
 function konf() {
 const SHOP = 'https://modeck.cz';
+// Stránka modeck.cz/cart je rozbitá, proto jde nákup rovnou do pokladny Shopify. Po opravě košíku stačí vrátit SHOP.
+const CHECKOUT = 'https://xmjjsu-hx.myshopify.com';
 // ID variant z Shopify (modeck.cz). Dub zatím na e-shopu nemá variantu → id: null.
 const BOARDS = [
-  {k:'b', name:'Bříza', full:'překližka bříza', price:5399, id:'55463937868117', img:'assets/konf-1/deska-preklizka.webp', scene:'modeck.preklizka', stock:'Skladem, odesíláme do 4 dnů', ship:'do 4 dnů', wait:false},
-  {k:'c', name:'Černá', full:'překližka černá', price:5399, id:'55463937835349', img:'assets/konf-1/deska-cerna.webp', scene:'modeck.cerna', layers:'modeck.preklizka', stock:'Skladem, odesíláme do 4 dnů', ship:'do 4 dnů', wait:false},
-  {k:'d', name:'Masiv dub', full:'ručně olejovaný dub', price:7399, id:null, img:'assets/konf-1/deska-masiv.webp', scene:'modeck.masiv', stock:'Zatím není skladem', ship:null, wait:true}
+  {k:'b', name:'Bříza', full:'překližka bříza', price:5399, id:'55463937868117', img:'assets/konf-1/material-preklizka.webp', scene:'modeck.preklizka', stock:'Skladem, odesíláme do 4 dnů', ship:'do 4 dnů', wait:false},
+  {k:'c', name:'Černá', full:'překližka černá', price:5399, id:'55463937835349', img:'assets/konf-1/material-cerna.webp', scene:'modeck.cerna', layers:'modeck.preklizka', stock:'Skladem, odesíláme do 4 dnů', ship:'do 4 dnů', wait:false},
+  {k:'d', name:'Masiv dub', full:'ručně olejovaný dub', price:7399, id:null, img:'assets/konf-1/material-masiv.webp', scene:'modeck.masiv', stock:'Zatím není skladem', ship:null, wait:true}
 ];
 const ACCS = [
   {k:'phone', short:'Mobil', name:'Magnetický držák na mobil', note:'Cvakne do lišty, posuneš ho kam chceš. Mobil máš na očích, ne pod papíry.', price:599, id:'54287871541589', max:3, pic:'mobil', pk:'assets/konf-1/mobil-0.webp', ly:[['mobil-drzak','mobil']]},
@@ -100,7 +117,12 @@ $('own').addEventListener('change', e => { st.own = e.target.checked; render(); 
 /* ---- doplňky: najetí = popis a cena vpravo, kliknutí = malé okno pod miniaturami ---- */
 $('t2').innerHTML = ACCS.map(a => `<button class="th" data-k="${a.k}" aria-controls="det" aria-expanded="false"><i><img src="${card(a, 1)}" alt=""><b hidden></b></i><em>${a.short}</em></button>`).join('');
 function infoAcc(k){
-  const a = k && accOf(k);
+  k = k || st.open;
+  const a = k && accOf(k), key = `${k}|${k === st.open}`;
+  if (infoAcc.key === key) return; // nepřekreslovat, ať se neztratí klik na tlačítko
+  infoAcc.key = key;
+  $('i2').classList.toggle('on', !!k && k === st.open);
+  if (k && k === st.open) { $('i2').innerHTML = `<div><b>${a.name}</b><span class="p">${kc(a.price)}${k === 'shelf' ? ' / ks' : ''}</span></div><span class="ctl"></span>`; drawCtl(); return; }
   $('i2').innerHTML = a ? `<div><b>${a.name}</b>${a.note} <span class="p">${kc(a.price)}</span></div>` : '<div>Najeď na doplněk a uvidíš popis s cenou. Kliknutím ho otevřeš a přidáš.</div>';
 }
 const hover = (box, on, off) => {
@@ -111,20 +133,30 @@ const hover = (box, on, off) => {
 hover($('t1'), infoBoard, () => infoBoard(st.board));
 hover($('t2'), infoAcc, () => infoAcc(null));
 infoAcc(null);
+function drawCtl(){
+  const box = $('i2').querySelector('.ctl'), k = st.open;
+  if (!box || !k) return;
+  const a = accOf(k), n = st.q[k];
+    box.innerHTML = k === 'shelf'
+      ? `<span class="sides" role="group" aria-label="Kam poličku">${['Levá','Pravá'].map((t, i) => `<button data-s="${i}" aria-pressed="${!!st.side[i]}">${st.side[i] ? '✓' : '+'} ${t}</button>`).join('')}</span>`
+      : n === 0 ? `<button class="add" data-d="1">Přidat</button>`
+      : `<span class="qty"><button data-d="-1" aria-label="Ubrat ${a.name}">−</button><output>${n}</output><button data-d="1" aria-label="Přidat ${a.name}" ${n >= a.max ? 'disabled' : ''}>+</button></span>`;
+}
 function openAcc(k){
   st.open = k;
+  infoAcc(k);
   $('sp').classList.toggle('open', !!k);
   if (k) {
     const a = accOf(k);
     $('det').innerHTML = `<div class="pic"><img src="${card(a, 1)}" alt="${a.name} s produktem" data-v="1"><img src="${card(a, 0)}" alt="${a.name} bez produktu" data-v="0">
       <div class="seg" role="group" aria-label="Fotka"><button data-v="1">S produktem</button><button data-v="0">Bez produktu</button></div></div>
-      <div class="tx"><b>${a.name}</b><small>${a.note}</small><div class="row"><span class="pr">${kc(a.price)}${k === 'shelf' ? ' / ks' : ''}</span><span class="ctl"></span></div></div>
+      <div class="tx"><b>${a.name}</b><small>${a.note}</small></div>
       <button class="x" aria-label="Zavřít">×</button>`;
   }
   render();
 }
 $('t2').addEventListener('click', e => { const t = e.target.closest('.th'); if (t) openAcc(st.open === t.dataset.k ? null : t.dataset.k); });
-$('det').addEventListener('click', e => {
+const onAcc = e => {
   const k = st.open, bt = e.target.closest('button'); if (!bt || !k) return;
   if (bt.classList.contains('x')) { openAcc(null); $('t2').querySelector(`[data-k="${k}"]`).focus(); return; }
   st.clean = false;
@@ -133,8 +165,9 @@ $('det').addEventListener('click', e => {
   else if (bt.dataset.d) st.q[k] = Math.max(0, Math.min(accOf(k).max, st.q[k] + (+bt.dataset.d)));
   render();
   const sel = bt.dataset.s ? `[data-s="${bt.dataset.s}"]` : bt.dataset.d ? `.ctl [data-d="${bt.dataset.d}"]:not(:disabled)` : null;
-  if (sel) ($('det').querySelector(sel) || $('det').querySelector('.ctl button')).focus({preventScroll:true});
-});
+  if (sel) ($('i2').querySelector(sel) || $('i2').querySelector('.ctl button') || $('t2').querySelector(`[data-k="${k}"]`)).focus({preventScroll:true});
+};
+$('det').addEventListener('click', onAcc); $('i2').addEventListener('click', onAcc);
 
 /* ---- přepočet a souhrn ---- */
 /* ---- scéna: základní fotka + vrstvy doplňků, desky se plynule prolnou ---- */
@@ -207,13 +240,10 @@ function render(){
     el.setAttribute('aria-label', `${accOf(k).name}, ${kc(accOf(k).price)}${n ? `, v sestavě ${n}` : ''}`);
   });
   if (st.open) {
-    const k = st.open, a = accOf(k), n = st.q[k], v = st.view[k], el = $('det');
+    const k = st.open, a = accOf(k), v = st.view[k], el = $('det');
     el.querySelectorAll('.pic img').forEach(im => { im.classList.toggle('hide', +im.dataset.v !== v); swap(im, card(a, +im.dataset.v)); });
     el.querySelectorAll('.seg button').forEach(bt => bt.setAttribute('aria-pressed', +bt.dataset.v === v));
-    el.querySelector('.ctl').innerHTML = k === 'shelf'
-      ? `<span class="sides" role="group" aria-label="Kam poličku">${['Levá','Pravá'].map((t, i) => `<button data-s="${i}" aria-pressed="${!!st.side[i]}">${st.side[i] ? '✓' : '+'} ${t}</button>`).join('')}</span>`
-      : n === 0 ? `<button class="add" data-d="1">Přidat</button>`
-      : `<span class="qty"><button data-d="-1" aria-label="Ubrat ${a.name}">−</button><output>${n}</output><button data-d="1" aria-label="Přidat ${a.name}" ${n >= a.max ? 'disabled' : ''}>+</button></span>`;
+    drawCtl();
   }
 
   const lines = [];
@@ -246,9 +276,9 @@ function render(){
     href = SHOP + '/obchod'; text = `${b.name} zatím není skladem`;
     after = 'Břízu a černou koupíš hned.';
   } else {
-    href = SHOP + '/cart/' + lines.map(l => `${l.id}:${l.n}`).join(',');
+    href = CHECKOUT + '/cart/' + lines.map(l => `${l.id}:${l.n}`).join(',');
     text = `Koupit za ${kc(total)}`;
-    after = 'Košík na modeck.cz se naplní sám. Tam už jen zkontroluješ a zaplatíš.';
+    after = 'Přejdeš rovnou do pokladny. Vyplníš adresu a zaplatíš.';
   }
   for (const el of [$('buy'), $('buy2')]) { el.href = href; const off = !lines.length || needsManual; el.setAttribute('aria-disabled', off); el.tabIndex = off ? -1 : 0; }
   $('buy').innerHTML = text + (needsManual || !lines.length ? '' : ' <span aria-hidden="true">→</span>');
