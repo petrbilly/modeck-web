@@ -76,8 +76,8 @@
     return u;
   }
   function klik(e) {
-    var a = e.target.closest && e.target.closest('a[href*="modeck.cz/produkty/"]');
-    if (!a || (e.type === 'auxclick' && e.button !== 1)) return;
+    var a = e.target.closest && e.target.closest('a[href*="modeck.cz/produkty/"], a.buy[href*="/cart/"]');
+    if (!a || a.getAttribute('aria-disabled') === 'true' || (e.type === 'auxclick' && e.button !== 1)) return;
     var u = upravOdkaz(a);
     a.href = u.href;
     if (souhlas !== 'ano') return;
