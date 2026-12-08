@@ -39,7 +39,8 @@ Knihovna morphdom (MIT, © Patrick Steele-Idem) je v `public/morphdom.min.js`.
 
 Složka `brand/` je samostatný web pro druhý Netlify projekt (Base directory: `brand`).
 
-- `brand/src/project/*.dc.html` – zdroj stránek z návrhu (Úvod, Logo, Online, Fotky, Videa, Kontakt + komponenta Header)
+- `brand/src/project/*.dc.html` – zdroj stránek z návrhu (Úvod, Logo, Reels, Fotky, Videa, Kontakt + komponenta Header)
+- `brand/src/build_online.py` + `brand/src/online.json` – sekce Online (přehled a detail kampaní), soubory v `brand/public/assets/kampane-1/` (dlouhá cache, při změně souborů založ novou složku)
 - `brand/src/build_brand.py` – vygeneruje `brand/public/*.html`
 - `brand/src/downloads.js` – stahování souborů a ZIP balíčků mimo Claude
 - `brand/blobmap.json` – převod `/_blob/<id>` na soubory v `brand/public/assets/`

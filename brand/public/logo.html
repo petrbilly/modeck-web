@@ -185,7 +185,7 @@ registerDC('Header', (function () {
 class Component extends DCLogic {
   renderVals() {
     var a = this.props.active ?? '';
-    var nav = [['logo', 'Logo', 'logo.html'], ['online', 'Online', 'online.html'], ['fotky', 'Fotky', 'fotky.html'], ['videa', 'Videa', 'videa.html'], ['kontakt', 'Kontakt', 'kontakt.html']];
+    var nav = [['logo', 'Logo', 'logo.html'], ['reels', 'Reels', 'reels.html'], ['online', 'Online', 'online.html'], ['fotky', 'Fotky', 'fotky.html'], ['videa', 'Videa', 'videa.html'], ['kontakt', 'Kontakt', 'kontakt.html']];
     return {
       items: nav.map(function (n) {
         var on = n[0] === a;
