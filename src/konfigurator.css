@@ -238,3 +238,4 @@
 .kf #i2.on>div{flex:1 1 130px}
 @media(max-width:700px){.kf #i2.on{display:flex;min-height:0}}
 .kf .thumbs{align-items:flex-start}
+@media (max-width:899px){.hd-w>a[href="#konfigurator"]{white-space:nowrap;padding:12px 16px!important}.hd-w>a[href="#konfigurator"] svg{display:none}}

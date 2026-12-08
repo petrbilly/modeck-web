@@ -276,7 +276,7 @@ function render(){
     href = 'mailto:petr@modeck.cz?subject=' + encodeURIComponent('Poptávka: Modeck masiv dub') + '&body=' + encodeURIComponent('Ahoj Petře,\r\n\r\nmám zájem o tuhle sestavu:\r\n' + lines.map(l => `- ${l.n}× ${l.t}${l.s ? ` (${l.s})` : ''}`).join('\r\n') + `\r\n\r\nCelkem podle webu: ${kc(total)}\r\n`); text = 'Napsat si o masiv';
     after = 'Napiš nám a Modeck v masivu ti vyrobíme. Dodání do 14 dní.';
   } else {
-    href = CHECKOUT + '/cart/' + lines.map(l => `${l.id}:${l.n}`).join(',');
+    href = CHECKOUT + '/cart/' + lines.map(l => `${l.id}:${l.n}`).join(',') + '?utm_source=web-modeck&utm_medium=onepager&utm_campaign=landing&utm_content=konfigurator';
     text = `Koupit za ${kc(total)}`;
     after = 'Přejdeš rovnou do pokladny. Vyplníš adresu a zaplatíš.';
   }

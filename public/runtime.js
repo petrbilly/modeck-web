@@ -163,6 +163,7 @@
       window.morphdom(host, frag, {
         childrenOnly: true,
         onBeforeElUpdated: function (from, to) {
+          if (from.localName === 'form') return false; // nepřepsat rozepsanou zprávu
           if (from.hasAttribute('data-static')) return false; // konfigurátor si DOM spravuje sám
           from.__ev = to.__ev;
           bind(from);
