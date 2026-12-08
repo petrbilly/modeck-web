@@ -8,6 +8,7 @@ Statická verze one pageru Modeck. Netlify ji nasazuje automaticky z větve `mai
 - `src/Design.dc.html` – zdroj stránky (export z návrhu v Claude Design)
 - `src/build.py` – z `src/Design.dc.html` vygeneruje `public/index.html`
 - `src/runtime.js` – malý runtime pro šablonu (`{{…}}`, `sc-for`, `sc-if`, události, `setState`)
+- `src/konfigurator.html/.css/.js` – konfigurátor; build ho vloží do sekce `#vyber` na značku `<!-- KONFIGURATOR -->` (fotky v `public/assets/konf-1/`, při změně fotek založ novou složku kvůli cache)
 - `blobmap.json` – převod adres assetů z návrhu (`/_blob/<id>`) na soubory v `public/assets/`
 - `netlify.toml` – publikuje složku `public/`, dlouhá cache pro assety
 

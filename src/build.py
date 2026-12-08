@@ -26,7 +26,14 @@ def sub_blobs(s):
 helmet = re.search(r'<helmet>(.*?)</helmet>', html, re.S).group(1)
 xdc = re.search(r'<x-dc>(.*?)</x-dc>', html, re.S).group(1)
 xdc = xdc.replace(re.search(r'<helmet>.*?</helmet>', xdc, re.S).group(0), '')
+konf = open(os.path.join(here, 'konfigurator.html'), encoding='utf-8').read()
+if '<!-- KONFIGURATOR -->' not in xdc:
+    raise SystemExit('V návrhu chybí značka <!-- KONFIGURATOR --> v sekci #vyber')
+xdc = xdc.replace('<!-- KONFIGURATOR -->', konf)
 logic = re.search(r'<script type="text/x-dc"[^>]*>(.*?)</script>', html, re.S).group(1)
+
+import hashlib
+ver = hashlib.sha1(b''.join(open(os.path.join(here, n), 'rb').read() for n in ('konfigurator.css', 'konfigurator.js', 'runtime.js'))).hexdigest()[:8]
 
 head = f'''<!doctype html>
 <html lang="cs">
@@ -41,21 +48,25 @@ head = f'''<!doctype html>
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="assets/modeck-piktogram.svg">
 {sub_blobs(helmet).strip()}
+<link rel="stylesheet" href="konfigurator.css?v={ver}">
 </head>
 <body>
 <div id="app"></div>
 <template id="tpl">{sub_blobs(xdc)}</template>
 <script src="morphdom.min.js"></script>
-<script src="runtime.js"></script>
+<script src="runtime.js?v={ver}"></script>
 <script>
 {sub_blobs(logic).strip()}
 mountDC(Component, document.getElementById('tpl'), document.getElementById('app'));
 </script>
+<script src="konfigurator.js?v={ver}"></script>
 </body>
 </html>
 '''
 os.makedirs(out, exist_ok=True)
 open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(head)
 shutil.copy(os.path.join(here, 'runtime.js'), os.path.join(out, 'runtime.js'))
+for n in ('konfigurator.css', 'konfigurator.js'):
+    shutil.copy(os.path.join(here, n), os.path.join(out, n))
 shutil.copy(os.path.join(here, 'morphdom.min.js'), os.path.join(out, 'morphdom.min.js'))
 print('OK', os.path.join(out, 'index.html'), len(head), 'B')
