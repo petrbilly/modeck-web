@@ -90,7 +90,7 @@ const ACCS = [
   {k:'laptop', short:'Notebook', name:'Boční držák na notebook', note:'Zavřený notebook nastojato vedle Modecku. Stůl zůstane volný.', price:829, id:'54287893528917', max:2, pic:'notebook', pk:'assets/konf-1/notebook-0.webp', ly:[['notebook-drzak','notebook']]},
   {k:'shelf', short:'Polička', name:'Modulární polička', note:'Pod desku na drobnosti, které chceš mít po ruce. Vejde se jedna vlevo a jedna vpravo.', price:999, id:'54288000450901', max:2, pic:'policka', pk:'assets/konf-1/policka-0.webp', ly:[['policka','policka-kniha'],['policka2','policka2-kniha']]}
 ];
-const st = {board:'b', own:false, clean:false, mon:false, open:null, side:[0,0], q:{phone:0,tablet:0,laptop:0,shelf:0}, view:{phone:1,tablet:1,laptop:1,shelf:1}};
+const st = {board:'b', own:false, tech:1, mon:false, open:null, side:[0,0], q:{phone:0,tablet:0,laptop:0,shelf:0}};
 const $ = s => document.getElementById(s);
 const kc = n => n.toLocaleString('cs-CZ').replace(/\s/g,' ') + ' Kč';
 const ks = n => n === 1 ? 'doplněk' : (n >= 2 && n <= 4 ? 'doplňky' : 'doplňků');
@@ -148,8 +148,8 @@ function openAcc(k){
   $('sp').classList.toggle('open', !!k);
   if (k) {
     const a = accOf(k);
-    $('det').innerHTML = `<div class="pic"><img src="${card(a, 1)}" alt="${a.name} s produktem" data-v="1"><img src="${card(a, 0)}" alt="${a.name} bez produktu" data-v="0">
-      <div class="seg" role="group" aria-label="Fotka"><button data-v="1">S produktem</button><button data-v="0">Bez produktu</button></div></div>
+    $('det').innerHTML = `<div class="pic"><img src="${card(a, 1)}" alt="${a.name} s technikou" data-v="1"><img src="${card(a, 0)}" alt="${a.name}" data-v="0">
+      <div class="seg" role="group" aria-label="Fotka"><button data-v="0">Pouze doplňky</button><button data-v="1">Doplňky s technikou</button></div></div>
       <div class="tx"><b>${a.name}</b><small>${a.note}</small></div>
       <button class="x" aria-label="Zavřít">×</button>`;
   }
@@ -159,8 +159,7 @@ $('t2').addEventListener('click', e => { const t = e.target.closest('.th'); if (
 const onAcc = e => {
   const k = st.open, bt = e.target.closest('button'); if (!bt || !k) return;
   if (bt.classList.contains('x')) { openAcc(null); $('t2').querySelector(`[data-k="${k}"]`).focus(); return; }
-  st.clean = false;
-  if (bt.dataset.v) st.view[k] = +bt.dataset.v;
+  if (bt.dataset.v) st.tech = +bt.dataset.v;
   else if (bt.dataset.s) { st.side[+bt.dataset.s] ^= 1; st.q.shelf = st.side[0] + st.side[1]; }
   else if (bt.dataset.d) st.q[k] = Math.max(0, Math.min(accOf(k).max, st.q[k] + (+bt.dataset.d)));
   render();
@@ -191,16 +190,15 @@ const load = im => { if (im.dataset.src) { im.src = im.dataset.src; delete im.da
 const wants = im => {
   const k = im.dataset.a, i = +im.dataset.i, v = +im.dataset.v;
   if (k === 'mon') return st.mon;
-  if (st.clean) return false;
   // polička: 0 = levá, 1 = pravá; kniha leží jen na jedné z nich
-  if (k === 'shelf') return !!st.side[i] && v === (st.view.shelf && (i === 0 || !st.side[0]) ? 1 : 0);
-  return st.q[k] > i && st.view[k] === v;
+  if (k === 'shelf') return !!st.side[i] && v === (st.tech && (i === 0 || !st.side[0]) ? 1 : 0);
+  return st.q[k] > i && st.tech === v;
 };
 async function drawScene(b){
   $('stage').classList.toggle('mon', st.mon);
   $('mon').setAttribute('aria-pressed', st.mon);
   $('cmp').hidden = !!b.pack || !Object.values(st.q).some(n => n);
-  $('cmp').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', !!+x.dataset.c === st.clean));
+  $('cmp').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', +x.dataset.c === st.tech));
   // vrstvy na všech scénách, ať po přepnutí desky sedí hned
   const ready = [];
   document.querySelectorAll('.ly').forEach(im => {
@@ -221,7 +219,7 @@ async function drawScene(b){
   if (st.board !== curK) drawScene(BOARDS.find(x => x.k === st.board));
 }
 $('mon').addEventListener('click', () => { st.mon = !st.mon; render(); });
-$('cmp').addEventListener('click', e => { const t = e.target.closest('button'); if (t) { st.clean = !!+t.dataset.c; render(); } });
+$('cmp').addEventListener('click', e => { const t = e.target.closest('button'); if (t) { st.tech = +t.dataset.c; render(); } });
 
 function render(){
   const b = BOARDS.find(x => x.k === st.board);
@@ -235,12 +233,12 @@ function render(){
   $('t2').querySelectorAll('.th').forEach(el => {
     const k = el.dataset.k, n = st.q[k], bd = el.querySelector('b');
     el.classList.toggle('sel', n > 0 || st.open === k); el.setAttribute('aria-expanded', st.open === k);
-    swap(el.querySelector('img'), card(accOf(k), 1));
+    swap(el.querySelector('img'), card(accOf(k), st.tech));
     bd.hidden = !n; bd.style.display = n ? '' : 'none'; bd.textContent = n;
     el.setAttribute('aria-label', `${accOf(k).name}, ${kc(accOf(k).price)}${n ? `, v sestavě ${n}` : ''}`);
   });
   if (st.open) {
-    const k = st.open, a = accOf(k), v = st.view[k], el = $('det');
+    const k = st.open, a = accOf(k), v = st.tech, el = $('det');
     el.querySelectorAll('.pic img').forEach(im => { im.classList.toggle('hide', +im.dataset.v !== v); swap(im, card(a, +im.dataset.v)); });
     el.querySelectorAll('.seg button').forEach(bt => bt.setAttribute('aria-pressed', +bt.dataset.v === v));
     drawCtl();

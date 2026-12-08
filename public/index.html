@@ -372,7 +372,7 @@ a{color:#C89D7C}a:hover{color:#E0BB9C}
 html{scroll-padding-top:70px}
 }
 </style>
-<link rel="stylesheet" href="konfigurator.css?v=17578a6d">
+<link rel="stylesheet" href="konfigurator.css?v=2b621429">
 </head>
 <body>
 <!-- skrytá kopie formuláře, aby ho našlo Netlify Forms -->
@@ -580,7 +580,7 @@ html{scroll-padding-top:70px}
       <div class="stage"><div class="view" id="stage" role="group" aria-label="Fotka tvé sestavy">
         <div class="tag" id="tag">Bříza · skladem</div>
         <div class="picks" id="picks" aria-label="Vybrané doplňky"></div>
-        <div class="cmp" id="cmp" role="group" aria-label="Porovnat scénu" hidden><button data-c="0" aria-pressed="true">S doplňky</button><button data-c="1" aria-pressed="false">Bez doplňků</button></div>
+        <div class="cmp" id="cmp" role="group" aria-label="Zobrazení doplňků" hidden><button data-c="0" aria-pressed="false">Pouze doplňky</button><button data-c="1" aria-pressed="true">Doplňky s technikou</button></div>
         <button class="monb" id="mon" aria-pressed="false">Ukázka s monitorem</button>
         <div id="stageIn"></div>
       </div></div>
@@ -794,7 +794,7 @@ html{scroll-padding-top:70px}
 </div>
 </template>
 <script src="morphdom.min.js"></script>
-<script src="runtime.js?v=17578a6d"></script>
+<script src="runtime.js?v=2b621429"></script>
 <script>
 class Component extends DCLogic {
   constructor(props) {
@@ -993,8 +993,8 @@ class Component extends DCLogic {
 }
 mountDC(Component, document.getElementById('tpl'), document.getElementById('app'));
 </script>
-<script src="konfigurator.js?v=17578a6d"></script>
-<script src="mereni.js?v=17578a6d"></script>
+<script src="konfigurator.js?v=2b621429"></script>
+<script src="mereni.js?v=2b621429"></script>
 <script src="web.js"></script>
 </body>
 </html>
