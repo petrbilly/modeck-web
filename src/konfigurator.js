@@ -82,7 +82,7 @@ const CHECKOUT = 'https://xmjjsu-hx.myshopify.com';
 const BOARDS = [
   {k:'b', name:'Bříza', full:'překližka bříza', price:5399, id:'55463937868117', img:'assets/konf-1/material-preklizka.webp', scene:'modeck.preklizka', stock:'Skladem, odesíláme do 4 dnů', ship:'do 4 dnů', wait:false},
   {k:'c', name:'Černá', full:'překližka černá', price:5399, id:'55463937835349', img:'assets/konf-1/material-cerna.webp', scene:'modeck.cerna', layers:'modeck.preklizka', stock:'Skladem, odesíláme do 4 dnů', ship:'do 4 dnů', wait:false},
-  {k:'d', name:'Masiv dub', full:'ručně olejovaný dub', price:7399, id:null, img:'assets/konf-1/material-masiv.webp', scene:'modeck.masiv', stock:'Zatím není skladem', ship:null, wait:true}
+  {k:'d', name:'Masiv dub', full:'ručně olejovaný dub', price:7399, id:null, img:'assets/konf-1/material-masiv.webp', scene:'modeck.masiv', tag:'(na dotaz)', stock:'Napiš nám a Modeck v masivu ti vyrobíme. Dodání do 14 dní.', ship:null, wait:true}
 ];
 const ACCS = [
   {k:'phone', short:'Mobil', name:'Magnetický držák na mobil', note:'Cvakne do lišty, posuneš ho kam chceš. Mobil máš na očích, ne pod papíry.', price:599, id:'54287871541589', max:3, pic:'mobil', pk:'assets/konf-1/mobil-0.webp', ly:[['mobil-drzak','mobil']]},
@@ -98,10 +98,10 @@ const ks = n => n === 1 ? 'doplněk' : (n >= 2 && n <= 4 ? 'doplňky' : 'doplňk
 /* ---- deska: najetí ukáže info vpravo, kliknutí rovnou vybere ---- */
 const card = (a, v) => `assets/konf-1/karta-${boardOf(st.board).scene.split('.')[1]}-${a.pic}-${v ? 's' : 'bez'}.webp`;
 const boardOf = k => BOARDS.find(x => x.k === k), accOf = k => ACCS.find(x => x.k === k);
-$('t1').innerHTML = BOARDS.map(b => `<button class="th" role="radio" data-k="${b.k}"><i><img src="${b.img}" alt=""></i><em>${b.name}</em></button>`).join('');
+$('t1').innerHTML = BOARDS.map(b => `<button class="th" role="radio" data-k="${b.k}"><i><img src="${b.img}" alt=""></i><em>${b.name}${b.tag ? `<br>${b.tag}` : ''}</em></button>`).join('');
 function infoBoard(k){
   const b = boardOf(k);
-  $('i1').innerHTML = `<div><b>${b.name}</b>${b.full}<span class="st ${b.wait ? 'wait' : ''}"><i></i>${b.stock}</span><span class="p">${kc(b.price)}</span></div>`;
+  $('i1').innerHTML = `<div><b>${b.name} ${b.tag || ''}</b>${b.full}<span class="st ${b.wait ? 'wait' : ''}"><i></i>${b.stock}</span><span class="p">${kc(b.price)}</span></div>`;
 }
 function pickBoard(k){ st.board = k; st.own = false; $('own').checked = false; render(); }
 $('t1').addEventListener('click', e => { const t = e.target.closest('.th'); if (t) pickBoard(t.dataset.k); });
@@ -264,25 +264,25 @@ function render(){
   $('subt').textContent = label;
   $('barT').textContent = label;
   $('barP').textContent = kc(total);
-  $('tag').textContent = st.own ? 'Tvůj Modeck + nové doplňky' : `${b.name} · ${b.wait ? 'není skladem' : 'skladem'}`;
-  $('note').textContent = 'Včetně DPH. Dopravu DPD spočítá pokladna podle adresy.' + (!st.own && b.ship ? ` Odesíláme ${b.ship}.` : '');
+  $('tag').textContent = st.own ? 'Tvůj Modeck + nové doplňky' : `${b.name} · ${b.wait ? 'na dotaz' : 'skladem'}`;
+  const needsManual = lines.some(l => !l.id);
+  $('note').textContent = (needsManual ? 'Včetně DPH, bez dopravy.' : 'Včetně DPH. Dopravu DPD spočítá pokladna podle adresy.') + (!st.own && b.ship ? ` Odesíláme ${b.ship}.` : '');
 
   // odkaz do košíku: /cart/ID:počet,ID:počet → vloží vše do košíku na modeck.cz a otevře ho
-  const needsManual = lines.some(l => !l.id);
   let href, text, after;
   if (!lines.length) { href = SHOP + '/obchod'; text = 'Vyber aspoň jeden doplněk'; after = ''; }
   else if (needsManual) {
     // deska ještě nemá variantu na Shopify: jakmile se v BOARDS doplní id, tlačítko samo začne plnit košík
-    href = SHOP + '/obchod'; text = `${b.name} zatím není skladem`;
-    after = 'Břízu a černou koupíš hned.';
+    href = 'mailto:petr@modeck.cz?subject=' + encodeURIComponent('Poptávka: Modeck masiv dub') + '&body=' + encodeURIComponent('Ahoj Petře,\r\n\r\nmám zájem o tuhle sestavu:\r\n' + lines.map(l => `- ${l.n}× ${l.t}${l.s ? ` (${l.s})` : ''}`).join('\r\n') + `\r\n\r\nCelkem podle webu: ${kc(total)}\r\n`); text = 'Napsat si o masiv';
+    after = 'Napiš nám a Modeck v masivu ti vyrobíme. Dodání do 14 dní.';
   } else {
     href = CHECKOUT + '/cart/' + lines.map(l => `${l.id}:${l.n}`).join(',');
     text = `Koupit za ${kc(total)}`;
     after = 'Přejdeš rovnou do pokladny. Vyplníš adresu a zaplatíš.';
   }
-  for (const el of [$('buy'), $('buy2')]) { el.href = href; const off = !lines.length || needsManual; el.setAttribute('aria-disabled', off); el.tabIndex = off ? -1 : 0; }
-  $('buy').innerHTML = text + (needsManual || !lines.length ? '' : ' <span aria-hidden="true">→</span>');
-  $('buy2').textContent = !lines.length ? 'Vyber' : (needsManual ? 'Není skladem' : 'Koupit →');
+  for (const el of [$('buy'), $('buy2')]) { el.href = href; const off = !lines.length; el.setAttribute('aria-disabled', off); el.tabIndex = off ? -1 : 0; }
+  $('buy').innerHTML = text + (!lines.length ? '' : ' <span aria-hidden="true">→</span>');
+  $('buy2').textContent = !lines.length ? 'Vyber' : (needsManual ? 'Napsat →' : 'Koupit →');
   $('after').textContent = after;
 }
 render();

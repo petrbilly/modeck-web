@@ -237,3 +237,4 @@
 .kf #i2.on{flex-wrap:wrap;justify-content:space-between;gap:10px 16px}
 .kf #i2.on>div{flex:1 1 130px}
 @media(max-width:700px){.kf #i2.on{display:flex;min-height:0}}
+.kf .thumbs{align-items:flex-start}
