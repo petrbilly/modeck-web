@@ -46,7 +46,7 @@
       "x": 0,
       "y": 0
     },
-    "Online.dc.html": {
+    "Reels.dc.html": {
       "expand": "fill",
       "h": 3750,
       "is_interactive": true,
@@ -87,7 +87,7 @@
     "Header.dc.html",
     "Main.dc.html",
     "Logo.dc.html",
-    "Online.dc.html",
+    "Reels.dc.html",
     "Fotky.dc.html",
     "Videa.dc.html",
     "Kontakt.dc.html"

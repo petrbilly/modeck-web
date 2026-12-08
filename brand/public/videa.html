@@ -53,7 +53,7 @@ a{color:#FAF9F7}a:hover{color:#C89D7C}
 <div style="max-width: 1344px; margin: 0 auto; padding: 0 48px 88px">
 <section style="padding: 72px 0 36px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 16px; max-width: 700px">
-<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: #C89D7C">04 · Video</p>
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: #C89D7C">05 · Video</p>
 <h1 style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-size: 72px; line-height: .98; font-weight: 600; letter-spacing: -0.035em; color: #FAF9F7">Videa</h1>
 <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #BDB6AE">Hlavní video, výroba, doplňky v akci, 3D animace a spolupráce s influencery. Všechna videa si přehraješ přímo tady.</p>
 </div>
@@ -123,7 +123,7 @@ registerDC('Header', (function () {
 class Component extends DCLogic {
   renderVals() {
     var a = this.props.active ?? '';
-    var nav = [['logo', 'Logo', 'logo.html'], ['online', 'Online', 'online.html'], ['fotky', 'Fotky', 'fotky.html'], ['videa', 'Videa', 'videa.html'], ['kontakt', 'Kontakt', 'kontakt.html']];
+    var nav = [['logo', 'Logo', 'logo.html'], ['reels', 'Reels', 'reels.html'], ['online', 'Online', 'online.html'], ['fotky', 'Fotky', 'fotky.html'], ['videa', 'Videa', 'videa.html'], ['kontakt', 'Kontakt', 'kontakt.html']];
     return {
       items: nav.map(function (n) {
         var on = n[0] === a;

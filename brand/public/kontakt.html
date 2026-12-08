@@ -53,7 +53,7 @@ a{color:#FAF9F7}a:hover{color:#C89D7C}
 <dc-import name="Header" active="kontakt" hint-size="100%,78px"></dc-import>
 <div style="max-width: 1344px; margin: 0 auto; padding: 72px 48px 88px; display: flex; flex-direction: column; gap: 48px">
 <section style="display: flex; flex-direction: column; gap: 16px; max-width: 740px">
-<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: #C89D7C">05 · Kontakt</p>
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: #C89D7C">06 · Kontakt</p>
 <h1 style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-size: 72px; line-height: .98; font-weight: 600; letter-spacing: -0.035em">Kontakt</h1>
 <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #BDB6AE">Chybí ti nějaký formát, potřebuješ logo v jiné barvě nebo fotky pro článek? Napiš nám, pošleme to.</p>
 </section>
@@ -102,7 +102,7 @@ registerDC('Header', (function () {
 class Component extends DCLogic {
   renderVals() {
     var a = this.props.active ?? '';
-    var nav = [['logo', 'Logo', 'logo.html'], ['online', 'Online', 'online.html'], ['fotky', 'Fotky', 'fotky.html'], ['videa', 'Videa', 'videa.html'], ['kontakt', 'Kontakt', 'kontakt.html']];
+    var nav = [['logo', 'Logo', 'logo.html'], ['reels', 'Reels', 'reels.html'], ['online', 'Online', 'online.html'], ['fotky', 'Fotky', 'fotky.html'], ['videa', 'Videa', 'videa.html'], ['kontakt', 'Kontakt', 'kontakt.html']];
     return {
       items: nav.map(function (n) {
         var on = n[0] === a;
