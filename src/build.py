@@ -51,11 +51,13 @@ head = f'''<!doctype html>
 {sub_blobs(logic).strip()}
 mountDC(Component, document.getElementById('tpl'), document.getElementById('app'));
 </script>
+<script src="mereni.js"></script>
 </body>
 </html>
 '''
 os.makedirs(out, exist_ok=True)
 open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(head)
 shutil.copy(os.path.join(here, 'runtime.js'), os.path.join(out, 'runtime.js'))
+shutil.copy(os.path.join(here, 'mereni.js'), os.path.join(out, 'mereni.js'))
 shutil.copy(os.path.join(here, 'morphdom.min.js'), os.path.join(out, 'morphdom.min.js'))
 print('OK', os.path.join(out, 'index.html'), len(head), 'B')
