@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "include": ["/prehled", "/prehled/*", "/publikace", "/publikace/*", "/prihlaseni", "/odhlasit"],
+  "exclude": []
+}

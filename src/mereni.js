@@ -35,6 +35,12 @@
     if (nacteno) return;
     nacteno = true;
     if (!OSTRE) { zaznam('PageView', {}); return; }
+    /* Statistika návštěv pro brand manuál (Firmy na webu): bez cookies, jen stránka a odkud návštěva přišla. */
+    try {
+      var r = q.get('utm_source') || (document.referrer ? new URL(document.referrer).hostname : '');
+      if (r === location.hostname) r = '';
+      if (navigator.sendBeacon && !navigator.webdriver) navigator.sendBeacon('/api/n', JSON.stringify({ s: location.pathname, r: r }));
+    } catch (e) {}
     /* Meta Pixel */
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
     window.fbq('set', 'autoConfig', false, CFG.pixel);
@@ -121,7 +127,7 @@
     lista = document.createElement('section');
     lista.className = 'ck';
     lista.setAttribute('aria-label', 'Nastavení cookies');
-    lista.innerHTML = '<p>Pomůžeš nám poznat, které reklamy fungují? Povol nám marketingové cookies od Mety (Facebook a Instagram). Bez nich web funguje úplně stejně. <a href="' + CFG.zasady + '" target="_blank" rel="noopener">Více o zpracování údajů</a></p><div><button type="button" data-v="ne">Odmítnout</button><button type="button" data-v="ano">Povolit</button></div>';
+    lista.innerHTML = '<p>Pomůžeš nám poznat, které reklamy fungují? Povol nám marketingové cookies od Mety (Facebook a Instagram) a anonymní statistiku návštěv. Bez nich web funguje úplně stejně. <a href="' + CFG.zasady + '" target="_blank" rel="noopener">Více o zpracování údajů</a></p><div><button type="button" data-v="ne">Odmítnout</button><button type="button" data-v="ano">Povolit</button></div>';
     lista.hidden = souhlas !== null;
     lista.addEventListener('click', function (e) {
       var v = e.target.getAttribute('data-v');

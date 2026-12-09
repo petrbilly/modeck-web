@@ -1,0 +1,26 @@
+/* API Přehledu webu (jen po přihlášení, hlídá functions/_middleware.js). */
+import { json, zMeho } from '../../../lib/spolecne.js';
+import { navstevnost } from '../../../lib/ga.js';
+import { firmyWeb, webFirma, formulare, vyrizeno } from '../../../lib/prehled.js';
+
+const chyba = (e) => json({ chyba: e.name === 'TimeoutError' ? 'Služba neodpověděla, zkus to znovu.' : /D1_|SQLITE/.test(e.message) ? 'Databáze neodpověděla, zkus to znovu.' : e.message }, 400);
+
+export async function onRequestGet({ request, env, params }) {
+  const u = new URL(request.url), dni = +u.searchParams.get('dni') || 28;
+  try {
+    if (params.co === 'ga') return json(await navstevnost(env, dni));
+    if (params.co === 'firmy') return json(await firmyWeb(env, dni));
+    if (params.co === 'formulare') return json(await formulare(env, dni));
+  } catch (e) { return chyba(e); }
+  return json({ chyba: 'Neplatný požadavek' }, 404);
+}
+
+export async function onRequestPost({ request, env, params }) {
+  if (!zMeho(request)) return json({ chyba: 'Neplatný požadavek' }, 403);
+  try {
+    const d = JSON.parse((await request.text()).slice(0, 20000) || '{}');
+    if (params.co === 'firma') return json(await webFirma(env, d));
+    if (params.co === 'vyrizeno') return json(await vyrizeno(env, d));
+  } catch (e) { return chyba(e); }
+  return json({ chyba: 'Neplatný požadavek' }, 404);
+}

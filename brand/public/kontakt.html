@@ -7,71 +7,82 @@
 <meta name="description" content="Brand manuál Modeck: logo, barvy, písmo, fotky, videa a podklady ke stažení.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <script src="assets/js/jszip.min.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<style>
-body{margin:0}
-.nv:hover{background:#26211D !important}
-.shop:hover{background:#D9B293 !important}
-</style>
+
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@500;600;700&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#0D0C0B}
-a{color:#FAF9F7}a:hover{color:#C89D7C}
+body{margin:0;background:#F6F4F1}
+a{color:#111111}a:hover{color:#8A5E3E}
 .card .ov{opacity:0;transition:opacity .2s}
 .card:hover .ov,.card:focus-within .ov{opacity:1}
 .card .zi{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .card:hover .zi{transform:scale(1.04)}
 .btn:hover{background:#D9B293 !important}
-.gh:hover{background:#26211D !important}
-.chip:hover{background:#FAF9F7 !important;color:#0D0C0B !important}
-.fi{box-sizing:border-box;width:100%;min-height:50px;padding:12px 16px;border:1.5px solid #3A332D;border-radius:14px;font:400 16px Inter,sans-serif;color:#FAF9F7;background:#13110F}
+.gh:hover{background:#ECE7E1 !important}
+.chip:hover{background:#111111 !important;color:#F6F4F1 !important}
+.fi{box-sizing:border-box;width:100%;min-height:50px;padding:12px 16px;border:1.5px solid #D9D4CE;border-radius:14px;font:400 16px Inter,sans-serif;color:#111111;background:#EFECE8}
 .fi:focus{outline:2px solid #C89D7C;outline-offset:1px;border-color:#C89D7C}
+</style>
+<style>
+:root{--mw:248px}
+body{padding-left:var(--mw)}
+.mnu{position:fixed;inset:0 auto 0 0;width:var(--mw);z-index:50;display:flex;flex-direction:column;background:#FFFFFF;border-right:1px solid #E4DED7;font-family:Inter,system-ui,sans-serif;box-sizing:border-box;padding:22px 14px 18px;overflow-y:auto}
+.mnu *{box-sizing:border-box}
+.mnu .br{display:flex;flex-direction:column;gap:8px;padding:4px 10px 22px;text-decoration:none}
+.mnu .br img{height:24px;width:auto;align-self:flex-start;display:block}
+.mnu .br span{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#8A5E3E}
+.mnu nav{display:flex;flex-direction:column;gap:2px;flex:1}
+.mnu .sk{margin:16px 10px 6px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#8C8680;display:flex;align-items:center;gap:6px}
+.mnu .sk svg{width:12px;height:12px}
+.mnu nav a{position:relative;display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:10px;text-decoration:none;font-size:15px;font-weight:500;color:#3F3A35}
+.mnu nav a:hover{background:#F4F0EB;color:#111111}
+.mnu nav a[aria-current=page]{background:#F1EBE4;color:#111111;font-weight:600}
+.mnu nav a[aria-current=page]::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:3px;background:#C89D7C}
+.mnu .ft{display:flex;flex-direction:column;gap:8px;padding:18px 4px 0}
+.mnu .shop{display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;border-radius:999px;background:#C89D7C;color:#111111;text-decoration:none;font-size:14px;font-weight:600}
+.mnu .shop:hover{background:#D9B293}
+.mnu .ft .wl{font-size:13px;color:#6B6660;text-decoration:none;padding:0 8px}.mnu .ft .wl:hover{color:#111111}
+.mnu-top{display:none}
+.mnu a:focus-visible,.mnu-top button:focus-visible{outline:3px solid #C89D7C;outline-offset:2px}
+@media (max-width:900px){
+ body{padding-left:0;padding-top:60px}
+ .mnu-top{display:flex;position:fixed;inset:0 0 auto 0;height:60px;z-index:51;align-items:center;justify-content:space-between;padding:0 16px;background:rgba(255,255,255,.96);border-bottom:1px solid #E4DED7;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+ .mnu-top img{height:22px;display:block}
+ .mnu-top button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid #D9D4CE;border-radius:999px;background:#FFFFFF;font:600 14px Inter,sans-serif;color:#111111;cursor:pointer}
+ .mnu{top:60px;transform:translateX(-100%);transition:transform .25s ease;box-shadow:0 20px 50px rgba(17,17,17,.12)}
+ body.mnu-on .mnu{transform:none}
+}
+@media (prefers-reduced-motion:reduce){.mnu{transition:none}}
 </style>
 </head>
 <body>
+<div class="mnu-top"><a href="/" aria-label="Modeck – úvod brand manuálu"><img src="/assets/ostatni/modeck-logo-tmave.svg" alt="Modeck"></a><button type="button" aria-expanded="false" aria-controls="mnu" onclick="var o=document.body.classList.toggle('mnu-on');this.setAttribute('aria-expanded',o)">Menu</button></div><aside class="mnu" id="mnu"><a class="br" href="/" aria-label="Modeck – úvod brand manuálu"><img src="/assets/ostatni/modeck-logo-tmave.svg" alt="Modeck"><span>Brand manuál</span></a><nav aria-label="Sekce brand manuálu"><a href="/">Úvod</a><div class="sk">Značka</div><a href="/logo.html">Logo a barvy</a><div class="sk">Kampaně</div><a href="/online.html">Online kampaně</a><a href="/reels.html">Reels</a><div class="sk">Obsah</div><a href="/fotky.html">Fotky</a><a href="/videa.html">Videa</a><a href="/kontakt.html" aria-current="page">Kontakt</a><div class="sk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Interní</div><a href="/prehled/">Přehled webu</a><a href="/publikace/">Publikace na sítě</a></nav><div class="ft"><a class="shop" href="https://www.modeck.cz" target="_blank" rel="noopener">E-shop ↗</a><a class="wl" href="https://web.modeck.cz" target="_blank" rel="noopener">web.modeck.cz ↗</a></div></aside>
 <div id="app"></div>
-<template id="tpl-Header">
 
-<header style="font-family: Inter, system-ui, sans-serif; color: #FAF9F7; background: rgba(13,12,11,.96); border-bottom: 1px solid #26211D; padding: 16px 48px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; box-sizing: border-box; width: 100%">
-<a href="./" aria-label="Modeck – úvod brand manuálu" style="display: flex; align-items: center; gap: 16px; text-decoration: none; color: #FAF9F7">
-<img src="assets/ostatni/modeck-logo-svetle.svg" alt="Modeck" style="height: 30px; width: auto; display: block">
-<span style="font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: #A3A3A3; border-left: 1px solid #3A332D; padding-left: 16px">Brand manuál</span>
-</a>
-<nav aria-label="Hlavní menu" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px">
-<sc-for list="{{items}}" as="it" hint-placeholder-count="5">
-<a class="nv" href="{{it.href}}" aria-current="{{it.cur}}" style="{{it.style}}">{{it.label}}</a>
-</sc-for>
-</nav>
-<a class="shop" href="https://www.modeck.cz" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 999px; background: #C89D7C; color: #111111; text-decoration: none; font-size: 15px; font-weight: 600">E-shop
-<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg>
-</a>
-</header>
-</template>
 <template id="tpl">
 
-<div style="font-family: Inter, system-ui, sans-serif; color: #FAF9F7; background: #0D0C0B">
-<dc-import name="Header" active="kontakt" hint-size="100%,78px"></dc-import>
+<div style="font-family: Inter, system-ui, sans-serif; color: #111111; background: #F6F4F1">
+
 <div style="max-width: 1344px; margin: 0 auto; padding: 72px 48px 88px; display: flex; flex-direction: column; gap: 48px">
 <section style="display: flex; flex-direction: column; gap: 16px; max-width: 740px">
-<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: #C89D7C">06 · Kontakt</p>
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: #8A5E3E">06 · Kontakt</p>
 <h1 style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-size: 72px; line-height: .98; font-weight: 600; letter-spacing: -0.035em">Kontakt</h1>
-<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #BDB6AE">Chybí ti nějaký formát, potřebuješ logo v jiné barvě nebo fotky pro článek? Napiš nám, pošleme to.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #5A5550">Chybí ti nějaký formát, potřebuješ logo v jiné barvě nebo fotky pro článek? Napiš nám, pošleme to.</p>
 </section>
 <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
 <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
-<div style="border: 1px solid #2E2823; border-radius: 22px; padding: 26px; background: #1A1715; display: flex; gap: 20px; align-items: center">
+<div style="border: 1px solid #E4DED7; border-radius: 22px; padding: 26px; background: #FFFFFF; display: flex; gap: 20px; align-items: center">
 <img src="assets/ostatni/modeck-symbol-dub.svg" alt="" aria-hidden="true" style="width: 84px; height: auto; flex: none">
-<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 22px; font-weight: 600">Petr</span><span style="font-size: 14px; color: #A3A3A3">Značka, marketing a spolupráce</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 22px; font-weight: 600">Petr</span><span style="font-size: 14px; color: #6B6660">Značka, marketing a spolupráce</span></div>
 </div>
-<div style="border: 1px solid #2E2823; border-radius: 22px; overflow: hidden; background: #1A1715">
-<a href="tel:+420774789054" style="display: flex; justify-content: space-between; gap: 12px; padding: 22px 24px; border-bottom: 1px solid #26211D; text-decoration: none; color: #FAF9F7"><span style="font-size: 14px; color: #A3A3A3">Telefon</span><span style="font-size: 17px; font-weight: 600">+420 774 789 054</span></a>
-<a href="mailto:petr@modeck.cz" style="display: flex; justify-content: space-between; gap: 12px; padding: 22px 24px; border-bottom: 1px solid #26211D; text-decoration: none; color: #FAF9F7"><span style="font-size: 14px; color: #A3A3A3">E-mail</span><span style="font-size: 17px; font-weight: 600; color: #C89D7C">petr@modeck.cz</span></a>
-<div style="display: flex; justify-content: space-between; gap: 12px; padding: 22px 24px; border-bottom: 1px solid #26211D"><span style="font-size: 14px; color: #A3A3A3">Kancelář</span><span style="font-size: 15px; font-weight: 600; text-align: right">Pekařská 621/7, Jinonice<br>155 00 Praha 5</span></div>
-<div style="display: flex; justify-content: space-between; gap: 12px; padding: 22px 24px"><span style="font-size: 14px; color: #A3A3A3">Výroba</span><span style="font-size: 15px; font-weight: 600">Brno, Česká republika</span></div>
+<div style="border: 1px solid #E4DED7; border-radius: 22px; overflow: hidden; background: #FFFFFF">
+<a href="tel:+420774789054" style="display: flex; justify-content: space-between; gap: 12px; padding: 22px 24px; border-bottom: 1px solid #E4DED7; text-decoration: none; color: #111111"><span style="font-size: 14px; color: #6B6660">Telefon</span><span style="font-size: 17px; font-weight: 600">+420 774 789 054</span></a>
+<a href="mailto:petr@modeck.cz" style="display: flex; justify-content: space-between; gap: 12px; padding: 22px 24px; border-bottom: 1px solid #E4DED7; text-decoration: none; color: #111111"><span style="font-size: 14px; color: #6B6660">E-mail</span><span style="font-size: 17px; font-weight: 600; color: #8A5E3E">petr@modeck.cz</span></a>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 22px 24px; border-bottom: 1px solid #E4DED7"><span style="font-size: 14px; color: #6B6660">Kancelář</span><span style="font-size: 15px; font-weight: 600; text-align: right">Pekařská 621/7, Jinonice<br>155 00 Praha 5</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 22px 24px"><span style="font-size: 14px; color: #6B6660">Výroba</span><span style="font-size: 15px; font-weight: 600">Brno, Česká republika</span></div>
 </div>
 <a class="btn" href="https://www.modeck.cz" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 999px; border: 0; background: #C89D7C; color: #111111; font: 600 16px Inter, sans-serif; cursor: pointer; text-decoration: none; align-self: flex-start">Přejít na e-shop modeck.cz ↗</a>
 </div>
-<form onSubmit="{{send}}" style="flex: 1 1 520px; min-width: 0; border: 1px solid #2E2823; border-radius: 22px; padding: 30px; display: flex; flex-direction: column; gap: 18px; background: #1A1715">
+<form onSubmit="{{send}}" style="flex: 1 1 520px; min-width: 0; border: 1px solid #E4DED7; border-radius: 22px; padding: 30px; display: flex; flex-direction: column; gap: 18px; background: #FFFFFF">
 <h2 style="margin: 0; font-size: 26px; font-weight: 600">Potřebuješ jiný podklad?</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 16px">
 <label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">Jméno a příjmení *<input class="fi" type="text" name="jmeno" required="" autocomplete="name" onInput="{{setName}}"></label>
@@ -81,15 +92,15 @@ a{color:#FAF9F7}a:hover{color:#C89D7C}
 <select class="fi" onChange="{{setWho}}"><option>Média a novináři</option><option>Influencer / tvůrce obsahu</option><option>B2B partner / prodejce</option><option>Agentura</option><option>Jiné</option></select></label>
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">Co potřebuješ *<textarea class="fi" required="" rows="5" onInput="{{setMsg}}" style="resize: vertical"></textarea></label>
 <button class="btn" type="submit" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 999px; border: 0; background: #C89D7C; color: #111111; font: 600 16px Inter, sans-serif; cursor: pointer; text-decoration: none; align-self: flex-start">{{sendLabel}}</button>
-<p style="margin: 0; font-size: 13px; color: #A3A3A3">Odeslání otevře tvůj e-mail s připravenou zprávou pro petr@modeck.cz.</p>
+<p style="margin: 0; font-size: 13px; color: #6B6660">Odeslání otevře tvůj e-mail s připravenou zprávou pro petr@modeck.cz.</p>
 </form>
 </div>
 </div>
-<footer style="border-top: 1px solid #26211D; padding: 40px 48px; background: #0D0C0B">
-<div style="max-width: 1248px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; font-size: 14px; color: #A3A3A3">
-<img src="assets/ostatni/modeck-logo-svetle.svg" alt="Modeck" style="height: 26px; width: auto">
+<footer style="border-top: 1px solid #E4DED7; padding: 40px 48px; background: #F6F4F1">
+<div style="max-width: 1248px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; font-size: 14px; color: #6B6660">
+<img src="assets/ostatni/modeck-logo-tmave.svg" alt="Modeck" style="height: 26px; width: auto">
 <span>Modeck, s.r.o. · Pekařská 621/7, Praha 5 · +420 774 789 054 · petr@modeck.cz</span>
-<a href="https://www.modeck.cz" target="_blank" rel="noopener" style="font-weight: 600; color: #C89D7C">www.modeck.cz ↗</a>
+<a href="https://www.modeck.cz" target="_blank" rel="noopener" style="font-weight: 600; color: #8A5E3E">www.modeck.cz ↗</a>
 </div>
 </footer>
 </div>
@@ -98,21 +109,7 @@ a{color:#FAF9F7}a:hover{color:#C89D7C}
 <script src="morphdom.min.js"></script>
 <script src="runtime.js"></script>
 <script>
-registerDC('Header', (function () {
-class Component extends DCLogic {
-  renderVals() {
-    var a = this.props.active ?? '';
-    var nav = [['logo', 'Logo', 'logo.html'], ['reels', 'Reels', 'reels.html'], ['online', 'Online', 'online.html'], ['fotky', 'Fotky', 'fotky.html'], ['videa', 'Videa', 'videa.html'], ['kontakt', 'Kontakt', 'kontakt.html']];
-    return {
-      items: nav.map(function (n) {
-        var on = n[0] === a;
-        return { label: n[1], href: n[2], cur: on ? 'page' : 'false', style: 'display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; text-decoration: none; font-size: 15px; font-weight: ' + (on ? '600' : '500') + '; color: ' + (on ? '#FAF9F7' : '#BDB6AE') + '; background: ' + (on ? '#26211D' : 'transparent') };
-      })
-    };
-  }
-}
-return Component;
-})(), document.getElementById('tpl-Header'));
+
 (function () {
 class Component extends DCLogic {
   constructor(p) { super(p); this.state = { sent: false }; this.f = { name: '', mail: '', who: 'Média a novináři', msg: '' }; }

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Modeck – brand manuál · Přehled webu</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F6F4F1;color:#111;font:400 15px/1.5 Inter,system-ui,sans-serif}
+a{color:inherit}button,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #C89D7C;outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:40px 40px 80px}
+.eb{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#8A5E3E;margin:0 0 8px}
+h1{font:600 52px/1 'Inter Tight',Inter,sans-serif;letter-spacing:-.035em;margin:0}
+.hd{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px;margin-bottom:28px}
+.hd p.l{margin:10px 0 0;color:#5A5550;max-width:620px;font-size:17px}
+.seg{display:inline-flex;background:#fff;border:1px solid #E4DED7;border-radius:999px;padding:4px;gap:2px}
+.seg button{border:0;background:transparent;border-radius:999px;min-height:38px;padding:0 16px;cursor:pointer;font-weight:600;font-size:14px;color:#5A5550}
+.seg button[aria-pressed=true]{background:#C89D7C;color:#111}
+.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.tools a{font-size:14px;color:#6B6660}
+.card{background:#fff;border:1px solid #E4DED7;border-radius:22px;padding:26px 28px;margin-bottom:22px}
+.ch{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:18px}
+.ch h2{font:600 24px/1.2 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em;margin:0}
+.ch span{font-size:13px;color:#8C8680}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
+.k{background:#F6F4F1;border-radius:16px;padding:16px 18px}
+.k b{display:block;font:600 30px/1.1 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em}
+.k small{display:block;color:#6B6660;font-size:13px;margin-top:2px}
+.k i{font-style:normal;font-size:12px;font-weight:600;margin-left:6px}.up{color:#2F8A57}.dn{color:#B4443A}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+h3{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#6B6660;margin:0 0 10px}
+.ls{list-style:none;margin:0;padding:0}.ls li{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #F0ECE7;font-size:14px}
+.ls li:last-child{border:0}.ls .bar{grid-column:1/-1;height:4px;background:#F1EBE4;border-radius:4px;overflow:hidden;margin-top:-2px}.ls .bar i{display:block;height:100%;background:#C89D7C}
+.ls .n{font-weight:600;font-variant-numeric:tabular-nums}.ls .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chart{width:100%;height:120px;display:block;margin:4px 0 22px}
+.empty{color:#6B6660;background:#F6F4F1;border-radius:14px;padding:18px 20px;font-size:14px}
+.empty b{color:#111}.empty ol{margin:8px 0 0;padding-left:20px}.empty code{background:#fff;border:1px solid #E4DED7;border-radius:6px;padding:1px 6px;font-size:13px}
+.err{color:#B4443A}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8C8680;padding:8px 10px;border-bottom:1px solid #E4DED7;white-space:nowrap}
+td{padding:12px 10px;border-bottom:1px solid #F0ECE7;vertical-align:top}
+td.num{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.tw{overflow-x:auto}
+.org b{display:block}.org small{color:#6B6660}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;background:#F1EBE4;color:#8A5E3E;margin-left:6px;vertical-align:1px}
+.tag.ok{background:#E3F2E9;color:#2F7A4E}.tag.no{background:#FBE6E3;color:#A33B32}
+.pg{color:#6B6660;font-size:13px}
+.mini{border:1px solid #D9D4CE;background:#fff;border-radius:999px;min-height:32px;padding:0 12px;font-size:13px;font-weight:600;cursor:pointer}.mini:hover{border-color:#111}
+.msg{max-width:440px;color:#3F3A35;white-space:pre-wrap;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;cursor:pointer}
+.msg.open{display:block;-webkit-line-clamp:unset}
+tr.done td{opacity:.55}
+label.ck{display:inline-flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;white-space:nowrap}
+details.sk{margin-top:14px;font-size:14px}details.sk summary{cursor:pointer;color:#6B6660}
+.note{font-size:13px;color:#8C8680;margin:14px 0 0}
+@media (max-width:700px){.wrap{padding:28px 18px 60px}h1{font-size:40px}.card{padding:20px 18px}}
+</style>
+<style>
+:root{--mw:248px}
+body{padding-left:var(--mw)}
+.mnu{position:fixed;inset:0 auto 0 0;width:var(--mw);z-index:50;display:flex;flex-direction:column;background:#FFFFFF;border-right:1px solid #E4DED7;font-family:Inter,system-ui,sans-serif;box-sizing:border-box;padding:22px 14px 18px;overflow-y:auto}
+.mnu *{box-sizing:border-box}
+.mnu .br{display:flex;flex-direction:column;gap:8px;padding:4px 10px 22px;text-decoration:none}
+.mnu .br img{height:24px;width:auto;align-self:flex-start;display:block}
+.mnu .br span{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#8A5E3E}
+.mnu nav{display:flex;flex-direction:column;gap:2px;flex:1}
+.mnu .sk{margin:16px 10px 6px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#8C8680;display:flex;align-items:center;gap:6px}
+.mnu .sk svg{width:12px;height:12px}
+.mnu nav a{position:relative;display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:10px;text-decoration:none;font-size:15px;font-weight:500;color:#3F3A35}
+.mnu nav a:hover{background:#F4F0EB;color:#111111}
+.mnu nav a[aria-current=page]{background:#F1EBE4;color:#111111;font-weight:600}
+.mnu nav a[aria-current=page]::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:3px;background:#C89D7C}
+.mnu .ft{display:flex;flex-direction:column;gap:8px;padding:18px 4px 0}
+.mnu .shop{display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;border-radius:999px;background:#C89D7C;color:#111111;text-decoration:none;font-size:14px;font-weight:600}
+.mnu .shop:hover{background:#D9B293}
+.mnu .ft .wl{font-size:13px;color:#6B6660;text-decoration:none;padding:0 8px}.mnu .ft .wl:hover{color:#111111}
+.mnu-top{display:none}
+.mnu a:focus-visible,.mnu-top button:focus-visible{outline:3px solid #C89D7C;outline-offset:2px}
+@media (max-width:900px){
+ body{padding-left:0;padding-top:60px}
+ .mnu-top{display:flex;position:fixed;inset:0 0 auto 0;height:60px;z-index:51;align-items:center;justify-content:space-between;padding:0 16px;background:rgba(255,255,255,.96);border-bottom:1px solid #E4DED7;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+ .mnu-top img{height:22px;display:block}
+ .mnu-top button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid #D9D4CE;border-radius:999px;background:#FFFFFF;font:600 14px Inter,sans-serif;color:#111111;cursor:pointer}
+ .mnu{top:60px;transform:translateX(-100%);transition:transform .25s ease;box-shadow:0 20px 50px rgba(17,17,17,.12)}
+ body.mnu-on .mnu{transform:none}
+}
+@media (prefers-reduced-motion:reduce){.mnu{transition:none}}
+</style>
+</head>
+<body>
+<div class="mnu-top"><a href="/" aria-label="Modeck – úvod brand manuálu"><img src="/assets/ostatni/modeck-logo-tmave.svg" alt="Modeck"></a><button type="button" aria-expanded="false" aria-controls="mnu" onclick="var o=document.body.classList.toggle('mnu-on');this.setAttribute('aria-expanded',o)">Menu</button></div><aside class="mnu" id="mnu"><a class="br" href="/" aria-label="Modeck – úvod brand manuálu"><img src="/assets/ostatni/modeck-logo-tmave.svg" alt="Modeck"><span>Brand manuál</span></a><nav aria-label="Sekce brand manuálu"><a href="/">Úvod</a><div class="sk">Značka</div><a href="/logo.html">Logo a barvy</a><div class="sk">Kampaně</div><a href="/online.html">Online kampaně</a><a href="/reels.html">Reels</a><div class="sk">Obsah</div><a href="/fotky.html">Fotky</a><a href="/videa.html">Videa</a><a href="/kontakt.html">Kontakt</a><div class="sk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Interní</div><a href="/prehled/" aria-current="page">Přehled webu</a><a href="/publikace/">Publikace na sítě</a></nav><div class="ft"><a class="shop" href="https://www.modeck.cz" target="_blank" rel="noopener">E-shop ↗</a><a class="wl" href="https://web.modeck.cz" target="_blank" rel="noopener">web.modeck.cz ↗</a></div></aside>
+<main class="wrap">
+<div class="hd">
+ <div><p class="eb">Interní · jen po přihlášení</p><h1>Přehled webu</h1><p class="l">Návštěvnost e-shopu z Google Analytics, firmy, které chodí na web.modeck.cz, a zprávy z kontaktního formuláře.</p></div>
+ <div class="tools"><div class="seg" role="group" aria-label="Období"><button data-d="7" aria-pressed="false">7 dní</button><button data-d="28" aria-pressed="true">28 dní</button><button data-d="90" aria-pressed="false">90 dní</button></div><a href="/odhlasit">Odhlásit</a></div>
+</div>
+
+<section class="card" aria-labelledby="hga"><div class="ch"><h2 id="hga">Návštěvnost e-shopu</h2><span id="gak">Google Analytics 4 · modeck.cz</span></div><div id="ga"><p class="empty">Načítám…</p></div></section>
+
+<section class="card" aria-labelledby="hfi"><div class="ch"><h2 id="hfi">Kdo chodí na web</h2><span id="fik">web.modeck.cz · firmy podle sítě, ze které návštěva přišla</span></div><div id="fi"><p class="empty">Načítám…</p></div></section>
+
+<section class="card" aria-labelledby="hfo"><div class="ch"><h2 id="hfo">Odeslané formuláře</h2><span id="fok">kontaktní formulář web.modeck.cz</span></div><div id="fo"><p class="empty">Načítám…</p></div></section>
+</main>
+<script>
+(function(){
+'use strict';
+var D=28,$=function(s){return document.querySelector(s)};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var cz=function(n){return Math.round(n).toLocaleString('cs-CZ')};
+var dt=function(t){return new Date(t).toLocaleString('cs-CZ',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})};
+var den=function(t){return new Date(t).toLocaleDateString('cs-CZ',{day:'numeric',month:'numeric'})};
+function api(c,o){return fetch('/prehled/api/'+c,Object.assign({credentials:'same-origin'},o||{})).then(function(r){return r.json().catch(function(){return{chyba:'Server neodpověděl ('+r.status+')'}}).then(function(d){if(r.status===401){location.reload()}if(!r.ok||d.chyba)throw new Error(d.chyba||r.status);return d})})}
+function post(c,o){return api(c,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(o)})}
+function chyba(el,e){el.innerHTML='<p class="empty err">'+esc(e.message)+'</p>'}
+function delta(a,b){if(!b)return'';var p=(a-b)/b*100;return'<i class="'+(p>=0?'up':'dn')+'">'+(p>=0?'+':'')+Math.round(p)+' %</i>'}
+function list(rows,fmt){if(!rows||!rows.length)return'<p class="pg">Zatím nic.</p>';var m=Math.max.apply(null,rows.map(function(r){return r[1]}))||1;
+ return'<ul class="ls">'+rows.slice(0,8).map(function(r){return'<li><span class="t" title="'+esc(r[0])+'">'+esc(fmt?fmt(r[0]):r[0]||'(nezjištěno)')+'</span><span class="n">'+cz(r[1])+'</span><span class="bar"><i style="width:'+(r[1]/m*100)+'%"></i></span></li>'}).join('')+'</ul>'}
+/* sloupcový graf po dnech, posledních D dní */
+function graf(map,label){var out=[],t=new Date();t.setHours(12,0,0,0);
+ for(var i=D-1;i>=0;i--){var d=new Date(t-i*864e5),k=d.toISOString().slice(0,10);out.push([k,+(map[k]||map[k.replace(/-/g,'')]||0)])}
+ var m=Math.max.apply(null,out.map(function(x){return x[1]}))||1,w=1000/out.length;
+ return'<svg class="chart" viewBox="0 0 1000 120" preserveAspectRatio="none" role="img" aria-label="'+esc(label)+'">'+out.map(function(x,i){var h=Math.max(x[1]?3:1,x[1]/m*112);return'<rect x="'+(i*w+w*.15)+'" y="'+(120-h)+'" width="'+(w*.7)+'" height="'+h+'" rx="2" fill="'+(x[1]?'#C89D7C':'#E9E4DE')+'"><title>'+den(x[0])+': '+cz(x[1])+'</title></rect>'}).join('')+'</svg>'}
+
+/* ---- Google Analytics ---- */
+var UD={view_item:'Zobrazení produktu',add_to_cart:'Do košíku',begin_checkout:'Pokladna',purchase:'Nákupy',generate_lead:'Poptávky',form_sent:'Formuláře'};
+function ga(){var el=$('#ga');api('ga?dni='+D).then(function(d){
+ if(d.nastavit){el.innerHTML='<div class="empty"><b>Google Analytics zatím nejsou napojené.</b> Chybí '+(!d.sluzba&&!d.klic?'číslo služby GA4 i klíč':!d.sluzba?'číslo služby GA4':'klíč servisního účtu')+'.<ol><li>V GA4 (služba e-shopu modeck.cz) → Správce → Správa přístupu ke službě přidej e-mail servisního účtu s rolí <b>Čtenář</b>.</li><li>V Google Cloud u toho účtu zapni <b>Google Analytics Data API</b>.</li><li>V Cloudflare → modeck-brand → Settings → Variables and secrets vlož secret <code>GA_KLIC</code> (celý JSON klíč) a do <code>brand/wrangler.toml</code> číslo služby do <code>GA_SLUZBA</code>.</li></ol></div>';return}
+ var s=d.souhrn,u=d.udalosti;
+ el.innerHTML='<div class="kpi">'+
+  '<div class="k"><b>'+cz(s.ted[0])+delta(s.ted[0],s.pred[0])+'</b><small>uživatelé</small></div>'+
+  '<div class="k"><b>'+cz(s.ted[1])+delta(s.ted[1],s.pred[1])+'</b><small>návštěvy</small></div>'+
+  '<div class="k"><b>'+Math.round(s.ted[2]*100)+' %</b><small>zapojené návštěvy</small></div>'+
+  Object.keys(UD).filter(function(k){return u.ted[k]||u.pred[k]}).map(function(k){return'<div class="k"><b>'+cz(u.ted[k]||0)+delta(u.ted[k]||0,u.pred[k]||0)+'</b><small>'+UD[k]+'</small></div>'}).join('')+'</div>'+
+  '<h3>Návštěvy po dnech</h3>'+graf(d.dny,'Návštěvy po dnech')+
+  '<div class="cols"><div><h3>Kanály</h3>'+list(d.kanaly)+'</div><div><h3>Zdroj / médium</h3>'+list(d.zdroje)+'</div><div><h3>Nejčtenější stránky</h3>'+list(d.stranky)+'</div><div><h3>Země</h3>'+list(d.zeme,function(c){try{return new Intl.DisplayNames(['cs'],{type:'region'}).of(c)}catch(e){return c}})+'</div></div>'+
+  '<p class="note">Srovnání s předchozími '+D+' dny · data do včerejška · aktualizace max. jednou za hodinu ('+dt(d.kdy)+')</p>';
+}).catch(function(e){chyba(el,e)})}
+
+/* ---- Firmy na webu ---- */
+function fi(){var el=$('#fi');api('firmy?dni='+D).then(function(d){
+ var s=d.souhrn||{},sum=function(k){return Object.keys(s).reduce(function(a,t){return a+(s[t][k]||0)},0)};
+ var mapa={};(d.dny||[]).forEach(function(x){mapa[x.d]=x.z});
+ if(!sum('z')){el.innerHTML='<div class="empty"><b>Zatím žádné návštěvy.</b> Záznamy posílá web.modeck.cz po souhlasu s cookies'+(d.od?'':' – sběr se spustí po nasazení webu')+'. IP adresy se neukládají, jen síťový blok a firma, které patří.</div>';return}
+ var f=d.firmy||[];
+ el.innerHTML='<div class="kpi"><div class="k"><b>'+cz(sum('z'))+'</b><small>zobrazení stránek</small></div><div class="k"><b>'+cz(sum('l'))+'</b><small>návštěvníků</small></div><div class="k"><b>'+cz(f.length)+'</b><small>firem</small></div><div class="k"><b>'+cz((s.isp||{}).l||0)+'</b><small>z domácností a mobilů</small></div></div>'+
+ '<h3>Zobrazení po dnech</h3>'+graf(mapa,'Zobrazení po dnech')+
+ (f.length?'<div class="tw"><table><thead><tr><th>Firma</th><th>Lidé</th><th>Zobrazení</th><th>Dny</th><th>Naposledy</th><th>Co si prohlíželi</th><th></th></tr></thead><tbody>'+f.map(function(x){
+  return'<tr><td class="org"><b>'+esc(x.org)+(x.nova?'<span class="tag">Nová</span>':'')+'</b><small>'+esc([x.domena,x.mesto,x.zeme].filter(Boolean).join(' · '))+'</small>'+(x.odkud&&x.odkud.length?'<br><small>odkud: '+esc(x.odkud.join(', '))+'</small>':'')+'</td><td class="num">'+x.l+'</td><td class="num">'+x.z+'</td><td class="num">'+x.dni+'</td><td class="pg">'+dt(x.posledni)+'</td><td class="pg">'+x.stranky.map(function(p){return esc(p[0])+' ('+p[1]+')'}).join('<br>')+'</td><td><button class="mini" data-skryt="'+esc(x.org)+'" title="Nezobrazovat (např. vlastní síť nebo poskytovatel)">Skrýt</button></td></tr>'}).join('')+'</tbody></table></div>':'<p class="pg">Ve vybraném období žádná firma, jen domácnosti a mobily.</p>')+
+ (d.skryte&&d.skryte.length?'<details class="sk"><summary>Skryté ('+d.skryte.length+')</summary><ul class="ls">'+d.skryte.map(function(x){return'<li><span class="t">'+esc(x.org)+'</span><button class="mini" data-zobrazit="'+esc(x.org)+'">Vrátit</button></li>'}).join('')+'</ul></details>':'')+
+ '<p class="note">Firmu poznáme podle sítě (RIPE, reverzní DNS, ASN), jde to jen u firem s vlastní sítí. Sběr od '+(d.od?den(d.od):'–')+' · záznamy se mažou po 13 měsících.</p>';
+}).catch(function(e){chyba(el,e)})}
+$('#fi').addEventListener('click',function(e){var b=e.target.closest('[data-skryt],[data-zobrazit]');if(!b)return;b.disabled=true;
+ post('firma',{org:b.dataset.skryt||b.dataset.zobrazit,co:b.dataset.skryt?'skryt':'zobrazit'}).then(fi).catch(function(x){alert(x.message);b.disabled=false})});
+
+/* ---- Formuláře ---- */
+function fo(){var el=$('#fo');api('formulare?dni='+D).then(function(d){
+ var L=d.seznam||[],c=d.celkem||{},mapa={};(d.dny||[]).forEach(function(x){mapa[x.d]=x.n});
+ if(!c.n){el.innerHTML='<div class="empty"><b>Zatím žádné zprávy.</b> Ukládají se od nasazení této verze, starší zprávy jsou jen v e-mailu info@modeck.cz.</div>';return}
+ el.innerHTML='<div class="kpi"><div class="k"><b>'+cz(L.length)+'</b><small>zpráv za '+D+' dní</small></div><div class="k"><b>'+cz(c.nevyrizeno||0)+'</b><small>nevyřízených celkem</small></div>'+(c.chyba?'<div class="k"><b class="err">'+cz(c.chyba)+'</b><small>e-mail se neodeslal</small></div>':'')+'<div class="k"><b>'+cz(c.n)+'</b><small>celkem od '+den(c.od)+'</small></div></div>'+
+ '<div class="cols" style="grid-template-columns:2fr 1fr"><div><h3>Zprávy po dnech</h3>'+graf(mapa,'Zprávy po dnech')+'</div><div><h3>Témata</h3>'+list((d.temata||[]).map(function(t){return[t.tema,t.n]}))+'</div></div>'+
+ (L.length?'<div class="tw"><table><thead><tr><th>Kdy</th><th>Kdo</th><th>Téma</th><th>Zpráva</th><th>Vyřízeno</th></tr></thead><tbody>'+L.map(function(x){
+  return'<tr class="'+(x.vyrizeno?'done':'')+'"><td class="pg">'+dt(x.kdy)+(x.odeslano===-1?'<br><span class="tag no">e-mail neodešel</span>':'')+'</td><td class="org"><b>'+esc(x.jmeno)+'</b><small><a href="mailto:'+esc(x.email)+'">'+esc(x.email)+'</a>'+(x.telefon?' · <a href="tel:'+esc(x.telefon.replace(/\s/g,''))+'">'+esc(x.telefon)+'</a>':'')+'</small>'+(x.utm?'<br><small>'+esc(x.utm)+'</small>':'')+'</td><td><span class="tag">'+esc(x.tema)+'</span></td><td><div class="msg" title="Klikni pro celý text">'+esc(x.zprava)+'</div></td><td><label class="ck"><input type="checkbox" data-id="'+x.id+'"'+(x.vyrizeno?' checked':'')+'> hotovo</label></td></tr>'}).join('')+'</tbody></table></div>':'<p class="pg">Ve vybraném období žádná zpráva.</p>');
+}).catch(function(e){chyba(el,e)})}
+$('#fo').addEventListener('click',function(e){var m=e.target.closest('.msg');if(m)m.classList.toggle('open')});
+$('#fo').addEventListener('change',function(e){var c=e.target;if(!c.dataset.id)return;c.closest('tr').classList.toggle('done',c.checked);post('vyrizeno',{id:+c.dataset.id,vyrizeno:c.checked}).catch(function(x){alert(x.message);c.checked=!c.checked})});
+
+function vse(){ga();fi();fo()}
+document.querySelector('.seg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;D=+b.dataset.d;
+ this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});vse()});
+vse();
+})();
+</script>
+</body>
+</html>

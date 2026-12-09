@@ -11,20 +11,20 @@
 <helmet>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@500;600;700&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#0D0C0B}
-a{color:#FAF9F7}a:hover{color:#C89D7C}
+body{margin:0;background:#F6F4F1}
+a{color:#111111}a:hover{color:#8A5E3E}
 .card .ov{opacity:0;transition:opacity .2s}
 .card:hover .ov,.card:focus-within .ov{opacity:1}
 .card .zi{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .card:hover .zi{transform:scale(1.04)}
 .btn:hover{background:#D9B293 !important}
-.gh:hover{background:#26211D !important}
-.chip:hover{background:#FAF9F7 !important;color:#0D0C0B !important}
+.gh:hover{background:#ECE7E1 !important}
+.chip:hover{background:#111111 !important;color:#F6F4F1 !important}
 .spin{background-image:url('/_blob/c0cb92edd3507e63b76ce0bd72e9c2b0');background-size:1200% 600%;background-repeat:no-repeat}
-.png-bg{background-color:#1A1715;background-image:linear-gradient(45deg,#201C19 25%,transparent 25%),linear-gradient(-45deg,#201C19 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#201C19 75%),linear-gradient(-45deg,transparent 75%,#201C19 75%);background-size:24px 24px;background-position:0 0,0 12px,12px -12px,-12px 0}
+.png-bg{background-color:#FFFFFF;background-image:linear-gradient(45deg,#E9E4DE 25%,transparent 25%),linear-gradient(-45deg,#E9E4DE 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#E9E4DE 75%),linear-gradient(-45deg,transparent 75%,#E9E4DE 75%);background-size:24px 24px;background-position:0 0,0 12px,12px -12px,-12px 0}
 </style>
 </helmet>
-<div style="font-family: Inter, system-ui, sans-serif; color: #FAF9F7; background: #0D0C0B">
+<div style="font-family: Inter, system-ui, sans-serif; color: #111111; background: #F6F4F1">
 <dc-import name="Header" active="fotky" hint-size="100%,78px"></dc-import>
 
 
@@ -32,10 +32,10 @@ a{color:#FAF9F7}a:hover{color:#C89D7C}
 <div role="dialog" aria-modal="true" aria-label="Náhled fotky" style="position: fixed; inset: 0; z-index: 50; background: rgba(8,7,6,.94); display: flex; align-items: center; justify-content: center; padding: 28px">
 <div style="display: flex; flex-direction: column; gap: 16px; align-items: center; width: min(1200px, 100%)">
 <img src="{{lbSrc}}" alt="{{lbTitle}}" style="max-width: 100%; max-height: 76vh; border-radius: 14px; display: block">
-<span style="font-size: 15px; font-weight: 600">{{lbTitle}} · <span style="color: #A3A3A3; font-weight: 500">{{lbMeta}}</span></span>
+<span style="font-size: 15px; font-weight: 600">{{lbTitle}} · <span style="color: #6B6660; font-weight: 500">{{lbMeta}}</span></span>
 <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center">
-<button type="button" onClick="{{lbGet}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; width: 100%; max-width: 200px; border-radius: 999px; border: 0; background: #FAF9F7; color: #111111; font: 700 13px Inter, sans-serif; cursor: pointer; width: auto; max-width: none; padding: 0 22px; min-height: 48px; font-size: 15px">{{lbLabel}}</button>
-<button type="button" onClick="{{close}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; width: 100%; max-width: 200px; border-radius: 999px; border: 1.5px solid #FAF9F7; background: transparent; color: #FAF9F7; font: 700 13px Inter, sans-serif; cursor: pointer; width: auto; max-width: none; padding: 0 22px; min-height: 48px; font-size: 15px">Zavřít</button>
+<button type="button" onClick="{{lbGet}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; width: 100%; max-width: 200px; border-radius: 999px; border: 0; background: #111111; color: #FFFFFF; font: 700 13px Inter, sans-serif; cursor: pointer; width: auto; max-width: none; padding: 0 22px; min-height: 48px; font-size: 15px">{{lbLabel}}</button>
+<button type="button" onClick="{{close}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; width: 100%; max-width: 200px; border-radius: 999px; border: 1.5px solid #111111; background: transparent; color: #111111; font: 700 13px Inter, sans-serif; cursor: pointer; width: auto; max-width: none; padding: 0 22px; min-height: 48px; font-size: 15px">Zavřít</button>
 </div>
 </div>
 </div>
@@ -43,33 +43,33 @@ a{color:#FAF9F7}a:hover{color:#C89D7C}
 <div style="max-width: 1344px; margin: 0 auto; padding: 0 48px 88px">
 <section style="padding: 72px 0 36px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 16px; max-width: 700px">
-<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: #C89D7C">04 · Fotografie</p>
-<h1 style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-size: 72px; line-height: .98; font-weight: 600; letter-spacing: -0.035em; color: #FAF9F7">Fotky</h1>
-<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #BDB6AE">Produkt bez pozadí, setupy, detaily a studiové fotky. Klikni pro zvětšení, najeď myší pro stažení.</p>
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: #8A5E3E">04 · Fotografie</p>
+<h1 style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-size: 72px; line-height: .98; font-weight: 600; letter-spacing: -0.035em; color: #111111">Fotky</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #5A5550">Produkt bez pozadí, setupy, detaily a studiové fotky. Klikni pro zvětšení, najeď myší pro stažení.</p>
 </div>
 <button type="button" class="btn" onClick="{{dlAll}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 999px; border: 0; background: #C89D7C; color: #111111; font: 600 16px Inter, sans-serif; cursor: pointer; text-decoration: none"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="M7 10l5 5 5-5"></path><path d="M5 21h14"></path></svg>{{allLabel}}</button>
 </section>
 
-<div role="tablist" aria-label="Kategorie fotek" style="display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 28px; border-bottom: 1px solid #26211D">
+<div role="tablist" aria-label="Kategorie fotek" style="display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 28px; border-bottom: 1px solid #E4DED7">
 <sc-for list="{{tabs}}" as="t" hint-placeholder-count="6">
 <button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button>
 </sc-for>
 </div>
 
 <sc-if value="{{show360}}" hint-placeholder-val="{{ true }}">
-<section style="margin-top: 32px; border: 1px solid #2E2823; border-radius: 24px; padding: 28px; background: #1A1715; display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
+<section style="margin-top: 32px; border: 1px solid #E4DED7; border-radius: 24px; padding: 28px; background: #FFFFFF; display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
 <div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 10px; align-items: center">
 <div class="spin" role="slider" tabindex="0" aria-label="360° pohled na Modeck, otáčej tahem myši nebo šipkami" aria-valuemin="0" aria-valuemax="71" aria-valuenow="{{frame}}" onPointerDown="{{down}}" onPointerMove="{{move}}" onPointerUp="{{up}}" onPointerCancel="{{up}}" onPointerLeave="{{up}}" onKeyDown="{{key}}" style="{{spinStyle}}"></div>
-<span style="font-size: 13px; color: #A3A3A3">360° · otoč tahem myši</span>
+<span style="font-size: 13px; color: #6B6660">360° · otoč tahem myši</span>
 </div>
 <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 14px">
 <h2 style="margin: 0; font-size: 28px; font-weight: 600">Modeck 360°</h2>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #BDB6AE">Sekvence 72 snímků bez pozadí pro 360° prohlížeč na e-shopu nebo pro animace. K tomu jeden obrázek se všemi snímky (sprite) pro web.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #5A5550">Sekvence 72 snímků bez pozadí pro 360° prohlížeč na e-shopu nebo pro animace. K tomu jeden obrázek se všemi snímky (sprite) pro web.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 10px">
 <button type="button" class="btn" onClick="{{get360}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 999px; border: 0; background: #C89D7C; color: #111111; font: 600 16px Inter, sans-serif; cursor: pointer; text-decoration: none"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="M7 10l5 5 5-5"></path><path d="M5 21h14"></path></svg>{{l360}}</button>
-<button type="button" class="gh" onClick="{{getSprite}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 999px; border: 1.5px solid #FAF9F7; background: transparent; color: #FAF9F7; font: 600 16px Inter, sans-serif; cursor: pointer; text-decoration: none">{{lSprite}}</button>
+<button type="button" class="gh" onClick="{{getSprite}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 999px; border: 1.5px solid #111111; background: transparent; color: #111111; font: 600 16px Inter, sans-serif; cursor: pointer; text-decoration: none">{{lSprite}}</button>
 </div>
-<span style="font-size: 13px; color: #A3A3A3">ZIP · 72 × PNG · 20 MB · sprite WEBP 12 × 6</span>
+<span style="font-size: 13px; color: #6B6660">ZIP · 72 × PNG · 20 MB · sprite WEBP 12 × 6</span>
 </div>
 </section>
 </sc-if>
@@ -77,22 +77,22 @@ a{color:#FAF9F7}a:hover{color:#C89D7C}
 <div style="padding-top: 32px; column-width: 290px; column-gap: 20px">
 <sc-for list="{{photos}}" as="p" hint-placeholder-count="12">
 <div class="card" style="break-inside: avoid; margin-bottom: 22px; display: flex; flex-direction: column; gap: 10px">
-<div class="{{p.bgClass}}" style="position: relative; aspect-ratio: {{p.ar}}; border-radius: 16px; overflow: hidden; background-color: #1A1715">
+<div class="{{p.bgClass}}" style="position: relative; aspect-ratio: {{p.ar}}; border-radius: 16px; overflow: hidden; background-color: #FFFFFF">
 <img class="zi" src="{{p.url}}" alt="{{p.title}}" loading="lazy" style="{{p.imgStyle}}">
-<div class="ov" style="position: absolute; inset: 0; background: rgba(13,12,11,.72); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 12px">
-<button type="button" onClick="{{p.open}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; width: 100%; max-width: 200px; border-radius: 999px; border: 1.5px solid #FAF9F7; background: transparent; color: #FAF9F7; font: 700 13px Inter, sans-serif; cursor: pointer">Zvětšit</button>
-<button type="button" onClick="{{p.get}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; width: 100%; max-width: 200px; border-radius: 999px; border: 0; background: #FAF9F7; color: #111111; font: 700 13px Inter, sans-serif; cursor: pointer">{{p.label}}</button>
+<div class="ov" style="position: absolute; inset: 0; background: rgba(255,255,255,.88); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 12px">
+<button type="button" onClick="{{p.open}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; width: 100%; max-width: 200px; border-radius: 999px; border: 1.5px solid #111111; background: transparent; color: #111111; font: 700 13px Inter, sans-serif; cursor: pointer">Zvětšit</button>
+<button type="button" onClick="{{p.get}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; width: 100%; max-width: 200px; border-radius: 999px; border: 0; background: #111111; color: #FFFFFF; font: 700 13px Inter, sans-serif; cursor: pointer">{{p.label}}</button>
 </div>
 </div>
-<div style="display: flex; justify-content: space-between; gap: 10px; align-items: baseline"><span style="font-size: 15px; font-weight: 600">{{p.title}}</span><span style="font-size: 12px; color: #A3A3A3; white-space: nowrap">{{p.meta}}</span></div>
+<div style="display: flex; justify-content: space-between; gap: 10px; align-items: baseline"><span style="font-size: 15px; font-weight: 600">{{p.title}}</span><span style="font-size: 12px; color: #6B6660; white-space: nowrap">{{p.meta}}</span></div>
 </div>
 </sc-for>
 </div>
-</div><footer style="border-top: 1px solid #26211D; padding: 40px 48px; background: #0D0C0B">
-<div style="max-width: 1248px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; font-size: 14px; color: #A3A3A3">
-<img src="/_blob/9039b0483147529b56e7b9e6458d7f68" alt="Modeck" style="height: 26px; width: auto">
+</div><footer style="border-top: 1px solid #E4DED7; padding: 40px 48px; background: #F6F4F1">
+<div style="max-width: 1248px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; font-size: 14px; color: #6B6660">
+<img src="/_blob/5d96b05c8fc2f37ba4b3f43ca228c10a" alt="Modeck" style="height: 26px; width: auto">
 <span>Modeck, s.r.o. · Pekařská 621/7, Praha 5 · +420 774 789 054 · petr@modeck.cz</span>
-<a href="https://www.modeck.cz" target="_blank" rel="noopener" style="font-weight: 600; color: #C89D7C">www.modeck.cz ↗</a>
+<a href="https://www.modeck.cz" target="_blank" rel="noopener" style="font-weight: 600; color: #8A5E3E">www.modeck.cz ↗</a>
 </div>
 </footer>
 </div>
@@ -161,7 +161,7 @@ class Component extends DCLogic {
       tabs: T.map(function (t) {
         var a = t[0] === tab;
         return { label: t[1], on: a ? 'true' : 'false', pick: function () { self.setState({ tab: t[0] }); },
-          style: 'min-height: 44px; padding: 0 18px; border-radius: 999px; cursor: pointer; font: 600 14px Inter, sans-serif; border: 1.5px solid ' + (a ? '#C89D7C' : '#3A332D') + '; background: ' + (a ? '#C89D7C' : 'transparent') + '; color: ' + (a ? '#111111' : '#FAF9F7') };
+          style: 'min-height: 44px; padding: 0 18px; border-radius: 999px; cursor: pointer; font: 600 14px Inter, sans-serif; border: 1.5px solid ' + (a ? '#C89D7C' : '#D9D4CE') + '; background: ' + (a ? '#C89D7C' : 'transparent') + '; color: ' + (a ? '#111111' : '#111111') };
       }),
       show360: tab === 'vse' || tab === '360',
       frame: fr,

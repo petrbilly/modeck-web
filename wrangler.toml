@@ -1,0 +1,14 @@
+# Cloudflare Pages projekt modeck-web (web.modeck.cz). Vazby pro funkce v functions/.
+# Secrets (RESEND_API_KEY) zůstávají v Cloudflare → modeck-web → Settings → Variables and secrets.
+name = "modeck-web"
+pages_build_output_dir = "public"
+compatibility_date = "2026-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "modeck"
+database_id = "9b05b629-d6e8-4ef4-bb82-4b0b8f1e7987"
+
+[[kv_namespaces]]
+binding = "KV"
+id = "c7b2c132bcce4415a13f03a62d6de3da"

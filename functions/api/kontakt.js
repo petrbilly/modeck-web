@@ -7,7 +7,26 @@
  *   KONTAKT_TO      (nepovinné)        příjemce, výchozí info@modeck.cz
  *   KONTAKT_FROM    (nepovinné)        odesílatel, výchozí "Web Modeck <web@modeck.cz>"
  *                                      (doména musí být ověřená v Resendu)
+ * Vazba DB (D1 `modeck`, viz wrangler.toml): každá zpráva se uloží do tabulky formulare,
+ *   brand.modeck.cz/prehled/ ji ukáže ve widgetu Odeslané formuláře. Záznamy starší 13 měsíců se mažou.
  */
+
+async function ulozit(env, d, request) {
+  if (!env.DB) return null;
+  try {
+    let stranka = '', utm = '';
+    try {
+      const u = new URL(request.headers.get('referer') || '');
+      stranka = u.pathname.slice(0, 200);
+      utm = ['utm_source', 'utm_medium', 'utm_campaign'].map((k) => u.searchParams.get(k)).filter(Boolean).join(' / ').slice(0, 200);
+    } catch {}
+    const r = await env.DB.prepare('INSERT INTO formulare(kdy,web,jmeno,email,telefon,tema,zprava,stranka,utm,odeslano) VALUES(?,?,?,?,?,?,?,?,?,0)')
+      .bind(new Date().toISOString(), 'web.modeck.cz', d.jmeno, d.email, d.telefon, d.tema || 'Dotaz', d.zprava, stranka, utm).run();
+    if (Math.random() < 0.02) await env.DB.prepare("DELETE FROM formulare WHERE kdy < datetime('now','-13 months')").run();
+    return r.meta.last_row_id;
+  } catch (e) { console.log('formulare', e.message); return null; }
+}
+const oznacit = (env, id, v) => id && env.DB.prepare('UPDATE formulare SET odeslano=? WHERE id=?').bind(v, id).run().catch(() => {});
 
 const MAX = { jmeno: 120, email: 200, telefon: 40, tema: 60, zprava: 5000 };
 
@@ -40,6 +59,7 @@ export async function onRequestPost({ request, env }) {
   if (!d.jmeno || !d.zprava || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email) || f.souhlas !== 'ano') {
     return json(422, { ok: false, error: 'invalid' });
   }
+  const id = await ulozit(env, d, request);
   if (!env.RESEND_API_KEY) return json(500, { ok: false, error: 'not_configured' });
 
   const tema = d.tema || 'Dotaz';
@@ -73,8 +93,10 @@ export async function onRequestPost({ request, env }) {
     console.log('Resend', r.status, t);
     let detail = '';
     try { const e = JSON.parse(t); detail = String(e.name || '') + ': ' + String(e.message || '').slice(0, 200); } catch {}
+    await oznacit(env, id, -1);
     return json(502, { ok: false, error: 'send_failed', status: r.status, detail });
   }
+  await oznacit(env, id, 1);
   return json(200, { ok: true });
 }
 

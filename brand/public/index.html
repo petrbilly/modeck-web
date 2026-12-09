@@ -7,65 +7,77 @@
 <meta name="description" content="Brand manuál Modeck: logo, barvy, písmo, fotky, videa a podklady ke stažení.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <script src="assets/js/jszip.min.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<style>
-body{margin:0}
-.nv:hover{background:#26211D !important}
-.shop:hover{background:#D9B293 !important}
-</style>
+
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@500;600;700&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#0D0C0B}
-a{color:#FAF9F7}a:hover{color:#C89D7C}
+body{margin:0;background:#F6F4F1}
+a{color:#111111}a:hover{color:#8A5E3E}
 .card .ov{opacity:0;transition:opacity .2s}
 .card:hover .ov,.card:focus-within .ov{opacity:1}
 .card .zi{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .card:hover .zi{transform:scale(1.04)}
 .btn:hover{background:#D9B293 !important}
-.gh:hover{background:#26211D !important}
-.chip:hover{background:#FAF9F7 !important;color:#0D0C0B !important}
+.gh:hover{background:#ECE7E1 !important}
+.chip:hover{background:#111111 !important;color:#F6F4F1 !important}
 .tile:hover{border-color:#C89D7C !important}
+@media (max-width:760px){.hov{background:rgba(246,244,241,.9) !important}}
+</style>
+<style>
+:root{--mw:248px}
+body{padding-left:var(--mw)}
+.mnu{position:fixed;inset:0 auto 0 0;width:var(--mw);z-index:50;display:flex;flex-direction:column;background:#FFFFFF;border-right:1px solid #E4DED7;font-family:Inter,system-ui,sans-serif;box-sizing:border-box;padding:22px 14px 18px;overflow-y:auto}
+.mnu *{box-sizing:border-box}
+.mnu .br{display:flex;flex-direction:column;gap:8px;padding:4px 10px 22px;text-decoration:none}
+.mnu .br img{height:24px;width:auto;align-self:flex-start;display:block}
+.mnu .br span{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#8A5E3E}
+.mnu nav{display:flex;flex-direction:column;gap:2px;flex:1}
+.mnu .sk{margin:16px 10px 6px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#8C8680;display:flex;align-items:center;gap:6px}
+.mnu .sk svg{width:12px;height:12px}
+.mnu nav a{position:relative;display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:10px;text-decoration:none;font-size:15px;font-weight:500;color:#3F3A35}
+.mnu nav a:hover{background:#F4F0EB;color:#111111}
+.mnu nav a[aria-current=page]{background:#F1EBE4;color:#111111;font-weight:600}
+.mnu nav a[aria-current=page]::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:3px;background:#C89D7C}
+.mnu .ft{display:flex;flex-direction:column;gap:8px;padding:18px 4px 0}
+.mnu .shop{display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;border-radius:999px;background:#C89D7C;color:#111111;text-decoration:none;font-size:14px;font-weight:600}
+.mnu .shop:hover{background:#D9B293}
+.mnu .ft .wl{font-size:13px;color:#6B6660;text-decoration:none;padding:0 8px}.mnu .ft .wl:hover{color:#111111}
+.mnu-top{display:none}
+.mnu a:focus-visible,.mnu-top button:focus-visible{outline:3px solid #C89D7C;outline-offset:2px}
+@media (max-width:900px){
+ body{padding-left:0;padding-top:60px}
+ .mnu-top{display:flex;position:fixed;inset:0 0 auto 0;height:60px;z-index:51;align-items:center;justify-content:space-between;padding:0 16px;background:rgba(255,255,255,.96);border-bottom:1px solid #E4DED7;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+ .mnu-top img{height:22px;display:block}
+ .mnu-top button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid #D9D4CE;border-radius:999px;background:#FFFFFF;font:600 14px Inter,sans-serif;color:#111111;cursor:pointer}
+ .mnu{top:60px;transform:translateX(-100%);transition:transform .25s ease;box-shadow:0 20px 50px rgba(17,17,17,.12)}
+ body.mnu-on .mnu{transform:none}
+}
+@media (prefers-reduced-motion:reduce){.mnu{transition:none}}
 </style>
 </head>
 <body>
+<div class="mnu-top"><a href="/" aria-label="Modeck – úvod brand manuálu"><img src="/assets/ostatni/modeck-logo-tmave.svg" alt="Modeck"></a><button type="button" aria-expanded="false" aria-controls="mnu" onclick="var o=document.body.classList.toggle('mnu-on');this.setAttribute('aria-expanded',o)">Menu</button></div><aside class="mnu" id="mnu"><a class="br" href="/" aria-label="Modeck – úvod brand manuálu"><img src="/assets/ostatni/modeck-logo-tmave.svg" alt="Modeck"><span>Brand manuál</span></a><nav aria-label="Sekce brand manuálu"><a href="/" aria-current="page">Úvod</a><div class="sk">Značka</div><a href="/logo.html">Logo a barvy</a><div class="sk">Kampaně</div><a href="/online.html">Online kampaně</a><a href="/reels.html">Reels</a><div class="sk">Obsah</div><a href="/fotky.html">Fotky</a><a href="/videa.html">Videa</a><a href="/kontakt.html">Kontakt</a><div class="sk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Interní</div><a href="/prehled/">Přehled webu</a><a href="/publikace/">Publikace na sítě</a></nav><div class="ft"><a class="shop" href="https://www.modeck.cz" target="_blank" rel="noopener">E-shop ↗</a><a class="wl" href="https://web.modeck.cz" target="_blank" rel="noopener">web.modeck.cz ↗</a></div></aside>
 <div id="app"></div>
-<template id="tpl-Header">
 
-<header style="font-family: Inter, system-ui, sans-serif; color: #FAF9F7; background: rgba(13,12,11,.96); border-bottom: 1px solid #26211D; padding: 16px 48px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; box-sizing: border-box; width: 100%">
-<a href="./" aria-label="Modeck – úvod brand manuálu" style="display: flex; align-items: center; gap: 16px; text-decoration: none; color: #FAF9F7">
-<img src="assets/ostatni/modeck-logo-svetle.svg" alt="Modeck" style="height: 30px; width: auto; display: block">
-<span style="font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: #A3A3A3; border-left: 1px solid #3A332D; padding-left: 16px">Brand manuál</span>
-</a>
-<nav aria-label="Hlavní menu" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px">
-<sc-for list="{{items}}" as="it" hint-placeholder-count="5">
-<a class="nv" href="{{it.href}}" aria-current="{{it.cur}}" style="{{it.style}}">{{it.label}}</a>
-</sc-for>
-</nav>
-<a class="shop" href="https://www.modeck.cz" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 999px; background: #C89D7C; color: #111111; text-decoration: none; font-size: 15px; font-weight: 600">E-shop
-<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg>
-</a>
-</header>
-</template>
 <template id="tpl">
 
-<div style="font-family: Inter, system-ui, sans-serif; color: #FAF9F7; background: #0D0C0B">
-<dc-import name="Header" active="" hint-size="100%,78px"></dc-import>
+<div style="font-family: Inter, system-ui, sans-serif; color: #111111; background: #F6F4F1">
 
-<section style="position: relative; width: 100%; min-height: 780px; display: flex; align-items: center; overflow: hidden; background: #0D0C0B">
+
+<section style="position: relative; width: 100%; min-height: 780px; display: flex; align-items: center; overflow: hidden; background: #F6F4F1">
 <img src="assets/fotky/modeck-dub-drzak-mobil.jpg" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 72% 50%">
-<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(13,12,11,.97) 0%, rgba(13,12,11,.86) 34%, rgba(13,12,11,.25) 66%, rgba(13,12,11,0) 100%)"></div>
-<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 200px; background: linear-gradient(0deg, #0D0C0B 0%, rgba(13,12,11,0) 100%)"></div>
+<div class="hov" aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(246,244,241,.97) 0%, rgba(246,244,241,.88) 36%, rgba(246,244,241,.2) 68%, rgba(246,244,241,0) 100%)"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 200px; background: linear-gradient(0deg, #F6F4F1 0%, rgba(246,244,241,0) 100%)"></div>
 <div style="position: relative; width: 100%; max-width: 1344px; margin: 0 auto; padding: 110px 48px; box-sizing: border-box">
 <div style="max-width: 620px; display: flex; flex-direction: column; gap: 26px">
-<img src="assets/ostatni/modeck-logo-svetle.svg" alt="Logo Modeck" style="width: 300px; max-width: 70%; height: auto; display: block">
-<p style="margin: 10px 0 0; font-size: 13px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: #C89D7C">Brand manuál</p>
+<img src="assets/ostatni/modeck-logo-tmave.svg" alt="Logo Modeck" style="width: 300px; max-width: 70%; height: auto; display: block">
+<p style="margin: 10px 0 0; font-size: 13px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: #8A5E3E">Brand manuál</p>
 <h1 style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-size: 68px; line-height: 1; font-weight: 600; letter-spacing: -0.035em">Všechno pro značku Modeck na jednom místě.</h1>
-<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #BDB6AE; max-width: 540px">Logo, fotky, videa a hotové kampaně pro sítě. Prohlédni si je, přehraj a stáhni jednotlivě nebo všechno najednou.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #5A5550; max-width: 540px">Logo, fotky, videa a hotové kampaně pro sítě. Prohlédni si je, přehraj a stáhni jednotlivě nebo všechno najednou.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px">
 <button type="button" class="btn" onClick="{{dlAll}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 999px; border: 0; background: #C89D7C; color: #111111; font: 600 16px Inter, sans-serif; cursor: pointer; text-decoration: none"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="M7 10l5 5 5-5"></path><path d="M5 21h14"></path></svg>{{dlAllLabel}}</button>
-<a class="gh" href="#prehled" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 999px; border: 1.5px solid #FAF9F7; background: transparent; color: #FAF9F7; font: 600 16px Inter, sans-serif; cursor: pointer; text-decoration: none">Prohlédnout podklady</a>
+<a class="gh" href="#prehled" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 999px; border: 1.5px solid #111111; background: transparent; color: #111111; font: 600 16px Inter, sans-serif; cursor: pointer; text-decoration: none">Prohlédnout podklady</a>
 </div>
-<p style="margin: 0; font-size: 13px; color: #A3A3A3">ZIP · cca 118 MB · logo, 8 reels, fotky a videa</p>
+<p style="margin: 0; font-size: 13px; color: #6B6660">ZIP · cca 118 MB · logo, 8 reels, fotky a videa</p>
 </div>
 </div>
 </section>
@@ -74,19 +86,19 @@ a{color:#FAF9F7}a:hover{color:#C89D7C}
 <div style="max-width: 1248px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
 <div style="display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px">
 <h2 style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-size: 44px; line-height: 1.05; font-weight: 600; letter-spacing: -0.02em">Co tu najdeš</h2>
-<p style="margin: 0; font-size: 15px; color: #A3A3A3">Každá sekce má vlastní stránku s náhledy a stažením.</p>
+<p style="margin: 0; font-size: 15px; color: #6B6660">Každá sekce má vlastní stránku s náhledy a stažením.</p>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px">
 <sc-for list="{{tiles}}" as="s" hint-placeholder-count="4">
-<a class="card tile" href="{{s.href}}" style="background: #1A1715; border: 1px solid #2E2823; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; text-decoration: none; color: #FAF9F7; transition: border-color .2s">
-<div style="position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #0D0C0B; display: flex; align-items: center; justify-content: center">
+<a class="card tile" href="{{s.href}}" style="background: #FFFFFF; border: 1px solid #E4DED7; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; text-decoration: none; color: #111111; transition: border-color .2s">
+<div style="position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #F6F4F1; display: flex; align-items: center; justify-content: center">
 <sc-if value="{{s.logo}}" hint-placeholder-val="{{ false }}"><img class="zi" src="{{s.img}}" alt="" style="width: 62%; height: auto"></sc-if>
 <sc-if value="{{s.photo}}" hint-placeholder-val="{{ true }}"><img class="zi" src="{{s.img}}" alt="" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></sc-if>
 </div>
 <span style="padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 8px">
-<span style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font-family: 'Inter Tight', Inter, sans-serif; font-size: 26px; font-weight: 600">{{s.title}}</span><span style="font-size: 12px; color: #A3A3A3; text-align: right">{{s.count}}</span></span>
-<span style="font-size: 15px; line-height: 1.5; color: #BDB6AE">{{s.desc}}</span>
-<span style="font-size: 14px; font-weight: 600; margin-top: 6px; color: #C89D7C">Otevřít →</span>
+<span style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font-family: 'Inter Tight', Inter, sans-serif; font-size: 26px; font-weight: 600">{{s.title}}</span><span style="font-size: 12px; color: #6B6660; text-align: right">{{s.count}}</span></span>
+<span style="font-size: 15px; line-height: 1.5; color: #5A5550">{{s.desc}}</span>
+<span style="font-size: 14px; font-weight: 600; margin-top: 6px; color: #8A5E3E">Otevřít →</span>
 </span>
 </a>
 </sc-for>
@@ -94,35 +106,35 @@ a{color:#FAF9F7}a:hover{color:#C89D7C}
 </div>
 </section>
 
-<section style="background: #13110F; border-top: 1px solid #26211D; padding: 80px 48px">
+<section style="background: #EFECE8; border-top: 1px solid #E4DED7; padding: 80px 48px">
 <div style="max-width: 1248px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px">
-<div style="background: #1A1715; border: 1px solid #2E2823; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 18px">
+<div style="background: #FFFFFF; border: 1px solid #E4DED7; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 18px">
 <h3 style="margin: 0; font-size: 20px; font-weight: 600">Barvy</h3>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
 <sc-for list="{{colors}}" as="c" hint-placeholder-count="5">
-<div style="display: flex; flex-direction: column; gap: 6px; width: 70px"><span style="{{c.sw}}"></span><span style="font-size: 13px; font-weight: 600">{{c.name}}</span><span style="font-size: 12px; color: #A3A3A3">{{c.hex}}</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px; width: 70px"><span style="{{c.sw}}"></span><span style="font-size: 13px; font-weight: 600">{{c.name}}</span><span style="font-size: 12px; color: #6B6660">{{c.hex}}</span></div>
 </sc-for>
 </div>
 </div>
-<div style="background: #1A1715; border: 1px solid #2E2823; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<div style="background: #FFFFFF; border: 1px solid #E4DED7; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
 <h3 style="margin: 0; font-size: 20px; font-weight: 600">Písmo</h3>
 <p style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-size: 44px; font-weight: 600; letter-spacing: -0.02em; line-height: 1">Inter Tight</p>
-<p style="margin: 0; font-size: 15px; color: #A3A3A3">Nadpisy · 600–700</p>
+<p style="margin: 0; font-size: 15px; color: #6B6660">Nadpisy · 600–700</p>
 <p style="margin: 6px 0 0; font-size: 30px; font-weight: 500; line-height: 1">Inter</p>
-<p style="margin: 0; font-size: 15px; color: #A3A3A3">Texty a popisky · 400–600</p>
+<p style="margin: 0; font-size: 15px; color: #6B6660">Texty a popisky · 400–600</p>
 </div>
-<div style="background: #1A1715; border: 1px solid #2E2823; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<div style="background: #FFFFFF; border: 1px solid #E4DED7; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
 <h3 style="margin: 0; font-size: 20px; font-weight: 600">Tón komunikace</h3>
-<p style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-size: 28px; font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; color: #C89D7C">„Prostor, který pracuje s tebou.“</p>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #BDB6AE">Tykáme. Mluvíme lidsky, krátce a s nadhledem. Nejsme korporát – jsme lidi, co nesnáší bordel na stole.</p>
+<p style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-size: 28px; font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; color: #8A5E3E">„Prostor, který pracuje s tebou.“</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #5A5550">Tykáme. Mluvíme lidsky, krátce a s nadhledem. Nejsme korporát – jsme lidi, co nesnáší bordel na stole.</p>
 </div>
 </div>
 </section>
-<footer style="border-top: 1px solid #26211D; padding: 40px 48px; background: #0D0C0B">
-<div style="max-width: 1248px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; font-size: 14px; color: #A3A3A3">
-<img src="assets/ostatni/modeck-logo-svetle.svg" alt="Modeck" style="height: 26px; width: auto">
+<footer style="border-top: 1px solid #E4DED7; padding: 40px 48px; background: #F6F4F1">
+<div style="max-width: 1248px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; font-size: 14px; color: #6B6660">
+<img src="assets/ostatni/modeck-logo-tmave.svg" alt="Modeck" style="height: 26px; width: auto">
 <span>Modeck, s.r.o. · Pekařská 621/7, Praha 5 · +420 774 789 054 · petr@modeck.cz</span>
-<a href="https://www.modeck.cz" target="_blank" rel="noopener" style="font-weight: 600; color: #C89D7C">www.modeck.cz ↗</a>
+<a href="https://www.modeck.cz" target="_blank" rel="noopener" style="font-weight: 600; color: #8A5E3E">www.modeck.cz ↗</a>
 </div>
 </footer>
 </div>
@@ -131,21 +143,7 @@ a{color:#FAF9F7}a:hover{color:#C89D7C}
 <script src="morphdom.min.js"></script>
 <script src="runtime.js"></script>
 <script>
-registerDC('Header', (function () {
-class Component extends DCLogic {
-  renderVals() {
-    var a = this.props.active ?? '';
-    var nav = [['logo', 'Logo', 'logo.html'], ['reels', 'Reels', 'reels.html'], ['online', 'Online', 'online.html'], ['fotky', 'Fotky', 'fotky.html'], ['videa', 'Videa', 'videa.html'], ['kontakt', 'Kontakt', 'kontakt.html']];
-    return {
-      items: nav.map(function (n) {
-        var on = n[0] === a;
-        return { label: n[1], href: n[2], cur: on ? 'page' : 'false', style: 'display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; text-decoration: none; font-size: 15px; font-weight: ' + (on ? '600' : '500') + '; color: ' + (on ? '#FAF9F7' : '#BDB6AE') + '; background: ' + (on ? '#26211D' : 'transparent') };
-      })
-    };
-  }
-}
-return Component;
-})(), document.getElementById('tpl-Header'));
+
 (function () {
 class Component extends DCLogic {
   constructor(p) { super(p); this.state = { busy: '', done: '', err: '', prog: 0 }; }
@@ -196,13 +194,13 @@ class Component extends DCLogic {
   renderVals() {
     var self = this;
     var ALL = [{"url": "assets/logo/modeck-logo-animace.mp4", "name": "modeck-brand/logo/modeck-logo-animace.mp4"}, {"url": "assets/ostatni/modeck-logo-dub.png", "name": "modeck-brand/logo/modeck-logo-dub.png"}, {"url": "assets/ostatni/modeck-logo-dub.svg", "name": "modeck-brand/logo/modeck-logo-dub.svg"}, {"url": "assets/ostatni/modeck-logo-svetle.png", "name": "modeck-brand/logo/modeck-logo-svetle.png"}, {"url": "assets/ostatni/modeck-logo-svetle.svg", "name": "modeck-brand/logo/modeck-logo-svetle.svg"}, {"url": "assets/ostatni/modeck-logo-tmave.png", "name": "modeck-brand/logo/modeck-logo-tmave.png"}, {"url": "assets/ostatni/modeck-logo-tmave.svg", "name": "modeck-brand/logo/modeck-logo-tmave.svg"}, {"url": "assets/ostatni/modeck-symbol-dub.png", "name": "modeck-brand/logo/modeck-symbol-dub.png"}, {"url": "assets/ostatni/modeck-symbol-dub.svg", "name": "modeck-brand/logo/modeck-symbol-dub.svg"}, {"url": "assets/ostatni/modeck-symbol-svetle.png", "name": "modeck-brand/logo/modeck-symbol-svetle.png"}, {"url": "assets/ostatni/modeck-symbol-svetle.svg", "name": "modeck-brand/logo/modeck-symbol-svetle.svg"}, {"url": "assets/ostatni/modeck-symbol-tmave.png", "name": "modeck-brand/logo/modeck-symbol-tmave.png"}, {"url": "assets/ostatni/modeck-symbol-tmave.svg", "name": "modeck-brand/logo/modeck-symbol-tmave.svg"}, {"url": "assets/ostatni/piktogram-monitor-dub.png", "name": "modeck-brand/logo/piktogram-monitor-dub.png"}, {"url": "assets/ostatni/piktogram-monitor-dub.svg", "name": "modeck-brand/logo/piktogram-monitor-dub.svg"}, {"url": "assets/ostatni/piktogram-monitor-svetle.png", "name": "modeck-brand/logo/piktogram-monitor-svetle.png"}, {"url": "assets/ostatni/piktogram-monitor-svetle.svg", "name": "modeck-brand/logo/piktogram-monitor-svetle.svg"}, {"url": "assets/ostatni/piktogram-monitor-tmave.png", "name": "modeck-brand/logo/piktogram-monitor-tmave.png"}, {"url": "assets/ostatni/piktogram-monitor-tmave.svg", "name": "modeck-brand/logo/piktogram-monitor-tmave.svg"}, {"url": "assets/ostatni/piktogram-pila-dub.png", "name": "modeck-brand/logo/piktogram-pila-dub.png"}, {"url": "assets/ostatni/piktogram-pila-dub.svg", "name": "modeck-brand/logo/piktogram-pila-dub.svg"}, {"url": "assets/ostatni/piktogram-pila-svetle.png", "name": "modeck-brand/logo/piktogram-pila-svetle.png"}, {"url": "assets/ostatni/piktogram-pila-svetle.svg", "name": "modeck-brand/logo/piktogram-pila-svetle.svg"}, {"url": "assets/ostatni/piktogram-pila-tmave.png", "name": "modeck-brand/logo/piktogram-pila-tmave.png"}, {"url": "assets/ostatni/piktogram-pila-tmave.svg", "name": "modeck-brand/logo/piktogram-pila-tmave.svg"}, {"url": "assets/ostatni/piktogram-plus-dub.png", "name": "modeck-brand/logo/piktogram-plus-dub.png"}, {"url": "assets/ostatni/piktogram-plus-dub.svg", "name": "modeck-brand/logo/piktogram-plus-dub.svg"}, {"url": "assets/ostatni/piktogram-plus-svetle.png", "name": "modeck-brand/logo/piktogram-plus-svetle.png"}, {"url": "assets/ostatni/piktogram-plus-svetle.svg", "name": "modeck-brand/logo/piktogram-plus-svetle.svg"}, {"url": "assets/ostatni/piktogram-plus-tmave.png", "name": "modeck-brand/logo/piktogram-plus-tmave.png"}, {"url": "assets/ostatni/piktogram-plus-tmave.svg", "name": "modeck-brand/logo/piktogram-plus-tmave.svg"}, {"url": "assets/ostatni/piktogram-strom-dub.png", "name": "modeck-brand/logo/piktogram-strom-dub.png"}, {"url": "assets/ostatni/piktogram-strom-dub.svg", "name": "modeck-brand/logo/piktogram-strom-dub.svg"}, {"url": "assets/ostatni/piktogram-strom-svetle.png", "name": "modeck-brand/logo/piktogram-strom-svetle.png"}, {"url": "assets/ostatni/piktogram-strom-svetle.svg", "name": "modeck-brand/logo/piktogram-strom-svetle.svg"}, {"url": "assets/ostatni/piktogram-strom-tmave.png", "name": "modeck-brand/logo/piktogram-strom-tmave.png"}, {"url": "assets/ostatni/piktogram-strom-tmave.svg", "name": "modeck-brand/logo/piktogram-strom-tmave.svg"}, {"url": "assets/online/reel1-chaos-vs-modeck.mp4", "name": "modeck-brand/online/kampan-01-chaos-vs-modeck/modeck-01-chaos-vs-modeck-reels-stories-9x16.mp4"}, {"url": "assets/ostatni/modeck-01-chaos-vs-modeck-prispevek-4x5.jpg", "name": "modeck-brand/online/kampan-01-chaos-vs-modeck/modeck-01-chaos-vs-modeck-prispevek-4x5.jpg"}, {"url": "assets/ostatni/modeck-01-chaos-vs-modeck-ctverec-1x1.jpg", "name": "modeck-brand/online/kampan-01-chaos-vs-modeck/modeck-01-chaos-vs-modeck-ctverec-1x1.jpg"}, {"url": "assets/ostatni/modeck-01-chaos-vs-modeck-banner-1200x628.jpg", "name": "modeck-brand/online/kampan-01-chaos-vs-modeck/modeck-01-chaos-vs-modeck-banner-1200x628.jpg"}, {"url": "assets/zvuky/reel1-chaos-vs-modeck-zvuky.mp4", "name": "modeck-brand/online/kampan-01-chaos-vs-modeck/modeck-01-chaos-vs-modeck-zvuky.m4a"}, {"text": "Čistý stůl. Čistá hlava.\n\nKabely, papíry, chaos. Stačí jedna základna a všechno má své místo. Modeck – modulární systém na tvůj stůl. Kup na modeck.cz\n\n#modeck #homeoffice #desksetup #pracovnistul\n", "name": "modeck-brand/online/kampan-01-chaos-vs-modeck/modeck-01-chaos-vs-modeck-texty.txt"}, {"url": "assets/online/reel2-lista-doplnky.mp4", "name": "modeck-brand/online/kampan-02-lista-a-doplnky/modeck-02-lista-a-doplnky-reels-stories-9x16.mp4"}, {"url": "assets/ostatni/modeck-02-lista-a-doplnky-prispevek-4x5.jpg", "name": "modeck-brand/online/kampan-02-lista-a-doplnky/modeck-02-lista-a-doplnky-prispevek-4x5.jpg"}, {"url": "assets/ostatni/modeck-02-lista-a-doplnky-ctverec-1x1.jpg", "name": "modeck-brand/online/kampan-02-lista-a-doplnky/modeck-02-lista-a-doplnky-ctverec-1x1.jpg"}, {"url": "assets/ostatni/modeck-02-lista-a-doplnky-banner-1200x628.jpg", "name": "modeck-brand/online/kampan-02-lista-a-doplnky/modeck-02-lista-a-doplnky-banner-1200x628.jpg"}, {"url": "assets/zvuky/reel2-lista-doplnky-zvuky.mp4", "name": "modeck-brand/online/kampan-02-lista-a-doplnky/modeck-02-lista-a-doplnky-zvuky.m4a"}, {"text": "Kam chceš. Kolik chceš.\n\nMobil, tablet, polička. Do lišty Modecku zasouváš magnetické doplňky – bez vrtání a bez šroubování. Kup na modeck.cz\n\n#modeck #homeoffice #desksetup #pracovnistul\n", "name": "modeck-brand/online/kampan-02-lista-a-doplnky/modeck-02-lista-a-doplnky-texty.txt"}, {"url": "assets/online/reel3-vyrobeno-v-cr.mp4", "name": "modeck-brand/online/kampan-03-vyrobeno-v-cesku/modeck-03-vyrobeno-v-cesku-reels-stories-9x16.mp4"}, {"url": "assets/ostatni/modeck-03-vyrobeno-v-cesku-prispevek-4x5.jpg", "name": "modeck-brand/online/kampan-03-vyrobeno-v-cesku/modeck-03-vyrobeno-v-cesku-prispevek-4x5.jpg"}, {"url": "assets/ostatni/modeck-03-vyrobeno-v-cesku-ctverec-1x1.jpg", "name": "modeck-brand/online/kampan-03-vyrobeno-v-cesku/modeck-03-vyrobeno-v-cesku-ctverec-1x1.jpg"}, {"url": "assets/ostatni/modeck-03-vyrobeno-v-cesku-banner-1200x628.jpg", "name": "modeck-brand/online/kampan-03-vyrobeno-v-cesku/modeck-03-vyrobeno-v-cesku-banner-1200x628.jpg"}, {"url": "assets/zvuky/reel3-vyrobeno-v-cr-zvuky.mp4", "name": "modeck-brand/online/kampan-03-vyrobeno-v-cesku/modeck-03-vyrobeno-v-cesku-zvuky.m4a"}, {"text": "Z české dílny rovnou k tobě.\n\nOhýbáme, svařujeme, brousíme a lakujeme v Brně. Modeck je navržený v Dánsku a vyrobený v České republice. Kup na modeck.cz\n\n#modeck #homeoffice #desksetup #pracovnistul\n", "name": "modeck-brand/online/kampan-03-vyrobeno-v-cesku/modeck-03-vyrobeno-v-cesku-texty.txt"}, {"url": "assets/online/reel4-vyber-si-desku.mp4", "name": "modeck-brand/online/kampan-04-vyber-si-desku/modeck-04-vyber-si-desku-reels-stories-9x16.mp4"}, {"url": "assets/ostatni/modeck-04-vyber-si-desku-prispevek-4x5.jpg", "name": "modeck-brand/online/kampan-04-vyber-si-desku/modeck-04-vyber-si-desku-prispevek-4x5.jpg"}, {"url": "assets/ostatni/modeck-04-vyber-si-desku-ctverec-1x1.jpg", "name": "modeck-brand/online/kampan-04-vyber-si-desku/modeck-04-vyber-si-desku-ctverec-1x1.jpg"}, {"url": "assets/ostatni/modeck-04-vyber-si-desku-banner-1200x628.jpg", "name": "modeck-brand/online/kampan-04-vyber-si-desku/modeck-04-vyber-si-desku-banner-1200x628.jpg"}, {"url": "assets/zvuky/reel4-vyber-si-desku-zvuky.mp4", "name": "modeck-brand/online/kampan-04-vyber-si-desku/modeck-04-vyber-si-desku-zvuky.m4a"}, {"text": "3 desky. 1 systém.\n\nPřekližka bříza, překližka černá nebo masiv dub. Vyber si desku, která sedne k tvému stolu. Kup na modeck.cz\n\n#modeck #homeoffice #desksetup #pracovnistul\n", "name": "modeck-brand/online/kampan-04-vyber-si-desku/modeck-04-vyber-si-desku-texty.txt"}, {"url": "assets/online/reel5-uvod-web.mp4", "name": "modeck-brand/online/kampan-05-uvod-webu/modeck-05-uvod-webu-reels-stories-9x16.mp4"}, {"url": "assets/ostatni/modeck-05-uvod-webu-prispevek-4x5.jpg", "name": "modeck-brand/online/kampan-05-uvod-webu/modeck-05-uvod-webu-prispevek-4x5.jpg"}, {"url": "assets/ostatni/modeck-05-uvod-webu-ctverec-1x1.jpg", "name": "modeck-brand/online/kampan-05-uvod-webu/modeck-05-uvod-webu-ctverec-1x1.jpg"}, {"url": "assets/ostatni/modeck-05-uvod-webu-banner-1200x628.jpg", "name": "modeck-brand/online/kampan-05-uvod-webu/modeck-05-uvod-webu-banner-1200x628.jpg"}, {"url": "assets/zvuky/reel5-uvod-web-zvuky.mp4", "name": "modeck-brand/online/kampan-05-uvod-webu/modeck-05-uvod-webu-zvuky.m4a"}, {"text": "Prostor, který pracuje s tebou.\n\nMonitor ve výšce očí, doplňky v liště a čistá deska. Modeck – prostor, který pracuje s tebou. Kup na modeck.cz\n\n#modeck #homeoffice #desksetup #pracovnistul\n", "name": "modeck-brand/online/kampan-05-uvod-webu/modeck-05-uvod-webu-texty.txt"}, {"url": "assets/online/reel6-zacni-zakladnou.mp4", "name": "modeck-brand/online/kampan-06-zacni-zakladnou/modeck-06-zacni-zakladnou-reels-stories-9x16.mp4"}, {"url": "assets/ostatni/modeck-06-zacni-zakladnou-prispevek-4x5.jpg", "name": "modeck-brand/online/kampan-06-zacni-zakladnou/modeck-06-zacni-zakladnou-prispevek-4x5.jpg"}, {"url": "assets/ostatni/modeck-06-zacni-zakladnou-ctverec-1x1.jpg", "name": "modeck-brand/online/kampan-06-zacni-zakladnou/modeck-06-zacni-zakladnou-ctverec-1x1.jpg"}, {"url": "assets/ostatni/modeck-06-zacni-zakladnou-banner-1200x628.jpg", "name": "modeck-brand/online/kampan-06-zacni-zakladnou/modeck-06-zacni-zakladnou-banner-1200x628.jpg"}, {"url": "assets/zvuky/reel6-zacni-zakladnou-zvuky.mp4", "name": "modeck-brand/online/kampan-06-zacni-zakladnou/modeck-06-zacni-zakladnou-zvuky.m4a"}, {"text": "Začni základnou. Zbytek přidáš, až budeš chtít.\n\nZačni základnou a doplňky přidávej postupně. Přesuneš je nebo vyměníš bez nářadí. Kup na modeck.cz\n\n#modeck #homeoffice #desksetup #pracovnistul\n", "name": "modeck-brand/online/kampan-06-zacni-zakladnou/modeck-06-zacni-zakladnou-texty.txt"}, {"url": "assets/online/reel7-pro-koho.mp4", "name": "modeck-brand/online/kampan-07-pro-koho/modeck-07-pro-koho-reels-stories-9x16.mp4"}, {"url": "assets/ostatni/modeck-07-pro-koho-prispevek-4x5.jpg", "name": "modeck-brand/online/kampan-07-pro-koho/modeck-07-pro-koho-prispevek-4x5.jpg"}, {"url": "assets/ostatni/modeck-07-pro-koho-ctverec-1x1.jpg", "name": "modeck-brand/online/kampan-07-pro-koho/modeck-07-pro-koho-ctverec-1x1.jpg"}, {"url": "assets/ostatni/modeck-07-pro-koho-banner-1200x628.jpg", "name": "modeck-brand/online/kampan-07-pro-koho/modeck-07-pro-koho-banner-1200x628.jpg"}, {"url": "assets/zvuky/reel7-pro-koho-zvuky.mp4", "name": "modeck-brand/online/kampan-07-pro-koho/modeck-07-pro-koho-zvuky.m4a"}, {"text": "Pro lidi, kteří u stolu tráví hodně času.\n\nProgramátoři, grafici, manažeři, architekti. Modeck je pro všechny, kdo u stolu tráví hodně času. Kup na modeck.cz\n\n#modeck #homeoffice #desksetup #pracovnistul\n", "name": "modeck-brand/online/kampan-07-pro-koho/modeck-07-pro-koho-texty.txt"}, {"url": "assets/online/reel8-ceska-vyroba.mp4", "name": "modeck-brand/online/kampan-08-ceska-vyroba/modeck-08-ceska-vyroba-reels-stories-9x16.mp4"}, {"url": "assets/ostatni/modeck-08-ceska-vyroba-prispevek-4x5.jpg", "name": "modeck-brand/online/kampan-08-ceska-vyroba/modeck-08-ceska-vyroba-prispevek-4x5.jpg"}, {"url": "assets/ostatni/modeck-08-ceska-vyroba-ctverec-1x1.jpg", "name": "modeck-brand/online/kampan-08-ceska-vyroba/modeck-08-ceska-vyroba-ctverec-1x1.jpg"}, {"url": "assets/ostatni/modeck-08-ceska-vyroba-banner-1200x628.jpg", "name": "modeck-brand/online/kampan-08-ceska-vyroba/modeck-08-ceska-vyroba-banner-1200x628.jpg"}, {"url": "assets/zvuky/reel8-ceska-vyroba-zvuky.mp4", "name": "modeck-brand/online/kampan-08-ceska-vyroba/modeck-08-ceska-vyroba-zvuky.m4a"}, {"text": "Kvalita, která vydrží roky.\n\nOhýbáme, svařujeme, brousíme a lakujeme v Brně. Každý kus přeměříme. Navrženo v Dánsku, vyrobeno v Česku. Kup na modeck.cz\n\n#modeck #homeoffice #desksetup #pracovnistul\n", "name": "modeck-brand/online/kampan-08-ceska-vyroba/modeck-08-ceska-vyroba-texty.txt"}, {"url": "assets/fotky/modeck-s-doplnky.png", "name": "modeck-brand/fotky/modeck-s-doplnky.png"}, {"url": "assets/fotky/modeck-briza.png", "name": "modeck-brand/fotky/modeck-briza.png"}, {"url": "assets/fotky/modeck-cerna.png", "name": "modeck-brand/fotky/modeck-cerna.png"}, {"url": "assets/fotky/modeck-dub.png", "name": "modeck-brand/fotky/modeck-dub.png"}, {"url": "assets/fotky/drzak-mobil.png", "name": "modeck-brand/fotky/drzak-mobil.png"}, {"url": "assets/fotky/drzak-tablet.png", "name": "modeck-brand/fotky/drzak-tablet.png"}, {"url": "assets/fotky/setup-cerny-modeck.jpg", "name": "modeck-brand/fotky/setup-cerny-modeck.jpg"}, {"url": "assets/fotky/setup-programator.jpg", "name": "modeck-brand/fotky/setup-programator.jpg"}, {"url": "assets/fotky/setup-grafik.jpg", "name": "modeck-brand/fotky/setup-grafik.jpg"}, {"url": "assets/fotky/modeck-dub-drzak-mobil.jpg", "name": "modeck-brand/fotky/modeck-dub-drzak-mobil.jpg"}, {"url": "assets/fotky/detail-notebook.jpg", "name": "modeck-brand/fotky/detail-notebook.jpg"}, {"url": "assets/fotky/detail-policka.jpg", "name": "modeck-brand/fotky/detail-policka.jpg"}, {"url": "assets/fotky/detail-hrana-desky.jpg", "name": "modeck-brand/fotky/detail-hrana-desky.jpg"}, {"url": "assets/fotky/detail-noha.jpg", "name": "modeck-brand/fotky/detail-noha.jpg"}, {"url": "assets/fotky/studio-mobil-tablet.jpg", "name": "modeck-brand/fotky/studio-mobil-tablet.jpg"}, {"url": "assets/fotky/studio-tablet.jpg", "name": "modeck-brand/fotky/studio-tablet.jpg"}, {"url": "assets/fotky/studio-tablet-notebook.jpg", "name": "modeck-brand/fotky/studio-tablet-notebook.jpg"}, {"url": "assets/fotky/studio-modeck.jpg", "name": "modeck-brand/fotky/studio-modeck.jpg"}, {"url": "assets/fotky/studio-policky.jpg", "name": "modeck-brand/fotky/studio-policky.jpg"}, {"url": "assets/fotky/modeck-360-sekvence-png.zip", "name": "modeck-brand/fotky/modeck-360-sekvence-png.zip"}, {"url": "assets/fotky/modeck-360-sprite.webp", "name": "modeck-brand/fotky/modeck-360-sprite.webp"}, {"url": "assets/videa/modeck-hlavni-video-1080p.mp4", "name": "modeck-brand/videa/modeck-hlavni-video-1080p.mp4"}, {"url": "assets/ostatni/vyroba-paticka.mp4", "name": "modeck-brand/videa/vyroba-16x9.mp4"}, {"url": "assets/videa/vyroba-9x16-bez-textu.mp4", "name": "modeck-brand/videa/vyroba-9x16-bez-textu.mp4"}, {"url": "assets/videa/doplnek-drzak-mobil.mp4", "name": "modeck-brand/videa/doplnek-drzak-mobil.mp4"}, {"url": "assets/videa/doplnek-drzak-tablet.mp4", "name": "modeck-brand/videa/doplnek-drzak-tablet.mp4"}, {"url": "assets/videa/doplnek-policka.mp4", "name": "modeck-brand/videa/doplnek-policka.mp4"}, {"url": "assets/videa/doplnek-lista.mp4", "name": "modeck-brand/videa/doplnek-lista.mp4"}, {"url": "assets/videa/3d-drzak-mobil.mp4", "name": "modeck-brand/videa/3d-drzak-mobil.mp4"}, {"url": "assets/videa/3d-drzak-tablet.mp4", "name": "modeck-brand/videa/3d-drzak-tablet.mp4"}, {"url": "assets/ostatni/influenceri-web.mp4", "name": "modeck-brand/videa/influenceri-modeck.mp4"}];
-    var T = [{"title": "Logo", "href": "logo.html", "count": "Logo, symbol, piktogramy, animace", "desc": "Všechny verze loga v SVG a PNG, barvy a písmo.", "img": "assets/ostatni/modeck-logo-svetle.svg", "logo": true}, {"title": "Reels", "href": "reels.html", "count": "8 reels · 4 formáty", "desc": "Reels a Stories, příspěvky 4:5, čtverce a bannery s texty.", "img": "assets/ostatni/modeck-02-lista-a-doplnky-prispevek-4x5.jpg", "logo": false}, {"title": "Online", "href": "online.html", "count": "2 kampaně · 31 formátů v každé", "desc": "Videa, thumbnaily, karusely, bannery a texty pro všechny sítě.", "img": "assets/kampane-1/online-dlazdice.jpg", "logo": false}, {"title": "Fotky", "href": "fotky.html", "count": "19 fotek + 360°", "desc": "Produkt bez pozadí, setupy, detaily a studio.", "img": "assets/fotky/setup-programator.jpg", "logo": false}, {"title": "Videa", "href": "videa.html", "count": "10 videí", "desc": "Hlavní video, výroba, doplňky v akci a influenceři.", "img": "assets/posters/v-modeck-hlavni-video-1080p.jpg", "logo": false}];
+    var T = [{"title": "Logo", "href": "logo.html", "count": "Logo, symbol, piktogramy, animace", "desc": "Všechny verze loga v SVG a PNG, barvy a písmo.", "img": "assets/ostatni/modeck-logo-tmave.svg", "logo": true}, {"title": "Reels", "href": "reels.html", "count": "8 reels · 4 formáty", "desc": "Reels a Stories, příspěvky 4:5, čtverce a bannery s texty.", "img": "assets/ostatni/modeck-02-lista-a-doplnky-prispevek-4x5.jpg", "logo": false}, {"title": "Online", "href": "online.html", "count": "2 kampaně · 31 formátů v každé", "desc": "Videa, thumbnaily, karusely, bannery a texty pro všechny sítě.", "img": "assets/kampane-1/online-dlazdice.jpg", "logo": false}, {"title": "Fotky", "href": "fotky.html", "count": "19 fotek + 360°", "desc": "Produkt bez pozadí, setupy, detaily a studio.", "img": "assets/fotky/setup-programator.jpg", "logo": false}, {"title": "Videa", "href": "videa.html", "count": "10 videí", "desc": "Hlavní video, výroba, doplňky v akci a influenceři.", "img": "assets/posters/v-modeck-hlavni-video-1080p.jpg", "logo": false}];
     var C = [["Uhel", "#0D0C0B", "Hlavní pozadí"], ["Tabák", "#26211D", "Plochy a karty"], ["Dub", "#C89D7C", "Akcent, tlačítka"], ["Kámen", "#A3A3A3", "Doplňkový text"], ["Mléčná", "#FAF9F7", "Text na tmavém"]];
     return {
       dlAll: function () { self.saveZip('modeck-brand-manual-komplet.zip', ALL, 'all'); },
       dlAllLabel: this.lab('all', 'Stáhnout vše (ZIP)'),
       tiles: T.map(function (t) { return Object.assign({}, t, { photo: !t.logo }); }),
-      colors: C.map(function (c) { return { name: c[0], hex: c[1], sw: 'display: block; width: 70px; height: 70px; border-radius: 16px; background: ' + c[1] + '; border: 1px solid #3A332D' }; })
+      colors: C.map(function (c) { return { name: c[0], hex: c[1], sw: 'display: block; width: 70px; height: 70px; border-radius: 16px; background: ' + c[1] + '; border: 1px solid #D9D4CE' }; })
     };
   }
 }

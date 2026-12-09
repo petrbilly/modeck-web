@@ -1,0 +1,23 @@
+# Cloudflare Pages projekt modeck-brand (brand.modeck.cz), Root directory = brand. Vazby pro funkce v brand/functions/.
+# Secrets nastavuje Petr v Cloudflare → modeck-brand → Settings → Variables and secrets:
+#   BRAND_HESLO     heslo do interní části (Přehled webu, Publikace na sítě)
+#   GA_KLIC         celý JSON klíč servisního účtu Google s rolí Čtenář v GA4
+#   BUFFER_API_KEY  API klíč Bufferu (publish.buffer.com/settings/api)
+name = "modeck-brand"
+pages_build_output_dir = "public"
+compatibility_date = "2026-11-01"
+
+[vars]
+# GA4 služba (property) e-shopu modeck.cz – číslo z GA4 → Správce → Podrobnosti o službě. Prázdné = widget ukáže návod.
+GA_SLUZBA = ""
+# Organizace v Bufferu, kterou Modeck používá (prázdné = první organizace účtu)
+BUFFER_ORG = ""
+
+[[d1_databases]]
+binding = "DB"
+database_name = "modeck"
+database_id = "9b05b629-d6e8-4ef4-bb82-4b0b8f1e7987"
+
+[[kv_namespaces]]
+binding = "KV"
+id = "c7b2c132bcce4415a13f03a62d6de3da"

@@ -50,6 +50,15 @@ python3 brand/src/build_brand.py
 git add -A && git commit -m "Brand manuál: aktualizace" && git push
 ```
 
+Světlá varianta a levé menu (od 9. 12. 2026): menu je v `brand/src/menu.py` (jedno místo pro všechny stránky), komponenta `Header.dc.html` se už nepoužívá. Barvy zdrojů převedl jednorázově `brand/src/svetly.py`.
+
+### Interní část brand manuálu (jen s heslem)
+- `/prehled/` – Přehled webu: návštěvnost e-shopu z GA4, firmy na web.modeck.cz, odeslané formuláře
+- `/publikace/` – Publikace na Facebook, Instagram a YouTube přes Buffer
+- Přihlášení hlídá `brand/functions/_middleware.js` (funkce běží jen na adresách z `brand/public/_routes.json`), logika je v `brand/lib/`, stránky v `brand/src/interni/`.
+- Vazby jsou v `brand/wrangler.toml` (D1 `modeck`, KV `modeck-brand`, proměnné `GA_SLUZBA`, `BUFFER_ORG`). Secrets v Cloudflare → modeck-brand: `BRAND_HESLO`, `GA_KLIC`, `BUFFER_API_KEY` (pro Production i Preview).
+- Data zapisuje web.modeck.cz: `functions/api/n.js` (návštěva po souhlasu s cookies, logika v `lib/firmy.js`) a `functions/api/kontakt.js` (každá zpráva z formuláře do tabulky `formulare`). Vazby webu jsou v kořenovém `wrangler.toml`.
+
 ## Instagram bio (bio.modeck.cz)
 
 Složka `bio/` je samostatný web pro třetí Netlify projekt `modeck-bio` (Base directory: `bio/public`, CNAME `bio` → `modeck-bio.netlify.app`).

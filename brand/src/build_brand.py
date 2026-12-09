@@ -20,7 +20,9 @@ PAGES = {'Main': 'index.html', 'Logo': 'logo.html', 'Reels': 'reels.html',
          'Fotky': 'fotky.html', 'Videa': 'videa.html', 'Kontakt': 'kontakt.html'}
 TITLES = {'Main': 'Úvod', 'Logo': 'Logo', 'Reels': 'Reels', 'Fotky': 'Fotky',
           'Videa': 'Videa', 'Kontakt': 'Kontakt'}
-COMPONENTS = ['Header']
+COMPONENTS = []  # hlavička nahrazena levým menu (src/menu.py)
+ACTIVE = {'Main': '', 'Logo': 'logo', 'Reels': 'reels', 'Fotky': 'fotky', 'Videa': 'videa', 'Kontakt': 'kontakt'}
+import menu
 
 
 def sub(s):
@@ -42,6 +44,7 @@ def parts(name):
     helmet = re.search(r'<helmet>(.*?)</helmet>', html, re.S).group(1)
     xdc = re.search(r'<x-dc>(.*?)</x-dc>', html, re.S).group(1)
     xdc = xdc.replace(re.search(r'<helmet>.*?</helmet>', xdc, re.S).group(0), '')
+    xdc = re.sub(r'<dc-import name="Header"[^>]*>\s*</dc-import>', '', xdc)
     logic = re.search(r'<script type="text/x-dc"[^>]*>(.*?)</script>', html, re.S).group(1)
     return scripts, helmet, xdc, logic
 
@@ -85,7 +88,7 @@ mountDC(Component, document.getElementById('tpl'), document.getElementById('app'
 </body>
 </html>
 '''
-    open(os.path.join(out, fn), 'w', encoding='utf-8').write(sub(page))
+    open(os.path.join(out, fn), 'w', encoding='utf-8').write(menu.vloz(sub(page), ACTIVE[name]))
     print('OK', fn)
 
 shutil.copy(os.path.join(repo, 'src', 'runtime.js'), os.path.join(out, 'runtime.js'))
@@ -95,3 +98,10 @@ shutil.copy(os.path.join(repo, 'public', 'assets', 'modeck-piktogram.svg'), os.p
 
 import build_online  # sekce Online (kampaně), viz src/build_online.py
 build_online.build(out)
+
+# Interní část (jen po přihlášení, hlídá functions/_middleware.js): Přehled webu a Publikace na sítě
+for k in ('prehled', 'publikace'):
+    os.makedirs(os.path.join(out, k), exist_ok=True)
+    t = open(os.path.join(here, 'interni', k + '.html'), encoding='utf-8').read()
+    open(os.path.join(out, k, 'index.html'), 'w', encoding='utf-8').write(menu.vloz(t, k))
+    print('OK', k + '/index.html')
