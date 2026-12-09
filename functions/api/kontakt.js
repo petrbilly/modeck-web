@@ -69,8 +69,11 @@ export async function onRequestPost({ request, env }) {
     }),
   });
   if (!r.ok) {
-    console.log('Resend', r.status, await r.text());
-    return json(502, { ok: false, error: 'send_failed' });
+    const t = await r.text();
+    console.log('Resend', r.status, t);
+    let detail = '';
+    try { const e = JSON.parse(t); detail = String(e.name || '') + ': ' + String(e.message || '').slice(0, 200); } catch {}
+    return json(502, { ok: false, error: 'send_failed', status: r.status, detail });
   }
   return json(200, { ok: true });
 }
