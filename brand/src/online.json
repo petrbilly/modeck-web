@@ -1,0 +1,1934 @@
+[
+ {
+  "page": "online-vylepsi-prostredi.html",
+  "title": "Vylepši si svoje pracovní prostředí",
+  "desc": "Modeck je modulární základna. Začneš základnou a doplňky přidáš, až budeš chtít.",
+  "music": "WOOLFSON – Lakeside Cafe, licence Artlist",
+  "cover": "assets/kampane-1/vylepsi-prostredi/2_thumbnaily/thumbnail_YouTube_1920x1080.jpg",
+  "zip": "modeck-vylepsi-prostredi.zip",
+  "all": [
+   "assets/kampane-1/vylepsi-prostredi/1_videa/video_16x9_YouTube-web_1920x1080.mp4",
+   "assets/kampane-1/vylepsi-prostredi/1_videa/video_1x1_Facebook-LinkedIn-X_1080x1080.mp4",
+   "assets/kampane-1/vylepsi-prostredi/1_videa/video_4x5_Instagram-Facebook-LinkedIn_1080x1350.mp4",
+   "assets/kampane-1/vylepsi-prostredi/1_videa/video_9x16_Reels-Stories-TikTok-Shorts_1080x1920.mp4",
+   "assets/kampane-1/vylepsi-prostredi/2_thumbnaily/thumbnail_Facebook-LinkedIn_1080x1350.jpg",
+   "assets/kampane-1/vylepsi-prostredi/2_thumbnaily/thumbnail_Shorts-Reels-TikTok_1080x1920.jpg",
+   "assets/kampane-1/vylepsi-prostredi/2_thumbnaily/thumbnail_YouTube_1920x1080.jpg",
+   "assets/kampane-1/vylepsi-prostredi/2_thumbnaily/thumbnail_ctverec_1080x1080.jpg",
+   "assets/kampane-1/vylepsi-prostredi/2_thumbnaily/thumbnail_mrizka-Instagram_1080x1440.jpg",
+   "assets/kampane-1/vylepsi-prostredi/3_karusely/LinkedIn_karusel_4x5.pdf",
+   "assets/kampane-1/vylepsi-prostredi/3_karusely/karusel_1x1/karusel_1x1_1.jpg",
+   "assets/kampane-1/vylepsi-prostredi/3_karusely/karusel_1x1/karusel_1x1_2.jpg",
+   "assets/kampane-1/vylepsi-prostredi/3_karusely/karusel_1x1/karusel_1x1_3.jpg",
+   "assets/kampane-1/vylepsi-prostredi/3_karusely/karusel_1x1/karusel_1x1_4.jpg",
+   "assets/kampane-1/vylepsi-prostredi/3_karusely/karusel_1x1/karusel_1x1_5.jpg",
+   "assets/kampane-1/vylepsi-prostredi/3_karusely/karusel_1x1/karusel_1x1_6.jpg",
+   "assets/kampane-1/vylepsi-prostredi/3_karusely/karusel_1x1/karusel_1x1_7.jpg",
+   "assets/kampane-1/vylepsi-prostredi/3_karusely/karusel_1x1/karusel_1x1_8.jpg",
+   "assets/kampane-1/vylepsi-prostredi/3_karusely/karusel_4x5/karusel_4x5_1.jpg",
+   "assets/kampane-1/vylepsi-prostredi/3_karusely/karusel_4x5/karusel_4x5_2.jpg",
+   "assets/kampane-1/vylepsi-prostredi/3_karusely/karusel_4x5/karusel_4x5_3.jpg",
+   "assets/kampane-1/vylepsi-prostredi/3_karusely/karusel_4x5/karusel_4x5_4.jpg",
+   "assets/kampane-1/vylepsi-prostredi/3_karusely/karusel_4x5/karusel_4x5_5.jpg",
+   "assets/kampane-1/vylepsi-prostredi/3_karusely/karusel_4x5/karusel_4x5_6.jpg",
+   "assets/kampane-1/vylepsi-prostredi/3_karusely/karusel_4x5/karusel_4x5_7.jpg",
+   "assets/kampane-1/vylepsi-prostredi/3_karusely/karusel_4x5/karusel_4x5_8.jpg",
+   "assets/kampane-1/vylepsi-prostredi/3_karusely/stories_9x16/stories_9x16_1.jpg",
+   "assets/kampane-1/vylepsi-prostredi/3_karusely/stories_9x16/stories_9x16_2.jpg",
+   "assets/kampane-1/vylepsi-prostredi/3_karusely/stories_9x16/stories_9x16_3.jpg",
+   "assets/kampane-1/vylepsi-prostredi/3_karusely/stories_9x16/stories_9x16_4.jpg",
+   "assets/kampane-1/vylepsi-prostredi/3_karusely/stories_9x16/stories_9x16_5.jpg",
+   "assets/kampane-1/vylepsi-prostredi/3_karusely/stories_9x16/stories_9x16_6.jpg",
+   "assets/kampane-1/vylepsi-prostredi/3_karusely/stories_9x16/stories_9x16_7.jpg",
+   "assets/kampane-1/vylepsi-prostredi/3_karusely/stories_9x16/stories_9x16_8.jpg",
+   "assets/kampane-1/vylepsi-prostredi/4_bannery/banner_1000x1500.jpg",
+   "assets/kampane-1/vylepsi-prostredi/4_bannery/banner_1200x1200.jpg",
+   "assets/kampane-1/vylepsi-prostredi/4_bannery/banner_1200x628.jpg",
+   "assets/kampane-1/vylepsi-prostredi/4_bannery/banner_160x600.jpg",
+   "assets/kampane-1/vylepsi-prostredi/4_bannery/banner_300x250.jpg",
+   "assets/kampane-1/vylepsi-prostredi/4_bannery/banner_300x600.jpg",
+   "assets/kampane-1/vylepsi-prostredi/4_bannery/banner_320x100.jpg",
+   "assets/kampane-1/vylepsi-prostredi/4_bannery/banner_336x280.jpg",
+   "assets/kampane-1/vylepsi-prostredi/4_bannery/banner_480x480.jpg",
+   "assets/kampane-1/vylepsi-prostredi/4_bannery/banner_728x90.jpg",
+   "assets/kampane-1/vylepsi-prostredi/4_bannery/banner_960x1200.jpg",
+   "assets/kampane-1/vylepsi-prostredi/4_bannery/banner_970x250.jpg",
+   "assets/kampane-1/vylepsi-prostredi/5_animace/animace_do_e-mailu_540x540.gif",
+   "assets/kampane-1/vylepsi-prostredi/5_animace/animovany-banner_160x600.gif",
+   "assets/kampane-1/vylepsi-prostredi/5_animace/animovany-banner_300x250.gif",
+   "assets/kampane-1/vylepsi-prostredi/5_animace/animovany-banner_300x600.gif",
+   "assets/kampane-1/vylepsi-prostredi/5_animace/animovany-banner_480x480.gif",
+   "assets/kampane-1/vylepsi-prostredi/5_animace/animovany-banner_728x90.gif",
+   "assets/kampane-1/vylepsi-prostredi/6_texty/texty-pro-site.txt",
+   "assets/kampane-1/vylepsi-prostredi/6_texty/titulky.srt"
+  ],
+  "bytes": 46909357,
+  "txt": "assets/kampane-1/vylepsi-prostredi/6_texty/texty-pro-site.txt",
+  "srt": "assets/kampane-1/vylepsi-prostredi/6_texty/titulky.srt",
+  "items": [
+   {
+    "kind": "video",
+    "title": "Reels, Stories, TikTok a Shorts",
+    "where": "Instagram, Facebook, TikTok, YouTube Shorts",
+    "dim": "1080 × 1920",
+    "note": "26 s · se zvukem",
+    "file": "assets/kampane-1/vylepsi-prostredi/1_videa/video_9x16_Reels-Stories-TikTok-Shorts_1080x1920.mp4",
+    "ext": "MP4",
+    "bytes": 11831298,
+    "open": [
+     "assets/kampane-1/vylepsi-prostredi/1_videa/video_9x16_Reels-Stories-TikTok-Shorts_1080x1920.mp4"
+    ],
+    "preview": "assets/kampane-1/vylepsi-prostredi/_n/v9x16.mp4",
+    "thumb": "assets/kampane-1/vylepsi-prostredi/_n/v9x16.webp"
+   },
+   {
+    "kind": "video",
+    "title": "Příspěvek na výšku",
+    "where": "LinkedIn, Instagram, Facebook",
+    "dim": "1080 × 1350",
+    "note": "26 s · se zvukem",
+    "file": "assets/kampane-1/vylepsi-prostredi/1_videa/video_4x5_Instagram-Facebook-LinkedIn_1080x1350.mp4",
+    "ext": "MP4",
+    "bytes": 8712229,
+    "open": [
+     "assets/kampane-1/vylepsi-prostredi/1_videa/video_4x5_Instagram-Facebook-LinkedIn_1080x1350.mp4"
+    ],
+    "preview": "assets/kampane-1/vylepsi-prostredi/_n/v4x5.mp4",
+    "thumb": "assets/kampane-1/vylepsi-prostredi/_n/v4x5.webp"
+   },
+   {
+    "kind": "video",
+    "title": "Čtverec",
+    "where": "Facebook Ads, LinkedIn, X",
+    "dim": "1080 × 1080",
+    "note": "26 s · se zvukem",
+    "file": "assets/kampane-1/vylepsi-prostredi/1_videa/video_1x1_Facebook-LinkedIn-X_1080x1080.mp4",
+    "ext": "MP4",
+    "bytes": 7355349,
+    "open": [
+     "assets/kampane-1/vylepsi-prostredi/1_videa/video_1x1_Facebook-LinkedIn-X_1080x1080.mp4"
+    ],
+    "preview": "assets/kampane-1/vylepsi-prostredi/_n/v1x1.mp4",
+    "thumb": "assets/kampane-1/vylepsi-prostredi/_n/v1x1.webp"
+   },
+   {
+    "kind": "video",
+    "title": "Na šířku",
+    "where": "YouTube, web, LinkedIn",
+    "dim": "1920 × 1080",
+    "note": "26 s · se zvukem",
+    "file": "assets/kampane-1/vylepsi-prostredi/1_videa/video_16x9_YouTube-web_1920x1080.mp4",
+    "ext": "MP4",
+    "bytes": 8567256,
+    "open": [
+     "assets/kampane-1/vylepsi-prostredi/1_videa/video_16x9_YouTube-web_1920x1080.mp4"
+    ],
+    "preview": "assets/kampane-1/vylepsi-prostredi/_n/v16x9.mp4",
+    "thumb": "assets/kampane-1/vylepsi-prostredi/_n/v16x9.webp"
+   },
+   {
+    "kind": "thumbnail",
+    "title": "Thumbnail pro Shorts a Reels",
+    "where": "YouTube Shorts, Instagram, Facebook, TikTok",
+    "dim": "1080 × 1920",
+    "note": "statický",
+    "file": "assets/kampane-1/vylepsi-prostredi/2_thumbnaily/thumbnail_Shorts-Reels-TikTok_1080x1920.jpg",
+    "ext": "JPG",
+    "bytes": 142365,
+    "open": [
+     "assets/kampane-1/vylepsi-prostredi/2_thumbnaily/thumbnail_Shorts-Reels-TikTok_1080x1920.jpg"
+    ],
+    "thumb": "assets/kampane-1/vylepsi-prostredi/_n/tShorts-Reels-TikTok.webp"
+   },
+   {
+    "kind": "thumbnail",
+    "title": "Thumbnail pro YouTube",
+    "where": "YouTube, web",
+    "dim": "1920 × 1080",
+    "note": "statický",
+    "file": "assets/kampane-1/vylepsi-prostredi/2_thumbnaily/thumbnail_YouTube_1920x1080.jpg",
+    "ext": "JPG",
+    "bytes": 162602,
+    "open": [
+     "assets/kampane-1/vylepsi-prostredi/2_thumbnaily/thumbnail_YouTube_1920x1080.jpg"
+    ],
+    "thumb": "assets/kampane-1/vylepsi-prostredi/_n/tYouTube.webp"
+   },
+   {
+    "kind": "thumbnail",
+    "title": "Thumbnail do mřížky profilu",
+    "where": "Instagram",
+    "dim": "1080 × 1440",
+    "note": "statický",
+    "file": "assets/kampane-1/vylepsi-prostredi/2_thumbnaily/thumbnail_mrizka-Instagram_1080x1440.jpg",
+    "ext": "JPG",
+    "bytes": 136344,
+    "open": [
+     "assets/kampane-1/vylepsi-prostredi/2_thumbnaily/thumbnail_mrizka-Instagram_1080x1440.jpg"
+    ],
+    "thumb": "assets/kampane-1/vylepsi-prostredi/_n/tmrizka-Instagram.webp"
+   },
+   {
+    "kind": "thumbnail",
+    "title": "Thumbnail na výšku",
+    "where": "Facebook, LinkedIn",
+    "dim": "1080 × 1350",
+    "note": "statický",
+    "file": "assets/kampane-1/vylepsi-prostredi/2_thumbnaily/thumbnail_Facebook-LinkedIn_1080x1350.jpg",
+    "ext": "JPG",
+    "bytes": 133933,
+    "open": [
+     "assets/kampane-1/vylepsi-prostredi/2_thumbnaily/thumbnail_Facebook-LinkedIn_1080x1350.jpg"
+    ],
+    "thumb": "assets/kampane-1/vylepsi-prostredi/_n/tFacebook-LinkedIn.webp"
+   },
+   {
+    "kind": "thumbnail",
+    "title": "Thumbnail čtverec",
+    "where": "Facebook, X, LinkedIn",
+    "dim": "1080 × 1080",
+    "note": "statický",
+    "file": "assets/kampane-1/vylepsi-prostredi/2_thumbnaily/thumbnail_ctverec_1080x1080.jpg",
+    "ext": "JPG",
+    "bytes": 128258,
+    "open": [
+     "assets/kampane-1/vylepsi-prostredi/2_thumbnaily/thumbnail_ctverec_1080x1080.jpg"
+    ],
+    "thumb": "assets/kampane-1/vylepsi-prostredi/_n/tctverec.webp"
+   },
+   {
+    "kind": "karusel",
+    "title": "Karusel na výšku",
+    "where": "Instagram, Facebook",
+    "dim": "1080 × 1350",
+    "note": "8 obrázků",
+    "zip": "modeck-vylepsi-prostredi-karusel_4x5.zip",
+    "files": [
+     "assets/kampane-1/vylepsi-prostredi/3_karusely/karusel_4x5/karusel_4x5_1.jpg",
+     "assets/kampane-1/vylepsi-prostredi/3_karusely/karusel_4x5/karusel_4x5_2.jpg",
+     "assets/kampane-1/vylepsi-prostredi/3_karusely/karusel_4x5/karusel_4x5_3.jpg",
+     "assets/kampane-1/vylepsi-prostredi/3_karusely/karusel_4x5/karusel_4x5_4.jpg",
+     "assets/kampane-1/vylepsi-prostredi/3_karusely/karusel_4x5/karusel_4x5_5.jpg",
+     "assets/kampane-1/vylepsi-prostredi/3_karusely/karusel_4x5/karusel_4x5_6.jpg",
+     "assets/kampane-1/vylepsi-prostredi/3_karusely/karusel_4x5/karusel_4x5_7.jpg",
+     "assets/kampane-1/vylepsi-prostredi/3_karusely/karusel_4x5/karusel_4x5_8.jpg"
+    ],
+    "bytes": 1093282,
+    "open": [
+     "assets/kampane-1/vylepsi-prostredi/3_karusely/karusel_4x5/karusel_4x5_1.jpg",
+     "assets/kampane-1/vylepsi-prostredi/3_karusely/karusel_4x5/karusel_4x5_2.jpg",
+     "assets/kampane-1/vylepsi-prostredi/3_karusely/karusel_4x5/karusel_4x5_3.jpg",
+     "assets/kampane-1/vylepsi-prostredi/3_karusely/karusel_4x5/karusel_4x5_4.jpg",
+     "assets/kampane-1/vylepsi-prostredi/3_karusely/karusel_4x5/karusel_4x5_5.jpg",
+     "assets/kampane-1/vylepsi-prostredi/3_karusely/karusel_4x5/karusel_4x5_6.jpg",
+     "assets/kampane-1/vylepsi-prostredi/3_karusely/karusel_4x5/karusel_4x5_7.jpg",
+     "assets/kampane-1/vylepsi-prostredi/3_karusely/karusel_4x5/karusel_4x5_8.jpg"
+    ],
+    "thumb": "assets/kampane-1/vylepsi-prostredi/_n/karusel_4x5.webp"
+   },
+   {
+    "kind": "karusel",
+    "title": "Karusel čtverec",
+    "where": "Facebook Ads, Meta karusel",
+    "dim": "1080 × 1080",
+    "note": "8 obrázků",
+    "zip": "modeck-vylepsi-prostredi-karusel_1x1.zip",
+    "files": [
+     "assets/kampane-1/vylepsi-prostredi/3_karusely/karusel_1x1/karusel_1x1_1.jpg",
+     "assets/kampane-1/vylepsi-prostredi/3_karusely/karusel_1x1/karusel_1x1_2.jpg",
+     "assets/kampane-1/vylepsi-prostredi/3_karusely/karusel_1x1/karusel_1x1_3.jpg",
+     "assets/kampane-1/vylepsi-prostredi/3_karusely/karusel_1x1/karusel_1x1_4.jpg",
+     "assets/kampane-1/vylepsi-prostredi/3_karusely/karusel_1x1/karusel_1x1_5.jpg",
+     "assets/kampane-1/vylepsi-prostredi/3_karusely/karusel_1x1/karusel_1x1_6.jpg",
+     "assets/kampane-1/vylepsi-prostredi/3_karusely/karusel_1x1/karusel_1x1_7.jpg",
+     "assets/kampane-1/vylepsi-prostredi/3_karusely/karusel_1x1/karusel_1x1_8.jpg"
+    ],
+    "bytes": 964702,
+    "open": [
+     "assets/kampane-1/vylepsi-prostredi/3_karusely/karusel_1x1/karusel_1x1_1.jpg",
+     "assets/kampane-1/vylepsi-prostredi/3_karusely/karusel_1x1/karusel_1x1_2.jpg",
+     "assets/kampane-1/vylepsi-prostredi/3_karusely/karusel_1x1/karusel_1x1_3.jpg",
+     "assets/kampane-1/vylepsi-prostredi/3_karusely/karusel_1x1/karusel_1x1_4.jpg",
+     "assets/kampane-1/vylepsi-prostredi/3_karusely/karusel_1x1/karusel_1x1_5.jpg",
+     "assets/kampane-1/vylepsi-prostredi/3_karusely/karusel_1x1/karusel_1x1_6.jpg",
+     "assets/kampane-1/vylepsi-prostredi/3_karusely/karusel_1x1/karusel_1x1_7.jpg",
+     "assets/kampane-1/vylepsi-prostredi/3_karusely/karusel_1x1/karusel_1x1_8.jpg"
+    ],
+    "thumb": "assets/kampane-1/vylepsi-prostredi/_n/karusel_1x1.webp"
+   },
+   {
+    "kind": "karusel",
+    "title": "Stories statické",
+    "where": "Instagram a Facebook Stories",
+    "dim": "1080 × 1920",
+    "note": "8 obrázků",
+    "zip": "modeck-vylepsi-prostredi-stories_9x16.zip",
+    "files": [
+     "assets/kampane-1/vylepsi-prostredi/3_karusely/stories_9x16/stories_9x16_1.jpg",
+     "assets/kampane-1/vylepsi-prostredi/3_karusely/stories_9x16/stories_9x16_2.jpg",
+     "assets/kampane-1/vylepsi-prostredi/3_karusely/stories_9x16/stories_9x16_3.jpg",
+     "assets/kampane-1/vylepsi-prostredi/3_karusely/stories_9x16/stories_9x16_4.jpg",
+     "assets/kampane-1/vylepsi-prostredi/3_karusely/stories_9x16/stories_9x16_5.jpg",
+     "assets/kampane-1/vylepsi-prostredi/3_karusely/stories_9x16/stories_9x16_6.jpg",
+     "assets/kampane-1/vylepsi-prostredi/3_karusely/stories_9x16/stories_9x16_7.jpg",
+     "assets/kampane-1/vylepsi-prostredi/3_karusely/stories_9x16/stories_9x16_8.jpg"
+    ],
+    "bytes": 1139192,
+    "open": [
+     "assets/kampane-1/vylepsi-prostredi/3_karusely/stories_9x16/stories_9x16_1.jpg",
+     "assets/kampane-1/vylepsi-prostredi/3_karusely/stories_9x16/stories_9x16_2.jpg",
+     "assets/kampane-1/vylepsi-prostredi/3_karusely/stories_9x16/stories_9x16_3.jpg",
+     "assets/kampane-1/vylepsi-prostredi/3_karusely/stories_9x16/stories_9x16_4.jpg",
+     "assets/kampane-1/vylepsi-prostredi/3_karusely/stories_9x16/stories_9x16_5.jpg",
+     "assets/kampane-1/vylepsi-prostredi/3_karusely/stories_9x16/stories_9x16_6.jpg",
+     "assets/kampane-1/vylepsi-prostredi/3_karusely/stories_9x16/stories_9x16_7.jpg",
+     "assets/kampane-1/vylepsi-prostredi/3_karusely/stories_9x16/stories_9x16_8.jpg"
+    ],
+    "thumb": "assets/kampane-1/vylepsi-prostredi/_n/stories_9x16.webp"
+   },
+   {
+    "kind": "karusel",
+    "title": "Karusel pro LinkedIn",
+    "where": "LinkedIn, nahrát jako dokument",
+    "dim": "1080 × 1350",
+    "note": "8 stran",
+    "file": "assets/kampane-1/vylepsi-prostredi/3_karusely/LinkedIn_karusel_4x5.pdf",
+    "ext": "PDF",
+    "bytes": 1008221,
+    "open": [
+     "assets/kampane-1/vylepsi-prostredi/3_karusely/karusel_4x5/karusel_4x5_1.jpg",
+     "assets/kampane-1/vylepsi-prostredi/3_karusely/karusel_4x5/karusel_4x5_2.jpg",
+     "assets/kampane-1/vylepsi-prostredi/3_karusely/karusel_4x5/karusel_4x5_3.jpg",
+     "assets/kampane-1/vylepsi-prostredi/3_karusely/karusel_4x5/karusel_4x5_4.jpg",
+     "assets/kampane-1/vylepsi-prostredi/3_karusely/karusel_4x5/karusel_4x5_5.jpg",
+     "assets/kampane-1/vylepsi-prostredi/3_karusely/karusel_4x5/karusel_4x5_6.jpg",
+     "assets/kampane-1/vylepsi-prostredi/3_karusely/karusel_4x5/karusel_4x5_7.jpg",
+     "assets/kampane-1/vylepsi-prostredi/3_karusely/karusel_4x5/karusel_4x5_8.jpg"
+    ],
+    "thumb": "assets/kampane-1/vylepsi-prostredi/_n/karusel_4x5.webp"
+   },
+   {
+    "kind": "animace",
+    "title": "Animace do e-mailu",
+    "where": "Newsletter, web",
+    "dim": "540 × 540",
+    "note": "smyčka",
+    "file": "assets/kampane-1/vylepsi-prostredi/5_animace/animace_do_e-mailu_540x540.gif",
+    "ext": "GIF",
+    "bytes": 4282309,
+    "open": [
+     "assets/kampane-1/vylepsi-prostredi/5_animace/animace_do_e-mailu_540x540.gif"
+    ],
+    "thumb": "assets/kampane-1/vylepsi-prostredi/_n/gif.webp"
+   },
+   {
+    "kind": "animace",
+    "title": "Animovaný banner",
+    "where": "Google Ads, Sklik",
+    "dim": "300 × 250",
+    "note": "4 záběry",
+    "file": "assets/kampane-1/vylepsi-prostredi/5_animace/animovany-banner_300x250.gif",
+    "ext": "GIF",
+    "bytes": 64634,
+    "open": [
+     "assets/kampane-1/vylepsi-prostredi/5_animace/animovany-banner_300x250.gif"
+    ],
+    "thumb": "assets/kampane-1/vylepsi-prostredi/_n/a300x250.webp"
+   },
+   {
+    "kind": "animace",
+    "title": "Animovaný banner",
+    "where": "Google Ads, Sklik",
+    "dim": "300 × 600",
+    "note": "4 záběry",
+    "file": "assets/kampane-1/vylepsi-prostredi/5_animace/animovany-banner_300x600.gif",
+    "ext": "GIF",
+    "bytes": 86764,
+    "open": [
+     "assets/kampane-1/vylepsi-prostredi/5_animace/animovany-banner_300x600.gif"
+    ],
+    "thumb": "assets/kampane-1/vylepsi-prostredi/_n/a300x600.webp"
+   },
+   {
+    "kind": "animace",
+    "title": "Animovaný banner",
+    "where": "Google Ads",
+    "dim": "160 × 600",
+    "note": "4 záběry",
+    "file": "assets/kampane-1/vylepsi-prostredi/5_animace/animovany-banner_160x600.gif",
+    "ext": "GIF",
+    "bytes": 48884,
+    "open": [
+     "assets/kampane-1/vylepsi-prostredi/5_animace/animovany-banner_160x600.gif"
+    ],
+    "thumb": "assets/kampane-1/vylepsi-prostredi/_n/a160x600.webp"
+   },
+   {
+    "kind": "animace",
+    "title": "Animovaný banner",
+    "where": "Google Ads",
+    "dim": "728 × 90",
+    "note": "4 záběry",
+    "file": "assets/kampane-1/vylepsi-prostredi/5_animace/animovany-banner_728x90.gif",
+    "ext": "GIF",
+    "bytes": 40496,
+    "open": [
+     "assets/kampane-1/vylepsi-prostredi/5_animace/animovany-banner_728x90.gif"
+    ],
+    "thumb": "assets/kampane-1/vylepsi-prostredi/_n/a728x90.webp"
+   },
+   {
+    "kind": "animace",
+    "title": "Animovaný banner",
+    "where": "Sklik",
+    "dim": "480 × 480",
+    "note": "4 záběry",
+    "file": "assets/kampane-1/vylepsi-prostredi/5_animace/animovany-banner_480x480.gif",
+    "ext": "GIF",
+    "bytes": 139444,
+    "open": [
+     "assets/kampane-1/vylepsi-prostredi/5_animace/animovany-banner_480x480.gif"
+    ],
+    "thumb": "assets/kampane-1/vylepsi-prostredi/_n/a480x480.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Příspěvek s odkazem",
+    "where": "LinkedIn, Facebook, Google Ads",
+    "dim": "1200 × 628",
+    "note": "statický",
+    "file": "assets/kampane-1/vylepsi-prostredi/4_bannery/banner_1200x628.jpg",
+    "ext": "JPG",
+    "bytes": 94657,
+    "open": [
+     "assets/kampane-1/vylepsi-prostredi/4_bannery/banner_1200x628.jpg"
+    ],
+    "thumb": "assets/kampane-1/vylepsi-prostredi/_n/b1200x628.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Čtverec",
+    "where": "Google Ads, Meta Ads",
+    "dim": "1200 × 1200",
+    "note": "statický",
+    "file": "assets/kampane-1/vylepsi-prostredi/4_bannery/banner_1200x1200.jpg",
+    "ext": "JPG",
+    "bytes": 186298,
+    "open": [
+     "assets/kampane-1/vylepsi-prostredi/4_bannery/banner_1200x1200.jpg"
+    ],
+    "thumb": "assets/kampane-1/vylepsi-prostredi/_n/b1200x1200.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Na výšku",
+    "where": "Google Ads, Meta Ads",
+    "dim": "960 × 1200",
+    "note": "statický",
+    "file": "assets/kampane-1/vylepsi-prostredi/4_bannery/banner_960x1200.jpg",
+    "ext": "JPG",
+    "bytes": 158996,
+    "open": [
+     "assets/kampane-1/vylepsi-prostredi/4_bannery/banner_960x1200.jpg"
+    ],
+    "thumb": "assets/kampane-1/vylepsi-prostredi/_n/b960x1200.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Pin",
+    "where": "Pinterest",
+    "dim": "1000 × 1500",
+    "note": "statický",
+    "file": "assets/kampane-1/vylepsi-prostredi/4_bannery/banner_1000x1500.jpg",
+    "ext": "JPG",
+    "bytes": 177271,
+    "open": [
+     "assets/kampane-1/vylepsi-prostredi/4_bannery/banner_1000x1500.jpg"
+    ],
+    "thumb": "assets/kampane-1/vylepsi-prostredi/_n/b1000x1500.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Banner",
+    "where": "Google Ads, Sklik",
+    "dim": "300 × 250",
+    "note": "statický",
+    "file": "assets/kampane-1/vylepsi-prostredi/4_bannery/banner_300x250.jpg",
+    "ext": "JPG",
+    "bytes": 23937,
+    "open": [
+     "assets/kampane-1/vylepsi-prostredi/4_bannery/banner_300x250.jpg"
+    ],
+    "thumb": "assets/kampane-1/vylepsi-prostredi/_n/b300x250.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Banner",
+    "where": "Google Ads",
+    "dim": "336 × 280",
+    "note": "statický",
+    "file": "assets/kampane-1/vylepsi-prostredi/4_bannery/banner_336x280.jpg",
+    "ext": "JPG",
+    "bytes": 28571,
+    "open": [
+     "assets/kampane-1/vylepsi-prostredi/4_bannery/banner_336x280.jpg"
+    ],
+    "thumb": "assets/kampane-1/vylepsi-prostredi/_n/b336x280.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Banner na výšku",
+    "where": "Google Ads, Sklik",
+    "dim": "300 × 600",
+    "note": "statický",
+    "file": "assets/kampane-1/vylepsi-prostredi/4_bannery/banner_300x600.jpg",
+    "ext": "JPG",
+    "bytes": 37071,
+    "open": [
+     "assets/kampane-1/vylepsi-prostredi/4_bannery/banner_300x600.jpg"
+    ],
+    "thumb": "assets/kampane-1/vylepsi-prostredi/_n/b300x600.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Skyscraper",
+    "where": "Google Ads",
+    "dim": "160 × 600",
+    "note": "statický",
+    "file": "assets/kampane-1/vylepsi-prostredi/4_bannery/banner_160x600.jpg",
+    "ext": "JPG",
+    "bytes": 21394,
+    "open": [
+     "assets/kampane-1/vylepsi-prostredi/4_bannery/banner_160x600.jpg"
+    ],
+    "thumb": "assets/kampane-1/vylepsi-prostredi/_n/b160x600.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Leaderboard",
+    "where": "Google Ads",
+    "dim": "728 × 90",
+    "note": "statický",
+    "file": "assets/kampane-1/vylepsi-prostredi/4_bannery/banner_728x90.jpg",
+    "ext": "JPG",
+    "bytes": 17025,
+    "open": [
+     "assets/kampane-1/vylepsi-prostredi/4_bannery/banner_728x90.jpg"
+    ],
+    "thumb": "assets/kampane-1/vylepsi-prostredi/_n/b728x90.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Billboard",
+    "where": "Google Ads",
+    "dim": "970 × 250",
+    "note": "statický",
+    "file": "assets/kampane-1/vylepsi-prostredi/4_bannery/banner_970x250.jpg",
+    "ext": "JPG",
+    "bytes": 46111,
+    "open": [
+     "assets/kampane-1/vylepsi-prostredi/4_bannery/banner_970x250.jpg"
+    ],
+    "thumb": "assets/kampane-1/vylepsi-prostredi/_n/b970x250.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Mobilní banner",
+    "where": "Google Ads, Sklik",
+    "dim": "320 × 100",
+    "note": "statický",
+    "file": "assets/kampane-1/vylepsi-prostredi/4_bannery/banner_320x100.jpg",
+    "ext": "JPG",
+    "bytes": 13021,
+    "open": [
+     "assets/kampane-1/vylepsi-prostredi/4_bannery/banner_320x100.jpg"
+    ],
+    "thumb": "assets/kampane-1/vylepsi-prostredi/_n/b320x100.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Čtverec",
+    "where": "Sklik",
+    "dim": "480 × 480",
+    "note": "statický",
+    "file": "assets/kampane-1/vylepsi-prostredi/4_bannery/banner_480x480.jpg",
+    "ext": "JPG",
+    "bytes": 54661,
+    "open": [
+     "assets/kampane-1/vylepsi-prostredi/4_bannery/banner_480x480.jpg"
+    ],
+    "thumb": "assets/kampane-1/vylepsi-prostredi/_n/b480x480.webp"
+   }
+  ],
+  "texts": [
+   {
+    "title": "Instagram a Facebook · Reels",
+    "sub": "1_videa 9x16 + thumbnail Shorts-Reels-TikTok",
+    "body": "Mobil vlevo. Tablet někde pod papíry. A notebook? Ten překáží vždycky. 🙃\n\nModeck je modulární základna, na které má všechno své místo:\n📱 magnetický držák na mobil\n📲 magnetický držák na tablet\n📚 polička na levou i pravou stranu\n💻 boční držák na notebook\n\nBez vrtání. Bez šroubování. Bez ničení desky.\n\nZačni základnou. Zbytek přidáš, až budeš chtít.\n👉 modeck.cz (odkaz v biu)\n\nCo bys na svůj Modeck dal jako první? Napiš nám 👇\n\n#modeck #homeoffice #desksetup #workspace #pracovniprostor #setupinspirace #vyrobenovcesku #ceskydesign #programator #grafik"
+   },
+   {
+    "title": "Instagram a Facebook · karusel",
+    "sub": "3_karusely/karusel_4x5 (8 obrázků)",
+    "body": "Vylepši si svoje pracovní prostředí. Stačí 8 slajdů. 👉\n\n1️⃣ Postavíš základnu.\n2️⃣ Vybereš doplňky.\n3️⃣ Dáš je do lišty, kam chceš a kolik chceš.\n\nA když si to za měsíc rozmyslíš? Prostě je přesuneš.\n\nUlož si to, až budeš ladit svůj setup. 🔖\n👉 modeck.cz\n\n#modeck #homeoffice #desksetup #workspace #pracovniprostor #setupinspirace #vyrobenovcesku #ceskydesign #programator #grafik"
+   },
+   {
+    "title": "Instagram a Facebook · Stories",
+    "sub": "video 9x16 nebo 3_karusely/stories_9x16",
+    "body": "1. snímek: Hlasování: Jak to vypadá kolem tvého monitoru? → „Mám pořádek“ / „Radši se neptej“\n3.–6. snímek: Anketa: Co by sis vybral jako první? → Mobil / Tablet / Polička / Notebook\n8. snímek: Odkaz (nálepka): Poskládej si svůj Modeck\nOdkaz: https://www.modeck.cz/obchod?utm_source=instagram&utm_medium=stories&utm_campaign=vylepsi-prostredi"
+   },
+   {
+    "title": "TikTok",
+    "sub": "video 9x16",
+    "body": "Tvůj setup potřebuje tohle 👀 Základna, do které si přidáš jen to, co fakt používáš. Bez vrtání. Co bys dal jako první? #modeck #desksetup #homeoffice #setup #ceskydesign"
+   },
+   {
+    "title": "YouTube Shorts",
+    "sub": "video 9x16 + thumbnail Shorts",
+    "body": "Titulek: Vylepši si svoje pracovní prostředí za pár vteřin #Shorts\n\nPopis:\nModeck je modulární základna pro lidi, kteří u počítače tráví hodně času. Monitor jde nahoru, věci do lišty a ty máš čistší pracovní plochu.\n\nCo si můžeš přidat:\n• magnetický držák na mobil\n• magnetický držák na tablet\n• poličku na levou i pravou stranu\n• boční držák na notebook\n\nBez vrtání, bez šroubování, bez ničení desky. Navrženo v Dánsku, vyrobeno v České republice.\n\nhttps://www.modeck.cz/obchod?utm_source=youtube&utm_medium=shorts&utm_campaign=vylepsi-prostredi\n\n#Shorts #modeck #desksetup #homeoffice"
+   },
+   {
+    "title": "YouTube",
+    "sub": "video 16x9 + thumbnail YouTube 1920x1080 + titulky SRT",
+    "body": "Titulek: Modeck: modulární základna, která ti uklidí pracovní plochu\n\nPopis:\nModeck je modulární základna pro lidi, kteří u počítače tráví hodně času. Monitor jde nahoru, věci do lišty a ty máš čistší pracovní plochu.\n\nCo si můžeš přidat:\n• magnetický držák na mobil\n• magnetický držák na tablet\n• poličku na levou i pravou stranu\n• boční držák na notebook\n\nBez vrtání, bez šroubování, bez ničení desky. Navrženo v Dánsku, vyrobeno v České republice.\n\n👉 https://www.modeck.cz/obchod?utm_source=youtube&utm_medium=video&utm_campaign=vylepsi-prostredi\nInstagram: @modeckeu · TikTok: @modeck_cz\n\nHudba: WOOLFSON – Lakeside Cafe (licence Artlist)\n\nKlíčová slova: modeck, home office, desk setup, držák na mobil, držák na tablet, držák na notebook, ergonomie, organizace pracovní plochy, český design"
+   },
+   {
+    "title": "LinkedIn · video",
+    "sub": "video 4x5 (nebo 1x1) + thumbnail Facebook-LinkedIn",
+    "body": "Kolikrát denně hledáš mobil, který leží metr od tebe?\n\nNás to štvalo taky. Tak jsme navrhli Modeck: modulární základnu, která zvedne monitor a všemu ostatnímu dá své místo.\n\n→ Základnu postavíš za chvilku. Bez vrtání a bez šroubování.\n→ Doplňky zasuneš do lišty po celé hraně desky.\n→ Změní se ti práce? Přesuneš je jinam.\n\nZačneš základnou a zbytek přidáš, až ho budeš potřebovat. Dává to smysl doma i ve firmě, kde má každý jiný způsob práce.\n\nNavrženo v Dánsku. Vyrobeno v České republice.\n\nChceš si Modeck osahat? Napiš nám, v pražské kanceláři ti ho ukážeme.\n\n👉 https://www.modeck.cz/obchod?utm_source=linkedin&utm_medium=video&utm_campaign=vylepsi-prostredi\n\n#modeck #homeoffice #workspace #ceskydesign #produktivita"
+   },
+   {
+    "title": "LinkedIn · karusel (dokument)",
+    "sub": "3_karusely/LinkedIn_karusel_4x5.pdf, nahrát jako Dokument",
+    "body": "Název dokumentu: Modeck: vylepši si svoje pracovní prostředí\n\n8 slajdů o tom, jak si vylepšit pracovní prostředí. Bez nářadí. 👇\n\nZákladna. Lišta. Čtyři doplňky. A k tomu jedno pravidlo: kup jen to, co opravdu používáš.\n\nKterý doplněk by u tebe ve firmě zmizel jako první?\n\n👉 https://www.modeck.cz/obchod?utm_source=linkedin&utm_medium=karusel&utm_campaign=vylepsi-prostredi\n\n#modeck #homeoffice #workspace #ceskydesign"
+   },
+   {
+    "title": "LinkedIn · obrázek s odkazem",
+    "sub": "banner_1200x628",
+    "body": "Začni základnou. Zbytek přidáš, až budeš chtít. Modeck se přizpůsobí tomu, jak pracuješ. Vyrobeno v Česku.\n\nTitulek odkazu: Modeck: vylepši si svoje pracovní prostředí\n👉 https://www.modeck.cz/obchod?utm_source=linkedin&utm_medium=post&utm_campaign=vylepsi-prostredi"
+   },
+   {
+    "title": "X (Twitter)",
+    "sub": "video 16x9 nebo 1x1",
+    "body": "Mobil, tablet, notebook. Všechno po ruce a nic nepřekáží.\n\nModeck je modulární základna. Bez vrtání, bez šroubování, bez ničení desky. Začni základnou, zbytek přidáš, až budeš chtít.\n\n👉 modeck.cz"
+   },
+   {
+    "title": "Pinterest",
+    "sub": "banner_1000x1500",
+    "body": "Název: Modulární základna pro tvůj home office\nPopis: Inspirace pro čistší pracovní plochu: základna s lištou, do které přidáš držák na mobil, tablet, notebook nebo poličku. Bez vrtání a šroubování. Český výrobek Modeck.\nOdkaz: https://www.modeck.cz/obchod?utm_source=pinterest&utm_medium=pin&utm_campaign=vylepsi-prostredi"
+   },
+   {
+    "title": "Meta Ads",
+    "sub": "video 9x16, 4x5, 1x1 · karusel 1x1 · banner 1200x1200",
+    "body": "Hlavní text:\n1. Mobil, tablet i notebook po ruce. A pracovní plocha konečně čistá. Modeck je modulární základna bez vrtání a šroubování.\n2. Začni základnou. Zbytek přidáš, až budeš chtít. Modeck se přizpůsobí tomu, jak pracuješ. Vyrobeno v Česku.\n3. Nejsme korporát. Jsme lidi, co nesnáší bordel kolem monitoru. Proto jsme vymysleli Modeck. Nevíš si rady? Zvedne to Petr.\n\nNadpisy:\n- Vylepši si pracovní prostředí\n- Začni základnou\n- Bez vrtání. Bez šroubování.\n- Vyrobeno v Česku\n- Poskládej si svůj Modeck\n\nPopisky:\n- Doplňky podle sebe\n- Záruka 2 roky\n\nTlačítko: Nakoupit\nOdkaz: https://www.modeck.cz/obchod?utm_source=meta&utm_medium=paid&utm_campaign=vylepsi-prostredi"
+   },
+   {
+    "title": "Google Ads a Sklik",
+    "sub": "4_bannery, 5_animace · nadpisy do 30 znaků, popisky do 90",
+    "body": "Nadpisy:\n- Modulární základna Modeck\n- Vylepši si pracovní prostředí\n- Začni základnou\n- Bez vrtání a šroubování\n- Vyrobeno v České republice\n- Magnetický držák na mobil\n- Magnetický držák na tablet\n- Boční držák na notebook\n- Poskládej si svůj Modeck\n- Čistší pracovní plocha\n- Systém Modeck od 5 399 Kč\n- Záruka 2 roky\n\nDlouhý nadpis:\n- Modulární základna Modeck: vylepši si pracovní prostředí bez vrtání a šroubování\n\nPopisky:\n- Modulární základna s lištou. Držák na mobil, tablet, notebook i polička. Vyber si sám.\n- Začni základnou. Zbytek přidáš, až budeš chtít. Bez vrtání a bez ničení desky.\n- Monitor výš, věci po ruce a čistší pracovní plocha. Navrženo v Dánsku, vyrobeno v ČR.\n- Nevíš, co vybrat? Zavolej Petrovi na 774 789 054. Poradí ti s celou sestavou.\n\nNázev firmy: Modeck\nOdkaz Google: https://www.modeck.cz/obchod?utm_source=google&utm_medium=cpc&utm_campaign=vylepsi-prostredi\nOdkaz Sklik: https://www.modeck.cz/obchod?utm_source=seznam&utm_medium=cpc&utm_campaign=vylepsi-prostredi"
+   },
+   {
+    "title": "E-mail a newsletter",
+    "sub": "5_animace/animace_do_e-mailu_540x540.gif",
+    "body": "Předmět: Tvoje pracovní prostředí si zaslouží upgrade\nPreheader: Bez vrtačky. Slibujeme.\n\nAhoj,\n\nznáš to. Mobil někde pod papíry, tablet opřený o hrnek a notebook tam, kde zrovna překáží.\n\nModeck to srovná. Je to modulární základna s lištou, do které si přidáš přesně to, co používáš: držák na mobil, na tablet, poličku nebo držák na notebook.\n\nNic nevrtáš. Nic nešroubuješ. A desku si nezničíš.\n\nZačni základnou. Zbytek přidáš, až budeš chtít.\n\n[ Poskládej si svůj Modeck ]\n\nKdyby cokoli, zavolej mi na 774 789 054.\nPetr z Modecku\n\nOdkaz tlačítka: https://www.modeck.cz/obchod?utm_source=newsletter&utm_medium=email&utm_campaign=vylepsi-prostredi"
+   },
+   {
+    "title": "Popisky pro nevidomé (ALT)",
+    "sub": "",
+    "body": "- Video: dubová základna Modeck se vznáší v teplém světle a postupně na ni naskakuje mobil, tablet, polička a notebook.\n- Thumbnail: základna Modeck s mobilem, tabletem a notebookem, nad ní nápis Vylepši si svoje pracovní prostředí.\n- Slajd 1: samotná dubová základna Modeck.\n- Slajd 2: detail hrany desky se zvýrazněnou lištou.\n- Slajd 3: mobil v magnetickém držáku.\n- Slajd 4: tablet v magnetickém držáku.\n- Slajd 5: poličky pod deskou vlevo i vpravo.\n- Slajd 6: notebook v bočním držáku.\n- Slajd 7: celá sestava s nápisem Bez vrtání, bez šroubování, bez ničení desky.\n- Slajd 8: celá sestava s tlačítkem Poskládej si svůj Modeck."
+   },
+   {
+    "title": "Mluvené slovo ve videu",
+    "sub": "",
+    "body": "Vylepši si svoje pracovní prostředí. Modeck je modulární základna. Vyber si magnetický držák na mobil nebo tablet, poličky a držák na notebook. Magnetické doplňky přesuneš nebo vyměníš. Bez vrtání, bez šroubování, bez ničení desky. Máš čistší pracovní plochu a věci po ruce. Začni základnou. Zbytek přidáš, až budeš chtít. Modeck.cz"
+   }
+  ]
+ },
+ {
+  "page": "online-jeden-system.html",
+  "title": "Jeden systém. Nekonečné možnosti.",
+  "desc": "Naroluj si doplňky podle sebe: mobil, tablet, polička, notebook, nebo jen základna.",
+  "music": "Ziggy – Starlight Reflection, licence Artlist",
+  "cover": "assets/kampane-1/jeden-system/2_thumbnaily/thumbnail_YouTube_1920x1080.jpg",
+  "zip": "modeck-jeden-system.zip",
+  "all": [
+   "assets/kampane-1/jeden-system/1_videa/video_16x9_YouTube-web_1920x1080.mp4",
+   "assets/kampane-1/jeden-system/1_videa/video_1x1_Facebook-LinkedIn-X_1080x1080.mp4",
+   "assets/kampane-1/jeden-system/1_videa/video_4x5_Instagram-Facebook-LinkedIn_1080x1350.mp4",
+   "assets/kampane-1/jeden-system/1_videa/video_9x16_Reels-Stories-TikTok-Shorts_1080x1920.mp4",
+   "assets/kampane-1/jeden-system/2_thumbnaily/thumbnail_Facebook-LinkedIn_1080x1350.jpg",
+   "assets/kampane-1/jeden-system/2_thumbnaily/thumbnail_Shorts-Reels-TikTok_1080x1920.jpg",
+   "assets/kampane-1/jeden-system/2_thumbnaily/thumbnail_YouTube_1920x1080.jpg",
+   "assets/kampane-1/jeden-system/2_thumbnaily/thumbnail_ctverec_1080x1080.jpg",
+   "assets/kampane-1/jeden-system/2_thumbnaily/thumbnail_mrizka-Instagram_1080x1440.jpg",
+   "assets/kampane-1/jeden-system/3_karusely/LinkedIn_karusel_4x5.pdf",
+   "assets/kampane-1/jeden-system/3_karusely/karusel_1x1/karusel_1x1_1.jpg",
+   "assets/kampane-1/jeden-system/3_karusely/karusel_1x1/karusel_1x1_2.jpg",
+   "assets/kampane-1/jeden-system/3_karusely/karusel_1x1/karusel_1x1_3.jpg",
+   "assets/kampane-1/jeden-system/3_karusely/karusel_1x1/karusel_1x1_4.jpg",
+   "assets/kampane-1/jeden-system/3_karusely/karusel_1x1/karusel_1x1_5.jpg",
+   "assets/kampane-1/jeden-system/3_karusely/karusel_1x1/karusel_1x1_6.jpg",
+   "assets/kampane-1/jeden-system/3_karusely/karusel_1x1/karusel_1x1_7.jpg",
+   "assets/kampane-1/jeden-system/3_karusely/karusel_1x1/karusel_1x1_8.jpg",
+   "assets/kampane-1/jeden-system/3_karusely/karusel_4x5/karusel_4x5_1.jpg",
+   "assets/kampane-1/jeden-system/3_karusely/karusel_4x5/karusel_4x5_2.jpg",
+   "assets/kampane-1/jeden-system/3_karusely/karusel_4x5/karusel_4x5_3.jpg",
+   "assets/kampane-1/jeden-system/3_karusely/karusel_4x5/karusel_4x5_4.jpg",
+   "assets/kampane-1/jeden-system/3_karusely/karusel_4x5/karusel_4x5_5.jpg",
+   "assets/kampane-1/jeden-system/3_karusely/karusel_4x5/karusel_4x5_6.jpg",
+   "assets/kampane-1/jeden-system/3_karusely/karusel_4x5/karusel_4x5_7.jpg",
+   "assets/kampane-1/jeden-system/3_karusely/karusel_4x5/karusel_4x5_8.jpg",
+   "assets/kampane-1/jeden-system/3_karusely/stories_9x16/stories_9x16_1.jpg",
+   "assets/kampane-1/jeden-system/3_karusely/stories_9x16/stories_9x16_2.jpg",
+   "assets/kampane-1/jeden-system/3_karusely/stories_9x16/stories_9x16_3.jpg",
+   "assets/kampane-1/jeden-system/3_karusely/stories_9x16/stories_9x16_4.jpg",
+   "assets/kampane-1/jeden-system/3_karusely/stories_9x16/stories_9x16_5.jpg",
+   "assets/kampane-1/jeden-system/3_karusely/stories_9x16/stories_9x16_6.jpg",
+   "assets/kampane-1/jeden-system/3_karusely/stories_9x16/stories_9x16_7.jpg",
+   "assets/kampane-1/jeden-system/3_karusely/stories_9x16/stories_9x16_8.jpg",
+   "assets/kampane-1/jeden-system/4_bannery/banner_1000x1500.jpg",
+   "assets/kampane-1/jeden-system/4_bannery/banner_1200x1200.jpg",
+   "assets/kampane-1/jeden-system/4_bannery/banner_1200x628.jpg",
+   "assets/kampane-1/jeden-system/4_bannery/banner_160x600.jpg",
+   "assets/kampane-1/jeden-system/4_bannery/banner_300x250.jpg",
+   "assets/kampane-1/jeden-system/4_bannery/banner_300x600.jpg",
+   "assets/kampane-1/jeden-system/4_bannery/banner_320x100.jpg",
+   "assets/kampane-1/jeden-system/4_bannery/banner_336x280.jpg",
+   "assets/kampane-1/jeden-system/4_bannery/banner_480x480.jpg",
+   "assets/kampane-1/jeden-system/4_bannery/banner_728x90.jpg",
+   "assets/kampane-1/jeden-system/4_bannery/banner_960x1200.jpg",
+   "assets/kampane-1/jeden-system/4_bannery/banner_970x250.jpg",
+   "assets/kampane-1/jeden-system/5_animace/animace_do_e-mailu_540x540.gif",
+   "assets/kampane-1/jeden-system/5_animace/animovany-banner_160x600.gif",
+   "assets/kampane-1/jeden-system/5_animace/animovany-banner_300x250.gif",
+   "assets/kampane-1/jeden-system/5_animace/animovany-banner_300x600.gif",
+   "assets/kampane-1/jeden-system/5_animace/animovany-banner_480x480.gif",
+   "assets/kampane-1/jeden-system/5_animace/animovany-banner_728x90.gif",
+   "assets/kampane-1/jeden-system/6_texty/texty-pro-site.txt",
+   "assets/kampane-1/jeden-system/6_texty/titulky.srt"
+  ],
+  "bytes": 52529035,
+  "txt": "assets/kampane-1/jeden-system/6_texty/texty-pro-site.txt",
+  "srt": "assets/kampane-1/jeden-system/6_texty/titulky.srt",
+  "items": [
+   {
+    "kind": "video",
+    "title": "Reels, Stories, TikTok a Shorts",
+    "where": "Instagram, Facebook, TikTok, YouTube Shorts",
+    "dim": "1080 × 1920",
+    "note": "22 s · se zvukem",
+    "file": "assets/kampane-1/jeden-system/1_videa/video_9x16_Reels-Stories-TikTok-Shorts_1080x1920.mp4",
+    "ext": "MP4",
+    "bytes": 10671125,
+    "open": [
+     "assets/kampane-1/jeden-system/1_videa/video_9x16_Reels-Stories-TikTok-Shorts_1080x1920.mp4"
+    ],
+    "preview": "assets/kampane-1/jeden-system/_n/v9x16.mp4",
+    "thumb": "assets/kampane-1/jeden-system/_n/v9x16.webp"
+   },
+   {
+    "kind": "video",
+    "title": "Příspěvek na výšku",
+    "where": "LinkedIn, Instagram, Facebook",
+    "dim": "1080 × 1350",
+    "note": "22 s · se zvukem",
+    "file": "assets/kampane-1/jeden-system/1_videa/video_4x5_Instagram-Facebook-LinkedIn_1080x1350.mp4",
+    "ext": "MP4",
+    "bytes": 10134026,
+    "open": [
+     "assets/kampane-1/jeden-system/1_videa/video_4x5_Instagram-Facebook-LinkedIn_1080x1350.mp4"
+    ],
+    "preview": "assets/kampane-1/jeden-system/_n/v4x5.mp4",
+    "thumb": "assets/kampane-1/jeden-system/_n/v4x5.webp"
+   },
+   {
+    "kind": "video",
+    "title": "Čtverec",
+    "where": "Facebook Ads, LinkedIn, X",
+    "dim": "1080 × 1080",
+    "note": "22 s · se zvukem",
+    "file": "assets/kampane-1/jeden-system/1_videa/video_1x1_Facebook-LinkedIn-X_1080x1080.mp4",
+    "ext": "MP4",
+    "bytes": 7286624,
+    "open": [
+     "assets/kampane-1/jeden-system/1_videa/video_1x1_Facebook-LinkedIn-X_1080x1080.mp4"
+    ],
+    "preview": "assets/kampane-1/jeden-system/_n/v1x1.mp4",
+    "thumb": "assets/kampane-1/jeden-system/_n/v1x1.webp"
+   },
+   {
+    "kind": "video",
+    "title": "Na šířku",
+    "where": "YouTube, web, LinkedIn",
+    "dim": "1920 × 1080",
+    "note": "22 s · se zvukem",
+    "file": "assets/kampane-1/jeden-system/1_videa/video_16x9_YouTube-web_1920x1080.mp4",
+    "ext": "MP4",
+    "bytes": 10989546,
+    "open": [
+     "assets/kampane-1/jeden-system/1_videa/video_16x9_YouTube-web_1920x1080.mp4"
+    ],
+    "preview": "assets/kampane-1/jeden-system/_n/v16x9.mp4",
+    "thumb": "assets/kampane-1/jeden-system/_n/v16x9.webp"
+   },
+   {
+    "kind": "thumbnail",
+    "title": "Thumbnail pro Shorts a Reels",
+    "where": "YouTube Shorts, Instagram, Facebook, TikTok",
+    "dim": "1080 × 1920",
+    "note": "statický",
+    "file": "assets/kampane-1/jeden-system/2_thumbnaily/thumbnail_Shorts-Reels-TikTok_1080x1920.jpg",
+    "ext": "JPG",
+    "bytes": 261927,
+    "open": [
+     "assets/kampane-1/jeden-system/2_thumbnaily/thumbnail_Shorts-Reels-TikTok_1080x1920.jpg"
+    ],
+    "thumb": "assets/kampane-1/jeden-system/_n/tShorts-Reels-TikTok.webp"
+   },
+   {
+    "kind": "thumbnail",
+    "title": "Thumbnail pro YouTube",
+    "where": "YouTube, web",
+    "dim": "1920 × 1080",
+    "note": "statický",
+    "file": "assets/kampane-1/jeden-system/2_thumbnaily/thumbnail_YouTube_1920x1080.jpg",
+    "ext": "JPG",
+    "bytes": 298846,
+    "open": [
+     "assets/kampane-1/jeden-system/2_thumbnaily/thumbnail_YouTube_1920x1080.jpg"
+    ],
+    "thumb": "assets/kampane-1/jeden-system/_n/tYouTube.webp"
+   },
+   {
+    "kind": "thumbnail",
+    "title": "Thumbnail do mřížky profilu",
+    "where": "Instagram",
+    "dim": "1080 × 1440",
+    "note": "statický",
+    "file": "assets/kampane-1/jeden-system/2_thumbnaily/thumbnail_mrizka-Instagram_1080x1440.jpg",
+    "ext": "JPG",
+    "bytes": 257997,
+    "open": [
+     "assets/kampane-1/jeden-system/2_thumbnaily/thumbnail_mrizka-Instagram_1080x1440.jpg"
+    ],
+    "thumb": "assets/kampane-1/jeden-system/_n/tmrizka-Instagram.webp"
+   },
+   {
+    "kind": "thumbnail",
+    "title": "Thumbnail na výšku",
+    "where": "Facebook, LinkedIn",
+    "dim": "1080 × 1350",
+    "note": "statický",
+    "file": "assets/kampane-1/jeden-system/2_thumbnaily/thumbnail_Facebook-LinkedIn_1080x1350.jpg",
+    "ext": "JPG",
+    "bytes": 254848,
+    "open": [
+     "assets/kampane-1/jeden-system/2_thumbnaily/thumbnail_Facebook-LinkedIn_1080x1350.jpg"
+    ],
+    "thumb": "assets/kampane-1/jeden-system/_n/tFacebook-LinkedIn.webp"
+   },
+   {
+    "kind": "thumbnail",
+    "title": "Thumbnail čtverec",
+    "where": "Facebook, X, LinkedIn",
+    "dim": "1080 × 1080",
+    "note": "statický",
+    "file": "assets/kampane-1/jeden-system/2_thumbnaily/thumbnail_ctverec_1080x1080.jpg",
+    "ext": "JPG",
+    "bytes": 205011,
+    "open": [
+     "assets/kampane-1/jeden-system/2_thumbnaily/thumbnail_ctverec_1080x1080.jpg"
+    ],
+    "thumb": "assets/kampane-1/jeden-system/_n/tctverec.webp"
+   },
+   {
+    "kind": "karusel",
+    "title": "Karusel na výšku",
+    "where": "Instagram, Facebook",
+    "dim": "1080 × 1350",
+    "note": "8 obrázků",
+    "zip": "modeck-jeden-system-karusel_4x5.zip",
+    "files": [
+     "assets/kampane-1/jeden-system/3_karusely/karusel_4x5/karusel_4x5_1.jpg",
+     "assets/kampane-1/jeden-system/3_karusely/karusel_4x5/karusel_4x5_2.jpg",
+     "assets/kampane-1/jeden-system/3_karusely/karusel_4x5/karusel_4x5_3.jpg",
+     "assets/kampane-1/jeden-system/3_karusely/karusel_4x5/karusel_4x5_4.jpg",
+     "assets/kampane-1/jeden-system/3_karusely/karusel_4x5/karusel_4x5_5.jpg",
+     "assets/kampane-1/jeden-system/3_karusely/karusel_4x5/karusel_4x5_6.jpg",
+     "assets/kampane-1/jeden-system/3_karusely/karusel_4x5/karusel_4x5_7.jpg",
+     "assets/kampane-1/jeden-system/3_karusely/karusel_4x5/karusel_4x5_8.jpg"
+    ],
+    "bytes": 1664134,
+    "open": [
+     "assets/kampane-1/jeden-system/3_karusely/karusel_4x5/karusel_4x5_1.jpg",
+     "assets/kampane-1/jeden-system/3_karusely/karusel_4x5/karusel_4x5_2.jpg",
+     "assets/kampane-1/jeden-system/3_karusely/karusel_4x5/karusel_4x5_3.jpg",
+     "assets/kampane-1/jeden-system/3_karusely/karusel_4x5/karusel_4x5_4.jpg",
+     "assets/kampane-1/jeden-system/3_karusely/karusel_4x5/karusel_4x5_5.jpg",
+     "assets/kampane-1/jeden-system/3_karusely/karusel_4x5/karusel_4x5_6.jpg",
+     "assets/kampane-1/jeden-system/3_karusely/karusel_4x5/karusel_4x5_7.jpg",
+     "assets/kampane-1/jeden-system/3_karusely/karusel_4x5/karusel_4x5_8.jpg"
+    ],
+    "thumb": "assets/kampane-1/jeden-system/_n/karusel_4x5.webp"
+   },
+   {
+    "kind": "karusel",
+    "title": "Karusel čtverec",
+    "where": "Facebook Ads, Meta karusel",
+    "dim": "1080 × 1080",
+    "note": "8 obrázků",
+    "zip": "modeck-jeden-system-karusel_1x1.zip",
+    "files": [
+     "assets/kampane-1/jeden-system/3_karusely/karusel_1x1/karusel_1x1_1.jpg",
+     "assets/kampane-1/jeden-system/3_karusely/karusel_1x1/karusel_1x1_2.jpg",
+     "assets/kampane-1/jeden-system/3_karusely/karusel_1x1/karusel_1x1_3.jpg",
+     "assets/kampane-1/jeden-system/3_karusely/karusel_1x1/karusel_1x1_4.jpg",
+     "assets/kampane-1/jeden-system/3_karusely/karusel_1x1/karusel_1x1_5.jpg",
+     "assets/kampane-1/jeden-system/3_karusely/karusel_1x1/karusel_1x1_6.jpg",
+     "assets/kampane-1/jeden-system/3_karusely/karusel_1x1/karusel_1x1_7.jpg",
+     "assets/kampane-1/jeden-system/3_karusely/karusel_1x1/karusel_1x1_8.jpg"
+    ],
+    "bytes": 1422453,
+    "open": [
+     "assets/kampane-1/jeden-system/3_karusely/karusel_1x1/karusel_1x1_1.jpg",
+     "assets/kampane-1/jeden-system/3_karusely/karusel_1x1/karusel_1x1_2.jpg",
+     "assets/kampane-1/jeden-system/3_karusely/karusel_1x1/karusel_1x1_3.jpg",
+     "assets/kampane-1/jeden-system/3_karusely/karusel_1x1/karusel_1x1_4.jpg",
+     "assets/kampane-1/jeden-system/3_karusely/karusel_1x1/karusel_1x1_5.jpg",
+     "assets/kampane-1/jeden-system/3_karusely/karusel_1x1/karusel_1x1_6.jpg",
+     "assets/kampane-1/jeden-system/3_karusely/karusel_1x1/karusel_1x1_7.jpg",
+     "assets/kampane-1/jeden-system/3_karusely/karusel_1x1/karusel_1x1_8.jpg"
+    ],
+    "thumb": "assets/kampane-1/jeden-system/_n/karusel_1x1.webp"
+   },
+   {
+    "kind": "karusel",
+    "title": "Stories statické",
+    "where": "Instagram a Facebook Stories",
+    "dim": "1080 × 1920",
+    "note": "8 obrázků",
+    "zip": "modeck-jeden-system-stories_9x16.zip",
+    "files": [
+     "assets/kampane-1/jeden-system/3_karusely/stories_9x16/stories_9x16_1.jpg",
+     "assets/kampane-1/jeden-system/3_karusely/stories_9x16/stories_9x16_2.jpg",
+     "assets/kampane-1/jeden-system/3_karusely/stories_9x16/stories_9x16_3.jpg",
+     "assets/kampane-1/jeden-system/3_karusely/stories_9x16/stories_9x16_4.jpg",
+     "assets/kampane-1/jeden-system/3_karusely/stories_9x16/stories_9x16_5.jpg",
+     "assets/kampane-1/jeden-system/3_karusely/stories_9x16/stories_9x16_6.jpg",
+     "assets/kampane-1/jeden-system/3_karusely/stories_9x16/stories_9x16_7.jpg",
+     "assets/kampane-1/jeden-system/3_karusely/stories_9x16/stories_9x16_8.jpg"
+    ],
+    "bytes": 1882250,
+    "open": [
+     "assets/kampane-1/jeden-system/3_karusely/stories_9x16/stories_9x16_1.jpg",
+     "assets/kampane-1/jeden-system/3_karusely/stories_9x16/stories_9x16_2.jpg",
+     "assets/kampane-1/jeden-system/3_karusely/stories_9x16/stories_9x16_3.jpg",
+     "assets/kampane-1/jeden-system/3_karusely/stories_9x16/stories_9x16_4.jpg",
+     "assets/kampane-1/jeden-system/3_karusely/stories_9x16/stories_9x16_5.jpg",
+     "assets/kampane-1/jeden-system/3_karusely/stories_9x16/stories_9x16_6.jpg",
+     "assets/kampane-1/jeden-system/3_karusely/stories_9x16/stories_9x16_7.jpg",
+     "assets/kampane-1/jeden-system/3_karusely/stories_9x16/stories_9x16_8.jpg"
+    ],
+    "thumb": "assets/kampane-1/jeden-system/_n/stories_9x16.webp"
+   },
+   {
+    "kind": "karusel",
+    "title": "Karusel pro LinkedIn",
+    "where": "LinkedIn, nahrát jako dokument",
+    "dim": "1080 × 1350",
+    "note": "8 stran",
+    "file": "assets/kampane-1/jeden-system/3_karusely/LinkedIn_karusel_4x5.pdf",
+    "ext": "PDF",
+    "bytes": 1400544,
+    "open": [
+     "assets/kampane-1/jeden-system/3_karusely/karusel_4x5/karusel_4x5_1.jpg",
+     "assets/kampane-1/jeden-system/3_karusely/karusel_4x5/karusel_4x5_2.jpg",
+     "assets/kampane-1/jeden-system/3_karusely/karusel_4x5/karusel_4x5_3.jpg",
+     "assets/kampane-1/jeden-system/3_karusely/karusel_4x5/karusel_4x5_4.jpg",
+     "assets/kampane-1/jeden-system/3_karusely/karusel_4x5/karusel_4x5_5.jpg",
+     "assets/kampane-1/jeden-system/3_karusely/karusel_4x5/karusel_4x5_6.jpg",
+     "assets/kampane-1/jeden-system/3_karusely/karusel_4x5/karusel_4x5_7.jpg",
+     "assets/kampane-1/jeden-system/3_karusely/karusel_4x5/karusel_4x5_8.jpg"
+    ],
+    "thumb": "assets/kampane-1/jeden-system/_n/karusel_4x5.webp"
+   },
+   {
+    "kind": "animace",
+    "title": "Animace do e-mailu",
+    "where": "Newsletter, web",
+    "dim": "540 × 540",
+    "note": "smyčka",
+    "file": "assets/kampane-1/jeden-system/5_animace/animace_do_e-mailu_540x540.gif",
+    "ext": "GIF",
+    "bytes": 4084913,
+    "open": [
+     "assets/kampane-1/jeden-system/5_animace/animace_do_e-mailu_540x540.gif"
+    ],
+    "thumb": "assets/kampane-1/jeden-system/_n/gif.webp"
+   },
+   {
+    "kind": "animace",
+    "title": "Animovaný banner",
+    "where": "Google Ads, Sklik",
+    "dim": "300 × 250",
+    "note": "4 záběry",
+    "file": "assets/kampane-1/jeden-system/5_animace/animovany-banner_300x250.gif",
+    "ext": "GIF",
+    "bytes": 88332,
+    "open": [
+     "assets/kampane-1/jeden-system/5_animace/animovany-banner_300x250.gif"
+    ],
+    "thumb": "assets/kampane-1/jeden-system/_n/a300x250.webp"
+   },
+   {
+    "kind": "animace",
+    "title": "Animovaný banner",
+    "where": "Google Ads, Sklik",
+    "dim": "300 × 600",
+    "note": "4 záběry",
+    "file": "assets/kampane-1/jeden-system/5_animace/animovany-banner_300x600.gif",
+    "ext": "GIF",
+    "bytes": 137388,
+    "open": [
+     "assets/kampane-1/jeden-system/5_animace/animovany-banner_300x600.gif"
+    ],
+    "thumb": "assets/kampane-1/jeden-system/_n/a300x600.webp"
+   },
+   {
+    "kind": "animace",
+    "title": "Animovaný banner",
+    "where": "Google Ads",
+    "dim": "160 × 600",
+    "note": "4 záběry",
+    "file": "assets/kampane-1/jeden-system/5_animace/animovany-banner_160x600.gif",
+    "ext": "GIF",
+    "bytes": 72296,
+    "open": [
+     "assets/kampane-1/jeden-system/5_animace/animovany-banner_160x600.gif"
+    ],
+    "thumb": "assets/kampane-1/jeden-system/_n/a160x600.webp"
+   },
+   {
+    "kind": "animace",
+    "title": "Animovaný banner",
+    "where": "Google Ads",
+    "dim": "728 × 90",
+    "note": "4 záběry",
+    "file": "assets/kampane-1/jeden-system/5_animace/animovany-banner_728x90.gif",
+    "ext": "GIF",
+    "bytes": 52724,
+    "open": [
+     "assets/kampane-1/jeden-system/5_animace/animovany-banner_728x90.gif"
+    ],
+    "thumb": "assets/kampane-1/jeden-system/_n/a728x90.webp"
+   },
+   {
+    "kind": "animace",
+    "title": "Animovaný banner",
+    "where": "Sklik",
+    "dim": "480 × 480",
+    "note": "4 záběry",
+    "file": "assets/kampane-1/jeden-system/5_animace/animovany-banner_480x480.gif",
+    "ext": "GIF",
+    "bytes": 142902,
+    "open": [
+     "assets/kampane-1/jeden-system/5_animace/animovany-banner_480x480.gif"
+    ],
+    "thumb": "assets/kampane-1/jeden-system/_n/a480x480.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Příspěvek s odkazem",
+    "where": "LinkedIn, Facebook, Google Ads",
+    "dim": "1200 × 628",
+    "note": "statický",
+    "file": "assets/kampane-1/jeden-system/4_bannery/banner_1200x628.jpg",
+    "ext": "JPG",
+    "bytes": 178645,
+    "open": [
+     "assets/kampane-1/jeden-system/4_bannery/banner_1200x628.jpg"
+    ],
+    "thumb": "assets/kampane-1/jeden-system/_n/b1200x628.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Čtverec",
+    "where": "Google Ads, Meta Ads",
+    "dim": "1200 × 1200",
+    "note": "statický",
+    "file": "assets/kampane-1/jeden-system/4_bannery/banner_1200x1200.jpg",
+    "ext": "JPG",
+    "bytes": 246195,
+    "open": [
+     "assets/kampane-1/jeden-system/4_bannery/banner_1200x1200.jpg"
+    ],
+    "thumb": "assets/kampane-1/jeden-system/_n/b1200x1200.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Na výšku",
+    "where": "Google Ads, Meta Ads",
+    "dim": "960 × 1200",
+    "note": "statický",
+    "file": "assets/kampane-1/jeden-system/4_bannery/banner_960x1200.jpg",
+    "ext": "JPG",
+    "bytes": 217412,
+    "open": [
+     "assets/kampane-1/jeden-system/4_bannery/banner_960x1200.jpg"
+    ],
+    "thumb": "assets/kampane-1/jeden-system/_n/b960x1200.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Pin",
+    "where": "Pinterest",
+    "dim": "1000 × 1500",
+    "note": "statický",
+    "file": "assets/kampane-1/jeden-system/4_bannery/banner_1000x1500.jpg",
+    "ext": "JPG",
+    "bytes": 257873,
+    "open": [
+     "assets/kampane-1/jeden-system/4_bannery/banner_1000x1500.jpg"
+    ],
+    "thumb": "assets/kampane-1/jeden-system/_n/b1000x1500.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Banner",
+    "where": "Google Ads, Sklik",
+    "dim": "300 × 250",
+    "note": "statický",
+    "file": "assets/kampane-1/jeden-system/4_bannery/banner_300x250.jpg",
+    "ext": "JPG",
+    "bytes": 28145,
+    "open": [
+     "assets/kampane-1/jeden-system/4_bannery/banner_300x250.jpg"
+    ],
+    "thumb": "assets/kampane-1/jeden-system/_n/b300x250.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Banner",
+    "where": "Google Ads",
+    "dim": "336 × 280",
+    "note": "statický",
+    "file": "assets/kampane-1/jeden-system/4_bannery/banner_336x280.jpg",
+    "ext": "JPG",
+    "bytes": 32930,
+    "open": [
+     "assets/kampane-1/jeden-system/4_bannery/banner_336x280.jpg"
+    ],
+    "thumb": "assets/kampane-1/jeden-system/_n/b336x280.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Banner na výšku",
+    "where": "Google Ads, Sklik",
+    "dim": "300 × 600",
+    "note": "statický",
+    "file": "assets/kampane-1/jeden-system/4_bannery/banner_300x600.jpg",
+    "ext": "JPG",
+    "bytes": 46813,
+    "open": [
+     "assets/kampane-1/jeden-system/4_bannery/banner_300x600.jpg"
+    ],
+    "thumb": "assets/kampane-1/jeden-system/_n/b300x600.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Skyscraper",
+    "where": "Google Ads",
+    "dim": "160 × 600",
+    "note": "statický",
+    "file": "assets/kampane-1/jeden-system/4_bannery/banner_160x600.jpg",
+    "ext": "JPG",
+    "bytes": 28365,
+    "open": [
+     "assets/kampane-1/jeden-system/4_bannery/banner_160x600.jpg"
+    ],
+    "thumb": "assets/kampane-1/jeden-system/_n/b160x600.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Leaderboard",
+    "where": "Google Ads",
+    "dim": "728 × 90",
+    "note": "statický",
+    "file": "assets/kampane-1/jeden-system/4_bannery/banner_728x90.jpg",
+    "ext": "JPG",
+    "bytes": 20995,
+    "open": [
+     "assets/kampane-1/jeden-system/4_bannery/banner_728x90.jpg"
+    ],
+    "thumb": "assets/kampane-1/jeden-system/_n/b728x90.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Billboard",
+    "where": "Google Ads",
+    "dim": "970 × 250",
+    "note": "statický",
+    "file": "assets/kampane-1/jeden-system/4_bannery/banner_970x250.jpg",
+    "ext": "JPG",
+    "bytes": 73962,
+    "open": [
+     "assets/kampane-1/jeden-system/4_bannery/banner_970x250.jpg"
+    ],
+    "thumb": "assets/kampane-1/jeden-system/_n/b970x250.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Mobilní banner",
+    "where": "Google Ads, Sklik",
+    "dim": "320 × 100",
+    "note": "statický",
+    "file": "assets/kampane-1/jeden-system/4_bannery/banner_320x100.jpg",
+    "ext": "JPG",
+    "bytes": 13862,
+    "open": [
+     "assets/kampane-1/jeden-system/4_bannery/banner_320x100.jpg"
+    ],
+    "thumb": "assets/kampane-1/jeden-system/_n/b320x100.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Čtverec",
+    "where": "Sklik",
+    "dim": "480 × 480",
+    "note": "statický",
+    "file": "assets/kampane-1/jeden-system/4_bannery/banner_480x480.jpg",
+    "ext": "JPG",
+    "bytes": 64372,
+    "open": [
+     "assets/kampane-1/jeden-system/4_bannery/banner_480x480.jpg"
+    ],
+    "thumb": "assets/kampane-1/jeden-system/_n/b480x480.webp"
+   }
+  ],
+  "texts": [
+   {
+    "title": "Instagram a Facebook · Reels",
+    "sub": "1_videa 9x16 + thumbnail Shorts-Reels-TikTok",
+    "body": "Jeden prst. Jedno kolečko. Kolik možností? 🖱️\n\nNaroluj si svůj Modeck:\n📱 magnetický držák na mobil\n📲 magnetický držák na tablet\n📚 polička na levou i pravou stranu\n💻 boční držák na notebook\n\nNebo si kup jen základnu a zbytek dokoupíš později. My tě nikam nehoníme. 😎\n\n👉 modeck.cz (odkaz v biu)\n\nNa čem by ses zastavil ty? Napiš nám do komentáře 👇\n\n#modeck #modularni #desksetup #homeoffice #workspace #setupinspirace #vyrobenovcesku #ceskydesign #gadget #programator"
+   },
+   {
+    "title": "Instagram a Facebook · karusel",
+    "sub": "3_karusely/karusel_4x5 (8 obrázků)",
+    "body": "Jeden systém. Nekonečné možnosti. Potáhni a vyber si. 👉\n\nMobil? Tablet? Polička? Notebook?\nNebo jen samotná základna?\n\nVšechno je správná odpověď. Doplňky dokoupíš, kdykoli budeš chtít.\n\nPošli to někomu, kdo má kolem monitoru bordel. 😅\n👉 modeck.cz\n\n#modeck #modularni #desksetup #homeoffice #workspace #setupinspirace #vyrobenovcesku #ceskydesign #gadget #programator"
+   },
+   {
+    "title": "Instagram a Facebook · Stories",
+    "sub": "video 9x16 nebo 3_karusely/stories_9x16",
+    "body": "1. snímek: Posuvník (emoji 🖱️): Jak moc potřebuješ upgrade?\n3.–6. snímek: Kvíz: Který doplněk drží na magnet? → Polička / Mobil a tablet ✅ / Notebook\n8. snímek: Odkaz (nálepka): Vyber si doplňky\nOdkaz: https://www.modeck.cz/obchod?utm_source=instagram&utm_medium=stories&utm_campaign=jeden-system"
+   },
+   {
+    "title": "TikTok",
+    "sub": "video 9x16",
+    "body": "Scrolluj tak dlouho, dokud nenajdeš svůj doplněk 🖱️ Který bereš? #modeck #desksetup #homeoffice #scroll #ceskydesign"
+   },
+   {
+    "title": "YouTube Shorts",
+    "sub": "video 9x16 + thumbnail Shorts",
+    "body": "Titulek: Jeden systém, nekonečné možnosti 🖱️ #Shorts\n\nPopis:\nModeck je modulární systém, který si poskládáš podle toho, jak pracuješ. Začneš základnou a přidáš jen to, co opravdu používáš.\n\nVyber si:\n• magnetický držák na mobil\n• magnetický držák na tablet\n• poličku na levou i pravou stranu\n• boční držák na notebook\n\nNebo si kup jen základnu a zbytek dokoupíš později. Navrženo v Dánsku, vyrobeno v České republice.\n\nhttps://www.modeck.cz/obchod?utm_source=youtube&utm_medium=shorts&utm_campaign=jeden-system\n\n#Shorts #modeck #desksetup #homeoffice"
+   },
+   {
+    "title": "YouTube",
+    "sub": "video 16x9 + thumbnail YouTube 1920x1080 + titulky SRT",
+    "body": "Titulek: Modeck: jeden systém, nekonečné možnosti\n\nPopis:\nModeck je modulární systém, který si poskládáš podle toho, jak pracuješ. Začneš základnou a přidáš jen to, co opravdu používáš.\n\nVyber si:\n• magnetický držák na mobil\n• magnetický držák na tablet\n• poličku na levou i pravou stranu\n• boční držák na notebook\n\nNebo si kup jen základnu a zbytek dokoupíš později. Navrženo v Dánsku, vyrobeno v České republice.\n\n👉 https://www.modeck.cz/obchod?utm_source=youtube&utm_medium=video&utm_campaign=jeden-system\nInstagram: @modeckeu · TikTok: @modeck_cz\n\nHudba: Ziggy – Starlight Reflection (licence Artlist)\n\nKlíčová slova: modeck, modulární systém, desk setup, home office, držák na mobil, držák na tablet, polička, držák na notebook, český výrobek"
+   },
+   {
+    "title": "LinkedIn · video",
+    "sub": "video 4x5 (nebo 1x1) + thumbnail Facebook-LinkedIn",
+    "body": "Proč kupovat všechno najednou?\n\nU Modecku nemusíš. Je to modulární systém: koupíš základnu a doplňky přidáváš podle toho, jak se mění tvoje práce.\n\nDnes mobil. Za měsíc tablet. Až přijde nový notebook, dostane svůj držák.\n\nŽádné zbytečné věci. Žádné vrtání. Jen to, co reálně používáš.\n\nPro firmy to znamená jednu základnu pro všechny a každému doplňky na míru: jiné pro vývojáře, jiné pro grafika, jiné pro manažera.\n\nZajímá tě B2B spolupráce? Napiš nám zprávu nebo na petr@modeck.cz.\n\n👉 https://www.modeck.cz/obchod?utm_source=linkedin&utm_medium=video&utm_campaign=jeden-system\n\n#modeck #homeoffice #workspace #ceskydesign #produktivita"
+   },
+   {
+    "title": "LinkedIn · karusel (dokument)",
+    "sub": "3_karusely/LinkedIn_karusel_4x5.pdf, nahrát jako Dokument",
+    "body": "Název dokumentu: Modeck: jeden systém, nekonečné možnosti\n\nJeden systém pro celý tým. A každý si ho poskládá jinak. 👇\n\nProgramátor chce tablet jako druhou obrazovku. Manažer mobil na očích. Grafik poličku na zápisník.\n\nCo by sis vybral ty?\n\n👉 https://www.modeck.cz/obchod?utm_source=linkedin&utm_medium=karusel&utm_campaign=jeden-system\n\n#modeck #homeoffice #workspace #ceskydesign"
+   },
+   {
+    "title": "LinkedIn · obrázek s odkazem",
+    "sub": "banner_1200x628",
+    "body": "Jeden systém, který se přizpůsobí tobě. Základna s lištou a doplňky, které přesuneš, kdy chceš.\n\nTitulek odkazu: Modeck: jeden systém, nekonečné možnosti\n👉 https://www.modeck.cz/obchod?utm_source=linkedin&utm_medium=post&utm_campaign=jeden-system"
+   },
+   {
+    "title": "X (Twitter)",
+    "sub": "video 16x9 nebo 1x1",
+    "body": "Jeden systém. Nekonečné možnosti. 🖱️\n\nMobil, tablet, polička, notebook. Nebo jen základna a zbytek dokoupíš později.\n\nKterý doplněk bereš?\n\n👉 modeck.cz"
+   },
+   {
+    "title": "Pinterest",
+    "sub": "banner_1000x1500",
+    "body": "Název: Jeden systém, nekonečné možnosti pro tvůj setup\nPopis: Modulární systém Modeck: základna s lištou a doplňky podle tebe. Držák na mobil, tablet, notebook nebo polička. Inspirace pro home office a desk setup.\nOdkaz: https://www.modeck.cz/obchod?utm_source=pinterest&utm_medium=pin&utm_campaign=jeden-system"
+   },
+   {
+    "title": "Meta Ads",
+    "sub": "video 9x16, 4x5, 1x1 · karusel 1x1 · banner 1200x1200",
+    "body": "Hlavní text:\n1. Mobil, tablet, polička, notebook. Vyber si jen to, co fakt používáš. Zbytek dokoupíš později.\n2. Jeden systém, který se přizpůsobí tobě. Základna s lištou a doplňky, které přesuneš, kdy chceš.\n3. Nemusíš kupovat všechno hned. Stačí základna. Modeck poroste s tebou. Vyrobeno v Česku.\n\nNadpisy:\n- Jeden systém. Tvoje pravidla.\n- Stačí základna\n- Vyber si své doplňky\n- Zbytek dokoupíš později\n- Nekonečné možnosti\n\nPopisky:\n- Vyrobeno v Česku\n- Bez vrtání, bez šroubů\n\nTlačítko: Nakoupit\nOdkaz: https://www.modeck.cz/obchod?utm_source=meta&utm_medium=paid&utm_campaign=jeden-system"
+   },
+   {
+    "title": "Google Ads a Sklik",
+    "sub": "4_bannery, 5_animace · nadpisy do 30 znaků, popisky do 90",
+    "body": "Nadpisy:\n- Modulární systém Modeck\n- Jeden systém, tisíc možností\n- Stačí základna\n- Zbytek dokoupíš později\n- Vyber si své doplňky\n- Magnetický držák na mobil\n- Magnetický držák na tablet\n- Polička vlevo i vpravo\n- Držák na notebook\n- Vyrobeno v České republice\n- Systém Modeck od 5 399 Kč\n- Bez vrtání a šroubování\n\nDlouhý nadpis:\n- Modulární systém Modeck: začni základnou a doplňky si vyber podle sebe\n\nPopisky:\n- Jeden systém, nekonečné možnosti. Vyber si doplňky podle toho, co potřebuješ.\n- Kup si jen základnu a zbytek dokoupíš později. Bez vrtání, bez šroubování.\n- Držák na mobil, tablet, notebook nebo polička. Zasuneš do lišty, kam chceš.\n- Navrženo v Dánsku, vyrobeno v České republice. Záruka 2 roky. Objednej na modeck.cz.\n\nNázev firmy: Modeck\nOdkaz Google: https://www.modeck.cz/obchod?utm_source=google&utm_medium=cpc&utm_campaign=jeden-system\nOdkaz Sklik: https://www.modeck.cz/obchod?utm_source=seznam&utm_medium=cpc&utm_campaign=jeden-system"
+   },
+   {
+    "title": "E-mail a newsletter",
+    "sub": "5_animace/animace_do_e-mailu_540x540.gif",
+    "body": "Předmět: Jeden systém. A co si vybereš ty?\nPreheader: Mobil, tablet, polička nebo notebook.\n\nAhoj,\n\nmáme pro tebe jednoduchou hru. Roluj a zastav se, až uvidíš svůj doplněk.\n\n📱 Magnetický držák na mobil\n📲 Magnetický držák na tablet\n📚 Polička na levou i pravou stranu\n💻 Boční držák na notebook\n\nNevíš? Nevadí. Kup si jen základnu a zbytek dokoupíš později. Modeck počká.\n\n[ Vyber si doplňky ]\n\nKdyby cokoli, zavolej mi na 774 789 054.\nPetr z Modecku\n\nOdkaz tlačítka: https://www.modeck.cz/obchod?utm_source=newsletter&utm_medium=email&utm_campaign=jeden-system"
+   },
+   {
+    "title": "Popisky pro nevidomé (ALT)",
+    "sub": "",
+    "body": "- Video: prst roluje kolečkem myši a za rukou se otáčí kolo karet s doplňky Modeck.\n- Thumbnail: ruka na myši, za ní svítí karta s držákem na mobil, pod ní nápis Jeden systém. Nekonečné možnosti.\n- Slajd 1: ruka na myši a kolo karet s doplňky.\n- Slajd 2: Modeck s monitorem v teplém světle.\n- Slajd 3: mobil v magnetickém držáku.\n- Slajd 4: tablet v magnetickém držáku.\n- Slajd 5: kniha v poličce.\n- Slajd 6: notebook v bočním držáku.\n- Slajd 7: samotná dubová základna Modeck.\n- Slajd 8: Modeck s monitorem a tlačítkem Vyber si doplňky."
+   },
+   {
+    "title": "Mluvené slovo ve videu",
+    "sub": "",
+    "body": "Jeden systém. Nekonečné možnosti. Modeck je modulární systém. Vyber si doplňky podle toho, co potřebuješ. Magnetický držák na mobil. Na tablet. Poličky. Nebo držák na notebook. Nebo si kup jen základnu a zbytek dokoupíš později. Modeck.cz"
+   }
+  ]
+ },
+ {
+  "page": "online-vyrobeno-v-cesku.html",
+  "title": "Vyrobeno v Česku",
+  "desc": "Kus po kuse, od výkresu po lak. Navrženo v Dánsku, vyrobeno v České republice.",
+  "music": "Anton Vlasov – Current, licence Artlist",
+  "cover": "assets/kampane-1/vyrobeno-v-cesku/2_thumbnaily/thumbnail_YouTube_1920x1080.jpg",
+  "zip": "modeck-vyrobeno-v-cesku.zip",
+  "all": [
+   "assets/kampane-1/vyrobeno-v-cesku/1_videa/video_16x9_YouTube-web_1920x1080.mp4",
+   "assets/kampane-1/vyrobeno-v-cesku/1_videa/video_1x1_Facebook-LinkedIn-X_1080x1080.mp4",
+   "assets/kampane-1/vyrobeno-v-cesku/1_videa/video_4x5_Instagram-Facebook-LinkedIn_1080x1350.mp4",
+   "assets/kampane-1/vyrobeno-v-cesku/1_videa/video_9x16_Reels-Stories-TikTok-Shorts_1080x1920.mp4",
+   "assets/kampane-1/vyrobeno-v-cesku/2_thumbnaily/thumbnail_Facebook-LinkedIn_1080x1350.jpg",
+   "assets/kampane-1/vyrobeno-v-cesku/2_thumbnaily/thumbnail_Shorts-Reels-TikTok_1080x1920.jpg",
+   "assets/kampane-1/vyrobeno-v-cesku/2_thumbnaily/thumbnail_YouTube_1920x1080.jpg",
+   "assets/kampane-1/vyrobeno-v-cesku/2_thumbnaily/thumbnail_ctverec_1080x1080.jpg",
+   "assets/kampane-1/vyrobeno-v-cesku/2_thumbnaily/thumbnail_mrizka-Instagram_1080x1440.jpg",
+   "assets/kampane-1/vyrobeno-v-cesku/3_karusely/LinkedIn_karusel_4x5.pdf",
+   "assets/kampane-1/vyrobeno-v-cesku/3_karusely/karusel_1x1/karusel_1x1_1.jpg",
+   "assets/kampane-1/vyrobeno-v-cesku/3_karusely/karusel_1x1/karusel_1x1_2.jpg",
+   "assets/kampane-1/vyrobeno-v-cesku/3_karusely/karusel_1x1/karusel_1x1_3.jpg",
+   "assets/kampane-1/vyrobeno-v-cesku/3_karusely/karusel_1x1/karusel_1x1_4.jpg",
+   "assets/kampane-1/vyrobeno-v-cesku/3_karusely/karusel_1x1/karusel_1x1_5.jpg",
+   "assets/kampane-1/vyrobeno-v-cesku/3_karusely/karusel_1x1/karusel_1x1_6.jpg",
+   "assets/kampane-1/vyrobeno-v-cesku/3_karusely/karusel_1x1/karusel_1x1_7.jpg",
+   "assets/kampane-1/vyrobeno-v-cesku/3_karusely/karusel_1x1/karusel_1x1_8.jpg",
+   "assets/kampane-1/vyrobeno-v-cesku/3_karusely/karusel_4x5/karusel_4x5_1.jpg",
+   "assets/kampane-1/vyrobeno-v-cesku/3_karusely/karusel_4x5/karusel_4x5_2.jpg",
+   "assets/kampane-1/vyrobeno-v-cesku/3_karusely/karusel_4x5/karusel_4x5_3.jpg",
+   "assets/kampane-1/vyrobeno-v-cesku/3_karusely/karusel_4x5/karusel_4x5_4.jpg",
+   "assets/kampane-1/vyrobeno-v-cesku/3_karusely/karusel_4x5/karusel_4x5_5.jpg",
+   "assets/kampane-1/vyrobeno-v-cesku/3_karusely/karusel_4x5/karusel_4x5_6.jpg",
+   "assets/kampane-1/vyrobeno-v-cesku/3_karusely/karusel_4x5/karusel_4x5_7.jpg",
+   "assets/kampane-1/vyrobeno-v-cesku/3_karusely/karusel_4x5/karusel_4x5_8.jpg",
+   "assets/kampane-1/vyrobeno-v-cesku/3_karusely/stories_9x16/stories_9x16_1.jpg",
+   "assets/kampane-1/vyrobeno-v-cesku/3_karusely/stories_9x16/stories_9x16_2.jpg",
+   "assets/kampane-1/vyrobeno-v-cesku/3_karusely/stories_9x16/stories_9x16_3.jpg",
+   "assets/kampane-1/vyrobeno-v-cesku/3_karusely/stories_9x16/stories_9x16_4.jpg",
+   "assets/kampane-1/vyrobeno-v-cesku/3_karusely/stories_9x16/stories_9x16_5.jpg",
+   "assets/kampane-1/vyrobeno-v-cesku/3_karusely/stories_9x16/stories_9x16_6.jpg",
+   "assets/kampane-1/vyrobeno-v-cesku/3_karusely/stories_9x16/stories_9x16_7.jpg",
+   "assets/kampane-1/vyrobeno-v-cesku/3_karusely/stories_9x16/stories_9x16_8.jpg",
+   "assets/kampane-1/vyrobeno-v-cesku/4_bannery/banner_1000x1500.jpg",
+   "assets/kampane-1/vyrobeno-v-cesku/4_bannery/banner_1200x1200.jpg",
+   "assets/kampane-1/vyrobeno-v-cesku/4_bannery/banner_1200x628.jpg",
+   "assets/kampane-1/vyrobeno-v-cesku/4_bannery/banner_160x600.jpg",
+   "assets/kampane-1/vyrobeno-v-cesku/4_bannery/banner_300x250.jpg",
+   "assets/kampane-1/vyrobeno-v-cesku/4_bannery/banner_300x600.jpg",
+   "assets/kampane-1/vyrobeno-v-cesku/4_bannery/banner_320x100.jpg",
+   "assets/kampane-1/vyrobeno-v-cesku/4_bannery/banner_336x280.jpg",
+   "assets/kampane-1/vyrobeno-v-cesku/4_bannery/banner_480x480.jpg",
+   "assets/kampane-1/vyrobeno-v-cesku/4_bannery/banner_728x90.jpg",
+   "assets/kampane-1/vyrobeno-v-cesku/4_bannery/banner_960x1200.jpg",
+   "assets/kampane-1/vyrobeno-v-cesku/4_bannery/banner_970x250.jpg",
+   "assets/kampane-1/vyrobeno-v-cesku/5_animace/animace_do_e-mailu_540x540.gif",
+   "assets/kampane-1/vyrobeno-v-cesku/5_animace/animovany-banner_160x600.gif",
+   "assets/kampane-1/vyrobeno-v-cesku/5_animace/animovany-banner_300x250.gif",
+   "assets/kampane-1/vyrobeno-v-cesku/5_animace/animovany-banner_300x600.gif",
+   "assets/kampane-1/vyrobeno-v-cesku/5_animace/animovany-banner_480x480.gif",
+   "assets/kampane-1/vyrobeno-v-cesku/5_animace/animovany-banner_728x90.gif",
+   "assets/kampane-1/vyrobeno-v-cesku/6_texty/texty-pro-site.txt",
+   "assets/kampane-1/vyrobeno-v-cesku/6_texty/titulky.srt"
+  ],
+  "bytes": 49943186,
+  "txt": "assets/kampane-1/vyrobeno-v-cesku/6_texty/texty-pro-site.txt",
+  "srt": "assets/kampane-1/vyrobeno-v-cesku/6_texty/titulky.srt",
+  "items": [
+   {
+    "kind": "video",
+    "title": "Reels, Stories, TikTok a Shorts",
+    "where": "Instagram, Facebook, TikTok, YouTube Shorts",
+    "dim": "1080 × 1920",
+    "note": "27 s · se zvukem",
+    "file": "assets/kampane-1/vyrobeno-v-cesku/1_videa/video_9x16_Reels-Stories-TikTok-Shorts_1080x1920.mp4",
+    "ext": "MP4",
+    "bytes": 10809405,
+    "open": [
+     "assets/kampane-1/vyrobeno-v-cesku/1_videa/video_9x16_Reels-Stories-TikTok-Shorts_1080x1920.mp4"
+    ],
+    "preview": "assets/kampane-1/vyrobeno-v-cesku/_n/v9x16.mp4",
+    "thumb": "assets/kampane-1/vyrobeno-v-cesku/_n/v9x16.webp"
+   },
+   {
+    "kind": "video",
+    "title": "Příspěvek na výšku",
+    "where": "LinkedIn, Instagram, Facebook",
+    "dim": "1080 × 1350",
+    "note": "27 s · se zvukem",
+    "file": "assets/kampane-1/vyrobeno-v-cesku/1_videa/video_4x5_Instagram-Facebook-LinkedIn_1080x1350.mp4",
+    "ext": "MP4",
+    "bytes": 10629305,
+    "open": [
+     "assets/kampane-1/vyrobeno-v-cesku/1_videa/video_4x5_Instagram-Facebook-LinkedIn_1080x1350.mp4"
+    ],
+    "preview": "assets/kampane-1/vyrobeno-v-cesku/_n/v4x5.mp4",
+    "thumb": "assets/kampane-1/vyrobeno-v-cesku/_n/v4x5.webp"
+   },
+   {
+    "kind": "video",
+    "title": "Čtverec",
+    "where": "Facebook Ads, LinkedIn, X",
+    "dim": "1080 × 1080",
+    "note": "27 s · se zvukem",
+    "file": "assets/kampane-1/vyrobeno-v-cesku/1_videa/video_1x1_Facebook-LinkedIn-X_1080x1080.mp4",
+    "ext": "MP4",
+    "bytes": 10583692,
+    "open": [
+     "assets/kampane-1/vyrobeno-v-cesku/1_videa/video_1x1_Facebook-LinkedIn-X_1080x1080.mp4"
+    ],
+    "preview": "assets/kampane-1/vyrobeno-v-cesku/_n/v1x1.mp4",
+    "thumb": "assets/kampane-1/vyrobeno-v-cesku/_n/v1x1.webp"
+   },
+   {
+    "kind": "video",
+    "title": "Na šířku",
+    "where": "YouTube, web, LinkedIn",
+    "dim": "1920 × 1080",
+    "note": "27 s · se zvukem",
+    "file": "assets/kampane-1/vyrobeno-v-cesku/1_videa/video_16x9_YouTube-web_1920x1080.mp4",
+    "ext": "MP4",
+    "bytes": 10472625,
+    "open": [
+     "assets/kampane-1/vyrobeno-v-cesku/1_videa/video_16x9_YouTube-web_1920x1080.mp4"
+    ],
+    "preview": "assets/kampane-1/vyrobeno-v-cesku/_n/v16x9.mp4",
+    "thumb": "assets/kampane-1/vyrobeno-v-cesku/_n/v16x9.webp"
+   },
+   {
+    "kind": "thumbnail",
+    "title": "Thumbnail pro Shorts a Reels",
+    "where": "YouTube Shorts, Instagram, Facebook, TikTok",
+    "dim": "1080 × 1920",
+    "note": "statický",
+    "file": "assets/kampane-1/vyrobeno-v-cesku/2_thumbnaily/thumbnail_Shorts-Reels-TikTok_1080x1920.jpg",
+    "ext": "JPG",
+    "bytes": 191613,
+    "open": [
+     "assets/kampane-1/vyrobeno-v-cesku/2_thumbnaily/thumbnail_Shorts-Reels-TikTok_1080x1920.jpg"
+    ],
+    "thumb": "assets/kampane-1/vyrobeno-v-cesku/_n/tShorts-Reels-TikTok.webp"
+   },
+   {
+    "kind": "thumbnail",
+    "title": "Thumbnail pro YouTube",
+    "where": "YouTube, web",
+    "dim": "1920 × 1080",
+    "note": "statický",
+    "file": "assets/kampane-1/vyrobeno-v-cesku/2_thumbnaily/thumbnail_YouTube_1920x1080.jpg",
+    "ext": "JPG",
+    "bytes": 185153,
+    "open": [
+     "assets/kampane-1/vyrobeno-v-cesku/2_thumbnaily/thumbnail_YouTube_1920x1080.jpg"
+    ],
+    "thumb": "assets/kampane-1/vyrobeno-v-cesku/_n/tYouTube.webp"
+   },
+   {
+    "kind": "thumbnail",
+    "title": "Thumbnail do mřížky profilu",
+    "where": "Instagram",
+    "dim": "1080 × 1440",
+    "note": "statický",
+    "file": "assets/kampane-1/vyrobeno-v-cesku/2_thumbnaily/thumbnail_mrizka-Instagram_1080x1440.jpg",
+    "ext": "JPG",
+    "bytes": 154075,
+    "open": [
+     "assets/kampane-1/vyrobeno-v-cesku/2_thumbnaily/thumbnail_mrizka-Instagram_1080x1440.jpg"
+    ],
+    "thumb": "assets/kampane-1/vyrobeno-v-cesku/_n/tmrizka-Instagram.webp"
+   },
+   {
+    "kind": "thumbnail",
+    "title": "Thumbnail na výšku",
+    "where": "Facebook, LinkedIn",
+    "dim": "1080 × 1350",
+    "note": "statický",
+    "file": "assets/kampane-1/vyrobeno-v-cesku/2_thumbnaily/thumbnail_Facebook-LinkedIn_1080x1350.jpg",
+    "ext": "JPG",
+    "bytes": 139635,
+    "open": [
+     "assets/kampane-1/vyrobeno-v-cesku/2_thumbnaily/thumbnail_Facebook-LinkedIn_1080x1350.jpg"
+    ],
+    "thumb": "assets/kampane-1/vyrobeno-v-cesku/_n/tFacebook-LinkedIn.webp"
+   },
+   {
+    "kind": "thumbnail",
+    "title": "Thumbnail čtverec",
+    "where": "Facebook, X, LinkedIn",
+    "dim": "1080 × 1080",
+    "note": "statický",
+    "file": "assets/kampane-1/vyrobeno-v-cesku/2_thumbnaily/thumbnail_ctverec_1080x1080.jpg",
+    "ext": "JPG",
+    "bytes": 111513,
+    "open": [
+     "assets/kampane-1/vyrobeno-v-cesku/2_thumbnaily/thumbnail_ctverec_1080x1080.jpg"
+    ],
+    "thumb": "assets/kampane-1/vyrobeno-v-cesku/_n/tctverec.webp"
+   },
+   {
+    "kind": "karusel",
+    "title": "Karusel na výšku",
+    "where": "Instagram, Facebook",
+    "dim": "1080 × 1350",
+    "note": "8 obrázků",
+    "zip": "modeck-vyrobeno-v-cesku-karusel_4x5.zip",
+    "files": [
+     "assets/kampane-1/vyrobeno-v-cesku/3_karusely/karusel_4x5/karusel_4x5_1.jpg",
+     "assets/kampane-1/vyrobeno-v-cesku/3_karusely/karusel_4x5/karusel_4x5_2.jpg",
+     "assets/kampane-1/vyrobeno-v-cesku/3_karusely/karusel_4x5/karusel_4x5_3.jpg",
+     "assets/kampane-1/vyrobeno-v-cesku/3_karusely/karusel_4x5/karusel_4x5_4.jpg",
+     "assets/kampane-1/vyrobeno-v-cesku/3_karusely/karusel_4x5/karusel_4x5_5.jpg",
+     "assets/kampane-1/vyrobeno-v-cesku/3_karusely/karusel_4x5/karusel_4x5_6.jpg",
+     "assets/kampane-1/vyrobeno-v-cesku/3_karusely/karusel_4x5/karusel_4x5_7.jpg",
+     "assets/kampane-1/vyrobeno-v-cesku/3_karusely/karusel_4x5/karusel_4x5_8.jpg"
+    ],
+    "bytes": 1172909,
+    "open": [
+     "assets/kampane-1/vyrobeno-v-cesku/3_karusely/karusel_4x5/karusel_4x5_1.jpg",
+     "assets/kampane-1/vyrobeno-v-cesku/3_karusely/karusel_4x5/karusel_4x5_2.jpg",
+     "assets/kampane-1/vyrobeno-v-cesku/3_karusely/karusel_4x5/karusel_4x5_3.jpg",
+     "assets/kampane-1/vyrobeno-v-cesku/3_karusely/karusel_4x5/karusel_4x5_4.jpg",
+     "assets/kampane-1/vyrobeno-v-cesku/3_karusely/karusel_4x5/karusel_4x5_5.jpg",
+     "assets/kampane-1/vyrobeno-v-cesku/3_karusely/karusel_4x5/karusel_4x5_6.jpg",
+     "assets/kampane-1/vyrobeno-v-cesku/3_karusely/karusel_4x5/karusel_4x5_7.jpg",
+     "assets/kampane-1/vyrobeno-v-cesku/3_karusely/karusel_4x5/karusel_4x5_8.jpg"
+    ],
+    "thumb": "assets/kampane-1/vyrobeno-v-cesku/_n/karusel_4x5.webp"
+   },
+   {
+    "kind": "karusel",
+    "title": "Karusel čtverec",
+    "where": "Facebook Ads, Meta karusel",
+    "dim": "1080 × 1080",
+    "note": "8 obrázků",
+    "zip": "modeck-vyrobeno-v-cesku-karusel_1x1.zip",
+    "files": [
+     "assets/kampane-1/vyrobeno-v-cesku/3_karusely/karusel_1x1/karusel_1x1_1.jpg",
+     "assets/kampane-1/vyrobeno-v-cesku/3_karusely/karusel_1x1/karusel_1x1_2.jpg",
+     "assets/kampane-1/vyrobeno-v-cesku/3_karusely/karusel_1x1/karusel_1x1_3.jpg",
+     "assets/kampane-1/vyrobeno-v-cesku/3_karusely/karusel_1x1/karusel_1x1_4.jpg",
+     "assets/kampane-1/vyrobeno-v-cesku/3_karusely/karusel_1x1/karusel_1x1_5.jpg",
+     "assets/kampane-1/vyrobeno-v-cesku/3_karusely/karusel_1x1/karusel_1x1_6.jpg",
+     "assets/kampane-1/vyrobeno-v-cesku/3_karusely/karusel_1x1/karusel_1x1_7.jpg",
+     "assets/kampane-1/vyrobeno-v-cesku/3_karusely/karusel_1x1/karusel_1x1_8.jpg"
+    ],
+    "bytes": 804946,
+    "open": [
+     "assets/kampane-1/vyrobeno-v-cesku/3_karusely/karusel_1x1/karusel_1x1_1.jpg",
+     "assets/kampane-1/vyrobeno-v-cesku/3_karusely/karusel_1x1/karusel_1x1_2.jpg",
+     "assets/kampane-1/vyrobeno-v-cesku/3_karusely/karusel_1x1/karusel_1x1_3.jpg",
+     "assets/kampane-1/vyrobeno-v-cesku/3_karusely/karusel_1x1/karusel_1x1_4.jpg",
+     "assets/kampane-1/vyrobeno-v-cesku/3_karusely/karusel_1x1/karusel_1x1_5.jpg",
+     "assets/kampane-1/vyrobeno-v-cesku/3_karusely/karusel_1x1/karusel_1x1_6.jpg",
+     "assets/kampane-1/vyrobeno-v-cesku/3_karusely/karusel_1x1/karusel_1x1_7.jpg",
+     "assets/kampane-1/vyrobeno-v-cesku/3_karusely/karusel_1x1/karusel_1x1_8.jpg"
+    ],
+    "thumb": "assets/kampane-1/vyrobeno-v-cesku/_n/karusel_1x1.webp"
+   },
+   {
+    "kind": "karusel",
+    "title": "Stories statické",
+    "where": "Instagram a Facebook Stories",
+    "dim": "1080 × 1920",
+    "note": "8 obrázků",
+    "zip": "modeck-vyrobeno-v-cesku-stories_9x16.zip",
+    "files": [
+     "assets/kampane-1/vyrobeno-v-cesku/3_karusely/stories_9x16/stories_9x16_1.jpg",
+     "assets/kampane-1/vyrobeno-v-cesku/3_karusely/stories_9x16/stories_9x16_2.jpg",
+     "assets/kampane-1/vyrobeno-v-cesku/3_karusely/stories_9x16/stories_9x16_3.jpg",
+     "assets/kampane-1/vyrobeno-v-cesku/3_karusely/stories_9x16/stories_9x16_4.jpg",
+     "assets/kampane-1/vyrobeno-v-cesku/3_karusely/stories_9x16/stories_9x16_5.jpg",
+     "assets/kampane-1/vyrobeno-v-cesku/3_karusely/stories_9x16/stories_9x16_6.jpg",
+     "assets/kampane-1/vyrobeno-v-cesku/3_karusely/stories_9x16/stories_9x16_7.jpg",
+     "assets/kampane-1/vyrobeno-v-cesku/3_karusely/stories_9x16/stories_9x16_8.jpg"
+    ],
+    "bytes": 1412133,
+    "open": [
+     "assets/kampane-1/vyrobeno-v-cesku/3_karusely/stories_9x16/stories_9x16_1.jpg",
+     "assets/kampane-1/vyrobeno-v-cesku/3_karusely/stories_9x16/stories_9x16_2.jpg",
+     "assets/kampane-1/vyrobeno-v-cesku/3_karusely/stories_9x16/stories_9x16_3.jpg",
+     "assets/kampane-1/vyrobeno-v-cesku/3_karusely/stories_9x16/stories_9x16_4.jpg",
+     "assets/kampane-1/vyrobeno-v-cesku/3_karusely/stories_9x16/stories_9x16_5.jpg",
+     "assets/kampane-1/vyrobeno-v-cesku/3_karusely/stories_9x16/stories_9x16_6.jpg",
+     "assets/kampane-1/vyrobeno-v-cesku/3_karusely/stories_9x16/stories_9x16_7.jpg",
+     "assets/kampane-1/vyrobeno-v-cesku/3_karusely/stories_9x16/stories_9x16_8.jpg"
+    ],
+    "thumb": "assets/kampane-1/vyrobeno-v-cesku/_n/stories_9x16.webp"
+   },
+   {
+    "kind": "karusel",
+    "title": "Karusel pro LinkedIn",
+    "where": "LinkedIn, nahrát jako dokument",
+    "dim": "1080 × 1350",
+    "note": "8 stran",
+    "file": "assets/kampane-1/vyrobeno-v-cesku/3_karusely/LinkedIn_karusel_4x5.pdf",
+    "ext": "PDF",
+    "bytes": 731551,
+    "open": [
+     "assets/kampane-1/vyrobeno-v-cesku/3_karusely/karusel_4x5/karusel_4x5_1.jpg",
+     "assets/kampane-1/vyrobeno-v-cesku/3_karusely/karusel_4x5/karusel_4x5_2.jpg",
+     "assets/kampane-1/vyrobeno-v-cesku/3_karusely/karusel_4x5/karusel_4x5_3.jpg",
+     "assets/kampane-1/vyrobeno-v-cesku/3_karusely/karusel_4x5/karusel_4x5_4.jpg",
+     "assets/kampane-1/vyrobeno-v-cesku/3_karusely/karusel_4x5/karusel_4x5_5.jpg",
+     "assets/kampane-1/vyrobeno-v-cesku/3_karusely/karusel_4x5/karusel_4x5_6.jpg",
+     "assets/kampane-1/vyrobeno-v-cesku/3_karusely/karusel_4x5/karusel_4x5_7.jpg",
+     "assets/kampane-1/vyrobeno-v-cesku/3_karusely/karusel_4x5/karusel_4x5_8.jpg"
+    ],
+    "thumb": "assets/kampane-1/vyrobeno-v-cesku/_n/karusel_4x5.webp"
+   },
+   {
+    "kind": "animace",
+    "title": "Animace do e-mailu",
+    "where": "Newsletter, web",
+    "dim": "540 × 540",
+    "note": "smyčka",
+    "file": "assets/kampane-1/vyrobeno-v-cesku/5_animace/animace_do_e-mailu_540x540.gif",
+    "ext": "GIF",
+    "bytes": 1284235,
+    "open": [
+     "assets/kampane-1/vyrobeno-v-cesku/5_animace/animace_do_e-mailu_540x540.gif"
+    ],
+    "thumb": "assets/kampane-1/vyrobeno-v-cesku/_n/gif.webp"
+   },
+   {
+    "kind": "animace",
+    "title": "Animovaný banner",
+    "where": "Google Ads, Sklik",
+    "dim": "300 × 250",
+    "note": "4 záběry",
+    "file": "assets/kampane-1/vyrobeno-v-cesku/5_animace/animovany-banner_300x250.gif",
+    "ext": "GIF",
+    "bytes": 146479,
+    "open": [
+     "assets/kampane-1/vyrobeno-v-cesku/5_animace/animovany-banner_300x250.gif"
+    ],
+    "thumb": "assets/kampane-1/vyrobeno-v-cesku/_n/a300x250.webp"
+   },
+   {
+    "kind": "animace",
+    "title": "Animovaný banner",
+    "where": "Google Ads, Sklik",
+    "dim": "300 × 600",
+    "note": "4 záběry",
+    "file": "assets/kampane-1/vyrobeno-v-cesku/5_animace/animovany-banner_300x600.gif",
+    "ext": "GIF",
+    "bytes": 142151,
+    "open": [
+     "assets/kampane-1/vyrobeno-v-cesku/5_animace/animovany-banner_300x600.gif"
+    ],
+    "thumb": "assets/kampane-1/vyrobeno-v-cesku/_n/a300x600.webp"
+   },
+   {
+    "kind": "animace",
+    "title": "Animovaný banner",
+    "where": "Google Ads",
+    "dim": "160 × 600",
+    "note": "4 záběry",
+    "file": "assets/kampane-1/vyrobeno-v-cesku/5_animace/animovany-banner_160x600.gif",
+    "ext": "GIF",
+    "bytes": 81119,
+    "open": [
+     "assets/kampane-1/vyrobeno-v-cesku/5_animace/animovany-banner_160x600.gif"
+    ],
+    "thumb": "assets/kampane-1/vyrobeno-v-cesku/_n/a160x600.webp"
+   },
+   {
+    "kind": "animace",
+    "title": "Animovaný banner",
+    "where": "Google Ads",
+    "dim": "728 × 90",
+    "note": "4 záběry",
+    "file": "assets/kampane-1/vyrobeno-v-cesku/5_animace/animovany-banner_728x90.gif",
+    "ext": "GIF",
+    "bytes": 101718,
+    "open": [
+     "assets/kampane-1/vyrobeno-v-cesku/5_animace/animovany-banner_728x90.gif"
+    ],
+    "thumb": "assets/kampane-1/vyrobeno-v-cesku/_n/a728x90.webp"
+   },
+   {
+    "kind": "animace",
+    "title": "Animovaný banner",
+    "where": "Sklik",
+    "dim": "480 × 480",
+    "note": "4 záběry",
+    "file": "assets/kampane-1/vyrobeno-v-cesku/5_animace/animovany-banner_480x480.gif",
+    "ext": "GIF",
+    "bytes": 108888,
+    "open": [
+     "assets/kampane-1/vyrobeno-v-cesku/5_animace/animovany-banner_480x480.gif"
+    ],
+    "thumb": "assets/kampane-1/vyrobeno-v-cesku/_n/a480x480.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Příspěvek s odkazem",
+    "where": "LinkedIn, Facebook, Google Ads",
+    "dim": "1200 × 628",
+    "note": "statický",
+    "file": "assets/kampane-1/vyrobeno-v-cesku/4_bannery/banner_1200x628.jpg",
+    "ext": "JPG",
+    "bytes": 99289,
+    "open": [
+     "assets/kampane-1/vyrobeno-v-cesku/4_bannery/banner_1200x628.jpg"
+    ],
+    "thumb": "assets/kampane-1/vyrobeno-v-cesku/_n/b1200x628.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Čtverec",
+    "where": "Google Ads, Meta Ads",
+    "dim": "1200 × 1200",
+    "note": "statický",
+    "file": "assets/kampane-1/vyrobeno-v-cesku/4_bannery/banner_1200x1200.jpg",
+    "ext": "JPG",
+    "bytes": 127808,
+    "open": [
+     "assets/kampane-1/vyrobeno-v-cesku/4_bannery/banner_1200x1200.jpg"
+    ],
+    "thumb": "assets/kampane-1/vyrobeno-v-cesku/_n/b1200x1200.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Na výšku",
+    "where": "Google Ads, Meta Ads",
+    "dim": "960 × 1200",
+    "note": "statický",
+    "file": "assets/kampane-1/vyrobeno-v-cesku/4_bannery/banner_960x1200.jpg",
+    "ext": "JPG",
+    "bytes": 116195,
+    "open": [
+     "assets/kampane-1/vyrobeno-v-cesku/4_bannery/banner_960x1200.jpg"
+    ],
+    "thumb": "assets/kampane-1/vyrobeno-v-cesku/_n/b960x1200.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Pin",
+    "where": "Pinterest",
+    "dim": "1000 × 1500",
+    "note": "statický",
+    "file": "assets/kampane-1/vyrobeno-v-cesku/4_bannery/banner_1000x1500.jpg",
+    "ext": "JPG",
+    "bytes": 146598,
+    "open": [
+     "assets/kampane-1/vyrobeno-v-cesku/4_bannery/banner_1000x1500.jpg"
+    ],
+    "thumb": "assets/kampane-1/vyrobeno-v-cesku/_n/b1000x1500.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Banner",
+    "where": "Google Ads, Sklik",
+    "dim": "300 × 250",
+    "note": "statický",
+    "file": "assets/kampane-1/vyrobeno-v-cesku/4_bannery/banner_300x250.jpg",
+    "ext": "JPG",
+    "bytes": 15720,
+    "open": [
+     "assets/kampane-1/vyrobeno-v-cesku/4_bannery/banner_300x250.jpg"
+    ],
+    "thumb": "assets/kampane-1/vyrobeno-v-cesku/_n/b300x250.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Banner",
+    "where": "Google Ads",
+    "dim": "336 × 280",
+    "note": "statický",
+    "file": "assets/kampane-1/vyrobeno-v-cesku/4_bannery/banner_336x280.jpg",
+    "ext": "JPG",
+    "bytes": 18895,
+    "open": [
+     "assets/kampane-1/vyrobeno-v-cesku/4_bannery/banner_336x280.jpg"
+    ],
+    "thumb": "assets/kampane-1/vyrobeno-v-cesku/_n/b336x280.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Banner na výšku",
+    "where": "Google Ads, Sklik",
+    "dim": "300 × 600",
+    "note": "statický",
+    "file": "assets/kampane-1/vyrobeno-v-cesku/4_bannery/banner_300x600.jpg",
+    "ext": "JPG",
+    "bytes": 32769,
+    "open": [
+     "assets/kampane-1/vyrobeno-v-cesku/4_bannery/banner_300x600.jpg"
+    ],
+    "thumb": "assets/kampane-1/vyrobeno-v-cesku/_n/b300x600.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Skyscraper",
+    "where": "Google Ads",
+    "dim": "160 × 600",
+    "note": "statický",
+    "file": "assets/kampane-1/vyrobeno-v-cesku/4_bannery/banner_160x600.jpg",
+    "ext": "JPG",
+    "bytes": 20799,
+    "open": [
+     "assets/kampane-1/vyrobeno-v-cesku/4_bannery/banner_160x600.jpg"
+    ],
+    "thumb": "assets/kampane-1/vyrobeno-v-cesku/_n/b160x600.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Leaderboard",
+    "where": "Google Ads",
+    "dim": "728 × 90",
+    "note": "statický",
+    "file": "assets/kampane-1/vyrobeno-v-cesku/4_bannery/banner_728x90.jpg",
+    "ext": "JPG",
+    "bytes": 15610,
+    "open": [
+     "assets/kampane-1/vyrobeno-v-cesku/4_bannery/banner_728x90.jpg"
+    ],
+    "thumb": "assets/kampane-1/vyrobeno-v-cesku/_n/b728x90.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Billboard",
+    "where": "Google Ads",
+    "dim": "970 × 250",
+    "note": "statický",
+    "file": "assets/kampane-1/vyrobeno-v-cesku/4_bannery/banner_970x250.jpg",
+    "ext": "JPG",
+    "bytes": 31990,
+    "open": [
+     "assets/kampane-1/vyrobeno-v-cesku/4_bannery/banner_970x250.jpg"
+    ],
+    "thumb": "assets/kampane-1/vyrobeno-v-cesku/_n/b970x250.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Mobilní banner",
+    "where": "Google Ads, Sklik",
+    "dim": "320 × 100",
+    "note": "statický",
+    "file": "assets/kampane-1/vyrobeno-v-cesku/4_bannery/banner_320x100.jpg",
+    "ext": "JPG",
+    "bytes": 7798,
+    "open": [
+     "assets/kampane-1/vyrobeno-v-cesku/4_bannery/banner_320x100.jpg"
+    ],
+    "thumb": "assets/kampane-1/vyrobeno-v-cesku/_n/b320x100.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Čtverec",
+    "where": "Sklik",
+    "dim": "480 × 480",
+    "note": "statický",
+    "file": "assets/kampane-1/vyrobeno-v-cesku/4_bannery/banner_480x480.jpg",
+    "ext": "JPG",
+    "bytes": 35065,
+    "open": [
+     "assets/kampane-1/vyrobeno-v-cesku/4_bannery/banner_480x480.jpg"
+    ],
+    "thumb": "assets/kampane-1/vyrobeno-v-cesku/_n/b480x480.webp"
+   }
+  ],
+  "texts": [
+   {
+    "title": "Instagram a Facebook · Reels",
+    "sub": "1_videa 9x16 + thumbnail Shorts-Reels-TikTok",
+    "body": "Odkud se bere tvůj Modeck? 🇨🇿\n\nŽádná linka na druhém konci světa. Kus po kuse ho děláme v Česku:\n✏️ výkres\n🔩 ohýbání oceli\n🔥 svařování\n🪵 broušení\n🎨 lakování\n📏 a kontrola každého kusu\n\nNavrženo v Dánsku 🇩🇰, vyrobeno v České republice 🇨🇿.\nZ české dílny rovnou k tobě.\n\n👉 modeck.cz (odkaz v biu)\n\nKupuješ radši český výrobek? Dej vědět 👇\n\n#modeck #vyrobenovcesku #ceskyvyrobek #ceskydesign #homeoffice #desksetup #workspace #rucniprace #vyroba #setupinspirace"
+   },
+   {
+    "title": "Instagram a Facebook · karusel",
+    "sub": "3_karusely/karusel_4x5 (8 obrázků)",
+    "body": "Jak vzniká Modeck. 8 slajdů, od výkresu až k tobě. 👉\n\nOhýbáme, svařujeme, brousíme, lakujeme. A každý kus přeměříme, než ho pošleme dál.\n\nNavrženo v Dánsku. Vyrobeno v České republice. 🇨🇿\n\nUlož si to, až budeš vybírat, od koho koupit. 🔖\n👉 modeck.cz\n\n#modeck #vyrobenovcesku #ceskyvyrobek #ceskydesign #homeoffice #desksetup #workspace #rucniprace #vyroba #setupinspirace"
+   },
+   {
+    "title": "Instagram a Facebook · Stories",
+    "sub": "video 9x16 nebo 3_karusely/stories_9x16",
+    "body": "1. snímek: Hlasování: Kupuješ radši české výrobky? → „Jasně“ / „Když dává smysl“\n3.–7. snímek: Kvíz: Kde se Modeck vyrábí? → V Asii / V Česku ✅ / V Dánsku\n8. snímek: Odkaz (nálepka): Kup si svůj Modeck\nOdkaz: https://www.modeck.cz/obchod?utm_source=instagram&utm_medium=stories&utm_campaign=vyrobeno-v-cesku"
+   },
+   {
+    "title": "TikTok",
+    "sub": "soubor: video 9x16",
+    "body": "Takhle vzniká Modeck 🇨🇿 Ohýbáme, svařujeme, brousíme, lakujeme. Kus po kuse. #modeck #vyrobenovcesku #ceskyvyrobek #desksetup #homeoffice"
+   },
+   {
+    "title": "YouTube Shorts",
+    "sub": "video 9x16 + thumbnail Shorts",
+    "body": "Titulek: Vyrobeno v Česku: takhle vzniká Modeck 🇨🇿 #Shorts\n\nPopis:\nModeck je modulární systém, který si postavíš na pracovní plochu. Navrhli jsme ho v Dánsku a vyrábíme ho v České republice.\n\nCo se s každým kusem děje:\n• výkres\n• ohýbání oceli\n• svařování\n• broušení\n• lakování\n• kontrola každého kusu\n\nŽádná linka na druhém konci světa. Z české dílny rovnou k tobě.\n\nhttps://www.modeck.cz/obchod?utm_source=youtube&utm_medium=shorts&utm_campaign=vyrobeno-v-cesku\n\n#Shorts #modeck #desksetup #homeoffice"
+   },
+   {
+    "title": "YouTube",
+    "sub": "video 16x9 + thumbnail YouTube 1920x1080 + titulky SRT",
+    "body": "Titulek: Modeck: vyrobeno v Česku, kus po kuse\n\nPopis:\nModeck je modulární systém, který si postavíš na pracovní plochu. Navrhli jsme ho v Dánsku a vyrábíme ho v České republice.\n\nCo se s každým kusem děje:\n• výkres\n• ohýbání oceli\n• svařování\n• broušení\n• lakování\n• kontrola každého kusu\n\nŽádná linka na druhém konci světa. Z české dílny rovnou k tobě.\n\n👉 https://www.modeck.cz/obchod?utm_source=youtube&utm_medium=video&utm_campaign=vyrobeno-v-cesku\nInstagram: @modeckeu · TikTok: @modeck_cz\n\nHudba: Anton Vlasov – Current (licence Artlist)\n\nKlíčová slova: modeck, vyrobeno v česku, český výrobek, výroba, svařování, ohýbání oceli, home office, desk setup, modulární systém"
+   },
+   {
+    "title": "LinkedIn · video",
+    "sub": "video 4x5 (nebo 1x1) + thumbnail Facebook-LinkedIn",
+    "body": "Proč vyrábíme v Česku, i když by jinde bylo levněji?\n\nModeck jsme navrhli v Dánsku. Vyrábíme ho tady: ocel ohýbáme, svařujeme, brousíme a lakujeme v české dílně. Každý kus před odesláním přeměříme.\n\n→ Víme, kdo na čem dělal.\n→ Kvalitu kontrolujeme sami, ne podle fotky od dodavatele.\n→ Když firma potřebuje úpravu, domluvíme se rychle a česky.\n\nHledáte vybavení pro tým, které má původ? Napište na petr@modeck.cz.\n\n👉 https://www.modeck.cz/obchod?utm_source=linkedin&utm_medium=video&utm_campaign=vyrobeno-v-cesku\n\n#modeck #homeoffice #workspace #ceskydesign #produktivita"
+   },
+   {
+    "title": "LinkedIn · karusel (dokument)",
+    "sub": "soubor: 3_karusely/LinkedIn_karusel_4x5.pdf, nahrát jako Dokument",
+    "body": "Název dokumentu: Modeck: vyrobeno v Česku, kus po kuse\n\nOd výkresu po kontrolu. Takhle vzniká Modeck. 👇\n\n8 slajdů o tom, co se s ocelí děje, než vám přijde domů nebo do kanceláře.\n\nCo je pro vás u vybavení důležitější: cena, nebo původ?\n\n👉 https://www.modeck.cz/obchod?utm_source=linkedin&utm_medium=karusel&utm_campaign=vyrobeno-v-cesku\n\n#modeck #homeoffice #workspace #ceskydesign"
+   },
+   {
+    "title": "LinkedIn · obrázek s odkazem",
+    "sub": "soubor: banner_1200x628",
+    "body": "Navrženo v Dánsku. Vyrobeno v České republice. Modulární systém, který ti uklidí pracovní plochu.\n\nTitulek odkazu: Modeck: vyrobeno v Česku, kus po kuse\n👉 https://www.modeck.cz/obchod?utm_source=linkedin&utm_medium=post&utm_campaign=vyrobeno-v-cesku"
+   },
+   {
+    "title": "X (Twitter)",
+    "sub": "soubor: video 16x9 nebo 1x1",
+    "body": "Vyrobeno v Česku. Kus po kuse. 🇨🇿\n\nOhýbáme, svařujeme, brousíme, lakujeme. A každý kus přeměříme.\n\nNavrženo v Dánsku. Vyrobeno v České republice.\n\n👉 modeck.cz"
+   },
+   {
+    "title": "Pinterest",
+    "sub": "soubor: banner_1000x1500",
+    "body": "Název: Vyrobeno v Česku: modulární systém Modeck\nPopis: Jak vzniká Modeck: výkres, ohýbání oceli, svařování, broušení, lakování a kontrola každého kusu. Navrženo v Dánsku, vyrobeno v České republice. Inspirace pro home office a desk setup.\nOdkaz: https://www.modeck.cz/obchod?utm_source=pinterest&utm_medium=pin&utm_campaign=vyrobeno-v-cesku"
+   },
+   {
+    "title": "Meta Ads",
+    "sub": "video 9x16, 4x5, 1x1 · karusel 1x1 · banner 1200x1200",
+    "body": "Hlavní text:\n1. Žádná linka na druhém konci světa. Modeck ohýbáme, svařujeme a lakujeme v Česku. Kus po kuse.\n2. Navrženo v Dánsku. Vyrobeno v České republice. Modulární systém, který ti uklidí pracovní plochu.\n3. Každý Modeck přeměříme, než ho pošleme dál. Z české dílny rovnou k tobě.\n\nNadpisy:\n- Vyrobeno v Česku\n- Kus po kuse\n- Z české dílny rovnou k tobě\n- Navrženo v Dánsku\n- Od výkresu po lak\n\nPopisky:\n- Česká výroba\n- Záruka 2 roky\n\nTlačítko: Nakoupit\nOdkaz: https://www.modeck.cz/obchod?utm_source=meta&utm_medium=paid&utm_campaign=vyrobeno-v-cesku"
+   },
+   {
+    "title": "Google Ads a Sklik",
+    "sub": "4_bannery, 5_animace · nadpisy do 30 znaků, popisky do 90",
+    "body": "Nadpisy:\n- Vyrobeno v Česku\n- Modeck kus po kuse\n- Z české dílny k tobě\n- Navrženo v Dánsku\n- Vyrobeno v ČR\n- Modulární systém Modeck\n- Od výkresu po lak\n- Každý kus přeměříme\n- Česká výroba Modeck\n- Systém Modeck od 5 399 Kč\n- Bez vrtání a šroubování\n- Kup si svůj Modeck\n\nDlouhý nadpis:\n- Modeck: modulární systém navržený v Dánsku a vyrobený v Česku\n\nPopisky:\n- Modeck ohýbáme, svařujeme, brousíme a lakujeme v Česku. Kus po kuse.\n- Navrženo v Dánsku, vyrobeno v České republice. Záruka 2 roky.\n- Modulární systém s lištou a doplňky. Bez vrtání, bez šroubování.\n- Každý kus přeměříme, než ho pošleme. Objednej na modeck.cz.\n\nNázev firmy: Modeck\nOdkaz Google: https://www.modeck.cz/obchod?utm_source=google&utm_medium=cpc&utm_campaign=vyrobeno-v-cesku\nOdkaz Sklik: https://www.modeck.cz/obchod?utm_source=seznam&utm_medium=cpc&utm_campaign=vyrobeno-v-cesku"
+   },
+   {
+    "title": "E-mail a newsletter",
+    "sub": "soubor: 5_animace/animace_do_e-mailu_540x540.gif",
+    "body": "Předmět: Vyrobeno v Česku. Kus po kuse.\nPreheader: Podívej se, jak vzniká tvůj Modeck.\n\nAhoj,\n\nvíš, kde se dělá tvůj Modeck? Kousek od nás.\n\n✏️ Začíná výkresem.\n🔩 Ocel ohneme,\n🔥 svaříme,\n🪵 zabrousíme\n🎨 a nalakujeme.\n📏 Každý kus nakonec přeměříme.\n\nNavrženo v Dánsku, vyrobeno v České republice. Z české dílny rovnou k tobě.\n\n[ Kup si svůj Modeck ]\n\nKdyby cokoli, zavolej mi na 774 789 054.\nPetr z Modecku\n\nOdkaz tlačítka: https://www.modeck.cz/obchod?utm_source=newsletter&utm_medium=email&utm_campaign=vyrobeno-v-cesku"
+   },
+   {
+    "title": "Popisky pro nevidomé (ALT)",
+    "sub": "",
+    "body": "- Video: záběry z české výroby Modecku (výkres, ohýbání, svařování, broušení, lakování, kontrola), mapa z Dánska do Česka a hotový Modeck s monitorem a doplňky.\n- Thumbnail: jiskry ze svařování, nápis Vyrobeno v Česku s českou vlajkou a Modeck s monitorem.\n- Slajd 1: svařování a nápis Vyrobeno v Česku.\n- Slajd 2: Modeck s monitorem, mobilem a tabletem.\n- Slajd 3: technický výkres držáku.\n- Slajd 4: ohýbání oceli na lisu.\n- Slajd 5: svařování.\n- Slajd 6: broušení.\n- Slajd 7: lakování.\n- Slajd 8: Modeck s monitorem, text Navrženo v Dánsku, vyrobeno v České republice, a tlačítko Kup si svůj Modeck."
+   },
+   {
+    "title": "Mluvené slovo ve videu",
+    "sub": "",
+    "body": "Modeck je modulární systém na tvůj stůl. Vyrobeno v Česku. Od prvního výkresu. Ocel ohýbáme. Svařujeme. Brousíme. Lakujeme. A každý kus přeměříme. Navrženo v Dánsku. Vyrobeno v České republice. Modeck. Z české dílny rovnou k tobě. modeck.cz"
+   }
+  ]
+ }
+]

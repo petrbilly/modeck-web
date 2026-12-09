@@ -30,11 +30,11 @@ body{margin:0}
 </a>
 </header>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["","logo","online","fotky","videa","kontakt"],"default":""},"$preview":{"width":1440,"height":78}}'>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["","logo","reels","online","fotky","videa","kontakt"],"default":""},"$preview":{"width":1440,"height":78}}'>
 class Component extends DCLogic {
   renderVals() {
     var a = this.props.active ?? '';
-    var nav = [['logo', 'Logo', 'Logo.dc.html'], ['online', 'Online', 'Online.dc.html'], ['fotky', 'Fotky', 'Fotky.dc.html'], ['videa', 'Videa', 'Videa.dc.html'], ['kontakt', 'Kontakt', 'Kontakt.dc.html']];
+    var nav = [['logo', 'Logo', 'Logo.dc.html'], ['reels', 'Reels', 'Reels.dc.html'], ['online', 'Online', 'Online.dc.html'], ['fotky', 'Fotky', 'Fotky.dc.html'], ['videa', 'Videa', 'Videa.dc.html'], ['kontakt', 'Kontakt', 'Kontakt.dc.html']];
     return {
       items: nav.map(function (n) {
         var on = n[0] === a;

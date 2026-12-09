@@ -2,7 +2,7 @@
 """Sestaví statický brand manuál Modeck (brand.modeck.cz) z návrhu.
 
 Použití (z kořene repozitáře): python3 brand/src/build_brand.py
-- každá stránka návrhu (Main, Logo, Online, Fotky, Videa, Kontakt) = jeden .html soubor,
+- každá stránka návrhu (Main, Logo, Reels, Fotky, Videa, Kontakt) = jeden .html soubor,
 - komponenta Header (<dc-import name="Header">) se vloží do každé stránky,
 - /_blob/<id> se nahradí soubory z brand/public/assets podle brand/blobmap.json,
 - odkazy mezi stránkami (Logo.dc.html …) se přepíšou na logo.html …
@@ -16,9 +16,9 @@ proj = os.path.join(here, 'project')
 out = os.path.join(brand, 'public')
 blobmap = json.load(open(os.path.join(brand, 'blobmap.json')))
 
-PAGES = {'Main': 'index.html', 'Logo': 'logo.html', 'Online': 'online.html',
+PAGES = {'Main': 'index.html', 'Logo': 'logo.html', 'Reels': 'reels.html',
          'Fotky': 'fotky.html', 'Videa': 'videa.html', 'Kontakt': 'kontakt.html'}
-TITLES = {'Main': 'Úvod', 'Logo': 'Logo', 'Online': 'Online', 'Fotky': 'Fotky',
+TITLES = {'Main': 'Úvod', 'Logo': 'Logo', 'Reels': 'Reels', 'Fotky': 'Fotky',
           'Videa': 'Videa', 'Kontakt': 'Kontakt'}
 COMPONENTS = ['Header']
 
@@ -32,7 +32,7 @@ def sub(s):
     s = re.sub(r'/_blob/([0-9a-f]{32})', r, s)
     for name, fn in PAGES.items():
         s = s.replace(name + '.dc.html', './' if fn == 'index.html' else fn)
-    return s
+    return s.replace('Online.dc.html', 'online.html')
 
 
 def parts(name):
@@ -92,3 +92,6 @@ shutil.copy(os.path.join(repo, 'src', 'runtime.js'), os.path.join(out, 'runtime.
 shutil.copy(os.path.join(repo, 'src', 'morphdom.min.js'), os.path.join(out, 'morphdom.min.js'))
 shutil.copy(os.path.join(here, 'downloads.js'), os.path.join(out, 'downloads.js'))
 shutil.copy(os.path.join(repo, 'public', 'assets', 'modeck-piktogram.svg'), os.path.join(out, 'favicon.svg'))
+
+import build_online  # sekce Online (kampaně), viz src/build_online.py
+build_online.build(out)
