@@ -1,0 +1,80 @@
+/*
+ * Modeck web – kontaktní formulář (Cloudflare Pages Function, POST /api/kontakt).
+ * Zprávu pošle přes Resend na info@modeck.cz, odpověď jde rovnou odesílateli (Reply-To).
+ *
+ * Proměnné v Cloudflare (Pages → modeck-web → Settings → Variables and secrets):
+ *   RESEND_API_KEY  (Secret, povinné)  API klíč z resend.com
+ *   KONTAKT_TO      (nepovinné)        příjemce, výchozí info@modeck.cz
+ *   KONTAKT_FROM    (nepovinné)        odesílatel, výchozí "Web Modeck <web@modeck.cz>"
+ *                                      (doména musí být ověřená v Resendu)
+ */
+
+const MAX = { jmeno: 120, email: 200, telefon: 40, tema: 60, zprava: 5000 };
+
+function json(status, data) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' },
+  });
+}
+
+function esc(s) {
+  return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+export async function onRequestPost({ request, env }) {
+  let f;
+  try {
+    const ct = request.headers.get('Content-Type') || '';
+    if (ct.includes('application/json')) f = await request.json();
+    else f = Object.fromEntries(await request.formData());
+  } catch {
+    return json(400, { ok: false, error: 'bad_request' });
+  }
+
+  // Past na roboty: skryté pole „web“ vyplní jen robot. Tváříme se, že je to v pořádku.
+  if (f.web) return json(200, { ok: true });
+
+  const d = {};
+  for (const k of Object.keys(MAX)) d[k] = String(f[k] || '').trim().slice(0, MAX[k]);
+  if (!d.jmeno || !d.zprava || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email) || f.souhlas !== 'ano') {
+    return json(422, { ok: false, error: 'invalid' });
+  }
+  if (!env.RESEND_API_KEY) return json(500, { ok: false, error: 'not_configured' });
+
+  const tema = d.tema || 'Dotaz';
+  const radky = [
+    ['Jméno', d.jmeno],
+    ['E-mail', d.email],
+    ['Telefon', d.telefon || '–'],
+    ['Téma', tema],
+  ];
+  const text = radky.map(([k, v]) => `${k}: ${v}`).join('\n') + `\n\n${d.zprava}\n\n— odesláno z web.modeck.cz`;
+  const html =
+    '<table style="font:15px/1.5 Arial,sans-serif;border-collapse:collapse">' +
+    radky.map(([k, v]) => `<tr><td style="padding:2px 16px 2px 0;color:#777">${k}</td><td>${esc(v)}</td></tr>`).join('') +
+    `</table><p style="font:15px/1.6 Arial,sans-serif;white-space:pre-wrap">${esc(d.zprava)}</p>` +
+    '<p style="font:12px Arial,sans-serif;color:#999">Odesláno z web.modeck.cz</p>';
+
+  const r = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      from: env.KONTAKT_FROM || 'Web Modeck <web@modeck.cz>',
+      to: [env.KONTAKT_TO || 'info@modeck.cz'],
+      reply_to: d.email,
+      subject: `Web Modeck: ${tema} – ${d.jmeno}`,
+      text,
+      html,
+    }),
+  });
+  if (!r.ok) {
+    console.log('Resend', r.status, await r.text());
+    return json(502, { ok: false, error: 'send_failed' });
+  }
+  return json(200, { ok: true });
+}
+
+export function onRequest() {
+  return json(405, { ok: false, error: 'method_not_allowed' });
+}

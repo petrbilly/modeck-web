@@ -33,7 +33,7 @@ xdc = xdc.replace('<!-- KONFIGURATOR -->', konf)
 logic = re.search(r'<script type="text/x-dc"[^>]*>(.*?)</script>', html, re.S).group(1)
 
 import hashlib
-ver = hashlib.sha1(b''.join(open(os.path.join(here, n), 'rb').read() for n in ('konfigurator.css', 'konfigurator.js', 'runtime.js', 'mereni.js'))).hexdigest()[:8]
+ver = hashlib.sha1(b''.join(open(os.path.join(here, n), 'rb').read() for n in ('konfigurator.css', 'konfigurator.js', 'runtime.js', 'mereni.js', 'web.js'))).hexdigest()[:8]
 
 head = f'''<!doctype html>
 <html lang="cs">
@@ -51,8 +51,6 @@ head = f'''<!doctype html>
 <link rel="stylesheet" href="konfigurator.css?v={ver}">
 </head>
 <body>
-<!-- skrytá kopie formuláře, aby ho našlo Netlify Forms -->
-<form name="kontakt" data-netlify="true" data-netlify-honeypot="web" hidden><input name="jmeno"><input type="email" name="email"><input name="telefon"><input name="tema"><textarea name="zprava"></textarea><input name="souhlas"><input name="subject"><input name="web"></form>
 <div id="app"></div>
 <template id="tpl">{sub_blobs(xdc)}</template>
 <script src="morphdom.min.js"></script>
@@ -63,7 +61,7 @@ mountDC(Component, document.getElementById('tpl'), document.getElementById('app'
 </script>
 <script src="konfigurator.js?v={ver}"></script>
 <script src="mereni.js?v={ver}"></script>
-<script src="web.js"></script>
+<script src="web.js?v={ver}"></script>
 </body>
 </html>
 '''

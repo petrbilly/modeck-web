@@ -1,6 +1,16 @@
 # Modeck – web (web.modeck.cz), brand manuál (brand.modeck.cz) a Instagram bio (bio.modeck.cz)
 
-Statická verze one pageru Modeck. Netlify ji nasazuje automaticky z větve `main`.
+Statická verze one pageru Modeck. Weby se přesouvají z Netlify na **Cloudflare Pages** (projekty `modeck-web`, `modeck-brand`, `modeck-bio`), které nasazují automaticky z větve `main`.
+
+**Dokud běží i Netlify:** do zprávy commitu přidej `[skip netlify]`, jinak Netlify spustí tři placená nasazení. Nepoužívej `[skip ci]` – ten přeskočí i Cloudflare.
+
+| Web | Cloudflare projekt | Root directory | Build output |
+|---|---|---|---|
+| web.modeck.cz | modeck-web | (kořen repa) | `public` |
+| brand.modeck.cz | modeck-brand | `brand` | `public` |
+| bio.modeck.cz | modeck-bio | `bio` | `public` |
+
+Hlavičky (cache) jsou v `_headers` v každé složce `public`. Kontaktní formulář posílá `public/web.js` na `/api/kontakt` (`functions/api/kontakt.js`, Cloudflare Pages Function), ta odešle e-mail přes Resend na info@modeck.cz. V projektu `modeck-web` musí být secret `RESEND_API_KEY`.
 
 ## Struktura
 
@@ -10,7 +20,8 @@ Statická verze one pageru Modeck. Netlify ji nasazuje automaticky z větve `mai
 - `src/runtime.js` – malý runtime pro šablonu (`{{…}}`, `sc-for`, `sc-if`, události, `setState`)
 - `src/konfigurator.html/.css/.js` – konfigurátor; build ho vloží do sekce `#vyber` na značku `<!-- KONFIGURATOR -->` (fotky v `public/assets/konf-1/`, při změně fotek založ novou složku kvůli cache)
 - `blobmap.json` – převod adres assetů z návrhu (`/_blob/<id>`) na soubory v `public/assets/`
-- `netlify.toml` – publikuje složku `public/`, dlouhá cache pro assety
+- `netlify.toml` – starý Netlify (po vypnutí Netlify smazat), na Cloudflare dělá totéž `public/_headers`
+- `functions/api/kontakt.js` – odeslání kontaktního formuláře přes Resend
 
 ## Aktualizace
 

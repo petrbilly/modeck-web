@@ -1,4 +1,4 @@
-/* Modeck web – kontaktní formulář (Netlify Forms, formulář „kontakt“) a mobilní menu. */
+/* Modeck web – kontaktní formulář (Cloudflare Pages Function /api/kontakt → Resend) a mobilní menu. */
 (function () {
   'use strict';
   document.addEventListener('submit', function (e) {
@@ -7,13 +7,12 @@
     e.preventDefault();
     var b = f.querySelector('button'), st = f.querySelector('[role=status]');
     if (b.disabled) return;
-    var d = new URLSearchParams(new FormData(f));
-    d.set('form-name', 'kontakt');
-    d.set('subject', 'Web Modeck: ' + d.get('tema') + ' – ' + d.get('jmeno'));
+    var d = {};
+    new FormData(f).forEach(function (v, k) { d[k] = v; });
     b.disabled = true;
     b.textContent = 'Odesílám…';
     st.textContent = '';
-    fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: d.toString() })
+    fetch('/api/kontakt', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })
       .then(function (r) {
         if (!r.ok) throw new Error(r.status);
         f.reset();
