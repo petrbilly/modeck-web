@@ -1,7 +1,8 @@
 # Cloudflare Pages projekt modeck-brand (brand.modeck.cz), Root directory = brand. Vazby pro funkce v brand/functions/.
 # Secrets nastavuje Petr v Cloudflare → modeck-brand → Settings → Variables and secrets:
 #   BRAND_HESLO     heslo do interní části (Přehled webu, Publikace na sítě)
-#   GA_KLIC         celý JSON klíč servisního účtu Google s rolí Čtenář v GA4
+#   GA_OAUTH_SECRET tajný klíč OAuth klienta „Brand manual prehled“ (Google Cloud, projekt modeck-prehled)
+#   GA_KLIC         (nepovinné) JSON klíč servisního účtu – GA účet Modecku servisní účty odmítá v GA4
 #   BUFFER_API_KEY  API klíč Bufferu (publish.buffer.com/settings/api)
 name = "modeck-brand"
 pages_build_output_dir = "public"
@@ -12,6 +13,8 @@ compatibility_date = "2026-11-01"
 GA_SLUZBA = "544932950"
 # Organizace v Bufferu, kterou Modeck používá (prázdné = první organizace účtu)
 BUFFER_ORG = ""
+# OAuth klient pro čtení GA4 pod Google účtem Petra (Google Cloud → modeck-prehled → Google Auth Platform → Clients)
+GA_OAUTH_ID = "911237222699-274q2vins7kpljkb3481nan4trm27c9c.apps.googleusercontent.com"
 
 [[d1_databases]]
 binding = "DB"

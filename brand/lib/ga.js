@@ -1,6 +1,21 @@
 /* Návštěvnost e-shopu modeck.cz z Google Analytics 4 (převzato z brand manuálu AMiT).
- * Proměnná GA_SLUZBA = číslo služby GA4, secret GA_KLIC = celý JSON klíč servisního účtu Google s rolí Čtenář.
- * Výsledek se drží hodinu v KV (ga:<dni>). */
+ * Proměnná GA_SLUZBA = číslo služby GA4. Přístup dvěma způsoby:
+ *  a) Google účet Petra (OAuth, jen čtení): proměnná GA_OAUTH_ID + secret GA_OAUTH_SECRET, trvalý refresh token
+ *     uloží /prehled/google do KV (ga:oauth). GA účet Modecku servisní účty odmítá, proto je tohle hlavní cesta.
+ *  b) servisní účet: secret GA_KLIC = celý JSON klíč s rolí Prohlížející.
+ * Výsledek se drží hodinu v KV (ga:<sluzba>:<dni>). */
+export const SCOPE = 'https://www.googleapis.com/auth/analytics.readonly';
+const TOKEN_URL = 'https://oauth2.googleapis.com/token';
+
+/* Přihlášení přes Google účet: přístupový token z uloženého refresh tokenu. */
+async function tokenOAuth(env, rt) {
+  const r = await fetch(TOKEN_URL, { method: 'POST', body: new URLSearchParams({ grant_type: 'refresh_token', refresh_token: rt, client_id: env.GA_OAUTH_ID, client_secret: env.GA_OAUTH_SECRET }), signal: AbortSignal.timeout(15000) });
+  const j = await r.json().catch(() => ({}));
+  if (j.error === 'invalid_grant') { await env.KV.delete('ga:oauth'); throw new Error('Přístup ke Google Analytics vypršel nebo byl zrušen. Propoj Google účet znovu.'); }
+  if (!j.access_token) throw new Error('Google nevydal přístup (' + (j.error || r.status) + ')');
+  return j.access_token;
+}
+export const oauthPripraveno = (env) => !!(env.GA_OAUTH_ID && env.GA_OAUTH_SECRET);
 export const DNI = [7, 28, 90];
 const UDAL = ['view_item', 'add_to_cart', 'begin_checkout', 'purchase', 'generate_lead', 'form_sent'];
 const b64 = (u) => btoa(String.fromCharCode(...u)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -21,18 +36,23 @@ async function token(k, env) {
 export async function navstevnost(env, dni) {
   if (!DNI.includes(dni)) throw new Error('Neplatné období');
   const SLUZBA = String(env.GA_SLUZBA || '').trim();
-  if (!env.GA_KLIC || !/^\d{6,12}$/.test(SLUZBA)) return { nastavit: true, sluzba: !!SLUZBA, klic: !!env.GA_KLIC };
+  const rt = oauthPripraveno(env) ? await env.KV.get('ga:oauth') : null;
+  if ((!rt && !env.GA_KLIC) || !/^\d{6,12}$/.test(SLUZBA)) return { nastavit: true, sluzba: !!SLUZBA, oauth: oauthPripraveno(env) };
   const ulozene = await env.KV.get('ga:' + SLUZBA + ':' + dni, 'json');
   if (ulozene) return ulozene;
-  let k;
-  try { k = JSON.parse(env.GA_KLIC); if (!k.client_email || !k.private_key) throw 0; } catch { throw new Error('GA_KLIC není celý JSON klíč servisního účtu'); }
-  const tok = await token(k, env);
+  let tok;
+  if (rt) tok = await tokenOAuth(env, rt);
+  else {
+    let k;
+    try { k = JSON.parse(env.GA_KLIC); if (!k.client_email || !k.private_key) throw 0; } catch { throw new Error('GA_KLIC není celý JSON klíč servisního účtu'); }
+    tok = await token(k, env);
+  }
   const ted = { startDate: dni + 'daysAgo', endDate: 'yesterday', name: 'ted' }, pred = { startDate: 2 * dni + 'daysAgo', endDate: dni + 1 + 'daysAgo', name: 'pred' };
   const m = (...a) => a.map((name) => ({ name })), je = (fieldName, value, matchType = 'EXACT') => ({ filter: { fieldName, stringFilter: { matchType, value } } });
   const top = (metricName) => [{ metric: { metricName }, desc: true }];
   const sada = async (requests) => {
     const r = await fetch(`${env.GA_URL || 'https://analyticsdata.googleapis.com'}/v1beta/properties/${SLUZBA}:batchRunReports`, { method: 'POST', headers: { authorization: 'Bearer ' + tok, 'content-type': 'application/json' }, body: JSON.stringify({ requests }), signal: AbortSignal.timeout(20000) });
-    if (r.status === 403) throw new Error('Servisní účet nemá v Google Analytics přístup, nebo není zapnuté Google Analytics Data API');
+    if (r.status === 403) throw new Error('Účet nemá v Google Analytics přístup ke službě ' + SLUZBA + ', nebo není zapnuté Google Analytics Data API');
     if (!r.ok) throw new Error('Google Analytics neodpověděly (' + r.status + ')');
     return (await r.json()).reports;
   };

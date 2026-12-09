@@ -94,7 +94,7 @@ function graf(map,label){var out=[],t=new Date();t.setHours(12,0,0,0);
 /* ---- Google Analytics ---- */
 var UD={view_item:'Zobrazení produktu',add_to_cart:'Do košíku',begin_checkout:'Pokladna',purchase:'Nákupy',generate_lead:'Poptávky',form_sent:'Formuláře'};
 function ga(){var el=$('#ga');api('ga?dni='+D).then(function(d){
- if(d.nastavit){el.innerHTML='<div class="empty"><b>Google Analytics zatím nejsou napojené.</b> Chybí '+(!d.sluzba&&!d.klic?'číslo služby GA4 i klíč':!d.sluzba?'číslo služby GA4':'klíč servisního účtu')+'.<ol><li>V GA4 (služba e-shopu modeck.cz) → Správce → Správa přístupu ke službě přidej e-mail servisního účtu s rolí <b>Čtenář</b>.</li><li>V Google Cloud u toho účtu zapni <b>Google Analytics Data API</b>.</li><li>V Cloudflare → modeck-brand → Settings → Variables and secrets vlož secret <code>GA_KLIC</code> (celý JSON klíč) a do <code>brand/wrangler.toml</code> číslo služby do <code>GA_SLUZBA</code>.</li></ol></div>';return}
+ if(d.nastavit){el.innerHTML=d.oauth?'<div class="empty"><b>Google Analytics zatím nejsou propojené.</b> Klikni a povol čtení statistik pod svým Google účtem (petrbilly@gmail.com), jen pro čtení.<p style="margin:14px 0 0"><a href="/prehled/google" style="display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:#C89D7C;color:#111;text-decoration:none;font-weight:600">Propojit Google Analytics</a></p></div>':'<div class="empty"><b>Google Analytics zatím nejsou napojené.</b> V Cloudflare → modeck-brand → Settings → Variables and secrets chybí secret <code>GA_OAUTH_SECRET</code> (tajný klíč OAuth klienta z Google Cloud, projekt Modeck prehled).</div>';return}
  var s=d.souhrn,u=d.udalosti;
  el.innerHTML='<div class="kpi">'+
   '<div class="k"><b>'+cz(s.ted[0])+delta(s.ted[0],s.pred[0])+'</b><small>uživatelé</small></div>'+
@@ -103,7 +103,7 @@ function ga(){var el=$('#ga');api('ga?dni='+D).then(function(d){
   Object.keys(UD).filter(function(k){return u.ted[k]||u.pred[k]}).map(function(k){return'<div class="k"><b>'+cz(u.ted[k]||0)+delta(u.ted[k]||0,u.pred[k]||0)+'</b><small>'+UD[k]+'</small></div>'}).join('')+'</div>'+
   '<h3>Návštěvy po dnech</h3>'+graf(d.dny,'Návštěvy po dnech')+
   '<div class="cols"><div><h3>Kanály</h3>'+list(d.kanaly)+'</div><div><h3>Zdroj / médium</h3>'+list(d.zdroje)+'</div><div><h3>Nejčtenější stránky</h3>'+list(d.stranky)+'</div><div><h3>Země</h3>'+list(d.zeme,function(c){try{return new Intl.DisplayNames(['cs'],{type:'region'}).of(c)}catch(e){return c}})+'</div></div>'+
-  '<p class="note">Srovnání s předchozími '+D+' dny · data do včerejška · aktualizace max. jednou za hodinu ('+dt(d.kdy)+')</p>';
+  '<p class="note">Srovnání s předchozími '+D+' dny · data do včerejška · aktualizace max. jednou za hodinu ('+dt(d.kdy)+') · <a href="/prehled/google">propojit Google účet znovu</a></p>';
 }).catch(function(e){chyba(el,e)})}
 
 /* ---- Firmy na webu ---- */
