@@ -9,7 +9,7 @@ compatibility_date = "2026-11-01"
 
 [vars]
 # GA4 služba (property) e-shopu modeck.cz – číslo z GA4 → Správce → Podrobnosti o službě. Prázdné = widget ukáže návod.
-GA_SLUZBA = ""
+GA_SLUZBA = "544932950"
 # Organizace v Bufferu, kterou Modeck používá (prázdné = první organizace účtu)
 BUFFER_ORG = ""
 
