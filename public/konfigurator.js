@@ -76,8 +76,6 @@ if (h0 && document.getElementById(h0)) addEventListener('load', function () { se
 
 function konf() {
 const SHOP = 'https://modeck.cz';
-// Stránka modeck.cz/cart je rozbitá, proto jde nákup rovnou do pokladny Shopify. Po opravě košíku stačí vrátit SHOP.
-const CHECKOUT = 'https://xmjjsu-hx.myshopify.com';
 // ID variant z Shopify (modeck.cz). Dub zatím na e-shopu nemá variantu → id: null.
 const BOARDS = [
   {k:'b', name:'Bříza', full:'překližka bříza', price:5399, id:'55463937868117', img:'assets/konf-1/material-preklizka.webp', scene:'modeck.preklizka', stock:'Skladem, odesíláme do 4 dnů', ship:'do 4 dnů', wait:false},
@@ -274,9 +272,9 @@ function render(){
     href = 'mailto:petr@modeck.cz?subject=' + encodeURIComponent('Poptávka: Modeck masiv dub') + '&body=' + encodeURIComponent('Ahoj Petře,\r\n\r\nmám zájem o tuhle sestavu:\r\n' + lines.map(l => `- ${l.n}× ${l.t}${l.s ? ` (${l.s})` : ''}`).join('\r\n') + `\r\n\r\nCelkem podle webu: ${kc(total)}\r\n`); text = 'Napsat si o masiv';
     after = 'Napiš nám a Modeck v masivu ti vyrobíme. Dodání do 14 dní.';
   } else {
-    href = CHECKOUT + '/cart/' + lines.map(l => `${l.id}:${l.n}`).join(',') + '?utm_source=web-modeck&utm_medium=onepager&utm_campaign=landing&utm_content=konfigurator';
+    href = SHOP + '/cart/' + lines.map(l => `${l.id}:${l.n}`).join(',') + '?utm_source=web-modeck&utm_medium=onepager&utm_campaign=landing&utm_content=konfigurator';
     text = `Koupit za ${kc(total)}`;
-    after = 'Přejdeš rovnou do pokladny. Vyplníš adresu a zaplatíš.';
+    after = 'V košíku si vybereš doručení DPD: na adresu, nebo do výdejny.';
   }
   for (const el of [$('buy'), $('buy2')]) { el.href = href; const off = !lines.length; el.setAttribute('aria-disabled', off); el.tabIndex = off ? -1 : 0; }
   $('buy').innerHTML = text + (!lines.length ? '' : ' <span aria-hidden="true">→</span>');
