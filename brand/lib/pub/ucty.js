@@ -51,7 +51,7 @@ export async function metaZpet(req, env) {
   const dlouhy = await graph('/oauth/access_token', { param: { grant_type: 'fb_exchange_token', client_id: env.META_APP_ID, client_secret: env.META_APP_SECRET, fb_exchange_token: kratky.access_token } });
   const st = await graph('/me/accounts', { token: dlouhy.access_token, param: { fields: 'id,name,access_token,picture{url},instagram_business_account{id,username,profile_picture_url}', limit: 50 } });
   const stranky = (st.data || []).map((s) => ({ id: s.id, nazev: s.name, token: s.access_token, obrazek: s.picture?.data?.url || '', ig: s.instagram_business_account ? { id: s.instagram_business_account.id, nazev: '@' + s.instagram_business_account.username, obrazek: s.instagram_business_account.profile_picture_url || '' } : null }));
-  if (!stranky.length) throw new Error('Facebook nevrátil žádnou stránku. Při souhlasu je potřeba vybrat stránku Modeck (a Instagram @modeckeu).');
+  if (!stranky.length) throw new Error('Facebook nevrátil žádnou stránku. Při souhlasu je potřeba vybrat stránku Modeck (a Instagram @modeck.cz).');
   const s = stranky.find((x) => /modeck/i.test(x.nazev)) || stranky[0];
   /* Reklamní účty (oprávnění ads_read) pro widget Reklamy v Přehledu. Uživatelský token platí 60 dní. */
   let reklamy = null;
