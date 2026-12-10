@@ -59,7 +59,7 @@ export async function navstevnost(env, dni) {
   const sada = async (requests) => {
     const r = await fetch(`${env.GA_URL || 'https://analyticsdata.googleapis.com'}/v1beta/properties/${SLUZBA}:batchRunReports`, { method: 'POST', headers: { authorization: 'Bearer ' + tok, 'content-type': 'application/json' }, body: JSON.stringify({ requests }), signal: AbortSignal.timeout(20000) });
     if (r.status === 403) throw new Error('Účet nemá v Google Analytics přístup ke službě ' + SLUZBA + ', nebo není zapnuté Google Analytics Data API');
-    if (!r.ok) throw new Error('Google Analytics neodpověděly (' + r.status + ')');
+    if (!r.ok) { const e = (await r.json().catch(() => ({}))).error || {}; console.log('ga', r.status, JSON.stringify(e).slice(0, 600)); throw new Error('Google Analytics neodpověděly (' + r.status + (e.message ? ': ' + String(e.message).slice(0, 220) : '') + ')'); }
     return (await r.json()).reports;
   };
   const [[souhrn, udal, vyvoj, kanal, prod], [kraj, zdroj, zeme, formK, formS], [den, denF]] = await Promise.all([
