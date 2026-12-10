@@ -1,0 +1,6 @@
+# Cloudflare Pages projekt modeck-bio (bio.modeck.cz), Root directory = bio.
+# Vlastní soubor je nutný: bez něj Cloudflare vezme wrangler.toml z kořene repa (modeck-web) a build selže
+# („build output directory is outside of the repository“). Bio nemá funkce ani proměnné.
+name = "modeck-bio"
+pages_build_output_dir = "public"
+compatibility_date = "2026-11-01"
