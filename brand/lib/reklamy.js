@@ -37,15 +37,17 @@ async function meta(env, dni) {
 async function google(env, dni) {
   const ted = { startDate: dni + 'daysAgo', endDate: 'yesterday', name: 'ted' }, pred = { startDate: 2 * dni + 'daysAgo', endDate: dni + 1 + 'daysAgo', name: 'pred' };
   const M = [{ name: 'advertiserAdCost' }, { name: 'advertiserAdClicks' }, { name: 'advertiserAdImpressions' }];
+  /* GA4 vrací reklamní metriky jen spolu s dimenzí kampaně (sessionCampaignName), součty děláme sami. */
+  const K = [{ name: 'sessionCampaignName' }];
   const r = await gaDotaz(env, [
-    { dateRanges: [ted, pred], metrics: M },
-    { dateRanges: [ted], dimensions: [{ name: 'date' }], metrics: [{ name: 'advertiserAdCost' }] },
-    { dateRanges: [ted], dimensions: [{ name: 'sessionGoogleAdsCampaignName' }], metrics: M, orderBys: [{ metric: { metricName: 'advertiserAdCost' }, desc: true }], limit: 20 }
+    { dateRanges: [ted, pred], dimensions: K, metrics: M, limit: 500 },
+    { dateRanges: [ted], dimensions: [{ name: 'date' }, ...K], metrics: [{ name: 'advertiserAdCost' }], limit: 5000 },
+    { dateRanges: [ted], dimensions: K, metrics: M, orderBys: [{ metric: { metricName: 'advertiserAdCost' }, desc: true }], limit: 20 }
   ]);
   if (!r) return { nastavit: true, duvod: 'Google Analytics nejsou propojené (Přehled → Návštěvnost e-shopu).' };
   const s = { ted: { utrata: 0, kliky: 0, zobrazeni: 0 }, pred: { utrata: 0, kliky: 0, zobrazeni: 0 } };
-  for (const x of r[0]?.rows || []) { const k = x.dimensionValues?.[0]?.value === 'pred' ? 'pred' : 'ted'; s[k] = { utrata: +x.metricValues[0].value, kliky: +x.metricValues[1].value, zobrazeni: +x.metricValues[2].value }; }
-  const dny = Object.fromEntries((r[1]?.rows || []).map((x) => { const d = x.dimensionValues[0].value; return [d.slice(0, 4) + '-' + d.slice(4, 6) + '-' + d.slice(6), +x.metricValues[0].value]; }));
+  for (const x of r[0]?.rows || []) { const dv = x.dimensionValues || [], k = dv[dv.length - 1]?.value === 'pred' ? 'pred' : 'ted'; s[k].utrata += +x.metricValues[0].value; s[k].kliky += +x.metricValues[1].value; s[k].zobrazeni += +x.metricValues[2].value; }
+  const dny = {}; for (const x of r[1]?.rows || []) { const d = x.dimensionValues[0].value, k = d.slice(0, 4) + '-' + d.slice(4, 6) + '-' + d.slice(6); dny[k] = (dny[k] || 0) + +x.metricValues[0].value; }
   const kampane = (r[2]?.rows || []).map((x) => ({ nazev: x.dimensionValues[0].value, utrata: +x.metricValues[0].value, kliky: +x.metricValues[1].value, zobrazeni: +x.metricValues[2].value })).filter((x) => x.utrata > 0 && x.nazev !== '(not set)');
   const propojeno = s.ted.utrata + s.pred.utrata + s.ted.zobrazeni > 0;
   return { ...s, dny, kampane, propojeno, mena: 'CZK' };
