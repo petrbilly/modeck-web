@@ -13,7 +13,7 @@ import { b64 } from '../spolecne.js';
 
 export const GRAPH = 'https://graph.facebook.com/v25.0', VERZE = 'v25.0';
 export const META_ROZSAHY = ['pages_show_list', 'pages_read_engagement', 'pages_manage_posts', 'business_management', 'instagram_basic', 'instagram_content_publish', 'instagram_manage_comments', 'ads_read', 'ads_management', 'pages_read_user_content', 'pages_messaging', 'instagram_manage_messages'];
-export const YT_ROZSAHY = 'https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly';
+export const YT_ROZSAHY = 'https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/youtube.force-ssl';
 
 const stav = () => b64(crypto.getRandomValues(new Uint8Array(18)));
 const cookie = (n, v, cesta) => `__Secure-${n}=${v}; Path=${cesta}; Max-Age=600; HttpOnly; Secure; SameSite=Lax`;
