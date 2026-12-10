@@ -1,0 +1,6 @@
+name = "modeck-planovac"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[triggers]
+crons = ["*/2 * * * *"]
