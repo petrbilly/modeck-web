@@ -95,6 +95,7 @@ a{color:#111111}a:hover{color:#8A5E3E}
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto">
 <button type="button" class="btn" onClick="{{c.publish}}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 18px; border-radius: 999px; border: 0; background: #111111; color: #FFFFFF; font: 600 14px Inter, sans-serif; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"></path><path d="M22 2l-7 20-4-9-9-4z"></path></svg>Publikovat reel</button>
+<button type="button" class="gh" onClick="{{c.promote}}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #111111; background: transparent; color: #111111; font: 600 14px Inter, sans-serif; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"></path><path d="M15 9a4 4 0 0 1 0 6"></path><path d="M18 6a8 8 0 0 1 0 12"></path></svg>Propagovat</button>
 <button type="button" class="gh" onClick="{{c.copy}}" style="min-height: 46px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #111111; background: transparent; color: #111111; font: 600 14px Inter, sans-serif; cursor: pointer">{{c.copyLabel}}</button>
 <button type="button" class="btn" onClick="{{c.getSet}}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 18px; border-radius: 999px; border: 0; background: #C89D7C; color: #111111; font: 600 14px Inter, sans-serif; cursor: pointer"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"></path><path d="M3 13l9 5 9-5"></path></svg>{{c.setLabel}}</button>
 </div>
@@ -117,7 +118,7 @@ a{color:#111111}a:hover{color:#8A5E3E}
 <sc-for list="{{contents}}" as="k" hint-placeholder-count="6"><span style="padding: 5px 11px; border-radius: 999px; background: #ECE7E1; font-size: 12px; font-weight: 600; color: #4A4540">{{k}}</span></sc-for>
 </div>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 10px; flex: none"><button type="button" onClick="{{c.publish}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 999px; border: 0; background: #111111; color: #FFFFFF; font: 600 16px Inter, sans-serif; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"></path><path d="M22 2l-7 20-4-9-9-4z"></path></svg>Publikovat reel</button><button type="button" class="btn" onClick="{{c.getSet}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 999px; border: 0; background: #C89D7C; color: #111111; font: 600 16px Inter, sans-serif; cursor: pointer; text-decoration: none; flex: none"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"></path><path d="M3 13l9 5 9-5"></path></svg>{{c.setLabel}}</button></div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; flex: none"><button type="button" onClick="{{c.publish}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 999px; border: 0; background: #111111; color: #FFFFFF; font: 600 16px Inter, sans-serif; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"></path><path d="M22 2l-7 20-4-9-9-4z"></path></svg>Publikovat reel</button><button type="button" class="gh" onClick="{{c.promote}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 22px; border-radius: 999px; border: 1.5px solid #111111; background: transparent; color: #111111; font: 600 16px Inter, sans-serif; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"></path><path d="M15 9a4 4 0 0 1 0 6"></path><path d="M18 6a8 8 0 0 1 0 12"></path></svg>Propagovat</button><button type="button" class="btn" onClick="{{c.getSet}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 999px; border: 0; background: #C89D7C; color: #111111; font: 600 16px Inter, sans-serif; cursor: pointer; text-decoration: none; flex: none"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"></path><path d="M3 13l9 5 9-5"></path></svg>{{c.setLabel}}</button></div>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
 <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end">
@@ -195,6 +196,13 @@ class Component extends DCLogic {
     } catch (e) {}
     location.href = '/publikace/';
   }
+  promote(c) {
+    try {
+      localStorage.setItem('modeck:propagovat', JSON.stringify({ t: Date.now(), url: new URL(c.reel, location.href).href, nazev: 'Reel ' + c.num + ' · ' + c.title,
+        kampan: c.title, slug: 'reel-' + c.num, text: c.claim + '\n\n' + c.caption, nadpis: c.claim }));
+    } catch (e) {}
+    location.href = '/publikace/reklama/';
+  }
 
   _dl() {
     if (!this._dlp) {
@@ -269,6 +277,7 @@ class Component extends DCLogic {
           getSet: setFn(c, i),
           getReel: function () { self.saveFile(c.reel, c.reelFile, 'f' + i + '-0'); },
           publish: function () { self.publish(c); },
+          promote: function () { self.promote(c); },
           badges: self._badges('reel:' + c.num),
           fmts: c.formats.map(function (f, j) {
             return Object.assign({}, f, { still: !f.video, label: self.lab('f' + i + '-' + j, '↓ ' + f.short), dlLabel: self.lab('f' + i + '-' + j, 'Stáhnout'),

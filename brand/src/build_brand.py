@@ -105,3 +105,8 @@ for k in ('prehled', 'publikace'):
     t = open(os.path.join(here, 'interni', k + '.html'), encoding='utf-8').read()
     open(os.path.join(out, k, 'index.html'), 'w', encoding='utf-8').write(menu.vloz(t, k))
     print('OK', k + '/index.html')
+# Nová reklama z brand manuálu (tlačítko Propagovat) – /publikace/reklama/
+os.makedirs(os.path.join(out, 'publikace', 'reklama'), exist_ok=True)
+t = open(os.path.join(here, 'interni', 'reklama.html'), encoding='utf-8').read()
+open(os.path.join(out, 'publikace', 'reklama', 'index.html'), 'w', encoding='utf-8').write(menu.vloz(t, 'publikace'))
+print('OK publikace/reklama/index.html')

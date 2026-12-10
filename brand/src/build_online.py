@@ -93,6 +93,7 @@ $('[data-copyall]').forEach(function(b){b.onclick=function(){copy(b,$('details')
 $('.chip').forEach(function(c){c.onclick=function(){$('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===c)});$('.it').forEach(function(i){i.hidden=c.dataset.k!=='vse'&&i.dataset.k!==c.dataset.k})}});
 $('[data-view]').forEach(function(b){b.onclick=function(){$('[data-view]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});$('.grid')[0].classList.toggle('rows',b.dataset.view==='rows')}});
 $('.pv[data-prev]').forEach(function(p){var v;p.onmouseenter=function(){if(!v){v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.src=p.dataset.prev;p.appendChild(v);v.onplaying=function(){v.classList.add('on')}}v.play().catch(function(){})};p.onmouseleave=function(){if(v){v.pause();v.classList.remove('on')}}});
+$('[data-prop]').forEach(function(b){b.onclick=function(){var d=JSON.parse(b.dataset.prop);d.t=Date.now();d.url=new URL(d.url,location.href).href;try{localStorage.setItem('modeck:propagovat',JSON.stringify(d))}catch(e){}location.href='/publikace/reklama/'}});
 $('[data-pub]').forEach(function(b){b.onclick=function(){var d=JSON.parse(b.dataset.pub);d.t=Date.now();d.urls=d.urls.map(function(u){return new URL(u,location.href).href});try{localStorage.setItem('modeck:publikovat',JSON.stringify(d))}catch(e){}location.href='/publikace/'}});
 function badges(L){var o=[],now=Date.now(),f=function(t,c){var d=new Date(t);return d.getDate()+'. '+(d.getMonth()+1)+'.'+(c?' '+d.getHours()+':'+String(d.getMinutes()).padStart(2,'0'):'')},s=function(x){var m={instagram:'IG',facebook:'FB',youtube:'YT'};return x.cile.map(function(c){return m[c.sit]}).join(' · ')};
  var h=L.filter(function(x){return x.stav==='hotovo'}).pop(),p=L.filter(function(x){return x.stav==='plan'&&Date.parse(x.kdy)>now-6e5})[0],r=L.filter(function(x){return x.stav==='bezi'||(x.stav==='plan'&&Date.parse(x.kdy)<=now-6e5)})[0],e=L.filter(function(x){return x.stav==='chyba'}).pop();
@@ -184,6 +185,10 @@ PUB = ('<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="curr
        'stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>')
 
 
+MEG = ('<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
+       'stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6"/><path d="M18 6a8 8 0 0 1 0 12"/></svg>')
+
+
 def item(i, c=None):
     prev = f' data-prev="{e(i["preview"])}"' if i.get('preview') else ''
     play = ('<span class="pl" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>'
@@ -197,7 +202,12 @@ def item(i, c=None):
         slug = c['page'].replace('online-', '').replace('.html', '')
         zd = f'online:{slug}-{pub.pop("klic")}'
         pub.update(zdroj=zd, urls=i['open'], nazev=f"{c['title']} · {i['title']} {i['dim']}", t=0)
-        btn = f'<div class="bt">{btn}<button type="button" class="b s pb" data-pub="{jattr(pub)}">{PUB}Publikovat</button></div>'
+        prop = ''
+        if i['kind'] == 'video':
+            pr = {'url': i['file'], 'nazev': f"{c['title']} · {i['title']} {i['dim']}", 'kampan': c['title'], 'slug': slug,
+                  'text': _txt(c, 'Instagram a Facebook · Reels'), 'nadpis': 'Modulární systém na tvůj stůl'}
+            prop = f'<button type="button" class="b s o pr" data-prop="{jattr(pr)}">{MEG}Propagovat</button>'
+        btn = f'<div class="bt">{btn}<button type="button" class="b s pb" data-pub="{jattr(pub)}">{PUB}Publikovat</button>{prop}</div>'
     zda = f' data-zdroj="{e(zd)}"' if zd else ''
     return f'''<article class="it" data-k="{i['kind']}"{zda}><button type="button" class="pv"{prev} data-open="{jattr(i['open'])}" aria-label="Otevřít: {e(i['title'])} {e(i['dim'])}"><span class="k">{KIND[i['kind']]}</span><span class="sb"></span><img src="{e(i['thumb'])}" alt="" loading="lazy">{play}</button>
 <div class="tx"><h3>{e(i['title'])}</h3><p>{e(i['where'])}</p><span class="m">{e(i['dim'])} px · {e(i['note'])}</span><span class="sr2"></span>{btn}</div></article>'''

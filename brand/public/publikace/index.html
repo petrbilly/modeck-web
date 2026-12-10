@@ -375,7 +375,7 @@ function sleduj(){clearTimeout(sledovani);const b=S.prispevky.filter(p=>p.stav==
 setInterval(()=>{if(!document.hidden)nactiPrispevky()},120e3);
 window.addEventListener('beforeunload',e=>{if(S.soubory.some(s=>s.stav==='nahrávám')||S.odesila){e.preventDefault();e.returnValue=''}});
 /* Předvyplnění z brand manuálu (tlačítko Publikovat na stránce Reels): materiál se stáhne z brand manuálu a nahraje jako by ho přetáhl uživatel. */
-async function predvyplnit(){let d;try{d=JSON.parse(localStorage.getItem('modeck:publikovat')||'null')}catch{}
+async function predvyplnit(){try{const q=JSON.parse(localStorage.getItem('modeck:propagovat')||'null');if(q&&Date.now()-(q.t||0)<6e5){location.href='/publikace/reklama/';return}}catch{}let d;try{d=JSON.parse(localStorage.getItem('modeck:publikovat')||'null')}catch{}
  if(!d||!(d.url||(d.urls&&d.urls.length))||Date.now()-(d.t||0)>6*36e5)return;try{localStorage.removeItem('modeck:publikovat')}catch{}
  S.zdroj=d.zdroj||null;const t=TYPY[d.typ]?d.typ:'reel';document.querySelector(`[data-typ="${t}"]`).click();
  tx.value=d.text||'';$('#ytn').value=(d.ytNazev||'').slice(0,100);S.texty={};for(const k in (d.texty||{}))if(d.texty[k])S.texty[k]=d.texty[k];

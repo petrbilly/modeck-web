@@ -3,6 +3,7 @@ import { json, zMeho } from '../../../lib/spolecne.js';
 import { nahratZacit, nahratCast, nahratHotovo, nahratZrusit } from '../../../lib/pub/zaklad.js';
 import { ucty, odpojit } from '../../../lib/pub/ucty.js';
 import { zalozit, seznam, zrusit, presunout, znovu, zdroje } from '../../../lib/pub/prispevky.js';
+import * as rek from '../../../lib/reklama.js';
 import { beh } from '../../../lib/pub/site.js';
 
 const chyba = (e) => json({ chyba: e.name === 'TimeoutError' ? 'Služba neodpověděla, zkus to znovu.' : /D1_|SQLITE/.test(e.message) ? 'Databáze neodpověděla, zkus to znovu.' : e.message }, 400);
@@ -12,6 +13,8 @@ export async function onRequest({ request: req, env, params }) {
   try {
     if (req.method === 'GET') {
       if (akce === 'ucty') return json(await ucty(env));
+      if (akce === 'reklama-moznosti') return json(await rek.moznosti(env));
+      if (akce === 'reklama-video-stav') return json(await rek.stavVidea(env, u.searchParams.get('id')));
       if (akce === 'zdroje') return json(await zdroje(env));
       if (akce === 'prispevky') return json(await seznam(env, u.origin));
       /* Stav jednoho příspěvku; zároveň posune jeho zveřejňování (funguje i bez plánovače, dokud je stránka otevřená). */
@@ -31,6 +34,8 @@ export async function onRequest({ request: req, env, params }) {
       if (Date.parse(p.kdy) <= Date.now() + 5000) await beh(env, { prispevek: p.id, origin: u.origin });
       return json((await seznam(env, u.origin, { jen: p.id }))[0]);
     }
+    if (akce === 'reklama-video') return json(await rek.video(env, d, u.origin));
+    if (akce === 'reklama-zalozit') return json(await rek.zalozit(env, d, u.origin));
     if (akce === 'zrusit') return json(await zrusit(env, d));
     if (akce === 'presunout') return json(await presunout(env, d));
     if (akce === 'znovu') { const r = await znovu(env, d); await beh(env, { prispevek: r.prispevek, origin: u.origin }); return json((await seznam(env, u.origin, { jen: r.prispevek }))[0]); }
