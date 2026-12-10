@@ -12,7 +12,7 @@ import { oauthSecret } from '../ga.js';
 import { b64 } from '../spolecne.js';
 
 export const GRAPH = 'https://graph.facebook.com/v25.0', VERZE = 'v25.0';
-export const META_ROZSAHY = ['pages_show_list', 'pages_read_engagement', 'pages_manage_posts', 'business_management', 'instagram_basic', 'instagram_content_publish', 'instagram_manage_comments', 'ads_read', 'pages_read_user_content', 'pages_messaging', 'instagram_manage_messages'];
+export const META_ROZSAHY = ['pages_show_list', 'pages_read_engagement', 'pages_manage_posts', 'business_management', 'instagram_basic', 'instagram_content_publish', 'instagram_manage_comments', 'ads_read', 'ads_management', 'pages_read_user_content', 'pages_messaging', 'instagram_manage_messages'];
 export const YT_ROZSAHY = 'https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly';
 
 const stav = () => b64(crypto.getRandomValues(new Uint8Array(18)));
@@ -101,9 +101,15 @@ export async function ytToken(env) {
 /* Přehled pro aplikaci: co je propojené (bez tokenů). */
 export async function ucty(env) {
   const [m, y] = await Promise.all([metaUcet(env), ytUcet(env)]);
+  /* Která oprávnění Meta opravdu povolila (živě z tokenu propojení). */
+  let opravneni = null;
+  if (m?.uzivatel?.token) try {
+    const r = await graph('/me/permissions', { token: m.uzivatel.token, cas: 8000 });
+    opravneni = (r.data || []).filter((x) => x.status === 'granted').map((x) => x.permission);
+  } catch { /* token neplatí nebo síť */ }
   return {
     r2: !!env.MEDIA,
-    meta: { pripraveno: metaPripraveno(env), stranka: m?.stranka ? { id: m.stranka.id, nazev: m.stranka.nazev, obrazek: m.stranka.obrazek } : null, ig: m?.stranka?.ig || null, kdy: m?.kdy || null },
+    meta: { pripraveno: metaPripraveno(env), stranka: m?.stranka ? { id: m.stranka.id, nazev: m.stranka.nazev, obrazek: m.stranka.obrazek } : null, ig: m?.stranka?.ig || null, kdy: m?.kdy || null, opravneni, chybi: opravneni ? META_ROZSAHY.filter((x) => !opravneni.includes(x)) : null },
     youtube: { pripraveno: ytPripraveno(env), kanal: y?.kanal || null, kdy: y?.kdy || null, audit: env.YT_AUDIT === '1' }
   };
 }
