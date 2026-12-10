@@ -373,13 +373,14 @@ setInterval(()=>{if(!document.hidden)nactiPrispevky()},120e3);
 window.addEventListener('beforeunload',e=>{if(S.soubory.some(s=>s.stav==='nahrávám')||S.odesila){e.preventDefault();e.returnValue=''}});
 /* Předvyplnění z brand manuálu (tlačítko Publikovat na stránce Reels): materiál se stáhne z brand manuálu a nahraje jako by ho přetáhl uživatel. */
 async function predvyplnit(){let d;try{d=JSON.parse(localStorage.getItem('modeck:publikovat')||'null')}catch{}
- if(!d||!d.url||Date.now()-(d.t||0)>6*36e5)return;try{localStorage.removeItem('modeck:publikovat')}catch{}
+ if(!d||!(d.url||(d.urls&&d.urls.length))||Date.now()-(d.t||0)>6*36e5)return;try{localStorage.removeItem('modeck:publikovat')}catch{}
  S.zdroj=d.zdroj||null;const t=TYPY[d.typ]?d.typ:'reel';document.querySelector(`[data-typ="${t}"]`).click();
- tx.value=d.text||'';$('#ytn').value=(d.ytNazev||'').slice(0,100);
+ tx.value=d.text||'';$('#ytn').value=(d.ytNazev||'').slice(0,100);S.texty={};for(const k in (d.texty||{}))if(d.texty[k])S.texty[k]=d.texty[k];
  const n=$('#zdrojn');n.hidden=false;n.innerHTML=`<b>Z brand manuálu:</b> ${esc(d.nazev||'materiál')}. Načítám soubor…`;
  document.querySelector('#kdy [data-k="planovat"]').click();
- try{const r=await fetch(d.url);if(!r.ok)throw new Error('HTTP '+r.status);const b=await r.blob();
-  pridat([new File([b],d.soubor||d.url.split('/').pop(),{type:b.type&&b.type!=='application/octet-stream'?b.type:(/\.mp4$/i.test(d.url)?'video/mp4':'image/jpeg')})]);
+ try{const U=d.urls||[d.url],F=[];for(const u of U){const r=await fetch(u);if(!r.ok)throw new Error('HTTP '+r.status);const b=await r.blob();
+   F.push(new File([b],(U.length===1&&d.soubor)||decodeURIComponent(u.split('/').pop()),{type:b.type&&b.type!=='application/octet-stream'?b.type:(/\.mp4$/i.test(u)?'video/mp4':'image/jpeg')}))}
+  pridat(F);
   n.innerHTML=`<b>Z brand manuálu:</b> ${esc(d.nazev||'materiál')}. Text je předvyplněný, zkontroluj ho, vyber sítě a čas a naplánuj.`;
  }catch(e){n.innerHTML=`<b>Soubor se nepodařilo načíst</b> (${esc(e.message)}). Stáhni ho v brand manuálu a přetáhni sem.`}
  vse()}

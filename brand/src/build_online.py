@@ -69,6 +69,12 @@ footer{border-top:1px solid #E4DED7;padding:40px 48px;font-size:14px;color:#6B66
 dialog{border:0;padding:0;background:transparent;color:#111111;max-width:96vw;max-height:96vh;overflow:visible}dialog::backdrop{background:rgba(8,7,6,.93)}
 .lb{display:flex;flex-direction:column;align-items:center;gap:16px}.lb img,.lb video{max-width:92vw;max-height:76vh;border-radius:14px;display:block;background:#000}.lb .acts{justify-content:center}
 @media(max-width:760px){.top,.wrap,footer{padding-left:20px;padding-right:20px}.hero{padding-top:36px}.bar{position:static}.rows .it{flex-direction:column}.rows .pv{width:100%;height:180px}.acts .b{flex:1 1 auto}}
+.bt{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}.tx .bt .b{margin:0}.b.pb{background:#111111;color:#FFFFFF}.b.pb:hover{background:#2A2724}
+.sb{position:absolute;top:14px;right:14px;z-index:2;display:flex;flex-direction:column;align-items:flex-end;gap:6px}.sr2{display:none;flex-wrap:wrap;gap:6px}
+.bd{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;font:700 12px Inter,sans-serif;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.bd.ok{background:#DDF5E8;color:#067A43}.bd.pl{background:#FFE7CC;color:#9A4A00}.bd.er{background:#FFE1E1;color:#B1080E}
+.rows .sb{display:none}.rows .tx{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,.8fr) auto;align-items:center;gap:8px 22px}.rows .tx h3,.rows .tx p,.rows .tx .m{flex:none;margin:0}.rows .sr2{display:flex;grid-column:1/4;grid-row:2}.rows .sr2:empty{display:none}.rows .tx .bt,.rows .tx>.b{grid-column:4;grid-row:1/span 2;margin:0;justify-self:end;flex-wrap:nowrap}
+@media(max-width:1100px){.rows .tx{grid-template-columns:minmax(0,1fr) auto}.rows .tx p,.rows .tx .m{grid-column:1}.rows .sr2{grid-column:1;grid-row:auto}.rows .tx .bt,.rows .tx>.b{grid-column:2;grid-row:1/span 4}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 '''
 
@@ -87,6 +93,13 @@ $('[data-copyall]').forEach(function(b){b.onclick=function(){copy(b,$('details')
 $('.chip').forEach(function(c){c.onclick=function(){$('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===c)});$('.it').forEach(function(i){i.hidden=c.dataset.k!=='vse'&&i.dataset.k!==c.dataset.k})}});
 $('[data-view]').forEach(function(b){b.onclick=function(){$('[data-view]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});$('.grid')[0].classList.toggle('rows',b.dataset.view==='rows')}});
 $('.pv[data-prev]').forEach(function(p){var v;p.onmouseenter=function(){if(!v){v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.src=p.dataset.prev;p.appendChild(v);v.onplaying=function(){v.classList.add('on')}}v.play().catch(function(){})};p.onmouseleave=function(){if(v){v.pause();v.classList.remove('on')}}});
+$('[data-pub]').forEach(function(b){b.onclick=function(){var d=JSON.parse(b.dataset.pub);d.t=Date.now();d.urls=d.urls.map(function(u){return new URL(u,location.href).href});try{localStorage.setItem('modeck:publikovat',JSON.stringify(d))}catch(e){}location.href='/publikace/'}});
+function badges(L){var o=[],now=Date.now(),f=function(t,c){var d=new Date(t);return d.getDate()+'. '+(d.getMonth()+1)+'.'+(c?' '+d.getHours()+':'+String(d.getMinutes()).padStart(2,'0'):'')},s=function(x){var m={instagram:'IG',facebook:'FB',youtube:'YT'};return x.cile.map(function(c){return m[c.sit]}).join(' · ')};
+ var h=L.filter(function(x){return x.stav==='hotovo'}).pop(),p=L.filter(function(x){return x.stav==='plan'&&Date.parse(x.kdy)>now-6e5})[0],r=L.filter(function(x){return x.stav==='bezi'||(x.stav==='plan'&&Date.parse(x.kdy)<=now-6e5)})[0],e=L.filter(function(x){return x.stav==='chyba'}).pop();
+ if(h)o.push(['ok','✓ Zveřejněno '+f(h.kdy)+' · '+s(h)]);if(r)o.push(['pl','Zveřejňuje se…']);if(p)o.push(['pl','🕒 Naplánováno '+f(p.kdy,1)+' · '+s(p)]);if(e&&!h)o.push(['er','⚠ Chyba při zveřejnění']);
+ return o.map(function(x){var b=document.createElement('span');b.className='bd '+x[0];b.textContent=x[1];return b.outerHTML}).join('')}
+function stavy(){fetch('/publikace/api/zdroje',{credentials:'same-origin'}).then(function(r){return r.ok?r.json():null}).then(function(z){if(!z||z.chyba)return;$('[data-zdroj]').forEach(function(a){var h=badges(z[a.dataset.zdroj]||[]);a.querySelector('.sb').innerHTML=h;a.querySelector('.sr2').innerHTML=h})}).catch(function(){})}
+if($('[data-zdroj]').length){stavy();setInterval(function(){if(!document.hidden)stavy()},120000)}
 var d=document.querySelector('dialog'),box=d&&d.querySelector('.st'),cap=d&&d.querySelector('.cp'),list=[],ix=0;
 function show(){var f=list[ix],vid=/\.mp4$/.test(f);box.innerHTML='';var m=document.createElement(vid?'video':'img');if(vid){m.controls=m.autoplay=m.playsInline=true}m.src=f;box.appendChild(m);var mv=list.length>1;cap.textContent=mv?(ix+1)+' / '+list.length:'';d.querySelector('.pr').hidden=d.querySelector('.nx').hidden=!mv;var a=d.querySelector('.dl');a.href=f;a.download=f.split('/').pop()}
 $('.pv').forEach(function(p){p.onclick=function(){list=JSON.parse(p.dataset.open);ix=0;show();d.showModal()}});
@@ -133,7 +146,45 @@ def mb(n):
     return f'{n / 1e6:.1f} MB'.replace('.', ',') if n >= 1e6 else f'{max(1, round(n / 1000))} kB'
 
 
-def item(i):
+def _txt(c, start):
+    for t in c['texts']:
+        if t['title'].startswith(start):
+            return t['body']
+    return ''
+
+
+def _yt(body):
+    """Z textu YouTube vytáhne (titulek, popis)."""
+    import re
+    m = re.match(r'\s*Titulek:\s*(.+?)\n\s*\n\s*Popis:\s*\n(.*)', body, re.S)
+    if not m:
+        return '', body
+    return re.sub(r'\s*#Shorts\s*$', '', m.group(1).strip()), m.group(2).strip()
+
+
+def publikace(c, i):
+    """Co tlačítko Publikovat předá do /publikace/ (None = formát na sítě nepatří)."""
+    slug = c['page'].replace('online-', '').replace('.html', '')
+    dim = i['dim'].replace(' ', '')
+    reel, kar = _txt(c, 'Instagram a Facebook · Reels'), _txt(c, 'Instagram a Facebook · karusel')
+    if i['kind'] == 'video':
+        if dim == '1080×1920':
+            n, popis = _yt(_txt(c, 'YouTube Shorts'))
+            return {'typ': 'reel', 'klic': 'v9x16', 'text': reel, 'ytNazev': n, 'texty': {'youtube': popis} if popis else {}}
+        if dim == '1920×1080':
+            n, popis = _yt(next((t['body'] for t in c['texts'] if t['title'].startswith('YouTube') and 'Shorts' not in t['title']), ''))
+            return {'typ': 'video', 'klic': 'v16x9', 'text': popis, 'ytNazev': n}
+        return {'typ': 'prispevek', 'klic': 'v' + {'1080×1350': '4x5', '1080×1080': '1x1'}.get(dim, dim), 'text': reel}
+    if i['kind'] == 'karusel' and i.get('zip') and 'stories' not in i['zip']:
+        return {'typ': 'prispevek', 'klic': 'k' + ('4x5' if dim == '1080×1350' else '1x1'), 'text': kar}
+    return None
+
+
+PUB = ('<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
+       'stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>')
+
+
+def item(i, c=None):
     prev = f' data-prev="{e(i["preview"])}"' if i.get('preview') else ''
     play = ('<span class="pl" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>'
             if i['kind'] == 'video' else '')
@@ -141,8 +192,15 @@ def item(i):
         btn = f'<button type="button" class="b s" data-zip="{e(i["zip"])}" data-files="{jattr(i["files"])}">{DL}ZIP · {mb(i["bytes"])}</button>'
     else:
         btn = f'<a class="b s" href="{e(i["file"])}" download>{DL}{e(i["ext"])} · {mb(i["bytes"])}</a>'
-    return f'''<article class="it" data-k="{i['kind']}"><button type="button" class="pv"{prev} data-open="{jattr(i['open'])}" aria-label="Otevřít: {e(i['title'])} {e(i['dim'])}"><span class="k">{KIND[i['kind']]}</span><img src="{e(i['thumb'])}" alt="" loading="lazy">{play}</button>
-<div class="tx"><h3>{e(i['title'])}</h3><p>{e(i['where'])}</p><span class="m">{e(i['dim'])} px · {e(i['note'])}</span>{btn}</div></article>'''
+    pub, zd = (publikace(c, i) if c else None), ''
+    if pub:
+        slug = c['page'].replace('online-', '').replace('.html', '')
+        zd = f'online:{slug}-{pub.pop("klic")}'
+        pub.update(zdroj=zd, urls=i['open'], nazev=f"{c['title']} · {i['title']} {i['dim']}", t=0)
+        btn = f'<div class="bt">{btn}<button type="button" class="b s pb" data-pub="{jattr(pub)}">{PUB}Publikovat</button></div>'
+    zda = f' data-zdroj="{e(zd)}"' if zd else ''
+    return f'''<article class="it" data-k="{i['kind']}"{zda}><button type="button" class="pv"{prev} data-open="{jattr(i['open'])}" aria-label="Otevřít: {e(i['title'])} {e(i['dim'])}"><span class="k">{KIND[i['kind']]}</span><span class="sb"></span><img src="{e(i['thumb'])}" alt="" loading="lazy">{play}</button>
+<div class="tx"><h3>{e(i['title'])}</h3><p>{e(i['where'])}</p><span class="m">{e(i['dim'])} px · {e(i['note'])}</span><span class="sr2"></span>{btn}</div></article>'''
 
 
 def build(out):
@@ -161,7 +219,7 @@ def build(out):
         body = f'''<section class="hero"><div><a class="back" href="online.html">← Všechny kampaně</a><h1>{e(c['title'])}</h1><p class="lead">{e(c['desc'])} Najeď myší na video a přehraje se náhled, kliknutím otevřeš formát ve velkém.</p></div>
 <div class="acts"><button type="button" class="b" data-zip="{e(c['zip'])}" data-files="{jattr(c['all'])}">{DL}Stáhnout vše · {round(c['bytes'] / 1e6)} MB</button><a class="b o" href="#texty">Texty pro agenturu</a></div></section>
 <div class="bar"><div class="chips" role="group" aria-label="Filtr formátů">{chips}</div><div class="seg" role="group" aria-label="Zobrazení"><button type="button" data-view="grid" aria-pressed="true">{IC_GRID}Dlaždice</button><button type="button" data-view="rows" aria-pressed="false">{IC_ROWS}Řádky</button></div></div>
-<div class="grid">{''.join(item(i) for i in c['items'])}</div>
+<div class="grid">{''.join(item(i, c) for i in c['items'])}</div>
 <section class="txt" id="texty"><div class="hd"><div><h2>Texty pro agenturu</h2><p class="lead" style="margin-top:10px">Připravené pro každou síť. Klikni na Kopírovat a vlož.</p></div><div class="acts"><button type="button" class="b s" data-copyall>Kopírovat všechny texty</button><a class="b s o" href="{e(c['txt'])}" download>{DL}Texty TXT</a><a class="b s o" href="{e(c['srt'])}" download>{DL}Titulky SRT</a></div></div>{texts}
 <p class="lead" style="font-size:15px;margin-top:22px">Hudba ve videu: {e(c['music'])}</p></section>
 <dialog aria-label="Náhled formátu"><div class="lb"><div class="st"></div><span class="cp"></span><div class="acts"><button type="button" class="b s o pr">← Předchozí</button><button type="button" class="b s o nx">Další →</button><a class="b s dl" download>{DL}Stáhnout</a><button type="button" class="b s o cl">Zavřít</button></div></div></dialog>'''
