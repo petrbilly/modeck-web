@@ -1,13 +1,44 @@
 /* Objednávky e-shopu modeck.cz ze Shopify (Admin GraphQL API).
- * Aplikace „Modeck přehled“ z Shopify Dev Dashboardu (oprávnění read_orders, read_products), nainstalovaná v obchodě.
- * Proměnné: SHOPIFY_SHOP (xxx.myshopify.com), SHOPIFY_CLIENT_ID; secret SHOPIFY_CLIENT_SECRET.
- * Token se získá „client credentials grant“ (platí 24 h) a drží se v KV. read_orders vidí jen posledních 60 dní,
+ * Aplikace „Modeck přehled“ z Shopify Dev Dashboardu (org MODECK, oprávnění read_orders, read_products, starší postup
+ * instalace). Proměnné: SHOPIFY_SHOP (xxx.myshopify.com), SHOPIFY_CLIENT_ID; secret SHOPIFY_CLIENT_SECRET.
+ * Přístup: /prehled/shopify → souhlas v adminu obchodu → /prehled/shopify/zpet uloží trvalý (offline) token do KV `shop:offline`.
+ * Záloha: client credentials grant (token 24 h, KV `shop:token`) – funguje jen pro obchod ve stejné organizaci. read_orders vidí jen posledních 60 dní,
  * takže srovnání u 90 dní je jen částečné. Testovací a zrušené objednávky se nepočítají. Výsledek se drží 30 min v KV. */
 export const DNI = [7, 28, 90];
-const VERZE = '2025-10';
+const VERZE = '2026-10';
 export const shopifyPripraveno = (env) => !!(env.SHOPIFY_SHOP && env.SHOPIFY_CLIENT_ID && env.SHOPIFY_CLIENT_SECRET);
 
+const SCOPE = 'read_orders,read_products';
+const enc = new TextEncoder();
+const b64 = (u) => btoa(String.fromCharCode(...u)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
+
+/* Propojení obchodu (OAuth, starší postup instalace). */
+export function shopifyStart(req, env) {
+  const u = new URL(req.url), st = b64(crypto.getRandomValues(new Uint8Array(18)));
+  const q = new URLSearchParams({ client_id: env.SHOPIFY_CLIENT_ID, scope: SCOPE, redirect_uri: u.origin + '/prehled/shopify/zpet', state: st });
+  return new Response(null, { status: 302, headers: { location: `https://${env.SHOPIFY_SHOP}/admin/oauth/authorize?` + q, 'cache-control': 'no-store', 'set-cookie': `__Secure-modeck_shop=${st}; Path=/prehled/shopify; Max-Age=600; HttpOnly; Secure; SameSite=Lax` } });
+}
+export async function shopifyZpet(req, env) {
+  const u = new URL(req.url), p = u.searchParams;
+  const c = ((req.headers.get('cookie') || '').match(/(?:^|; )__Secure-modeck_shop=([\w-]+)/) || [])[1];
+  if (!p.get('code') || !c || c !== p.get('state')) throw new Error('Odkaz vypršel. Zkus to znovu z Přehledu.');
+  if (!/^[a-z0-9-]+\.myshopify\.com$/.test(p.get('shop') || '')) throw new Error('Neplatný obchod.');
+  /* Ověření podpisu od Shopify (HMAC SHA-256 se secretem aplikace). */
+  const zprava = [...p.entries()].filter(([k]) => k !== 'hmac').sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => k + '=' + v).join('&');
+  const k = await crypto.subtle.importKey('raw', enc.encode(env.SHOPIFY_CLIENT_SECRET), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  if (hex(await crypto.subtle.sign('HMAC', k, enc.encode(zprava))) !== p.get('hmac')) throw new Error('Podpis od Shopify nesedí.');
+  const r = await fetch(`https://${p.get('shop')}/admin/oauth/access_token`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ client_id: env.SHOPIFY_CLIENT_ID, client_secret: env.SHOPIFY_CLIENT_SECRET, code: p.get('code') }) });
+  const j = await r.json().catch(() => ({}));
+  if (!j.access_token) throw new Error('Shopify nevydal přístup (' + String(j.error_description || j.error || r.status).slice(0, 160) + ').');
+  await env.KV.put('shop:offline', JSON.stringify({ token: j.access_token, shop: p.get('shop'), scope: j.scope, kdy: new Date().toISOString() }));
+  await env.KV.delete('shop:7'); await env.KV.delete('shop:28'); await env.KV.delete('shop:90');
+  return p.get('shop');
+}
+
 async function token(env, znovu = false) {
+  const o = await env.KV.get('shop:offline', 'json');
+  if (o?.token) return o.token;
   if (!znovu) { const t = await env.KV.get('shop:token'); if (t) return t; }
   const r = await fetch(`https://${env.SHOPIFY_SHOP}/admin/oauth/access_token`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ client_id: env.SHOPIFY_CLIENT_ID, client_secret: env.SHOPIFY_CLIENT_SECRET, grant_type: 'client_credentials' }), signal: AbortSignal.timeout(15000) });
   const j = await r.json().catch(() => ({}));
@@ -32,6 +63,9 @@ const Q = `query($q:String!,$po:String){orders(first:250,after:$po,query:$q,sort
 export async function objednavky(env, dni) {
   if (!DNI.includes(dni)) throw new Error('Neplatné období');
   if (!shopifyPripraveno(env)) return { nastavit: true };
+  if (!(await env.KV.get('shop:offline')) && !(await env.KV.get('shop:token'))) {
+    try { await token(env); } catch { return { nastavit: true, propojit: true }; }
+  }
   const k = 'shop:' + dni, ulozene = await env.KV.get(k, 'json');
   if (ulozene) return ulozene;
   const zpet = Math.min(2 * dni, 60), od = new Date(Date.now() - zpet * 864e5).toISOString().slice(0, 10);

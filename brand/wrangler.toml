@@ -23,7 +23,7 @@ META_AD_ACCOUNT = ""
 # Shopify (objednávky v Přehledu): doména obchodu a Client ID aplikace „Modeck přehled“ z Dev Dashboardu.
 # Client secret jako secret SHOPIFY_CLIENT_SECRET. Prázdné = widget ukáže návod.
 SHOPIFY_SHOP = "xmjjsu-hx.myshopify.com"
-SHOPIFY_CLIENT_ID = ""
+SHOPIFY_CLIENT_ID = "d31904a98fdc873add0d5c14f8b06acb"
 # OAuth klient pro čtení GA4 pod Google účtem Petra (Google Cloud → modeck-prehled → Google Auth Platform → Clients)
 GA_OAUTH_ID = "911237222699-274q2vins7kpljkb3481nan4trm27c9c.apps.googleusercontent.com"
 
