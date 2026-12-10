@@ -7,7 +7,7 @@ const KAM = (k) => (/^\/(prehled|publikace)\/$/.test(k) ? k : '/prehled/');
 export async function onRequest({ request: req, env, next }) {
   const u = new URL(req.url), p = u.pathname;
   if (!env.BRAND_HESLO) return html('<!doctype html><meta charset="utf-8"><p style="font:18px Inter,Arial;margin:40px">Interní část zatím nemá nastavené heslo (secret BRAND_HESLO v Cloudflare → modeck-brand).</p>', 503);
-  if (p === '/odhlasit') return new Response(null, { status: 303, headers: { ...HL, location: '/', 'set-cookie': `${COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Strict` } });
+  if (p === '/odhlasit') return new Response(null, { status: 303, headers: { ...HL, location: '/', 'set-cookie': `${COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax` } });
   if (p === '/prihlaseni') {
     if (req.method !== 'POST') return Response.redirect(u.origin + '/prehled/', 302);
     const f = await req.formData(), kam = KAM(String(f.get('kam') || ''));
@@ -16,7 +16,7 @@ export async function onRequest({ request: req, env, next }) {
     const [a, b] = await Promise.all([hmac('porovnani', String(f.get('heslo') || '')), hmac('porovnani', env.BRAND_HESLO)]);
     if (!stejne(a, b)) return html(LOGIN('Heslo nesedí.', kam), 401);
     const doKdy = Date.now() + HODIN * 36e5;
-    return new Response(null, { status: 303, headers: { ...HL, location: kam, 'set-cookie': `${COOKIE}=${doKdy}.${await podpis(env, String(doKdy))}; Path=/; Max-Age=${HODIN * 3600}; HttpOnly; Secure; SameSite=Strict` } });
+    return new Response(null, { status: 303, headers: { ...HL, location: kam, 'set-cookie': `${COOKIE}=${doKdy}.${await podpis(env, String(doKdy))}; Path=/; Max-Age=${HODIN * 3600}; HttpOnly; Secure; SameSite=Lax` } });
   }
   if (p === '/prehled' || p === '/publikace') return Response.redirect(u.origin + p + '/', 302);
   if (!(await prihlasen(req, env))) {
