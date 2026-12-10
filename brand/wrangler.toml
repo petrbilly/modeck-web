@@ -12,9 +12,9 @@ compatibility_date = "2026-11-01"
 # GA4 služba (property) e-shopu modeck.cz – číslo z GA4 → Správce → Podrobnosti o službě. Prázdné = widget ukáže návod.
 GA_SLUZBA = "544932950"
 # Meta aplikace pro publikaci na Facebook a Instagram (developers.facebook.com → App ID). Prázdné = Publikace ukáže návod.
-META_APP_ID = ""
+META_APP_ID = "1922657785424754"
 # Volitelně: konfigurace Facebook Login for Business (config_id). Prázdné = klasická oprávnění (scope).
-META_CONFIG_ID = ""
+META_CONFIG_ID = "1770933430659565"
 # OAuth klient pro čtení GA4 pod Google účtem Petra (Google Cloud → modeck-prehled → Google Auth Platform → Clients)
 GA_OAUTH_ID = "911237222699-274q2vins7kpljkb3481nan4trm27c9c.apps.googleusercontent.com"
 
