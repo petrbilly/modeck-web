@@ -171,7 +171,7 @@ function rk(){var el=$('#rk');R.rek=null;api('reklamy?dni='+D).then(function(d){
  var mOk=!m.nastavit&&!m.chyba,gOk=!g.nastavit&&!g.chyba&&g.propojeno;
  if(m.chyba)pozn.push('Meta: '+m.chyba);else if(m.nastavit)pozn.push('Meta: '+m.duvod);
  if(m.vyprsi&&Date.parse(m.vyprsi)-Date.now()<10*864e5)pozn.push('Meta: přístup k reklamám vyprší '+den(m.vyprsi)+'. Propoj Facebook znovu (Publikace → Účty → Znovu).');
- if(g.chyba)pozn.push('Google Ads: '+g.chyba);else if(g.nastavit)pozn.push('Google Ads: '+g.duvod);else if(!g.propojeno)pozn.push('Google Ads: v GA4 nejsou žádná data o reklamách. Propoj Google Ads s GA4 (GA → Správce → Propojení služeb → Google Ads).');
+ if(g.chyba)pozn.push('Google Ads: '+g.chyba);else if(g.nastavit)pozn.push('Google Ads: '+g.duvod);else if(!g.propojeno)pozn.push('Google Ads: za toto období žádná útrata (účet 678-067-5874 je s GA4 propojený, kampaně zřejmě neběžely).');
  if(!mOk&&!gOk){el.innerHTML='<div class="empty"><b>Reklamy zatím nejsou napojené.</b><br>'+pozn.map(esc).join('<br>')+'</div>';cpo();return}
  var ut=utrataCelkem(d,'ted'),up=utrataCelkem(d,'pred'),kl=(mOk?m.ted.kliky:0)+(gOk?g.ted.kliky:0),zo=(mOk?m.ted.zobrazeni:0)+(gOk?g.ted.zobrazeni:0);
  h+='<div class="kpi"><div class="k"><b>'+kc(ut)+delta(ut,up)+'</b><small>útrata celkem</small></div>'+
