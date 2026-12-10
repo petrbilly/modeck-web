@@ -6,6 +6,8 @@ const KAM = (k) => (/^\/(prehled|publikace)\/$/.test(k) ? k : '/prehled/');
 
 export async function onRequest({ request: req, env, next }) {
   const u = new URL(req.url), p = u.pathname;
+  /* Veřejné bez hesla: podepsané soubory pro sítě a plánovač (obojí se hlídá samo). */
+  if (p.startsWith('/m/') || p === '/planovac') return next();
   if (!env.BRAND_HESLO) return html('<!doctype html><meta charset="utf-8"><p style="font:18px Inter,Arial;margin:40px">Interní část zatím nemá nastavené heslo (secret BRAND_HESLO v Cloudflare → modeck-brand).</p>', 503);
   if (p === '/odhlasit') return new Response(null, { status: 303, headers: { ...HL, location: '/', 'set-cookie': `${COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax` } });
   if (p === '/prihlaseni') {

@@ -1,28 +1,39 @@
-/* API Publikace na sítě (jen po přihlášení, hlídá functions/_middleware.js). */
+/* API Publikace na sítě (jen po přihlášení, hlídá functions/_middleware.js). Vlastní systém, bez Bufferu. */
 import { json, zMeho } from '../../../lib/spolecne.js';
-import { kanaly, historie, publikovano, fronta, stavSouboru, cast, zalozit, zWebu, publikovat, jeZdroj } from '../../../lib/buffer.js';
+import { nahratZacit, nahratCast, nahratHotovo, nahratZrusit } from '../../../lib/pub/zaklad.js';
+import { ucty, odpojit } from '../../../lib/pub/ucty.js';
+import { zalozit, seznam, zrusit, presunout, znovu } from '../../../lib/pub/prispevky.js';
+import { beh } from '../../../lib/pub/site.js';
+
+const chyba = (e) => json({ chyba: e.name === 'TimeoutError' ? 'Služba neodpověděla, zkus to znovu.' : /D1_|SQLITE/.test(e.message) ? 'Databáze neodpověděla, zkus to znovu.' : e.message }, 400);
 
 export async function onRequest({ request: req, env, params }) {
   const u = new URL(req.url), akce = params.akce;
-  if (!env.BUFFER_API_KEY) return json({ chyba: 'Chybí napojení na Buffer (secret BUFFER_API_KEY v Cloudflare → modeck-brand).' }, 503);
   try {
     if (req.method === 'GET') {
-      if (akce === 'kanaly') return json(await kanaly(env));
-      if (akce === 'historie') return json(await historie(env, u.searchParams.has('obnovit')));
-      if (akce === 'publikovano') return json(await publikovano(env));
-      if (akce === 'fronta') return json(await fronta(env, u.searchParams.has('obnovit')));
-      if (akce === 'stav') { const ids = (u.searchParams.get('ids') || '').split(',').filter((i) => /^[\w-]{6,64}$/.test(i)).slice(0, 10); return json(ids.length ? await stavSouboru(env, ids) : []); }
+      if (akce === 'ucty') return json(await ucty(env));
+      if (akce === 'prispevky') return json(await seznam(env, u.origin));
+      /* Stav jednoho příspěvku; zároveň posune jeho zveřejňování (funguje i bez plánovače, dokud je stránka otevřená). */
+      if (akce === 'stav') { const id = +u.searchParams.get('id'); if (!id) throw new Error('Neplatný požadavek'); await beh(env, { prispevek: id }); return json((await seznam(env, u.origin, { jen: id }))[0] || null); }
       return json({ chyba: 'Neplatný požadavek' }, 404);
     }
     if (req.method !== 'POST' || !zMeho(req)) return json({ chyba: 'Neplatný požadavek' }, 403);
-    if (akce === 'cast') return json(await cast(req, env, u));
+    if (akce === 'nahrat-cast') return json(await nahratCast(req, env, u));
     const t = await req.text();
-    if (t.length > 100000) return json({ chyba: 'Příliš mnoho textu' }, 413);
+    if (t.length > 200000) return json({ chyba: 'Příliš mnoho textu' }, 413);
     const d = JSON.parse(t || '{}');
-    if (akce === 'zalozit') return json(await zalozit(env, d));
-    if (akce === 'zweb') return json(await zWebu(env, u, d));
-    if (akce === 'zapomenout') { if (!jeZdroj(d.cesta)) throw new Error('Neplatný požadavek'); await env.KV.delete('pz:' + d.cesta); return json({ ok: true }); }
-    if (akce === 'publikovat') return json(await publikovat(env, d));
-  } catch (e) { return json({ chyba: e.message }, 400); }
+    if (akce === 'nahrat-zacit') return json(await nahratZacit(env, d));
+    if (akce === 'nahrat-hotovo') return json(await nahratHotovo(env, d));
+    if (akce === 'nahrat-zrusit') return json(await nahratZrusit(env, d));
+    if (akce === 'zalozit') {
+      const p = await zalozit(env, d);
+      if (Date.parse(p.kdy) <= Date.now() + 5000) await beh(env, { prispevek: p.id });
+      return json((await seznam(env, u.origin, { jen: p.id }))[0]);
+    }
+    if (akce === 'zrusit') return json(await zrusit(env, d));
+    if (akce === 'presunout') return json(await presunout(env, d));
+    if (akce === 'znovu') { const r = await znovu(env, d); await beh(env, { prispevek: r.prispevek }); return json((await seznam(env, u.origin, { jen: r.prispevek }))[0]); }
+    if (akce === 'odpojit') return json(await odpojit(env, d.sit));
+  } catch (e) { return chyba(e); }
   return json({ chyba: 'Neplatný požadavek' }, 404);
 }

@@ -1,5 +1,14 @@
 {
   "version": 1,
-  "include": ["/prehled", "/prehled/*", "/publikace", "/publikace/*", "/prihlaseni", "/odhlasit"],
+  "include": [
+    "/prehled",
+    "/prehled/*",
+    "/publikace",
+    "/publikace/*",
+    "/prihlaseni",
+    "/odhlasit",
+    "/m/*",
+    "/planovac"
+  ],
   "exclude": []
 }

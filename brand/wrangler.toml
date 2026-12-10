@@ -3,7 +3,7 @@
 #   BRAND_HESLO     heslo do interní části (Přehled webu, Publikace na sítě)
 #   GA_OAUTH_SECRET tajný klíč OAuth klienta „Brand manual prehled“ (Google Cloud, projekt modeck-prehled)
 #   GA_KLIC         (nepovinné) JSON klíč servisního účtu – GA účet Modecku servisní účty odmítá v GA4
-#   BUFFER_API_KEY  API klíč Bufferu (publish.buffer.com/settings/api)
+#   META_APP_SECRET tajný klíč Meta aplikace „Modeck publikace“ (developers.facebook.com → App settings → Basic)
 name = "modeck-brand"
 pages_build_output_dir = "public"
 compatibility_date = "2026-11-01"
@@ -11,8 +11,10 @@ compatibility_date = "2026-11-01"
 [vars]
 # GA4 služba (property) e-shopu modeck.cz – číslo z GA4 → Správce → Podrobnosti o službě. Prázdné = widget ukáže návod.
 GA_SLUZBA = "544932950"
-# Organizace v Bufferu, kterou Modeck používá (prázdné = první organizace účtu)
-BUFFER_ORG = ""
+# Meta aplikace pro publikaci na Facebook a Instagram (developers.facebook.com → App ID). Prázdné = Publikace ukáže návod.
+META_APP_ID = ""
+# Volitelně: konfigurace Facebook Login for Business (config_id). Prázdné = klasická oprávnění (scope).
+META_CONFIG_ID = ""
 # OAuth klient pro čtení GA4 pod Google účtem Petra (Google Cloud → modeck-prehled → Google Auth Platform → Clients)
 GA_OAUTH_ID = "911237222699-274q2vins7kpljkb3481nan4trm27c9c.apps.googleusercontent.com"
 
@@ -24,3 +26,9 @@ database_id = "9b05b629-d6e8-4ef4-bb82-4b0b8f1e7987"
 [[kv_namespaces]]
 binding = "KV"
 id = "c7b2c132bcce4415a13f03a62d6de3da"
+
+# Úložiště souborů pro publikaci (videa a fotky). Zapnout až po založení bucketu `modeck-media` (R2 musí být v účtu zapnuté),
+# jinak nasazení selže.
+# [[r2_buckets]]
+# binding = "MEDIA"
+# bucket_name = "modeck-media"
