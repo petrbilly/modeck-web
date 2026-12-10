@@ -58,6 +58,28 @@ details.sk{margin-top:14px;font-size:14px}details.sk summary{cursor:pointer;colo
 .wsel{margin:-8px 0 22px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}.wsel>span{font-size:13px;color:#6B6660}
 .lg{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:#5A5550;margin:-12px 0 18px}.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:0}
 tr.sum td{font-weight:700;border-top:2px solid #E4DED7}.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px}
+
+/* ---- Souhrn nahoře ---- */
+.band{background:#111;color:#fff;border-radius:24px;padding:22px 24px 24px;margin-bottom:18px}
+.band .bh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.band .bh b{font:600 13px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#C89D7C}.band .bh span{font-size:13px;color:#A8A29B}
+.bt4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.bk{background:#1F1D1B;border-radius:16px;padding:16px 18px;text-decoration:none;color:#fff;display:block;min-height:118px}a.bk:hover{background:#2A2724}
+.bk small{display:block;font-size:13px;font-weight:600;color:#D8D2CB}.bk b{display:block;font:600 34px/1.1 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em;margin:6px 0 4px;color:#fff}
+.bk span{display:block;font-size:12.5px;color:#A8A29B}.bk i{font-style:normal;font-size:12px;font-weight:600;margin-left:6px}.bk .up{color:#7CD6A0}.bk .dn{color:#F09A8F}
+.bk .f3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}.bk .f3 b{font-size:30px;margin:2px 0}.bk .f3 small{font-size:12px;color:#A8A29B;font-weight:500}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-bottom:18px}.two .card{margin:0;padding:20px 22px}.two .ch{margin-bottom:12px}.two .ch h2{font-size:20px}
+.mk{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}.mk div{background:#F6F4F1;border-radius:14px;padding:12px 14px}.mk b{display:block;font:600 24px/1.1 'Inter Tight',Inter,sans-serif}.mk small{color:#6B6660;font-size:12.5px}.mk b{white-space:nowrap}.mk i{font-style:normal;font-size:12px;font-weight:600;margin-left:6px;vertical-align:3px}@media (max-width:1300px){.mk b i{display:block;margin:2px 0 0;vertical-align:0}}
+.kl{list-style:none;margin:0;padding:0}.kl li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #F0ECE7;font-size:13.5px}.kl li:last-child{border:0}
+.kl .s{font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;background:#F1EBE4;color:#8A5E3E}.kl .s.g{background:#EEF1F6;color:#3B4F6B}.kl .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.kl .n{font-variant-numeric:tabular-nums;color:#6B6660;white-space:nowrap}.kl .n b{color:#111}
+.tb{display:inline-flex;gap:4px;background:#F6F4F1;border-radius:999px;padding:3px}.tb button{border:0;background:transparent;border-radius:999px;min-height:32px;padding:0 12px;font-size:13px;font-weight:600;cursor:pointer;color:#5A5550}.tb button[aria-pressed=true]{background:#111;color:#fff}
+.pp{list-style:none;margin:0;padding:0}.pp li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid #F0ECE7;font-size:13.5px}.pp li:last-child{border:0}
+.pp .th{width:44px;height:44px;border-radius:8px;background:#ECE7E1 center/cover;display:grid;place-items:center;font-size:10px;color:#8C8680}.pp p{margin:0;color:#6B6660;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.st{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;margin-right:6px}.st.plan{background:#FFE7CC;color:#9A4A00}.st.hotovo{background:#DDF5E8;color:#067A43}.st.chyba{background:#FFE1E1;color:#B1080E}.st.bezi{background:#FFE7CC;color:#9A4A00}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px}.jump a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid #D9D4CE;background:#fff;text-decoration:none;font-size:14px;font-weight:600}.jump a:hover{border-color:#111}.jump a.pr{background:#111;color:#fff;border-color:#111}
+.card{scroll-margin-top:16px}
+@media (max-width:1000px){.bt4{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}
+@media (max-width:560px){.bt4{grid-template-columns:1fr}.mk{grid-template-columns:1fr 1fr}}
 @media (max-width:700px){.wrap{padding:28px 18px 60px}h1{font-size:40px}.card{padding:20px 18px}}
 </style>
 </head>
@@ -68,21 +90,32 @@ tr.sum td{font-weight:700;border-top:2px solid #E4DED7}.dot{display:inline-block
  <div class="tools"><div class="seg" id="obdobi" role="group" aria-label="Období"><button data-d="7" aria-pressed="false">7 dní</button><button data-d="28" aria-pressed="true">28 dní</button><button data-d="90" aria-pressed="false">90 dní</button></div><a href="/odhlasit">Odhlásit</a></div>
 </div>
 
+<section class="band" aria-label="Souhrn"><div class="bh"><b>Na první pohled</b><span id="bhk"></span></div><div class="bt4">
+<a class="bk" href="#s-hsh" id="b-obj"><small>Objednávky</small><b>…</b><span></span></a>
+<a class="bk" href="#s-hfo" id="b-for"><small>Kontaktní formuláře</small><div class="f3"><div><b>…</b><small>dnes</small></div><div><b>…</b><small>tento týden</small></div><div><b>…</b><small>tento měsíc</small></div></div><span></span></a>
+<a class="bk" href="#s-hwe" id="b-web"><small>Lidé na webech</small><b>…</b><span></span></a>
+<a class="bk" href="#s-hrk" id="b-rek"><small>Útrata za reklamy</small><b>…</b><span></span></a>
+</div></section>
+<div class="two">
+<section class="card" aria-labelledby="hkb"><div class="ch"><h2 id="hkb">Kampaně, které běží</h2><span id="kbk"></span></div><div id="kb"><p class="empty">Načítám…</p></div></section>
+<section class="card" aria-labelledby="hss"><div class="ch"><h2 id="hss">Sociální sítě</h2><div class="tb" role="group" aria-label="Síť" id="sst"><button data-t="ig" aria-pressed="true">Instagram</button><button data-t="fb" aria-pressed="false">Facebook</button><button data-t="plan" aria-pressed="false">Plán</button></div></div><div id="ss"><p class="empty">Načítám…</p></div></section>
+</div>
+<nav class="jump" aria-label="Podrobnosti"><a class="pr" href="#s-hwe">Návštěvy webů</a><a href="#s-hsh">Objednávky</a><a href="#s-hrk">Reklamy</a><a href="#s-hso">Sociální sítě</a><a href="#s-hga">Google Analytics</a><a href="#s-hfi">Firmy na webu</a><a href="#s-hfo">Formuláře</a><a href="/publikace/">Publikace na sítě →</a></nav>
 <div class="wsel"><span>Web</span><div class="seg" id="web" role="group" aria-label="Web"><button data-w="" aria-pressed="true">Vše</button><button data-w="modeck.cz" aria-pressed="false">modeck.cz</button><button data-w="web.modeck.cz" aria-pressed="false">web.modeck.cz</button><button data-w="bio.modeck.cz" aria-pressed="false">bio.modeck.cz</button></div></div>
 
-<section class="card" aria-labelledby="hwe"><div class="ch"><h2 id="hwe">Návštěvy webů</h2><span id="wek">vlastní počítadlo · stejné měření na všech webech</span></div><div id="we"><p class="empty">Načítám…</p></div></section>
+<section class="card" aria-labelledby="hwe" id="s-hwe"><div class="ch"><h2 id="hwe">Návštěvy webů</h2><span id="wek">vlastní počítadlo · stejné měření na všech webech</span></div><div id="we"><p class="empty">Načítám…</p></div></section>
 
-<section class="card" aria-labelledby="hsh"><div class="ch"><h2 id="hsh">Objednávky</h2><span>Shopify · modeck.cz</span></div><div id="sh"><p class="empty">Načítám…</p></div></section>
+<section class="card" aria-labelledby="hsh" id="s-hsh"><div class="ch"><h2 id="hsh">Objednávky</h2><span>Shopify · modeck.cz</span></div><div id="sh"><p class="empty">Načítám…</p></div></section>
 
-<section class="card" aria-labelledby="hrk"><div class="ch"><h2 id="hrk">Reklamy</h2><span>Meta (Facebook, Instagram) · Google Ads</span></div><div id="rk"><p class="empty">Načítám…</p></div></section>
+<section class="card" aria-labelledby="hrk" id="s-hrk"><div class="ch"><h2 id="hrk">Reklamy</h2><span>Meta (Facebook, Instagram) · Google Ads</span></div><div id="rk"><p class="empty">Načítám…</p></div></section>
 
-<section class="card" aria-labelledby="hso"><div class="ch"><h2 id="hso">Sociální sítě</h2><span>sledující na Facebooku a Instagramu</span></div><div id="so"><p class="empty">Načítám…</p></div></section>
+<section class="card" aria-labelledby="hso" id="s-hso"><div class="ch"><h2 id="hso">Sociální sítě</h2><span>sledující na Facebooku a Instagramu</span></div><div id="so"><p class="empty">Načítám…</p></div></section>
 
-<section class="card" aria-labelledby="hga"><div class="ch"><h2 id="hga">Návštěvnost e-shopu</h2><span id="gak">Google Analytics 4 · modeck.cz</span></div><div id="ga"><p class="empty">Načítám…</p></div></section>
+<section class="card" aria-labelledby="hga" id="s-hga"><div class="ch"><h2 id="hga">Návštěvnost e-shopu</h2><span id="gak">Google Analytics 4 · modeck.cz</span></div><div id="ga"><p class="empty">Načítám…</p></div></section>
 
-<section class="card" aria-labelledby="hfi"><div class="ch"><h2 id="hfi">Kdo chodí na web</h2><span id="fik">firmy podle sítě, ze které návštěva přišla</span></div><div id="fi"><p class="empty">Načítám…</p></div></section>
+<section class="card" aria-labelledby="hfi" id="s-hfi"><div class="ch"><h2 id="hfi">Kdo chodí na web</h2><span id="fik">firmy podle sítě, ze které návštěva přišla</span></div><div id="fi"><p class="empty">Načítám…</p></div></section>
 
-<section class="card" aria-labelledby="hfo"><div class="ch"><h2 id="hfo">Odeslané formuláře</h2><span id="fok">kontaktní formulář web.modeck.cz</span></div><div id="fo"><p class="empty">Načítám…</p></div></section>
+<section class="card" aria-labelledby="hfo" id="s-hfo"><div class="ch"><h2 id="hfo">Odeslané formuláře</h2><span id="fok">kontaktní formulář web.modeck.cz</span></div><div id="fo"><p class="empty">Načítám…</p></div></section>
 </main>
 <script>
 (function(){
@@ -118,7 +151,7 @@ function slouc(o,weby,pref){var m={};weby.forEach(function(w){(o[w]||[]).forEach
 var PRAZDNE={'modeck.cz':'Z e-shopu zatím nic nepřišlo. Počítá ho vlastní pixel v Shopify (Nastavení → Zákaznické události → „Prehled Modeck“). Dokud není vložený, ukazuje e-shop jen Google Analytics níž.','web.modeck.cz':'Z web.modeck.cz zatím nic. Záznamy chodí po souhlasu s cookies, sběr se spustí po nasazení webu.','bio.modeck.cz':'Z bia zatím nic. Bio počítá bez cookies (bez lišty), sběr se spustí po nasazení.'};
 
 /* ---- Návštěvy webů ---- */
-function we(){var el=$('#we');api('weby?dni='+D).then(function(d){
+function we(){var el=$('#we');api('weby?dni='+D).then(function(d){if(!WEB){R.web=d;topVse()}
  var T=d.ted||{},P=d.pred||{},g=function(o,w,k){return(o[w]||{})[k]||0},sumK=function(o,k,ws){return(ws||WEBY).reduce(function(a,w){return a+g(o,w,k)},0)};
  var weby=WEB?[WEB]:WEBY,jen=weby.filter(function(w){return T[w]||P[w]});
  if(!sumK(T,'z',weby)&&!sumK(T,'k',weby)&&!sumK(T,'p',weby)&&!sumK(T,'n',weby)){el.innerHTML='<div class="empty"><b>Zatím žádné návštěvy.</b> '+(WEB?PRAZDNE[WEB]:WEBY.map(function(w){return PRAZDNE[w]}).join(' '))+'</div>';return}
@@ -155,14 +188,14 @@ var R={shop:null,rek:null};
 function utrataCelkem(r,k){if(!r)return null;var m=r.meta&&r.meta[k]?r.meta[k].utrata:0,g=r.google&&r.google[k]&&r.google.propojeno?r.google[k].utrata:0;return m+g}
 
 /* ---- Objednávky (Shopify) ---- */
-function sh(){var el=$('#sh');R.shop=null;api('shopify?dni='+D).then(function(d){
+function sh(){var el=$('#sh');R.shop=null;R.shopChyba=null;api('shopify?dni='+D).then(function(d){if(d.nastavit)R.shopChyba='Shopify není propojený';
  if(d.nastavit){el.innerHTML=d.propojit?'<div class="empty"><b>Shopify zatím není propojený.</b> Klikni a v administraci obchodu povol aplikaci „Modeck přehled“ čtení objednávek a produktů.<p style="margin:14px 0 0"><a href="/prehled/shopify" style="display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:#C89D7C;color:#111;text-decoration:none;font-weight:600">Propojit Shopify</a></p></div>':'<div class="empty"><b>Shopify zatím není napojený.</b> Chybí secret <code>SHOPIFY_CLIENT_SECRET</code> (Client secret aplikace „Modeck přehled“ z Shopify Dev Dashboardu) v Cloudflare → modeck-brand.</div>';return}
  R.shop=d;var t=d.ted,p=d.pred,mapa={};Object.keys(d.dny).forEach(function(k){mapa[k]=d.dny[k].pocet});
  el.innerHTML='<div class="kpi"><div class="k"><b>'+cz(t.pocet)+(p?delta(t.pocet,p.pocet):'')+'</b><small>objednávek</small></div><div class="k"><b>'+kc(t.trzby)+(p?delta(t.trzby,p.trzby):'')+'</b><small>tržby</small></div><div class="k"><b>'+(t.pocet?kc(t.trzby/t.pocet):'–')+'</b><small>průměrná objednávka</small></div><div class="k" id="cpo"><b>…</b><small>náklad na objednávku</small></div></div>'+
  '<div class="cols" style="grid-template-columns:2fr 1fr"><div><h3>Objednávky po dnech</h3>'+graf(mapa,'Objednávky po dnech')+'</div><div><h3>Nejprodávanější produkty</h3>'+list(d.produkty)+'</div></div>'+
  '<p class="note">Bez testovacích a zrušených objednávek, tržby po vratkách. '+(d.castecne?'Shopify dovolí číst jen posledních 60 dní, u 90 dní je vidět jen část a chybí srovnání. ':(p?'Srovnání s předchozími '+D+' dny. ':''))+'Aktualizace max. jednou za 30 min ('+dt(d.kdy)+').</p>';cpo();
 }).catch(function(e){chyba(el,e)})}
-function cpo(){var el=document.getElementById('cpo');if(!el||!R.shop||!R.rek)return;var u=utrataCelkem(R.rek,'ted'),n=R.shop.ted.pocet;
+function cpo(){topVse();var el=document.getElementById('cpo');if(!el||!R.shop||!R.rek)return;var u=utrataCelkem(R.rek,'ted'),n=R.shop.ted.pocet;
  el.innerHTML='<b>'+(n&&u!=null?kc(u/n):'–')+'</b><small>náklad na objednávku (reklamy '+kc(u)+' / '+cz(n)+')</small>'}
 
 /* ---- Reklamy ---- */
@@ -188,7 +221,7 @@ function rk(){var el=$('#rk');R.rek=null;api('reklamy?dni='+D).then(function(d){
 }).catch(function(e){chyba(el,e)})}
 
 /* ---- Sociální sítě ---- */
-function so(){var el=$('#so');api('socialni?dni='+D).then(function(d){
+function so(){var el=$('#so');api('socialni?dni='+D).then(function(d){R.so=d;sitTop();
  if(d.nastavit){el.innerHTML='<div class="empty"><b>Facebook a Instagram nejsou propojené.</b> Propoj je v <a href="/publikace/">Publikaci</a> (Účty).</div>';return}
  var f=d.facebook||{},i=d.instagram||{},z=d.zmena||{},zm=function(x){return x?'<i class="'+(x.o>=0?'up':'dn')+'">'+(x.o>=0?'+':'')+cz(x.o)+'</i>':''};
  var h='<div class="kpi"><div class="k"><b>'+(f.sledujici!=null?cz(f.sledujici):'–')+zm(z.facebook)+'</b><small>sledujících na Facebooku'+(f.chyba?' · '+esc(f.chyba):'')+'</small></div>'+
@@ -247,7 +280,49 @@ function fo(){var el=$('#fo');api('formulare?dni='+D).then(function(d){
 $('#fo').addEventListener('click',function(e){var m=e.target.closest('.msg');if(m)m.classList.toggle('open')});
 $('#fo').addEventListener('change',function(e){var c=e.target;if(!c.dataset.id)return;c.closest('tr').classList.toggle('done',c.checked);post('vyrizeno',{id:+c.dataset.id,vyrizeno:c.checked}).catch(function(x){alert(x.message);c.checked=!c.checked})});
 
-function vse(){we();sh();rk();so();ga();fi();fo()}
+/* ---- Souhrn nahoře ---- */
+var TOP={tab:'ig',for:null,pub:null};
+function bk(id,b,sp){var el=document.getElementById(id);if(!el)return;if(b!=null)el.querySelector(':scope>b').innerHTML=b;el.querySelector(':scope>span').innerHTML=sp||''}
+function topVse(){
+ $('#bhk').textContent='posledních '+D+' dní · srovnání s předchozími '+D;
+ var sh=R.shop;if(sh&&sh.ted)bk('b-obj',cz(sh.ted.pocet)+(sh.pred?delta(sh.ted.pocet,sh.pred.pocet):''),kc(sh.ted.trzby)+' tržby'+(sh.ted.pocet?' · ⌀ '+kc(sh.ted.trzby/sh.ted.pocet):''));
+ else if(R.shopChyba)bk('b-obj','–',esc(R.shopChyba));
+ var w=R.web;if(w&&w.lide){var bio=((w.ted||{})['bio.modeck.cz']||{}).l||0,es=((w.ted||{})['modeck.cz']||{}).l||0;bk('b-web',cz(w.lide.ted)+delta(w.lide.ted,w.lide.pred),'e-shop '+cz(es)+' · bio '+cz(bio)+' · web '+cz(((w.ted||{})['web.modeck.cz']||{}).l||0))}
+ var r=R.rek;if(r){var u=utrataCelkem(r,'ted'),up=utrataCelkem(r,'pred'),n=sh&&sh.ted?sh.ted.pocet:0;bk('b-rek',u!=null?kc(u)+delta(u,up):'–',n&&u?kc(u/n)+' na objednávku':(u?'zatím bez objednávek':'reklamy neběží'))}
+ kampaneTop();sitTop();
+}
+function forTop(){api('formulare?dni=62').then(function(d){var m={};(d.dny||[]).forEach(function(x){m[x.d]=x.n});
+ var k=function(t){return new Date(t.getTime()-t.getTimezoneOffset()*6e4).toISOString().slice(0,10)},soucet=function(a,b){var n=0;for(var x in m)if(x>=a&&x<b)n+=m[x];return n};
+ var t=new Date();t.setHours(0,0,0,0);var zitra=k(new Date(t.getTime()+864e5)),dnes=k(t),vcera=k(new Date(t.getTime()-864e5));
+ var po=new Date(t);po.setDate(t.getDate()-((t.getDay()+6)%7));var mpo=new Date(po);mpo.setDate(po.getDate()-7);
+ var m1=new Date(t.getFullYear(),t.getMonth(),1),mm=new Date(t.getFullYear(),t.getMonth()-1,1);
+ var f=document.querySelectorAll('#b-for .f3 b');f[0].textContent=cz(soucet(dnes,zitra));f[1].textContent=cz(soucet(k(po),zitra));f[2].textContent=cz(soucet(k(m1),zitra));
+ document.querySelector('#b-for>span').textContent='včera '+cz(soucet(vcera,dnes))+' · minulý týden '+cz(soucet(k(mpo),k(po)))+' · minulý měsíc '+cz(soucet(k(mm),k(m1)))+((d.celkem||{}).nevyrizeno?' · nevyřízeno '+cz(d.celkem.nevyrizeno):'');
+}).catch(function(e){document.querySelector('#b-for>span').textContent=e.message})}
+function kampaneTop(){var el=$('#kb'),r=R.rek;if(!r)return;var m=r.meta||{},g=r.google||{},mOk=!m.nastavit&&!m.chyba&&m.ted,gOk=!g.nastavit&&!g.chyba&&g.propojeno&&g.ted;
+ $('#kbk').textContent='Meta · Google Ads · '+D+' dní';
+ if(!mOk&&!gOk){el.innerHTML='<p class="empty">Žádná placená kampaň za '+D+' dní neběží, nebo reklamy nejsou napojené.</p>';return}
+ var ut=utrataCelkem(r,'ted'),up=utrataCelkem(r,'pred'),kl=(mOk?m.ted.kliky:0)+(gOk?g.ted.kliky:0),klp=(mOk&&m.pred?m.pred.kliky:0)+(gOk&&g.pred?g.pred.kliky:0),zo=(mOk?m.ted.zobrazeni:0)+(gOk?g.ted.zobrazeni:0);
+ var K=[].concat(mOk?(m.kampane||[]).map(function(x){return Object.assign({sit:'Meta'},x)}):[],gOk?(g.kampane||[]).map(function(x){return Object.assign({sit:'Google'},x)}):[]).filter(function(x){return x.utrata>0||x.kliky>0}).sort(function(a,b){return b.utrata-a.utrata});
+ el.innerHTML='<div class="mk"><div><b>'+kc(ut)+delta(ut,up)+'</b><small>útrata</small></div><div><b>'+cz(kl)+delta(kl,klp)+'</b><small>kliků · '+(kl?kc(ut/kl):'–')+' / klik</small></div><div><b>'+cz(zo)+'</b><small>zobrazení</small></div></div>'+
+ (K.length?'<ul class="kl">'+K.slice(0,4).map(function(x){return'<li><span class="s'+(x.sit==='Google'?' g':'')+'">'+x.sit+'</span><span class="t" title="'+esc(x.nazev)+'">'+esc(x.nazev)+'</span><span class="n"><b>'+kc(x.utrata)+'</b> · '+cz(x.kliky)+' kliků</span></li>'}).join('')+'</ul>'+(K.length>4?'<p class="note" style="margin-top:8px"><a href="#s-hrk">dalších '+(K.length-4)+' kampaní →</a></p>':''):'<p class="pg">Bez útraty v kampaních.</p>')}
+function sitTop(){var el=$('#ss'),t=TOP.tab,d=R.so;
+ if(t==='plan'){if(!TOP.pub){el.innerHTML='<p class="empty">Načítám…</p>';fetch('/publikace/api/prispevky',{credentials:'same-origin'}).then(function(r){return r.json()}).then(function(x){TOP.pub=Array.isArray(x)?x:[];if(TOP.tab==='plan')sitTop()}).catch(function(){TOP.pub=[];sitTop()});return}
+  var now=Date.now(),P=TOP.pub.filter(function(p){return p.stav==='plan'||p.stav==='bezi'}).sort(function(a,b){return Date.parse(a.kdy)-Date.parse(b.kdy)}),H=TOP.pub.filter(function(p){return p.stav==='hotovo'||p.stav==='chyba'}).slice(0,Math.max(1,4-P.length));
+  var SN={instagram:'IG',facebook:'FB',youtube:'YT'},TY={reel:'Reel',prispevek:'Příspěvek',story:'Story',video:'Video'},SL={plan:'Naplánováno',bezi:'Zveřejňuje se',hotovo:'Zveřejněno',chyba:'Chyba'};
+  var li=function(p){return'<li><span class="th"'+(p.nahled?' style="background-image:url(\''+esc(p.nahled)+'\')"':'')+'>'+(p.nahled?'':(p.video?'video':''))+'</span><div><span class="st '+p.stav+'">'+SL[p.stav]+'</span><b>'+dt(p.kdy)+'</b> · '+TY[p.typ]+' · '+p.cile.map(function(c){return SN[c.sit]}).join(' ')+'<p>'+esc(p.nazev||p.text||'(bez textu)')+'</p></div></li>'};
+  el.innerHTML=(P.length||H.length?'<ul class="pp">'+P.slice(0,4).map(li).join('')+H.map(li).join('')+'</ul>':'<p class="empty">Zatím nic naplánovaného.</p>')+'<p class="note" style="margin-top:8px">Naplánováno: '+cz(P.length)+' · <a href="/publikace/">otevřít Publikaci →</a></p>';return}
+ if(!d){el.innerHTML='<p class="empty">Načítám…</p>';return}
+ if(d.nastavit){el.innerHTML='<p class="empty">Facebook a Instagram nejsou propojené. Propoj je v <a href="/publikace/">Publikaci</a>.</p>';return}
+ var z=d.zmena||{},zm=function(x){return x?'<i class="'+(x.o>=0?'up':'dn')+'">'+(x.o>=0?'+':'')+cz(x.o)+'</i>':''},o=t==='ig'?d.instagram||{}:d.facebook||{},rk=(d.rada||{})[t==='ig'?'ig_sledujici':'fb_sledujici']||[];
+ var spark='';if(rk.length>1){var v=rk.map(function(x){return x[1]}),mn=Math.min.apply(null,v),rz=(Math.max.apply(null,v)-mn)||1;spark='<svg viewBox="0 0 1000 60" preserveAspectRatio="none" style="width:100%;height:60px;display:block;margin-top:4px" role="img" aria-label="Vývoj sledujících"><polyline fill="none" stroke="#C89D7C" stroke-width="3" vector-effect="non-scaling-stroke" points="'+rk.map(function(x,j){return(j/(rk.length-1)*1000)+','+(55-(x[1]-mn)/rz*50)}).join(' ')+'"/></svg>'}
+ el.innerHTML='<div class="mk">'+(t==='ig'?'<div><b>'+(o.sledujici!=null?cz(o.sledujici):'–')+zm(z.instagram)+'</b><small>sledujících</small></div><div><b>'+(o.prispevky!=null?cz(o.prispevky):'–')+'</b><small>příspěvků</small></div><div><b>@modeck.cz</b><small>Instagram</small></div>':
+  '<div><b>'+(o.sledujici!=null?cz(o.sledujici):'–')+zm(z.facebook)+'</b><small>sledujících</small></div><div><b>'+(o.fanousci!=null?cz(o.fanousci):'–')+'</b><small>lajků stránky</small></div><div><b>Modeck</b><small>Facebook stránka</small></div>')+'</div>'+
+  (o.chyba?'<p class="note err">'+esc(o.chyba)+'</p>':'')+(spark||'<p class="note" style="margin-top:0">Vývoj sledujících se ukáže, až budou záznamy aspoň ze dvou dnů (ukládá se denně od 10. 12.).</p>');
+}
+$('#sst').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;TOP.tab=b.dataset.t;this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});sitTop()});
+
+function vse(){R.web=null;R.so=null;we();sh();rk();so();ga();fi();fo();forTop();topVse()}
 $('#obdobi').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;D=+b.dataset.d;
  this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});vse()});
 $('#web').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;WEB=b.dataset.w;
