@@ -5,17 +5,23 @@
  *  b) servisní účet: secret GA_KLIC = celý JSON klíč s rolí Prohlížející.
  * Výsledek se drží hodinu v KV (ga:<sluzba>:<dni>). */
 export const SCOPE = 'https://www.googleapis.com/auth/analytics.readonly';
+/* GA_OAUTH_SECRET může být samotný klíč, nebo celý JSON stažený z Google Cloud ({"web":{"client_secret":…}}). */
+export function oauthSecret(env) {
+  const s = (env.GA_OAUTH_SECRET || '').trim();
+  if (!s.startsWith('{')) return s;
+  try { const j = JSON.parse(s); return (j.web || j.installed || j).client_secret || ''; } catch { return ''; }
+}
 const TOKEN_URL = 'https://oauth2.googleapis.com/token';
 
 /* Přihlášení přes Google účet: přístupový token z uloženého refresh tokenu. */
 async function tokenOAuth(env, rt) {
-  const r = await fetch(TOKEN_URL, { method: 'POST', body: new URLSearchParams({ grant_type: 'refresh_token', refresh_token: rt, client_id: env.GA_OAUTH_ID, client_secret: env.GA_OAUTH_SECRET }), signal: AbortSignal.timeout(15000) });
+  const r = await fetch(TOKEN_URL, { method: 'POST', body: new URLSearchParams({ grant_type: 'refresh_token', refresh_token: rt, client_id: env.GA_OAUTH_ID, client_secret: oauthSecret(env) }), signal: AbortSignal.timeout(15000) });
   const j = await r.json().catch(() => ({}));
   if (j.error === 'invalid_grant') { await env.KV.delete('ga:oauth'); throw new Error('Přístup ke Google Analytics vypršel nebo byl zrušen. Propoj Google účet znovu.'); }
   if (!j.access_token) throw new Error('Google nevydal přístup (' + (j.error || r.status) + ')');
   return j.access_token;
 }
-export const oauthPripraveno = (env) => !!(env.GA_OAUTH_ID && env.GA_OAUTH_SECRET);
+export const oauthPripraveno = (env) => !!(env.GA_OAUTH_ID && oauthSecret(env));
 export const DNI = [7, 28, 90];
 const UDAL = ['view_item', 'add_to_cart', 'begin_checkout', 'purchase', 'generate_lead', 'form_sent'];
 const b64 = (u) => btoa(String.fromCharCode(...u)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
