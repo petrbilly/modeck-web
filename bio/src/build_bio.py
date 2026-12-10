@@ -86,6 +86,25 @@ UTM = '''<script>
 })();
 </script>'''
 
+# Počítadlo návštěv pro brand.modeck.cz/prehled: bez cookies a bez ukládání do zařízení, proto bez lišty se souhlasem.
+# Pošle zobrazení stránky a kliknutí na odkaz (kam). IP adresa se neukládá (viz lib/firmy.js).
+MERENI = '''<script>
+(function () {
+  if (location.hostname !== 'bio.modeck.cz' || !navigator.sendBeacon || navigator.webdriver) return;
+  var N = 'https://web.modeck.cz/api/n', q = new URLSearchParams(location.search);
+  var r = q.get('utm_source') || (document.referrer ? new URL(document.referrer).hostname : '');
+  var posli = function (d) { try { navigator.sendBeacon(N, JSON.stringify(d)); } catch (e) {} };
+  posli({ s: location.pathname, r: r });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var u; try { u = new URL(a.href); } catch (x) { return; }
+    var kam = u.protocol === 'mailto:' || u.protocol === 'tel:' ? u.protocol.slice(0, -1) + ':' + u.pathname : u.hostname.replace(/^www\\./, '') + u.pathname.replace(/\\/$/, '');
+    posli({ a: 'klik', s: kam.slice(0, 200), r: r });
+  }, true);
+})();
+</script>'''
+
 page = f'''<!doctype html>
 <html lang="cs">
 <head>
@@ -104,6 +123,7 @@ page = f'''<!doctype html>
 <body>
 {body.strip()}
 {UTM}
+{MERENI}
 </body>
 </html>
 '''
