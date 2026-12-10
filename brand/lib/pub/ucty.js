@@ -12,7 +12,7 @@ import { oauthSecret } from '../ga.js';
 import { b64 } from '../spolecne.js';
 
 export const GRAPH = 'https://graph.facebook.com/v25.0', VERZE = 'v25.0';
-export const META_ROZSAHY = ['pages_show_list', 'pages_read_engagement', 'pages_manage_posts', 'business_management', 'instagram_basic', 'instagram_content_publish', 'instagram_manage_comments', 'ads_read'];
+export const META_ROZSAHY = ['pages_show_list', 'pages_read_engagement', 'pages_manage_posts', 'business_management', 'instagram_basic', 'instagram_content_publish', 'instagram_manage_comments', 'ads_read', 'pages_read_user_content', 'pages_messaging', 'instagram_manage_messages'];
 export const YT_ROZSAHY = 'https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly';
 
 const stav = () => b64(crypto.getRandomValues(new Uint8Array(18)));

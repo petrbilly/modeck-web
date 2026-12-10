@@ -4,6 +4,7 @@ import { navstevnost } from '../../../lib/ga.js';
 import { sledujici } from '../../../lib/socialni.js';
 import { reklamy } from '../../../lib/reklamy.js';
 import { objednavky } from '../../../lib/shopify.js';
+import { komunikace, vyrizeno as komVyrizeno } from '../../../lib/komunikace.js';
 import { navstevy, firmyWeb, webFirma, formulare, vyrizeno } from '../../../lib/prehled.js';
 
 const chyba = (e) => json({ chyba: e.name === 'TimeoutError' ? 'Služba neodpověděla, zkus to znovu.' : /D1_|SQLITE/.test(e.message) ? 'Databáze neodpověděla, zkus to znovu.' : e.message }, 400);
@@ -17,6 +18,7 @@ export async function onRequestGet({ request, env, params }) {
     if (params.co === 'shopify') return json(await objednavky(env, dni));
     if (params.co === 'weby') return json(await navstevy(env, dni));
     if (params.co === 'firmy') return json(await firmyWeb(env, dni, u.searchParams.get('web') || ''));
+    if (params.co === 'komunikace') return json(await komunikace(env, { obnovit: u.searchParams.has('obnovit') }));
     if (params.co === 'formulare') return json(await formulare(env, dni));
   } catch (e) { return chyba(e); }
   return json({ chyba: 'Neplatný požadavek' }, 404);
@@ -27,6 +29,7 @@ export async function onRequestPost({ request, env, params }) {
   try {
     const d = JSON.parse((await request.text()).slice(0, 20000) || '{}');
     if (params.co === 'firma') return json(await webFirma(env, d));
+    if (params.co === 'kom-vyrizeno') return json(await komVyrizeno(env, d));
     if (params.co === 'vyrizeno') return json(await vyrizeno(env, d));
   } catch (e) { return chyba(e); }
   return json({ chyba: 'Neplatný požadavek' }, 404);
