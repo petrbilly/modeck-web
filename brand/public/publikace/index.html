@@ -131,7 +131,7 @@ body{padding-left:var(--mw)}
 <section class="card" aria-labelledby="h1"><div class="h"><b>02</b><h2 id="h1">Materiál</h2><span id="mh"></span></div>
  <div class="drop" id="drop" role="button" tabindex="0" aria-describedby="dropi"><strong>Přetáhni sem video nebo fotky</strong><small id="dropi">nebo klikni a vyber · MP4, MOV, JPG, PNG, WebP</small></div>
  <input type="file" id="file" accept="video/mp4,video/quicktime,video/x-m4v,image/jpeg,image/png,image/webp" multiple hidden>
- <div class="files" id="files"></div><p class="hint" id="vinfo"></p>
+ <p class="note" id="zdrojn" hidden></p><div class="files" id="files"></div><p class="hint" id="vinfo"></p>
 </section>
 
 <section class="card" aria-labelledby="h2" id="textcard"><div class="h"><b>03</b><h2 id="h2">Text</h2><span>stejný pro všechny sítě</span></div>
@@ -330,14 +330,14 @@ $('#send').onclick=async()=>{
  const texty={};for(const s of vybraneSite())if(S.texty[s]!=null)texty[s]=S.texty[s];
  try{
   const p=await post('zalozit',{typ:S.typ,site:vybraneSite(),text:S.typ==='story'?'':tx.value,texty,komentar:$('#kom').value.trim()||null,
-   media:S.soubory.map(s=>({klic:s.klic,typ:s.typ,w:s.w,h:s.h,d:s.d,nazev:s.f.name})),kdy:S.kdy==='planovat'?new Date($('#cas').value).toISOString():null,
+   media:S.soubory.map(s=>({klic:s.klic,typ:s.typ,w:s.w,h:s.h,d:s.d,nazev:s.f.name})),kdy:S.kdy==='planovat'?new Date($('#cas').value).toISOString():null,zdroj:S.zdroj||null,
    yt:{nazev:$('#ytn').value,viditelnost:$('#ytv').value,kategorie:$('#ytk').value}});
   vysledek(p);$('#resw').hidden=false;$('#resw').scrollIntoView({behavior:'smooth'});nactiPrispevky();
  }catch(e){$('#res').innerHTML=`<p class="warn"><b>Nepodařilo se odeslat.</b> ${esc(e.message)}</p>`;$('#resw').hidden=false}
  S.odesila=false;stavBtn();
 };
 function vysledek(p){S.vysledek=p.id;$('#res').innerHTML=`<p><b>${STAVY[p.stav]||p.stav}</b>${p.stav==='plan'?' na '+dt(p.kdy):''}</p>`+p.cile.map(c=>`<span class="sit ${c.stav}">${SIT[c.sit].n}: ${CSTAV[c.stav]}</span>${c.odkaz?` <a href="${esc(c.odkaz)}" target="_blank" rel="noopener">otevřít ↗</a>`:''}${c.chyba?`<div class="err-t">${esc(c.chyba)}</div>`:''}<br>`).join('')}
-$('#novy').onclick=()=>{[...S.soubory].forEach(z=>URL.revokeObjectURL(z.url));S.soubory=[];S.texty={};S.tab=null;tx.value='';$('#ytn').value='';$('#kom').value='';$('#resw').hidden=true;S.vysledek=null;kresli();scrollTo({top:0,behavior:'smooth'})};
+$('#novy').onclick=()=>{S.zdroj=null;$('#zdrojn').hidden=true;[...S.soubory].forEach(z=>URL.revokeObjectURL(z.url));S.soubory=[];S.texty={};S.tab=null;tx.value='';$('#ytn').value='';$('#kom').value='';$('#resw').hidden=true;S.vysledek=null;kresli();scrollTo({top:0,behavior:'smooth'})};
 
 /* ---- Kalendář a seznam ---- */
 const klicDne=d=>{const x=new Date(d);return x.getFullYear()+'-'+(x.getMonth()+1)+'-'+x.getDate()};
@@ -371,5 +371,17 @@ function sleduj(){clearTimeout(sledovani);const b=S.prispevky.filter(p=>p.stav==
  sledovani=setTimeout(async()=>{for(const p of b){try{const n=await api('stav?id='+p.id);if(n){Object.assign(p,n);if(S.vysledek===p.id)vysledek(n)}}catch{}}kalendar();sleduj()},12000)}
 setInterval(()=>{if(!document.hidden)nactiPrispevky()},120e3);
 window.addEventListener('beforeunload',e=>{if(S.soubory.some(s=>s.stav==='nahrávám')||S.odesila){e.preventDefault();e.returnValue=''}});
-nactiUcty();nactiPrispevky();
+/* Předvyplnění z brand manuálu (tlačítko Publikovat na stránce Reels): materiál se stáhne z brand manuálu a nahraje jako by ho přetáhl uživatel. */
+async function predvyplnit(){let d;try{d=JSON.parse(localStorage.getItem('modeck:publikovat')||'null')}catch{}
+ if(!d||!d.url||Date.now()-(d.t||0)>6*36e5)return;try{localStorage.removeItem('modeck:publikovat')}catch{}
+ S.zdroj=d.zdroj||null;const t=TYPY[d.typ]?d.typ:'reel';document.querySelector(`[data-typ="${t}"]`).click();
+ tx.value=d.text||'';$('#ytn').value=(d.ytNazev||'').slice(0,100);
+ const n=$('#zdrojn');n.hidden=false;n.innerHTML=`<b>Z brand manuálu:</b> ${esc(d.nazev||'materiál')}. Načítám soubor…`;
+ document.querySelector('#kdy [data-k="planovat"]').click();
+ try{const r=await fetch(d.url);if(!r.ok)throw new Error('HTTP '+r.status);const b=await r.blob();
+  pridat([new File([b],d.soubor||d.url.split('/').pop(),{type:b.type&&b.type!=='application/octet-stream'?b.type:(/\.mp4$/i.test(d.url)?'video/mp4':'image/jpeg')})]);
+  n.innerHTML=`<b>Z brand manuálu:</b> ${esc(d.nazev||'materiál')}. Text je předvyplněný, zkontroluj ho, vyber sítě a čas a naplánuj.`;
+ }catch(e){n.innerHTML=`<b>Soubor se nepodařilo načíst</b> (${esc(e.message)}). Stáhni ho v brand manuálu a přetáhni sem.`}
+ vse()}
+nactiUcty();nactiPrispevky();predvyplnit();
 </script></body></html>

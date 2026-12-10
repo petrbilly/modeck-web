@@ -7,6 +7,7 @@
  *
  * Tabulky:
  *  pub_prispevky – co a kdy vyjde (typ: reel | prispevek | story | video), stav: plan | bezi | hotovo | chyba | zruseno
+ *                  zdroj = odkud příspěvek přišel z brand manuálu (např. reel:01), kvůli štítkům na stránce Reels
  *  pub_cile      – jedna síť jednoho příspěvku, postup v JSON `krok`, stav: ceka | bezi | hotovo | chyba | zruseno
  */
 import { hmac, b64, txt } from '../spolecne.js';
@@ -24,7 +25,7 @@ export const ted = () => new Date().toISOString();
 let tabulky = null;
 export const pripravit = (db) => tabulky ||= db.batch([
   db.prepare(`CREATE TABLE IF NOT EXISTS pub_prispevky(id INTEGER PRIMARY KEY, vytvoreno TEXT, kdy TEXT, typ TEXT, text TEXT, texty TEXT,
-    komentar TEXT, yt TEXT, media TEXT, stav TEXT, smazano_media INTEGER DEFAULT 0)`),
+    komentar TEXT, yt TEXT, media TEXT, stav TEXT, smazano_media INTEGER DEFAULT 0, zdroj TEXT)`),
   db.prepare(`CREATE TABLE IF NOT EXISTS pub_cile(id INTEGER PRIMARY KEY, prispevek INTEGER, sit TEXT, stav TEXT, krok TEXT, ext_id TEXT,
     odkaz TEXT, chyba TEXT, pokusy INTEGER DEFAULT 0, zamek TEXT, upraveno TEXT)`),
   db.prepare('CREATE INDEX IF NOT EXISTS pub_cile_stav ON pub_cile(stav, prispevek)'),

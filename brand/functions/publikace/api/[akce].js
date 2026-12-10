@@ -2,7 +2,7 @@
 import { json, zMeho } from '../../../lib/spolecne.js';
 import { nahratZacit, nahratCast, nahratHotovo, nahratZrusit } from '../../../lib/pub/zaklad.js';
 import { ucty, odpojit } from '../../../lib/pub/ucty.js';
-import { zalozit, seznam, zrusit, presunout, znovu } from '../../../lib/pub/prispevky.js';
+import { zalozit, seznam, zrusit, presunout, znovu, zdroje } from '../../../lib/pub/prispevky.js';
 import { beh } from '../../../lib/pub/site.js';
 
 const chyba = (e) => json({ chyba: e.name === 'TimeoutError' ? 'Služba neodpověděla, zkus to znovu.' : /D1_|SQLITE/.test(e.message) ? 'Databáze neodpověděla, zkus to znovu.' : e.message }, 400);
@@ -12,6 +12,7 @@ export async function onRequest({ request: req, env, params }) {
   try {
     if (req.method === 'GET') {
       if (akce === 'ucty') return json(await ucty(env));
+      if (akce === 'zdroje') return json(await zdroje(env));
       if (akce === 'prispevky') return json(await seznam(env, u.origin));
       /* Stav jednoho příspěvku; zároveň posune jeho zveřejňování (funguje i bez plánovače, dokud je stránka otevřená). */
       if (akce === 'stav') { const id = +u.searchParams.get('id'); if (!id) throw new Error('Neplatný požadavek'); await beh(env, { prispevek: id, origin: u.origin }); return json((await seznam(env, u.origin, { jen: id }))[0] || null); }

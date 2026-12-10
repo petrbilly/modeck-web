@@ -39,8 +39,8 @@ export async function zalozit(env, d) {
   if (d.kdy) { const t = Date.parse(d.kdy); if (!t || t < Date.now() - 60e3) chyby.push('Čas zveřejnění musí být v budoucnosti.'); else if (t > Date.now() + 180 * 864e5) chyby.push('Plánovat jde nejvýš půl roku dopředu.'); else kdy = new Date(t).toISOString(); }
   if (chyby.length) throw new Error(chyby.join(' '));
 
-  const p = await env.DB.prepare(`INSERT INTO pub_prispevky(vytvoreno,kdy,typ,text,texty,komentar,yt,media,stav) VALUES(?,?,?,?,?,?,?,?,'plan') RETURNING id`)
-    .bind(ted(), kdy, typ, text, JSON.stringify(texty), String(d.komentar || '').trim().slice(0, 2200) || null, JSON.stringify(yt), JSON.stringify(M)).first();
+  const p = await env.DB.prepare(`INSERT INTO pub_prispevky(vytvoreno,kdy,typ,text,texty,komentar,yt,media,stav,zdroj) VALUES(?,?,?,?,?,?,?,?,'plan',?) RETURNING id`)
+    .bind(ted(), kdy, typ, text, JSON.stringify(texty), String(d.komentar || '').trim().slice(0, 2200) || null, JSON.stringify(yt), JSON.stringify(M), /^[a-z]+:[\w-]{1,40}$/.test(d.zdroj || '') ? d.zdroj : null).first();
   await env.DB.batch(site.map((s) => env.DB.prepare("INSERT INTO pub_cile(prispevek,sit,stav,krok,upraveno) VALUES(?,?,'ceka','{}',?)").bind(p.id, s, ted())));
   return { id: p.id, kdy };
 }
@@ -59,6 +59,15 @@ export async function seznam(env, origin, { jen = null } = {}) {
       soubory: M.length, video: M.some((m) => m.typ === 'video'), nahled: f && !x.smazano_media && env.MEDIA ? await odkazMedia(env, origin, f.klic, 2) : '',
       cile: (po[x.id] || []).sort((a, b) => SITE.indexOf(a.sit) - SITE.indexOf(b.sit)) };
   }));
+}
+
+/* Stav materiálu z brand manuálu (štítky Naplánováno / Zveřejněno na stránce Reels). */
+export async function zdroje(env) {
+  await pripravit(env.DB);
+  const r = await env.DB.prepare("SELECT p.zdroj, p.kdy, p.stav, group_concat(c.sit || ':' || c.stav) cile FROM pub_prispevky p LEFT JOIN pub_cile c ON c.prispevek=p.id WHERE p.zdroj IS NOT NULL AND p.stav<>'zruseno' GROUP BY p.id ORDER BY p.kdy").all();
+  const o = {};
+  for (const x of r.results) (o[x.zdroj] ||= []).push({ kdy: x.kdy, stav: x.stav, cile: (x.cile || '').split(',').filter(Boolean).map((c) => { const [sit, stav] = c.split(':'); return { sit, stav }; }) });
+  return o;
 }
 
 export async function zrusit(env, d) {
