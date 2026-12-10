@@ -96,7 +96,7 @@ export async function ucty(env) {
   return {
     r2: !!env.MEDIA,
     meta: { pripraveno: metaPripraveno(env), stranka: m?.stranka ? { id: m.stranka.id, nazev: m.stranka.nazev, obrazek: m.stranka.obrazek } : null, ig: m?.stranka?.ig || null, kdy: m?.kdy || null },
-    youtube: { pripraveno: ytPripraveno(env), kanal: y?.kanal || null, kdy: y?.kdy || null }
+    youtube: { pripraveno: ytPripraveno(env), kanal: y?.kanal || null, kdy: y?.kdy || null, audit: env.YT_AUDIT === '1' }
   };
 }
 export async function odpojit(env, sit) {

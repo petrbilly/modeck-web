@@ -110,7 +110,8 @@ textarea{min-height:190px;resize:vertical;line-height:1.55}textarea:focus,input:
  <details style="margin-top:14px" id="komw"><summary style="cursor:pointer">První komentář (nepovinné)</summary><textarea id="kom" style="min-height:80px;margin-top:8px" placeholder="Např. odkaz nebo hashtagy. Instagram a Facebook."></textarea></details>
  <div id="yt" hidden><span class="lab">YouTube</span><label class="lab" for="ytn" style="margin-top:0">Název videa <span style="color:var(--r)">*</span></label><input type="text" id="ytn" maxlength="100" placeholder="Max. 100 znaků"><div class="cnt" id="ytc"></div>
   <div class="row"><div style="flex:1;min-width:180px"><label class="lab" for="ytv">Viditelnost</label><select id="ytv"><option value="public">Veřejné</option><option value="unlisted">Neveřejné (jen s odkazem)</option><option value="private">Soukromé</option></select></div><div style="flex:1;min-width:180px"><label class="lab" for="ytk">Kategorie</label><select id="ytk"><option value="26">Návody a styl</option><option value="28">Věda a technika</option><option value="22">Lidé a blogy</option><option value="27">Vzdělávání</option></select></div></div>
-  <p class="hint">Popis videa = text příspěvku (nebo vlastní text v záložce YouTube). U Shorts se k názvu přidá #Shorts.</p></div>
+  <p class="hint">Popis videa = text příspěvku (nebo vlastní text v záložce YouTube). U Shorts se k názvu přidá #Shorts.</p>
+  <div class="warn" id="ytaudit" hidden><b>YouTube zatím zamkne video jako soukromé.</b> Videa nahraná přes API z projektu, který neprošel auditem YouTube, zůstanou soukromá a zveřejnit je nejde. Dokud audit neproběhne, nahraj video na YouTube ručně v YouTube Studiu (název a popis zkopíruješ tlačítkem níž), nebo YouTube v kroku Kam odškrtni.<div class="row" style="margin-top:10px"><button class="btn o s" id="ytcopy" type="button">Zkopírovat název a popis</button></div></div></div>
 </section>
 
 <section class="card" aria-labelledby="h3"><div class="h"><b>04</b><h2 id="h3">Kam</h2><span id="chh"></span></div><div class="chans" id="chans"></div></section>
@@ -218,6 +219,7 @@ $('#tabs').onclick=e=>{const t=e.target.closest('[data-tab]')?.dataset.tab;if(!t
 $('#owntext').oninput=e=>{S.texty[S.tab]=e.target.value;vse()};
 $('#ownreset').onclick=()=>{delete S.texty[S.tab];vse()};
 $('#ytn').oninput=vse;$('#cas').oninput=vse;
+$('#ytcopy').onclick=e=>{navigator.clipboard.writeText(($('#ytn').value?$('#ytn').value+'\n\n':'')+textPro('youtube')).then(()=>{e.target.textContent='Zkopírováno ✓';setTimeout(()=>e.target.textContent='Zkopírovat název a popis',2000)})};
 
 /* ---- 04 Kam ---- */
 const vybraneSite=()=>TYPY[S.typ].s.filter(s=>S.vybrane.has(s)&&propojeno(s));
@@ -287,7 +289,7 @@ function vse(){
  kanalyK();tabs();info();nahled();stavBtn();
  $('#fmth').textContent=FMTH[S.typ];$('#cnt').textContent=delka(tx.value)+' znaků';
  $('#textcard').style.display=S.typ==='story'?'none':'';
- $('#yt').hidden=!vybraneSite().includes('youtube');$('#ytc').textContent=delka($('#ytn').value)+' / 100';
+ $('#yt').hidden=!vybraneSite().includes('youtube');$('#ytaudit').hidden=!!S.ucty.youtube.audit;$('#ytc').textContent=delka($('#ytn').value)+' / 100';
  $('#komw').hidden=!vybraneSite().some(s=>s!=='youtube');
 }
 $('#send').onclick=async()=>{

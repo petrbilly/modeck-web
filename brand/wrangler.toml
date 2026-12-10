@@ -15,6 +15,8 @@ GA_SLUZBA = "544932950"
 META_APP_ID = "1922657785424754"
 # Volitelně: konfigurace Facebook Login for Business (config_id). Prázdné = klasická oprávnění (scope).
 META_CONFIG_ID = "1770933430659565"
+# "1" až projekt Google Cloud modeck-prehled projde auditem YouTube API. Do té doby YouTube nahraná videa zamkne jako soukromá.
+YT_AUDIT = ""
 # OAuth klient pro čtení GA4 pod Google účtem Petra (Google Cloud → modeck-prehled → Google Auth Platform → Clients)
 GA_OAUTH_ID = "911237222699-274q2vins7kpljkb3481nan4trm27c9c.apps.googleusercontent.com"
 
