@@ -5,7 +5,8 @@
 import { graph, metaUcet, ytToken, VERZE } from './ucty.js';
 import { pripravit, odkazMedia, ted, uklid } from './zaklad.js';
 
-const ORIGIN = (env) => env.BRAND_URL || 'https://brand.modeck.cz';
+/* Adresa, ze které si sítě stahují soubory: tam, kde publikace právě běží (náhled i ostrá verze). */
+const ORIGIN = (env) => env._origin || env.BRAND_URL || 'https://brand.modeck.cz';
 const textPro = (p, sit) => { const t = JSON.parse(p.texty || '{}'); return t[sit] ?? p.text ?? ''; };
 const media = (p) => JSON.parse(p.media || '[]');
 const urlMedia = (env, m) => odkazMedia(env, ORIGIN(env), m.klic, 72);
@@ -134,7 +135,8 @@ async function souhrnPrispevku(env, id) {
 }
 
 /* Zpracuje cíle, na které přišel čas. `prispevek` = jen jeden příspěvek (tlačítko Zveřejnit hned / kontrola stavu). */
-export async function beh(env, { prispevek = null, limit = 6 } = {}) {
+export async function beh(env, { prispevek = null, limit = 6, origin = null } = {}) {
+  if (origin) env = Object.assign(Object.create(env), { _origin: origin });
   await pripravit(env.DB);
   const r = await env.DB.prepare(`SELECT c.*, p.kdy pkdy FROM pub_cile c JOIN pub_prispevky p ON p.id=c.prispevek
     WHERE c.stav IN ('ceka','bezi') AND p.stav IN ('plan','bezi') AND p.kdy<=? ${prispevek ? 'AND p.id=?' : ''} AND (c.zamek IS NULL OR c.zamek<?)

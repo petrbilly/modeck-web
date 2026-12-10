@@ -14,7 +14,7 @@ export async function onRequest({ request: req, env, params }) {
       if (akce === 'ucty') return json(await ucty(env));
       if (akce === 'prispevky') return json(await seznam(env, u.origin));
       /* Stav jednoho příspěvku; zároveň posune jeho zveřejňování (funguje i bez plánovače, dokud je stránka otevřená). */
-      if (akce === 'stav') { const id = +u.searchParams.get('id'); if (!id) throw new Error('Neplatný požadavek'); await beh(env, { prispevek: id }); return json((await seznam(env, u.origin, { jen: id }))[0] || null); }
+      if (akce === 'stav') { const id = +u.searchParams.get('id'); if (!id) throw new Error('Neplatný požadavek'); await beh(env, { prispevek: id, origin: u.origin }); return json((await seznam(env, u.origin, { jen: id }))[0] || null); }
       return json({ chyba: 'Neplatný požadavek' }, 404);
     }
     if (req.method !== 'POST' || !zMeho(req)) return json({ chyba: 'Neplatný požadavek' }, 403);
@@ -27,12 +27,12 @@ export async function onRequest({ request: req, env, params }) {
     if (akce === 'nahrat-zrusit') return json(await nahratZrusit(env, d));
     if (akce === 'zalozit') {
       const p = await zalozit(env, d);
-      if (Date.parse(p.kdy) <= Date.now() + 5000) await beh(env, { prispevek: p.id });
+      if (Date.parse(p.kdy) <= Date.now() + 5000) await beh(env, { prispevek: p.id, origin: u.origin });
       return json((await seznam(env, u.origin, { jen: p.id }))[0]);
     }
     if (akce === 'zrusit') return json(await zrusit(env, d));
     if (akce === 'presunout') return json(await presunout(env, d));
-    if (akce === 'znovu') { const r = await znovu(env, d); await beh(env, { prispevek: r.prispevek }); return json((await seznam(env, u.origin, { jen: r.prispevek }))[0]); }
+    if (akce === 'znovu') { const r = await znovu(env, d); await beh(env, { prispevek: r.prispevek, origin: u.origin }); return json((await seznam(env, u.origin, { jen: r.prispevek }))[0]); }
     if (akce === 'odpojit') return json(await odpojit(env, d.sit));
   } catch (e) { return chyba(e); }
   return json({ chyba: 'Neplatný požadavek' }, 404);
