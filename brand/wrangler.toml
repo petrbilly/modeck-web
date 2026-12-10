@@ -27,8 +27,7 @@ database_id = "9b05b629-d6e8-4ef4-bb82-4b0b8f1e7987"
 binding = "KV"
 id = "c7b2c132bcce4415a13f03a62d6de3da"
 
-# Úložiště souborů pro publikaci (videa a fotky). Zapnout až po založení bucketu `modeck-media` (R2 musí být v účtu zapnuté),
-# jinak nasazení selže.
-# [[r2_buckets]]
-# binding = "MEDIA"
-# bucket_name = "modeck-media"
+# Úložiště souborů pro publikaci (videa a fotky), bucket založen 10. 12. 2026.
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "modeck-media"
