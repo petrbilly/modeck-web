@@ -366,7 +366,7 @@ function sitTop(){var el=$('#ss'),t=TOP.tab,d=R.so;
 $('#sst').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;TOP.tab=b.dataset.t;this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});sitTop()});
 
 /* ---- Komentáře a zprávy ---- */
-var KOM={d:null,filtr:'ceka'},SC={instagram:['IG','#C13584'],facebook:['FB','#1877F2'],youtube:['YT','#FF0000']};
+var KOM={d:null,filtr:'vse'},SC={instagram:['IG','#C13584'],facebook:['FB','#1877F2'],youtube:['YT','#FF0000']};
 var ceka=function(x){return !x.odpovezeno&&!x.vyrizeno};
 function komPolozky(co){var d=KOM.d;if(!d)return[];var o=d[co]||{},L=[];Object.keys(o).forEach(function(k){(o[k].polozky||[]).forEach(function(x){L.push(x)})});return L.sort(function(a,b){return Date.parse(b.kdy)-Date.parse(a.kdy)})}
 function komChyby(co){var o=(KOM.d||{})[co]||{},N={instagram:'Instagram',facebook:co==='zpravy'?'Messenger':'Facebook',youtube:'YouTube'};return Object.keys(o).filter(function(k){return o[k].chyba}).map(function(k){var e=o[k].chyba;
@@ -377,8 +377,9 @@ function komPocty(){var k=komPolozky('komentare').filter(ceka).length,z=komPoloz
  var w=$('#bwait'),t=[];if(k)t.push(k+(k===1?' komentář':k<5?' komentáře':' komentářů'));if(z)t.push(z+(z===1?' zpráva':z<5?' zprávy':' zpráv'));
  w.hidden=!t.length;w.textContent='Čeká na odpověď: '+t.join(' a ');w.onclick=function(){var b=document.querySelector('#sst [data-t="'+(k?'kom':'zpr')+'"]');b.click()}}
 function komSeznam(co){var el=$('#ss');if(!KOM.d){el.innerHTML='<p class="empty">'+(KOM.err?esc(KOM.err):'Načítám…')+'</p>';return}
- var L=komPolozky(co),C=L.filter(ceka),V=KOM.filtr==='ceka'?C:L,ch=komChyby(co);
- var h='<div class="kf"><button data-f="ceka" aria-pressed="'+(KOM.filtr==='ceka')+'">Čeká na odpověď ('+C.length+')</button><button data-f="vse" aria-pressed="'+(KOM.filtr==='vse')+'">Vše ('+L.length+')</button><button class="r" data-obnovit>obnovit · '+dt(KOM.d.kdy)+'</button></div>';
+ var L=komPolozky(co),C=L.filter(ceka),V=KOM.filtr==='ceka'?C:C.concat(L.filter(function(x){return !ceka(x)})),ch=komChyby(co);
+ var h='<div class="kf"><button data-f="vse" aria-pressed="'+(KOM.filtr==='vse')+'">Vše ('+L.length+')</button><button data-f="ceka" aria-pressed="'+(KOM.filtr==='ceka')+'">Jen čekající ('+C.length+')</button><button class="r" data-obnovit>obnovit · '+dt(KOM.d.kdy)+'</button></div>';
+ if(!C.length&&L.length&&KOM.filtr==='vse')h+='<p class="note" style="margin:0 0 6px;color:#2F7A4E">✓ Nic nečeká na odpověď. Níž jsou poslední zodpovězené.</p>';
  h+=V.length?'<ul class="kk">'+V.slice(0,40).map(function(x){var sc=SC[x.sit]||['?','#999'];
   return'<li class="'+(ceka(x)?'':'ok')+'"><span class="th"'+(x.nahled?' style="background-image:url(\''+esc(x.nahled)+'\')"':'')+'><span class="sn" style="background:'+sc[1]+'">'+sc[0]+'</span></span><div><div class="hd2"><b>'+esc(x.kdo)+'</b><small>'+dt(x.kdy)+'</small>'+(x.odpovezeno?'<span class="wt g">odpovězeno</span>':x.vyrizeno?'<span class="wt g">vyřízeno</span>':'<span class="wt">čeká</span>')+(x.neprectene?'<span class="wt">'+x.neprectene+' nepřečtené</span>':'')+'</div><p class="tx2">'+esc(x.text)+'</p>'+(x.k?'<p class="cx">u příspěvku: '+esc(x.k)+'</p>':'')+'</div>'+
   '<div class="ac2"><a href="'+esc(x.odkaz)+'" target="_blank" rel="noopener">'+(x.zprava?'Odpovědět':'Otevřít')+' ↗</a>'+(x.odpovezeno?'':'<label class="ck"><input type="checkbox" data-kid="'+esc(x.id)+'"'+(x.vyrizeno?' checked':'')+'>vyřízeno</label>')+'</div></li>'}).join('')+'</ul>'

@@ -34,7 +34,7 @@ async function fbKomentare(s) {
   const out = [];
   for (const p of r.data || []) for (const c of p.comments?.data || []) {
     if (c.from?.id === s.id) continue;
-    out.push({ id: 'fb:' + c.id, sit: 'facebook', kdo: c.from?.name || 'Někdo na Facebooku', text: c.message || '', kdy: sekund(c.created_time),
+    out.push({ id: 'fb:' + c.id, sit: 'facebook', kdo: c.from?.name || 'Komentář na Facebooku', text: c.message || '', kdy: sekund(c.created_time),
       odpovezeno: (c.comments?.data || []).some((x) => x.from?.id === s.id), odpovedi: (c.comments?.data || []).length,
       odkaz: c.permalink_url || p.permalink_url, k: (p.message || '').slice(0, 80), nahled: p.full_picture || '' });
   }
