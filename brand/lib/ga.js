@@ -87,3 +87,16 @@ export async function navstevnost(env, dni) {
   await env.KV.put('ga:' + SLUZBA + ':' + dni, JSON.stringify(o), { expirationTtl: 3600 });
   return o;
 }
+
+/* Obecný dotaz na GA4 (batchRunReports) pod propojeným Google účtem – používá ho widget Reklamy (Google Ads přes GA4).
+ * Vrací pole reportů, nebo null, když GA není propojené. */
+export async function gaDotaz(env, requests) {
+  const SLUZBA = String(env.GA_SLUZBA || '').trim();
+  const rt = oauthPripraveno(env) ? await env.KV.get('ga:oauth') : null;
+  if (!rt || !/^\d{6,12}$/.test(SLUZBA)) return null;
+  const tok = await tokenOAuth(env, rt);
+  const r = await fetch(`https://analyticsdata.googleapis.com/v1beta/properties/${SLUZBA}:batchRunReports`, { method: 'POST', headers: { authorization: 'Bearer ' + tok, 'content-type': 'application/json' }, body: JSON.stringify({ requests }), signal: AbortSignal.timeout(20000) });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error('Google Analytics: ' + String(d.error?.message || r.status).slice(0, 200));
+  return d.reports || [];
+}

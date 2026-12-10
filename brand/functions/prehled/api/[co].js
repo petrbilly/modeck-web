@@ -1,6 +1,9 @@
 /* API Přehledu webu (jen po přihlášení, hlídá functions/_middleware.js). */
 import { json, zMeho } from '../../../lib/spolecne.js';
 import { navstevnost } from '../../../lib/ga.js';
+import { sledujici } from '../../../lib/socialni.js';
+import { reklamy } from '../../../lib/reklamy.js';
+import { objednavky } from '../../../lib/shopify.js';
 import { navstevy, firmyWeb, webFirma, formulare, vyrizeno } from '../../../lib/prehled.js';
 
 const chyba = (e) => json({ chyba: e.name === 'TimeoutError' ? 'Služba neodpověděla, zkus to znovu.' : /D1_|SQLITE/.test(e.message) ? 'Databáze neodpověděla, zkus to znovu.' : e.message }, 400);
@@ -9,6 +12,9 @@ export async function onRequestGet({ request, env, params }) {
   const u = new URL(request.url), dni = +u.searchParams.get('dni') || 28;
   try {
     if (params.co === 'ga') return json(await navstevnost(env, dni));
+    if (params.co === 'socialni') return json(await sledujici(env, dni));
+    if (params.co === 'reklamy') return json(await reklamy(env, dni));
+    if (params.co === 'shopify') return json(await objednavky(env, dni));
     if (params.co === 'weby') return json(await navstevy(env, dni));
     if (params.co === 'firmy') return json(await firmyWeb(env, dni, u.searchParams.get('web') || ''));
     if (params.co === 'formulare') return json(await formulare(env, dni));

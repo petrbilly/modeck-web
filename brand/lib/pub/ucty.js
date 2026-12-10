@@ -12,7 +12,7 @@ import { oauthSecret } from '../ga.js';
 import { b64 } from '../spolecne.js';
 
 export const GRAPH = 'https://graph.facebook.com/v25.0', VERZE = 'v25.0';
-export const META_ROZSAHY = ['pages_show_list', 'pages_read_engagement', 'pages_manage_posts', 'business_management', 'instagram_basic', 'instagram_content_publish', 'instagram_manage_comments'];
+export const META_ROZSAHY = ['pages_show_list', 'pages_read_engagement', 'pages_manage_posts', 'business_management', 'instagram_basic', 'instagram_content_publish', 'instagram_manage_comments', 'ads_read'];
 export const YT_ROZSAHY = 'https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly';
 
 const stav = () => b64(crypto.getRandomValues(new Uint8Array(18)));
@@ -53,7 +53,15 @@ export async function metaZpet(req, env) {
   const stranky = (st.data || []).map((s) => ({ id: s.id, nazev: s.name, token: s.access_token, obrazek: s.picture?.data?.url || '', ig: s.instagram_business_account ? { id: s.instagram_business_account.id, nazev: '@' + s.instagram_business_account.username, obrazek: s.instagram_business_account.profile_picture_url || '' } : null }));
   if (!stranky.length) throw new Error('Facebook nevrátil žádnou stránku. Při souhlasu je potřeba vybrat stránku Modeck (a Instagram @modeckeu).');
   const s = stranky.find((x) => /modeck/i.test(x.nazev)) || stranky[0];
-  await env.KV.put('pub:meta', JSON.stringify({ stranka: s, ostatni: stranky.filter((x) => x !== s).map(({ token, ...x }) => x), kdy: new Date().toISOString() }));
+  /* Reklamní účty (oprávnění ads_read) pro widget Reklamy v Přehledu. Uživatelský token platí 60 dní. */
+  let reklamy = null;
+  try {
+    const a = await graph('/me/adaccounts', { token: dlouhy.access_token, param: { fields: 'id,name,currency,account_status', limit: 50 } });
+    const ucty = (a.data || []).map((x) => ({ id: x.id, nazev: x.name, mena: x.currency, aktivni: x.account_status === 1 }));
+    if (ucty.length) reklamy = { ucty, ucet: (ucty.find((x) => x.aktivni && /modeck/i.test(x.nazev)) || ucty.find((x) => x.aktivni) || ucty[0]).id };
+  } catch { /* bez ads_read */ }
+  const uzivatel = { token: dlouhy.access_token, vyprsi: dlouhy.expires_in ? new Date(Date.now() + dlouhy.expires_in * 1000).toISOString() : null };
+  await env.KV.put('pub:meta', JSON.stringify({ stranka: s, ostatni: stranky.filter((x) => x !== s).map(({ token, ...x }) => x), uzivatel, reklamy, kdy: new Date().toISOString() }));
   return s;
 }
 export const metaUcet = (env) => env.KV.get('pub:meta', 'json');

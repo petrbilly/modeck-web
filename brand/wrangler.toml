@@ -3,6 +3,7 @@
 #   BRAND_HESLO     heslo do interní části (Přehled webu, Publikace na sítě)
 #   GA_OAUTH_SECRET tajný klíč OAuth klienta „Brand manual prehled“ (Google Cloud, projekt modeck-prehled)
 #   GA_KLIC         (nepovinné) JSON klíč servisního účtu – GA účet Modecku servisní účty odmítá v GA4
+#   SHOPIFY_CLIENT_SECRET client secret aplikace „Modeck přehled“ (Shopify Dev Dashboard → Settings)
 #   META_APP_SECRET tajný klíč Meta aplikace „Modeck publikace“ (developers.facebook.com → App settings → Basic)
 name = "modeck-brand"
 pages_build_output_dir = "public"
@@ -17,6 +18,12 @@ META_APP_ID = "1922657785424754"
 META_CONFIG_ID = "1770933430659565"
 # "1" až projekt Google Cloud modeck-prehled projde auditem YouTube API. Do té doby YouTube nahraná videa zamkne jako soukromá.
 YT_AUDIT = ""
+# Volitelně: reklamní účet Meta (act_…), jinak se vybere sám při propojení Facebooku.
+META_AD_ACCOUNT = ""
+# Shopify (objednávky v Přehledu): doména obchodu a Client ID aplikace „Modeck přehled“ z Dev Dashboardu.
+# Client secret jako secret SHOPIFY_CLIENT_SECRET. Prázdné = widget ukáže návod.
+SHOPIFY_SHOP = "xmjjsu-hx.myshopify.com"
+SHOPIFY_CLIENT_ID = ""
 # OAuth klient pro čtení GA4 pod Google účtem Petra (Google Cloud → modeck-prehled → Google Auth Platform → Clients)
 GA_OAUTH_ID = "911237222699-274q2vins7kpljkb3481nan4trm27c9c.apps.googleusercontent.com"
 
