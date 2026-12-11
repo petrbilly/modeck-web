@@ -110,3 +110,7 @@ os.makedirs(os.path.join(out, 'publikace', 'reklama'), exist_ok=True)
 t = open(os.path.join(here, 'interni', 'reklama.html'), encoding='utf-8').read()
 open(os.path.join(out, 'publikace', 'reklama', 'index.html'), 'w', encoding='utf-8').write(menu.vloz(t, 'publikace'))
 print('OK publikace/reklama/index.html')
+# Widget statistik (malé okno, instalovatelné jako aplikace na Macu i Windows) – /prehled/widget/, bez menu
+os.makedirs(os.path.join(out, 'prehled', 'widget'), exist_ok=True)
+shutil.copy(os.path.join(here, 'interni', 'widget.html'), os.path.join(out, 'prehled', 'widget', 'index.html'))
+print('OK prehled/widget/index.html')

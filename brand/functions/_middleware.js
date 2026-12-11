@@ -2,7 +2,7 @@
  * Funkce běží jen na adresách ze souboru public/_routes.json, zbytek webu je statický a veřejný. */
 import { COOKIE, HODIN, HL, html, hmac, stejne, podpis, prihlasen, zMeho, limit, LOGIN, json } from '../lib/spolecne.js';
 
-const KAM = (k) => (/^\/(prehled|publikace)\/$/.test(k) ? k : '/prehled/');
+const KAM = (k) => (/^\/(prehled|publikace)\/$|^\/prehled\/widget\/$/.test(k) ? k : '/prehled/');
 
 export async function onRequest({ request: req, env, next }) {
   const u = new URL(req.url), p = u.pathname;
@@ -23,7 +23,7 @@ export async function onRequest({ request: req, env, next }) {
   if (p === '/prehled' || p === '/publikace') return Response.redirect(u.origin + p + '/', 302);
   if (!(await prihlasen(req, env))) {
     if (p.includes('/api/')) return json({ chyba: 'Přihlášení vypršelo. Obnov stránku.' }, 401);
-    return html(LOGIN('', KAM(p.replace(/(\/(prehled|publikace)\/).*/, '$1'))), 401);
+    return html(LOGIN('', KAM(p.startsWith('/prehled/widget') ? '/prehled/widget/' : p.replace(/(\/(prehled|publikace)\/).*/, '$1'))), 401);
   }
   const r = await next();
   const h = new Headers(r.headers);

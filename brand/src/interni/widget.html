@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#111111">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Modeck">
+<title>Modeck · statistiky</title>
+<link rel="manifest" href="/widget.webmanifest">
+<link rel="icon" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/assets/ostatni/modeck-widget-512.png">
+<style>
+:root{--bg:#111111;--k:#1B1A19;--l:#2A2826;--t:#F4F1EC;--m:#9C958D;--dub:#C89D7C;--up:#7FC28E;--dn:#E08B7B}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--t);font:400 14px/1.35 Inter,"Inter Tight",-apple-system,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:14px 14px 12px;min-height:100vh;display:flex;flex-direction:column;gap:10px;user-select:none}
+header{display:flex;align-items:center;gap:8px}
+.logo{font:600 15px/1 "Inter Tight",Inter,sans-serif;letter-spacing:.06em}
+.logo i{font-style:normal;color:var(--dub)}
+.sp{flex:1}
+.seg{display:flex;background:var(--k);border:1px solid var(--l);border-radius:999px;padding:2px}
+.seg button{border:0;background:none;color:var(--m);font:600 12px Inter,sans-serif;padding:5px 10px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--dub);color:#111}
+.ob{border:0;background:var(--k);border:1px solid var(--l);color:var(--m);width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:15px;line-height:1}
+.ob:hover,.seg button:hover{color:var(--t)}
+.ob.bezi{animation:t 1s linear infinite}@keyframes t{to{transform:rotate(360deg)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.k{background:var(--k);border:1px solid var(--l);border-radius:14px;padding:11px 12px;min-height:86px;display:flex;flex-direction:column;gap:3px;text-decoration:none;color:inherit;transition:border-color .15s}
+a.k:hover{border-color:var(--dub)}
+.k small{font:600 10.5px/1.2 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--m)}
+.k b{font:600 24px/1.1 "Inter Tight",Inter,sans-serif;letter-spacing:-.01em;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.k span{color:var(--m);font-size:12.5px}
+.k.w{grid-column:1/-1}
+.d{font:600 11.5px Inter,sans-serif;padding:1px 6px;border-radius:999px;background:#ffffff0d}
+.d.up{color:var(--up)}.d.dn{color:var(--dn)}
+.f3{display:flex;gap:14px}.f3 div{display:flex;flex-direction:column}.f3 div b{font-size:20px}
+.alert{color:var(--dub)}
+.err{color:var(--dn);font-size:12px}
+.sk b{color:transparent;background:linear-gradient(90deg,var(--l),#33302d,var(--l));background-size:200% 100%;animation:s 1.2s infinite;border-radius:6px;width:70%}@keyframes s{to{background-position:-200% 0}}
+footer{display:flex;justify-content:space-between;align-items:center;color:var(--m);font-size:11.5px;margin-top:auto}
+footer a{color:var(--dub);text-decoration:none;font-weight:600}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">( MODECK <i>)</i></div>
+ <div class="sp"></div>
+ <div class="seg" id="obd"><button data-d="7" aria-pressed="true">7 dní</button><button data-d="28" aria-pressed="false">28 dní</button></div>
+ <button class="ob" id="obn" title="Obnovit" aria-label="Obnovit">↻</button>
+</header>
+<main class="grid" id="g"></main>
+<footer><span id="kdy">Načítám…</span><a href="/prehled/" target="_blank" rel="noopener">Celý Přehled ↗</a></footer>
+<script>
+(function(){'use strict';
+var $=function(s){return document.querySelector(s)};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var cz=function(n){return Math.round(n||0).toLocaleString('cs-CZ')},kc=function(n){return cz(n)+' Kč'};
+var D=7;try{D=+localStorage.getItem('modeck:widget:dni')||7}catch(e){}
+function delta(a,b,obr){if(b==null||!isFinite(a)||!isFinite(b))return'';if(!b)return a?'<i class="d up">nové</i>':'';var p=Math.round((a-b)/b*100);if(!p)return'<i class="d">0 %</i>';var dobre=obr?p<0:p>0;return'<i class="d '+(dobre?'up':'dn')+'">'+(p>0?'+':'')+p+' %</i>'}
+function api(c){return fetch('/prehled/api/'+c,{credentials:'same-origin',cache:'no-store'}).then(function(r){if(r.status===401){location.reload();throw new Error('Přihlášení vypršelo')}return r.json().then(function(d){if(!r.ok||d.chyba)throw new Error(d.chyba||('chyba '+r.status));return d})})}
+var DLAZ=[
+ {id:'obj',n:'Objednávky',h:'/prehled/#s-hsh'},{id:'esh',n:'E-shop',h:'/prehled/#s-hga'},
+ {id:'rek',n:'Reklamy',h:'/prehled/#s-hrk'},{id:'web',n:'Lidé na webech',h:'/prehled/#s-hwe'},
+ {id:'for',n:'Formuláře',h:'/prehled/#s-hfo',w:1},{id:'sit',n:'Sociální sítě',h:'/prehled/#s-hso'},{id:'kom',n:'Čeká na odpověď',h:'/prehled/#s-hss'}];
+function kostra(){$('#g').innerHTML=DLAZ.map(function(x){return'<a class="k sk'+(x.w?' w':'')+'" id="t-'+x.id+'" href="'+x.h+'" target="_blank" rel="noopener"><small>'+x.n+'</small><b>&nbsp;</b><span>&nbsp;</span></a>'}).join('')}
+function dl(id,b,s){var e=document.getElementById('t-'+id);if(!e)return;e.classList.remove('sk');e.querySelector('b').innerHTML=b;e.querySelector('span').innerHTML=s||''}
+function chyba(id){return function(err){dl(id,'–','<span class="err">'+esc(err.message).slice(0,80)+'</span>')}}
+var R={};
+function utrata(r,k){if(!r)return null;var m=r.meta&&!r.meta.chyba&&!r.meta.nastavit&&r.meta[k]?r.meta[k].utrata:0,g=r.google&&!r.google.chyba&&!r.google.nastavit&&r.google[k]?r.google[k].utrata:0;return(m||0)+(g||0)}
+function rek(){var r=R.rek;if(!r)return;var u=utrata(r,'ted'),up=utrata(r,'pred'),n=R.shop&&R.shop.ted?R.shop.ted.pocet:0;
+ dl('rek',kc(u)+delta(u,up,true),u?(n?kc(u/n)+' na objednávku':'zatím bez objednávek'):'reklamy neběží')}
+function nacti(){
+ var b=$('#obn');b.classList.add('bezi');R={};
+ var p=[
+  api('shopify?dni='+D).then(function(d){R.shop=d;dl('obj',cz(d.ted.pocet)+delta(d.ted.pocet,d.castecne?null:(d.pred||{}).pocet),kc(d.ted.trzby)+' tržby'+(d.ted.pocet?' · ⌀ '+kc(d.ted.trzby/d.ted.pocet):''));rek()}).catch(chyba('obj')),
+  api('ga?dni='+D).then(function(d){if(d.nastavit){dl('esh','–','Google Analytics nepropojené');return}var t=d.souhrn.ted||[0],p=d.souhrn.pred||[],u=(d.udalosti||{}).ted||{};
+   dl('esh',cz(t[0])+delta(t[0],p[0]),cz(u.add_to_cart)+' do košíku · '+cz(u.begin_checkout)+' k pokladně')}).catch(chyba('esh')),
+  api('reklamy?dni='+D).then(function(d){R.rek=d;rek()}).catch(chyba('rek')),
+  api('weby?dni='+D).then(function(d){var t=d.ted||{},l=function(w){return cz((t[w]||{}).l||0)};dl('web',cz(d.lide.ted)+delta(d.lide.ted,d.lide.pred),'web '+l('web.modeck.cz')+' · bio '+l('bio.modeck.cz'))}).catch(chyba('web')),
+  api('formulare?dni=62').then(function(d){var m={};(d.dny||[]).forEach(function(x){m[x.d]=x.n});
+   var k=function(t){return new Date(t.getTime()-t.getTimezoneOffset()*6e4).toISOString().slice(0,10)},sum=function(a,z){var n=0;for(var x in m)if(x>=a&&x<z)n+=m[x];return n};
+   var t=new Date();t.setHours(0,0,0,0);var zitra=k(new Date(t.getTime()+864e5)),po=new Date(t);po.setDate(t.getDate()-((t.getDay()+6)%7));var m1=new Date(t.getFullYear(),t.getMonth(),1);
+   var nv=(d.celkem||{}).nevyrizeno||0;
+   dl('for','<div class="f3"><div><b>'+cz(sum(k(t),zitra))+'</b><span>dnes</span></div><div><b>'+cz(sum(k(po),zitra))+'</b><span>tento týden</span></div><div><b>'+cz(sum(k(m1),zitra))+'</b><span>tento měsíc</span></div></div>',nv?'<span class="alert">nevyřízeno '+cz(nv)+'</span>':'vše vyřízeno')}).catch(chyba('for')),
+  api('socialni?dni='+D).then(function(d){if(d.nastavit){dl('sit','–','Facebook a Instagram nepropojené');return}var i=d.instagram||{},f=d.facebook||{},z=d.zmena||{},zm=function(x){return x&&x.o?' <i class="d '+(x.o>0?'up':'dn')+'">'+(x.o>0?'+':'')+cz(x.o)+'</i>':''};
+   dl('sit',(i.sledujici!=null?cz(i.sledujici):'–')+zm(z.instagram),'sledujících na IG · FB '+(f.sledujici!=null?cz(f.sledujici):'–')+(i.prispevky!=null?' · '+cz(i.prispevky)+' příspěvků':''))}).catch(chyba('sit')),
+  api('komunikace').then(function(d){var c=function(co){var n=0,o=d[co]||{};for(var s in o)(o[s].polozky||[]).forEach(function(x){if(!x.odpovezeno&&!x.vyrizeno)n++});return n};var k=c('komentare'),z=c('zpravy');
+   dl('kom',(k+z?'<span class="alert">'+cz(k+z)+'</span>':'0'),cz(k)+' komentářů · '+cz(z)+' zpráv')}).catch(chyba('kom'))
+ ];
+ Promise.all(p).then(function(){b.classList.remove('bezi');R.cas=Date.now();$('#kdy').textContent='Aktualizováno '+new Date().toLocaleTimeString('cs-CZ',{hour:'2-digit',minute:'2-digit'})+' · '+D+' dní'})}
+$('#obd').onclick=function(e){var x=e.target.closest('button');if(!x)return;D=+x.dataset.d;try{localStorage.setItem('modeck:widget:dni',D)}catch(er){}this.querySelectorAll('button').forEach(function(y){y.setAttribute('aria-pressed',y===x)});kostra();nacti()};
+document.querySelectorAll('#obd button').forEach(function(y){y.setAttribute('aria-pressed',+y.dataset.d===D)});
+$('#obn').onclick=function(){kostra();nacti()};
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&Date.now()-(R.cas||0)>5*6e4)nacti()});
+setInterval(function(){if(!document.hidden)nacti()},10*6e4);
+/* Nainstalovaná aplikace (Chrome/Edge): při prvním spuštění malé okno. */
+try{if(matchMedia('(display-mode: standalone)').matches&&!localStorage.getItem('modeck:widget:okno')){window.resizeTo(380,700);localStorage.setItem('modeck:widget:okno','1')}}catch(e){}
+kostra();nacti();
+})();
+</script>
+</body>
+</html>
