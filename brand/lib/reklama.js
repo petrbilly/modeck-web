@@ -8,7 +8,7 @@
  *  1. moznosti()  – reklamní účet, existující sady reklam, stránka, Instagram, pixel
  *  2. video(url)   – nahraje video z brand manuálu do reklamního účtu (file_url) → video_id
  *  3. stavVidea(id) – počká na zpracování, vrátí náhled
- *  4. zalozit(d)   – (nová kampaň + sada reklam) nebo existující sada → kreativa → reklama, vše PAUSED
+ *  4. zalozit(d)   – kreativa → (nová kampaň + sada reklam) nebo existující sada → reklama, vše PAUSED
  */
 import { graph, metaUcet } from './pub/ucty.js';
 
@@ -70,6 +70,13 @@ export async function zalozit(env, d, origin) {
   if (!/^https:\/\//.test(nahled)) throw new Error('Chybí náhled videa.');
   const vytvoreno = [];
 
+  /* Kreativa jako první: když ji Meta odmítne (např. aplikace ve vývojovém režimu), nezůstane prázdná kampaň. */
+  const kr = await graph(`/${act}/adcreatives`, { metoda: 'POST', token: tok, param: {
+    name: nazev + ' · kreativa',
+    object_story_spec: { page_id: stranka.id, ...(stranka.ig?.id ? { instagram_user_id: stranka.ig.id } : {}),
+      video_data: { video_id: d.video, image_url: nahled, message: text, title: nadpis || undefined, call_to_action: { type: cta, value: { link: odkaz.href } } } } } });
+  vytvoreno.push({ co: 'kreativa', id: kr.id });
+
   let sada = d.sada;
   if (d.rezim === 'nova') {
     const denne = Math.round(+d.rozpocet || 0), cil = d.cil === 'prodej' ? 'prodej' : 'provoz';
@@ -92,11 +99,6 @@ export async function zalozit(env, d, origin) {
     sada = s.id; vytvoreno.push({ co: 'sada reklam', id: s.id });
   } else if (!/^\d+$/.test(sada || '')) throw new Error('Vyber sadu reklam.');
 
-  const kr = await graph(`/${act}/adcreatives`, { metoda: 'POST', token: tok, param: {
-    name: nazev + ' · kreativa',
-    object_story_spec: { page_id: stranka.id, ...(stranka.ig?.id ? { instagram_user_id: stranka.ig.id } : {}),
-      video_data: { video_id: d.video, image_url: nahled, message: text, title: nadpis || undefined, call_to_action: { type: cta, value: { link: odkaz.href } } } } } });
-  vytvoreno.push({ co: 'kreativa', id: kr.id });
   const ad = await graph(`/${act}/ads`, { metoda: 'POST', token: tok, param: { name: nazev, adset_id: sada, creative: { creative_id: kr.id }, status: 'PAUSED' } });
   vytvoreno.push({ co: 'reklama', id: ad.id });
   const a = act.replace(/^act_/, '');
