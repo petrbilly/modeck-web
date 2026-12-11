@@ -1,11 +1,13 @@
 /* Reklamy: Meta (Facebook + Instagram) přes Marketing API a Google Ads přes propojení s GA4.
  * Meta: uživatelský token z propojení v Publikaci (oprávnění ads_read, platí 60 dní) a reklamní účet z KV `pub:meta`.
  *   Volitelně proměnná META_AD_ACCOUNT (act_…) přebije automatický výběr účtu.
- * Google Ads: metriky advertiserAdCost / Clicks / Impressions z GA4 (služba GA_SLUZBA), funguje jen když je
+ * Google Ads: přednostně přímo z Google Ads API (lib/googleads.js, i konverze). Když API není povolené nebo selže,
+ *   záloha přes GA4: metriky advertiserAdCost / Clicks / Impressions z GA4 (služba GA_SLUZBA), funguje jen když je
  *   Google Ads účet propojený s GA4 (GA → Správce → Propojení služeb → Google Ads). Bez developer tokenu.
  * Výsledek se drží hodinu v KV (rek:<dni>). Období: posledních N dní do včerejška, srovnání s předchozími N dny. */
 import { graph, metaUcet } from './pub/ucty.js';
 import { gaDotaz } from './ga.js';
+import { googleAds } from './googleads.js';
 
 export const DNI = [7, 28, 90];
 const datum = (d) => new Date(Date.now() - d * 864e5).toISOString().slice(0, 10);
@@ -35,6 +37,14 @@ async function meta(env, dni) {
 }
 
 async function google(env, dni) {
+  let tip;
+  try { const a = await googleAds(env, dni); if (a && !a.nastavit) return a; tip = a?.duvod; }
+  catch (e) { tip = e.message + ' Data jsou zatím z GA4.'; }
+  const g = await googleGa(env, dni);
+  return tip && !g.nastavit ? { ...g, tip } : g;
+}
+
+async function googleGa(env, dni) {
   const ted = { startDate: dni + 'daysAgo', endDate: 'yesterday', name: 'ted' }, pred = { startDate: 2 * dni + 'daysAgo', endDate: dni + 1 + 'daysAgo', name: 'pred' };
   const M = [{ name: 'advertiserAdCost' }, { name: 'advertiserAdClicks' }, { name: 'advertiserAdImpressions' }];
   /* GA4 vrací reklamní metriky jen spolu s dimenzí kampaně (sessionCampaignName), součty děláme sami. */
@@ -50,7 +60,7 @@ async function google(env, dni) {
   const dny = {}; for (const x of r[1]?.rows || []) { const d = x.dimensionValues[0].value, k = d.slice(0, 4) + '-' + d.slice(4, 6) + '-' + d.slice(6); dny[k] = (dny[k] || 0) + +x.metricValues[0].value; }
   const kampane = (r[2]?.rows || []).map((x) => ({ nazev: x.dimensionValues[0].value, utrata: +x.metricValues[0].value, kliky: +x.metricValues[1].value, zobrazeni: +x.metricValues[2].value })).filter((x) => x.utrata > 0 && x.nazev !== '(not set)');
   const propojeno = s.ted.utrata + s.pred.utrata + s.ted.zobrazeni > 0;
-  return { ...s, dny, kampane, propojeno, mena: 'CZK' };
+  return { ...s, dny, kampane, propojeno, mena: 'CZK', zdroj: 'ga' };
 }
 
 export async function reklamy(env, dni) {

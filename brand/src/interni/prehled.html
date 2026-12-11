@@ -214,19 +214,21 @@ function rk(){var el=$('#rk');R.rek=null;api('reklamy?dni='+D).then(function(d){
  var mOk=!m.nastavit&&!m.chyba,gOk=!g.nastavit&&!g.chyba&&g.propojeno;
  if(m.chyba)pozn.push('Meta: '+m.chyba);else if(m.nastavit)pozn.push('Meta: '+m.duvod);
  if(m.vyprsi&&Date.parse(m.vyprsi)-Date.now()<10*864e5)pozn.push('Meta: přístup k reklamám vyprší '+den(m.vyprsi)+'. Propoj Facebook znovu (Publikace → Účty → Znovu).');
- if(g.chyba)pozn.push('Google Ads: '+g.chyba);else if(g.nastavit)pozn.push('Google Ads: '+g.duvod);else if(!g.propojeno)pozn.push('Google Ads: za toto období žádná útrata (účet 678-067-5874 je s GA4 propojený, kampaně zřejmě neběžely).');
+ if(g.chyba)pozn.push('Google Ads: '+g.chyba);else if(g.nastavit)pozn.push('Google Ads: '+g.duvod);else if(!g.propojeno)pozn.push('Google Ads: za toto období žádná útrata (účet 678-067-5874'+(g.zdroj==='ads'?' čteme přímo z Google Ads':' je s GA4 propojený')+', kampaně zřejmě neběžely).');
+ if(g.tip)pozn.push('Google Ads: '+g.tip);
  if(!mOk&&!gOk){el.innerHTML='<div class="empty"><b>Reklamy zatím nejsou napojené.</b><br>'+pozn.map(esc).join('<br>')+'</div>';cpo();return}
  var ut=utrataCelkem(d,'ted'),up=utrataCelkem(d,'pred'),kl=(mOk?m.ted.kliky:0)+(gOk?g.ted.kliky:0),zo=(mOk?m.ted.zobrazeni:0)+(gOk?g.ted.zobrazeni:0);
  h+='<div class="kpi"><div class="k"><b>'+kc(ut)+delta(ut,up)+'</b><small>útrata celkem</small></div>'+
   (mOk?'<div class="k"><b>'+kc(m.ted.utrata)+delta(m.ted.utrata,m.pred.utrata)+'</b><small>Meta</small></div>':'')+
   (gOk?'<div class="k"><b>'+kc(g.ted.utrata)+delta(g.ted.utrata,g.pred.utrata)+'</b><small>Google Ads</small></div>':'')+
   '<div class="k"><b>'+cz(kl)+'</b><small>kliků · '+(kl?kc(ut/kl):'–')+' za klik</small></div><div class="k"><b>'+cz(zo)+'</b><small>zobrazení</small></div>'+
-  (mOk&&m.ted.nakupy?'<div class="k"><b>'+cz(m.ted.nakupy)+'</b><small>nákupů podle Mety</small></div>':'')+'</div>';
+  (mOk&&m.ted.nakupy?'<div class="k"><b>'+cz(m.ted.nakupy)+'</b><small>nákupů podle Mety</small></div>':'')+
+  (gOk&&g.zdroj==='ads'&&g.ted.konverze?'<div class="k"><b>'+cz(Math.round(g.ted.konverze))+delta(g.ted.konverze,g.pred.konverze)+'</b><small>konverzí podle Google Ads'+(g.ted.hodnota?' · '+kc(g.ted.hodnota):'')+'</small></div>':'')+'</div>';
  var rady=[];if(mOk)rady.push({n:'Meta',c:'#8A5E3E',map:m.dny,f:kc});if(gOk)rady.push({n:'Google Ads',c:'#C89D7C',map:g.dny,f:kc});
  h+='<h3>Útrata po dnech</h3>'+grafRady(rady,'Útrata po dnech');
  var K=[].concat(mOk?m.kampane.map(function(x){return Object.assign({sit:'Meta'},x)}):[],gOk?g.kampane.map(function(x){return Object.assign({sit:'Google'},x)}):[]).sort(function(a,b){return b.utrata-a.utrata});
  if(K.length)h+='<div class="tw"><table><thead><tr><th>Kampaň</th><th>Síť</th><th>Útrata</th><th>Kliky</th><th>Za klik</th><th>Zobrazení</th></tr></thead><tbody>'+K.slice(0,15).map(function(x){return'<tr><td>'+esc(x.nazev)+'</td><td class="pg">'+x.sit+'</td><td class="num">'+kc(x.utrata)+'</td><td class="num">'+cz(x.kliky)+'</td><td class="num">'+(x.kliky?kc(x.utrata/x.kliky):'–')+'</td><td class="num">'+cz(x.zobrazeni)+'</td></tr>'}).join('')+'</tbody></table></div>';
- h+=(pozn.length?'<p class="note" style="color:#9A4A00">'+pozn.map(esc).join('<br>')+'</p>':'')+'<p class="note">'+(mOk?'Meta účet '+esc(m.ucet.nazev)+' ('+esc(m.ucet.mena)+'). ':'')+(gOk?'Google Ads přes GA4. ':'')+'Do včerejška, srovnání s předchozími '+D+' dny · aktualizace max. jednou za hodinu ('+dt(d.kdy)+').</p>';
+ h+=(pozn.length?'<p class="note" style="color:#9A4A00">'+pozn.map(esc).join('<br>')+'</p>':'')+'<p class="note">'+(mOk?'Meta účet '+esc(m.ucet.nazev)+' ('+esc(m.ucet.mena)+'). ':'')+(gOk?(g.zdroj==='ads'?'Google Ads přímo z účtu '+esc(g.ucet&&g.ucet.nazev||'678-067-5874')+'. ':'Google Ads přes GA4. '):'')+'Do včerejška, srovnání s předchozími '+D+' dny · aktualizace max. jednou za hodinu ('+dt(d.kdy)+').</p>';
  el.innerHTML=h;cpo();
 }).catch(function(e){chyba(el,e)})}
 
@@ -250,7 +252,7 @@ function so(){var el=$('#so');api('socialni?dni='+D).then(function(d){R.so=d;sit
 /* ---- Google Analytics ---- */
 var UD={view_item:'Zobrazení produktu',add_to_cart:'Do košíku',begin_checkout:'Pokladna',purchase:'Nákupy',generate_lead:'Poptávky',form_sent:'Formuláře'};
 function ga(){var el=$('#ga');api('ga?dni='+D).then(function(d){
- if(d.nastavit){el.innerHTML=d.oauth?'<div class="empty"><b>Google Analytics zatím nejsou propojené.</b> Klikni a povol čtení statistik pod svým Google účtem (petrbilly@gmail.com), jen pro čtení.<p style="margin:14px 0 0"><a href="/prehled/google" style="display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:#C89D7C;color:#111;text-decoration:none;font-weight:600">Propojit Google Analytics</a></p></div>':'<div class="empty"><b>Google Analytics zatím nejsou napojené.</b> V Cloudflare → modeck-brand → Settings → Variables and secrets chybí secret <code>GA_OAUTH_SECRET</code> (tajný klíč OAuth klienta z Google Cloud, projekt Modeck prehled).</div>';return}
+ if(d.nastavit){el.innerHTML=d.oauth?'<div class="empty"><b>Google Analytics zatím nejsou propojené.</b> Klikni a povol čtení statistik a kampaní Google Ads pod svým Google účtem (petrbilly@gmail.com).<p style="margin:14px 0 0"><a href="/prehled/google" style="display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:#C89D7C;color:#111;text-decoration:none;font-weight:600">Propojit Google Analytics</a></p></div>':'<div class="empty"><b>Google Analytics zatím nejsou napojené.</b> V Cloudflare → modeck-brand → Settings → Variables and secrets chybí secret <code>GA_OAUTH_SECRET</code> (tajný klíč OAuth klienta z Google Cloud, projekt Modeck prehled).</div>';return}
  var s=d.souhrn,u=d.udalosti;
  el.innerHTML='<div class="kpi">'+
   '<div class="k"><b>'+cz(s.ted[0])+delta(s.ted[0],s.pred[0])+'</b><small>uživatelé</small></div>'+

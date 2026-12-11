@@ -5,6 +5,9 @@
  *  b) servisní účet: secret GA_KLIC = celý JSON klíč s rolí Prohlížející.
  * Výsledek se drží hodinu v KV (ga:<sluzba>:<dni>). */
 export const SCOPE = 'https://www.googleapis.com/auth/analytics.readonly';
+/* Propojení Google účtu v Přehledu žádá i Google Ads (čtení kampaní, útraty a konverzí přes Google Ads API). */
+export const ADS_SCOPE = 'https://www.googleapis.com/auth/adwords';
+export const OAUTH_SCOPE = SCOPE + ' ' + ADS_SCOPE;
 /* GA_OAUTH_SECRET může být samotný klíč, nebo celý JSON stažený z Google Cloud ({"web":{"client_secret":…}}). */
 export function oauthSecret(env) {
   const s = (env.GA_OAUTH_SECRET || '').trim();
@@ -14,7 +17,7 @@ export function oauthSecret(env) {
 const TOKEN_URL = 'https://oauth2.googleapis.com/token';
 
 /* Přihlášení přes Google účet: přístupový token z uloženého refresh tokenu. */
-async function tokenOAuth(env, rt) {
+export async function tokenOAuth(env, rt) {
   const r = await fetch(TOKEN_URL, { method: 'POST', body: new URLSearchParams({ grant_type: 'refresh_token', refresh_token: rt, client_id: env.GA_OAUTH_ID, client_secret: oauthSecret(env) }), signal: AbortSignal.timeout(15000) });
   const j = await r.json().catch(() => ({}));
   if (j.error === 'invalid_grant') { await env.KV.delete('ga:oauth'); throw new Error('Přístup ke Google Analytics vypršel nebo byl zrušen. Propoj Google účet znovu.'); }

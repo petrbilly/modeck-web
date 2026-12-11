@@ -24,6 +24,8 @@ META_AD_ACCOUNT = ""
 # Client secret jako secret SHOPIFY_CLIENT_SECRET. Prázdné = widget ukáže návod.
 SHOPIFY_SHOP = "xmjjsu-hx.myshopify.com"
 SHOPIFY_CLIENT_ID = "d31904a98fdc873add0d5c14f8b06acb"
+# Google Ads účet Modecku (678-067-5874) pro Přehled – čte se přímo přes Google Ads API pod Google účtem Petra.
+GADS_ZAKAZNIK = "6780675874"
 # OAuth klient pro čtení GA4 pod Google účtem Petra (Google Cloud → modeck-prehled → Google Auth Platform → Clients)
 GA_OAUTH_ID = "911237222699-274q2vins7kpljkb3481nan4trm27c9c.apps.googleusercontent.com"
 
