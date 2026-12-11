@@ -33,6 +33,14 @@ a.k:hover{border-color:var(--dub)}
 .k b{font:600 24px/1.1 "Inter Tight",Inter,sans-serif;letter-spacing:-.01em;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
 .k span{color:var(--m);font-size:12.5px}
 .k.w{grid-column:1/-1}
+.kl{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+.kl li{display:grid;grid-template-columns:auto 1fr auto;gap:2px 8px;align-items:baseline;border-top:1px solid var(--l);padding-top:7px}
+.kl li:first-child{border-top:0;padding-top:2px}
+.kl .s{font:700 9.5px/1 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:3px 6px;border-radius:6px;background:#2F3A5A;color:#AFC3FF}.kl .s.g{background:#203A2A;color:#9BE0B0}
+.kl .t{color:var(--t);font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kl .n{color:var(--t);font:600 13px 'Inter Tight',Inter,sans-serif}
+.kl .m{grid-column:2/4;color:var(--m);font-size:12px}
+.k.kb b{font-size:15px}
 .d{font:600 11.5px Inter,sans-serif;padding:1px 6px;border-radius:999px;background:#ffffff0d}
 .d.up{color:var(--up)}.d.dn{color:var(--dn)}
 .f3{display:flex;gap:14px}.f3 div{display:flex;flex-direction:column}.f3 div b{font-size:20px}
@@ -63,8 +71,9 @@ function api(c){return fetch('/prehled/api/'+c,{credentials:'same-origin',cache:
 var DLAZ=[
  {id:'obj',n:'Objednávky',h:'/prehled/#s-hsh'},{id:'esh',n:'E-shop',h:'/prehled/#s-hga'},
  {id:'rek',n:'Reklamy',h:'/prehled/#s-hrk'},{id:'web',n:'Lidé na webech',h:'/prehled/#s-hwe'},
- {id:'for',n:'Formuláře',h:'/prehled/#s-hfo',w:1},{id:'sit',n:'Sociální sítě',h:'/prehled/#s-hso'},{id:'kom',n:'Čeká na odpověď',h:'/prehled/#s-hss'}];
-function kostra(){$('#g').innerHTML=DLAZ.map(function(x){return'<a class="k sk'+(x.w?' w':'')+'" id="t-'+x.id+'" href="'+x.h+'" target="_blank" rel="noopener"><small>'+x.n+'</small><b>&nbsp;</b><span>&nbsp;</span></a>'}).join('')}
+ {id:'for',n:'Formuláře',h:'/prehled/#s-hfo',w:1},{id:'sit',n:'Sociální sítě',h:'/prehled/#s-hso'},{id:'kom',n:'Čeká na odpověď',h:'/prehled/#s-hss'},
+ {id:'bezi',n:'Běžící kampaně',h:'/prehled/#s-hrk',w:1}];
+function kostra(){$('#g').innerHTML=DLAZ.map(function(x){return'<a class="k sk'+(x.w?' w':'')+(x.id==='bezi'?' kb':'')+'" id="t-'+x.id+'" href="'+x.h+'" target="_blank" rel="noopener"><small>'+x.n+'</small><b>&nbsp;</b><span>&nbsp;</span></a>'}).join('')}
 function dl(id,b,s){var e=document.getElementById('t-'+id);if(!e)return;e.classList.remove('sk');e.querySelector(':scope>b').innerHTML=b;e.querySelector(':scope>span').innerHTML=s||''}
 function chyba(id){return function(err){dl(id,'–','<span class="err">'+esc(err.message).slice(0,80)+'</span>')}}
 var R={};
@@ -86,6 +95,12 @@ function nacti(){
    dl('for','<div class="f3"><div><b>'+cz(sum(k(t),zitra))+'</b><span>dnes</span></div><div><b>'+cz(sum(k(po),zitra))+'</b><span>tento týden</span></div><div><b>'+cz(sum(k(m1),zitra))+'</b><span>tento měsíc</span></div></div>',nv?'<span class="alert">nevyřízeno '+cz(nv)+'</span>':'vše vyřízeno')}).catch(chyba('for')),
   api('socialni?dni='+D).then(function(d){if(d.nastavit){dl('sit','–','Facebook a Instagram nepropojené');return}var i=d.instagram||{},f=d.facebook||{},z=d.zmena||{},zm=function(x){return x&&x.o?' <i class="d '+(x.o>0?'up':'dn')+'">'+(x.o>0?'+':'')+cz(x.o)+'</i>':''};
    dl('sit',(i.sledujici!=null?cz(i.sledujici):'–')+zm(z.instagram),'sledujících na IG · FB '+(f.sledujici!=null?cz(f.sledujici):'–')+(i.prispevky!=null?' · '+cz(i.prispevky)+' příspěvků':''))}).catch(chyba('sit')),
+  api('bezi?dni='+D).then(function(d){var K=d.kampane||[],dn=K.reduce(function(a,x){return a+x.dnes.utrata},0);
+   var ch=(d.chyby||[]).length?'<span class="err">'+esc(d.chyby.join(' · ')).slice(0,140)+'</span>':'';
+   if(!K.length){dl('bezi','Žádná kampaň teď neběží',ch||'Meta i Google Ads jsou v klidu.');return}
+   dl('bezi',cz(K.length)+' '+(K.length===1?'kampaň':K.length<5?'kampaně':'kampaní')+' · dnes '+kc(dn),'<ul class="kl">'+K.slice(0,6).map(function(x){var t=x.ted;
+    return'<li><span class="s'+(x.sit==='Google'?' g':'')+'">'+x.sit+'</span><span class="t" title="'+esc(x.nazev)+'">'+esc(x.nazev)+'</span><span class="n">'+kc(x.dnes.utrata)+'</span>'+
+     '<span class="m">'+(x.typ?esc(x.typ)+' · ':'')+(x.rozpocetDen?kc(x.rozpocetDen)+'/den · ':'')+D+' dní: '+kc(t.utrata)+' · '+cz(t.kliky)+' kliků'+(t.kliky?' · '+kc(t.utrata/t.kliky)+'/klik':'')+(t.nakupy?' · '+cz(Math.round(t.nakupy))+(x.sit==='Google'?' konverzí':' nákupů'):'')+'</span></li>'}).join('')+'</ul>'+(K.length>6?'<span>+ dalších '+(K.length-6)+'</span>':'')+ch)}).catch(chyba('bezi')),
   api('komunikace').then(function(d){var c=function(co){var n=0,o=d[co]||{};for(var s in o)(o[s].polozky||[]).forEach(function(x){if(!x.odpovezeno&&!x.vyrizeno)n++});return n};var k=c('komentare'),z=c('zpravy');
    dl('kom',(k+z?'<span class="alert">'+cz(k+z)+'</span>':'0'),cz(k)+' komentářů · '+cz(z)+' zpráv')}).catch(chyba('kom'))
  ];

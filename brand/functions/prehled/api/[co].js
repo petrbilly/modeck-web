@@ -3,6 +3,7 @@ import { json, zMeho } from '../../../lib/spolecne.js';
 import { navstevnost } from '../../../lib/ga.js';
 import { sledujici } from '../../../lib/socialni.js';
 import { reklamy } from '../../../lib/reklamy.js';
+import { bezici } from '../../../lib/bezici.js';
 import { objednavky } from '../../../lib/shopify.js';
 import { komunikace, vyrizeno as komVyrizeno } from '../../../lib/komunikace.js';
 import { navstevy, firmyWeb, webFirma, formulare, vyrizeno } from '../../../lib/prehled.js';
@@ -15,6 +16,7 @@ export async function onRequestGet({ request, env, params }) {
     if (params.co === 'ga') return json(await navstevnost(env, dni));
     if (params.co === 'socialni') return json(await sledujici(env, dni));
     if (params.co === 'reklamy') return json(await reklamy(env, dni));
+    if (params.co === 'bezi') return json(await bezici(env, dni));
     if (params.co === 'shopify') return json(await objednavky(env, dni));
     if (params.co === 'weby') return json(await navstevy(env, dni));
     if (params.co === 'firmy') return json(await firmyWeb(env, dni, u.searchParams.get('web') || ''));
