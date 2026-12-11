@@ -99,6 +99,9 @@ shutil.copy(os.path.join(repo, 'public', 'assets', 'modeck-piktogram.svg'), os.p
 import build_online  # sekce Online (kampaně), viz src/build_online.py
 build_online.build(out)
 
+import google_obrazky  # výřezy fotek pro Google Ads (Propagovat → Google), viz src/google_obrazky.py
+google_obrazky.build(out)
+
 # Interní část (jen po přihlášení, hlídá functions/_middleware.js): Přehled webu a Publikace na sítě
 for k in ('prehled', 'publikace'):
     os.makedirs(os.path.join(out, k), exist_ok=True)
@@ -110,6 +113,11 @@ os.makedirs(os.path.join(out, 'publikace', 'reklama'), exist_ok=True)
 t = open(os.path.join(here, 'interni', 'reklama.html'), encoding='utf-8').read()
 open(os.path.join(out, 'publikace', 'reklama', 'index.html'), 'w', encoding='utf-8').write(menu.vloz(t, 'publikace'))
 print('OK publikace/reklama/index.html')
+# Nová reklama Google Ads (Vyhledávání, Performance Max, Demand Gen z fotek) – /publikace/reklama-google/
+os.makedirs(os.path.join(out, 'publikace', 'reklama-google'), exist_ok=True)
+t = open(os.path.join(here, 'interni', 'reklama-google.html'), encoding='utf-8').read()
+open(os.path.join(out, 'publikace', 'reklama-google', 'index.html'), 'w', encoding='utf-8').write(menu.vloz(t, 'publikace'))
+print('OK publikace/reklama-google/index.html')
 # Widget statistik (malé okno, instalovatelné jako aplikace na Macu i Windows) – /prehled/widget/, bez menu
 os.makedirs(os.path.join(out, 'prehled', 'widget'), exist_ok=True)
 shutil.copy(os.path.join(here, 'interni', 'widget.html'), os.path.join(out, 'prehled', 'widget', 'index.html'))

@@ -5,7 +5,7 @@
  * Vrací stejný tvar jako Google část v reklamy.js: { ted, pred, dny, kampane, propojeno, mena } + konverze a hodnota. */
 import { oauthPripraveno, tokenOAuth, ADS_SCOPE } from './ga.js';
 
-const VERZE = 'v26';
+export const VERZE = 'v26';
 const datum = (d) => new Date(Date.now() - d * 864e5).toISOString().slice(0, 10);
 
 /* Je Google Ads pro Přehled připravené? (účet nastavený a Petr povolil adwords při propojení Google) */
@@ -18,7 +18,7 @@ export async function adsPripraveno(env) {
 }
 
 /* Jeden GAQL dotaz (googleAds:search vrací max. 10 000 řádků na stránku, stránkujeme). */
-async function hledej(env, tok, id, query) {
+export async function hledej(env, tok, id, query) {
   const vysledky = [];
   let pageToken;
   do {
