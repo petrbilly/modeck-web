@@ -69,6 +69,6 @@ export async function reklamy(env, dni) {
   if (ulozene) return ulozene;
   const [m, g] = await Promise.all([meta(env, dni).catch((e) => ({ chyba: e.message })), google(env, dni).catch((e) => ({ chyba: e.message }))]);
   const o = { dni, kdy: new Date().toISOString(), meta: m, google: g };
-  if (!m.chyba && !g.chyba && !m.nastavit) await env.KV.put(k, JSON.stringify(o), { expirationTtl: 3600 });
+  if (!m.chyba && !g.chyba && !g.tip && !m.nastavit) await env.KV.put(k, JSON.stringify(o), { expirationTtl: 3600 });
   return o;
 }
