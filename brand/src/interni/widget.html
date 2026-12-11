@@ -70,16 +70,16 @@ function chyba(id){return function(err){dl(id,'–','<span class="err">'+esc(err
 var R={};
 function utrata(r,k){if(!r)return null;var m=r.meta&&!r.meta.chyba&&!r.meta.nastavit&&r.meta[k]?r.meta[k].utrata:0,g=r.google&&!r.google.chyba&&!r.google.nastavit&&r.google[k]?r.google[k].utrata:0;return(m||0)+(g||0)}
 function rek(){var r=R.rek;if(!r)return;var u=utrata(r,'ted'),up=utrata(r,'pred'),n=R.shop&&R.shop.ted?R.shop.ted.pocet:0;
- dl('rek',kc(u)+delta(u,up,true),u?(n?kc(u/n)+' na objednávku':'zatím bez objednávek'):'reklamy neběží')}
+ dl('rek',kc(u)+delta(u,up,true),u?'útrata · '+(n?kc(u/n)+' na objednávku':'zatím bez objednávek'):'reklamy neběží')}
 function nacti(){
  var b=$('#obn');b.classList.add('bezi');R={};
  var p=[
   api('shopify?dni='+D).then(function(d){R.shop=d;dl('obj',cz(d.ted.pocet)+delta(d.ted.pocet,d.castecne?null:(d.pred||{}).pocet),kc(d.ted.trzby)+' tržby'+(d.ted.pocet?' · ⌀ '+kc(d.ted.trzby/d.ted.pocet):''));rek()}).catch(chyba('obj')),
   api('ga?dni='+D).then(function(d){if(d.nastavit){dl('esh','–','Google Analytics nepropojené');return}var t=d.souhrn.ted||[0],p=d.souhrn.pred||[],u=(d.udalosti||{}).ted||{};
-   dl('esh',cz(t[0])+delta(t[0],p[0]),cz(u.add_to_cart)+' do košíku · '+cz(u.begin_checkout)+' k pokladně')}).catch(chyba('esh')),
+   dl('esh',cz(t[0])+delta(t[0],p[0]),'návštěvníků · '+cz(u.add_to_cart)+' do košíku · '+cz(u.begin_checkout)+' k pokladně')}).catch(chyba('esh')),
   api('reklamy?dni='+D).then(function(d){R.rek=d;rek()}).catch(chyba('rek')),
-  api('weby?dni='+D).then(function(d){var t=d.ted||{},l=function(w){return cz((t[w]||{}).l||0)};dl('web',cz(d.lide.ted)+delta(d.lide.ted,d.lide.pred),'web '+l('web.modeck.cz')+' · bio '+l('bio.modeck.cz'))}).catch(chyba('web')),
-  api('formulare?dni=62').then(function(d){var m={};(d.dny||[]).forEach(function(x){m[x.d]=x.n});
+  api('weby?dni='+D).then(function(d){var t=d.ted||{},l=function(w){return cz((t[w]||{}).l||0)};dl('web',cz(d.lide.ted)+delta(d.lide.ted,d.lide.pred),'lidí · web '+l('web.modeck.cz')+' · bio '+l('bio.modeck.cz'))}).catch(chyba('web')),
+  api('formulare?dni=90').then(function(d){var m={};(d.dny||[]).forEach(function(x){m[x.d]=x.n});
    var k=function(t){return new Date(t.getTime()-t.getTimezoneOffset()*6e4).toISOString().slice(0,10)},sum=function(a,z){var n=0;for(var x in m)if(x>=a&&x<z)n+=m[x];return n};
    var t=new Date();t.setHours(0,0,0,0);var zitra=k(new Date(t.getTime()+864e5)),po=new Date(t);po.setDate(t.getDate()-((t.getDay()+6)%7));var m1=new Date(t.getFullYear(),t.getMonth(),1);
    var nv=(d.celkem||{}).nevyrizeno||0;

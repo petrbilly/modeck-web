@@ -303,7 +303,7 @@ function topVse(){
  var r=R.rek;if(r){var u=utrataCelkem(r,'ted'),up=utrataCelkem(r,'pred'),n=sh&&sh.ted?sh.ted.pocet:0;bk('b-rek',u!=null?kc(u)+delta(u,up):'–',n&&u?kc(u/n)+' na objednávku':(u?'zatím bez objednávek':'reklamy neběží'))}
  kampaneTop();sitTop();
 }
-function forTop(){api('formulare?dni=62').then(function(d){var m={};(d.dny||[]).forEach(function(x){m[x.d]=x.n});
+function forTop(){api('formulare?dni=90').then(function(d){var m={};(d.dny||[]).forEach(function(x){m[x.d]=x.n});
  var k=function(t){return new Date(t.getTime()-t.getTimezoneOffset()*6e4).toISOString().slice(0,10)},soucet=function(a,b){var n=0;for(var x in m)if(x>=a&&x<b)n+=m[x];return n};
  var t=new Date();t.setHours(0,0,0,0);var zitra=k(new Date(t.getTime()+864e5)),dnes=k(t),vcera=k(new Date(t.getTime()-864e5));
  var po=new Date(t);po.setDate(t.getDate()-((t.getDay()+6)%7));var mpo=new Date(po);mpo.setDate(po.getDate()-7);
