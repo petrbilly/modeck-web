@@ -65,7 +65,7 @@ var DLAZ=[
  {id:'rek',n:'Reklamy',h:'/prehled/#s-hrk'},{id:'web',n:'Lidé na webech',h:'/prehled/#s-hwe'},
  {id:'for',n:'Formuláře',h:'/prehled/#s-hfo',w:1},{id:'sit',n:'Sociální sítě',h:'/prehled/#s-hso'},{id:'kom',n:'Čeká na odpověď',h:'/prehled/#s-hss'}];
 function kostra(){$('#g').innerHTML=DLAZ.map(function(x){return'<a class="k sk'+(x.w?' w':'')+'" id="t-'+x.id+'" href="'+x.h+'" target="_blank" rel="noopener"><small>'+x.n+'</small><b>&nbsp;</b><span>&nbsp;</span></a>'}).join('')}
-function dl(id,b,s){var e=document.getElementById('t-'+id);if(!e)return;e.classList.remove('sk');e.querySelector('b').innerHTML=b;e.querySelector('span').innerHTML=s||''}
+function dl(id,b,s){var e=document.getElementById('t-'+id);if(!e)return;e.classList.remove('sk');e.querySelector(':scope>b').innerHTML=b;e.querySelector(':scope>span').innerHTML=s||''}
 function chyba(id){return function(err){dl(id,'–','<span class="err">'+esc(err.message).slice(0,80)+'</span>')}}
 var R={};
 function utrata(r,k){if(!r)return null;var m=r.meta&&!r.meta.chyba&&!r.meta.nastavit&&r.meta[k]?r.meta[k].utrata:0,g=r.google&&!r.google.chyba&&!r.google.nastavit&&r.google[k]?r.google[k].utrata:0;return(m||0)+(g||0)}
