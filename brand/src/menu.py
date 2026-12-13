@@ -27,6 +27,7 @@ NAV = [
     ('seo', 'SEO', '/prehled/seo/'),
     # podmenu SEO (vzor brand manuálu AMiT)
     ('seo-index', 'SEO index', '/prehled/seo/', 'sub', 'modeck.cz · web · bio'),
+    ('seo-kroky', 'Opravy krok po kroku', '/prehled/seo/kroky/', 'sub', 'červené opravit, zelené hotovo'),
     ('seo-stranky', 'Stránky webu', '/prehled/seo/stranky/', 'sub', 'skóre a co opravit u každé stránky'),
     ('seo-nove', 'Nové na webu', '/prehled/seo/nove/', 'sub', 'nové a změněné stránky'),
     ('seo-opravy', 'Hromadné opravy', '/prehled/seo/opravy/', 'sub', 'návrhy titulků, popisů a alt textů'),

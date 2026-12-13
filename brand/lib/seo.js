@@ -55,7 +55,8 @@ export async function tabulky(db) {
     db.prepare('CREATE TABLE IF NOT EXISTS seo_fronta(url TEXT PRIMARY KEY, priorita INTEGER, bez_cache INTEGER DEFAULT 0, pridano TEXT)'),
     db.prepare('CREATE TABLE IF NOT EXISTS seo_historie(den TEXT PRIMARY KEY, idx INTEGER, potencial INTEGER, stranek INTEGER, problemu INTEGER, kategorie TEXT)'),
     db.prepare('CREATE TABLE IF NOT EXISTS seo_opravy(id INTEGER PRIMARY KEY, kdy TEXT, kdo TEXT, url TEXT, pole TEXT, stara TEXT, nova TEXT, vysledek TEXT)'),
-    db.prepare('CREATE TABLE IF NOT EXISTS seo_stav(k TEXT PRIMARY KEY, v TEXT)')
+    db.prepare('CREATE TABLE IF NOT EXISTS seo_stav(k TEXT PRIMARY KEY, v TEXT)'),
+    db.prepare('CREATE TABLE IF NOT EXISTS seo_ukoly(url TEXT, problem TEXT, info TEXT, stav TEXT, prvni TEXT, opraveno TEXT, PRIMARY KEY(url, problem))')
   ]);
 }
 const stav = async (db, k) => { const r = await db.prepare('SELECT v FROM seo_stav WHERE k=?').bind(k).first(); try { return r ? JSON.parse(r.v) : null; } catch { return null; } };
@@ -273,11 +274,46 @@ async function dokonci(env) {
     upd.push(db.prepare('UPDATE seo_stranky SET problemy=?2, skore=?3, potencial=?4 WHERE url=?1').bind(r.url, JSON.stringify(P), sk, pot));
   }
   for (let i = 0; i < upd.length; i += 80) await db.batch(upd.slice(i, i + 80));
+  await ukolySync(db);
   const ix = await index(db, k.web);
   k.do = ted(); await ulozStav(db, 'kolo', k);
   await db.prepare('INSERT OR REPLACE INTO seo_historie VALUES(?,?,?,?,?,?)').bind(k.do.slice(0, 10), ix.idx, ix.potencial, ix.stranek, ix.problemu, JSON.stringify(ix.kategorie)).run();
   return true;
 }
+/* Úkoly: každý nález = řádek (url, problém). Co zmizí, je „opraveno“ s datem (zelená). */
+export async function ukolySync(db) {
+  const n = ted();
+  await db.batch([
+    db.prepare(`INSERT INTO seo_ukoly(url,problem,info,stav,prvni) SELECT s.url, json_extract(p.value,'$[0]'), json_extract(p.value,'$[1]'), 'otevreno', ?1
+      FROM seo_stranky s, json_each(s.problemy) p WHERE s.v_sitemape=1 AND s.kontrola IS NOT NULL
+      ON CONFLICT(url,problem) DO UPDATE SET info=excluded.info, stav='otevreno', opraveno=NULL`).bind(n),
+    db.prepare(`UPDATE seo_ukoly SET stav='opraveno', opraveno=?1 WHERE stav='otevreno' AND NOT EXISTS (SELECT 1 FROM seo_stranky s, json_each(s.problemy) p
+      WHERE s.url=seo_ukoly.url AND s.v_sitemape=1 AND json_extract(p.value,'$[0]')=seo_ukoly.problem)`).bind(n)
+  ]);
+}
+
+/* Znovu zkontrolovat jednu stránku hned (tlačítko „Opraveno – zkontrolovat“). Obchází cache parametrem v adrese. */
+export async function znovu(env, url) {
+  const db = env.DB; await tabulky(db);
+  const r0 = await db.prepare('SELECT url,typ FROM seo_stranky WHERE url=? AND v_sitemape=1').bind(String(url || '')).first();
+  if (!r0) throw new Error('Tahle stránka v kontrole není');
+  const { r, ms } = await stahni(url + (url.includes('?') ? '&' : '?') + 'seo=' + Date.now(), 20000);
+  const t = r.status === 200 ? await r.text() : '';
+  const res = { stav: r.status, ms, kb: Math.round(t.length / 1024) };
+  if (r.status >= 300 && r.status < 400) res.kam = r.headers.get('location');
+  const d = r.status === 200 ? rozbor(t, url) : { h1: [], obrazky: [], typy: [] };
+  const P = hodnot(d, res, url);
+  if (r.status === 200 && !VYRADIT.test(url)) {
+    const dup = async (pole, v, k) => { if (!v) return; const x = await db.prepare(`SELECT COUNT(*) n FROM seo_stranky WHERE v_sitemape=1 AND stav=200 AND url<>?1 AND lower(trim(${pole}))=lower(trim(?2))`).bind(url, v).first(); if (x?.n) P.push([k, (x.n + 1) + ' stránek']); };
+    await dup('titulek', d.titulek, 'titulek_dup'); await dup('popis', d.popis, 'popis_dup');
+  }
+  const [sk, pot] = skore(P);
+  await db.prepare(`UPDATE seo_stranky SET kontrola=?2, stav=?3, ms=?4, kb=?5, titulek=?6, popis=?7, h1=?8, slov=?9, perex=?10, obrazky=?11, problemy=?12, skore=?13, potencial=?14 WHERE url=?1`)
+    .bind(url, ted(), res.stav, res.ms, res.kb, d.titulek ?? null, d.popis ?? null, JSON.stringify(d.h1 || []), d.slov ?? 0, d.perex ?? '', JSON.stringify(d.obrazky || []), JSON.stringify(P), sk, pot).run();
+  await ukolySync(db);
+  return { url, problemy: P, skore: sk, titulek: d.titulek, popis: d.popis, bezAlt: d.bezAlt || 0 };
+}
+
 export async function index(db, web, jen) {
   const R = (await db.prepare('SELECT url,web,typ,skore,potencial,problemy FROM seo_stranky WHERE v_sitemape=1 AND kontrola IS NOT NULL').all()).results.filter((r) => !jen || r.web === jen);
   let sv = 0, sk = 0, sp = 0, problemu = 0; const kat = {}, kv = {};
@@ -349,13 +385,14 @@ export async function navrhy(db) {
 
 export async function prehled(env) {
   const db = env.DB; await tabulky(db);
-  const [R, H, O, F] = await db.batch([
+  const [R, H, O, F, U] = await db.batch([
     db.prepare('SELECT url,web,typ,jazyk,prvni,kontrola,zmena,stav,ms,kb,titulek,popis,h1,skore,potencial,problemy FROM seo_stranky WHERE v_sitemape=1 ORDER BY skore IS NULL, skore, url'),
     db.prepare('SELECT * FROM seo_historie ORDER BY den DESC LIMIT 90'),
     db.prepare('SELECT kdy,kdo,url,pole,nova,vysledek FROM seo_opravy ORDER BY id DESC LIMIT 50'),
-    db.prepare('SELECT COUNT(*) n FROM seo_fronta')]);
+    db.prepare('SELECT COUNT(*) n FROM seo_fronta'),
+    db.prepare('SELECT url,problem,info,stav,prvni,opraveno FROM seo_ukoly WHERE stav=\'otevreno\' OR opraveno > datetime(\'now\',\'-30 days\') OR opraveno > strftime(\'%Y-%m-%dT%H:%M:%fZ\',\'now\',\'-30 days\')')]);
   const k = await stav(db, 'kolo'), plan = await stav(db, 'plan');
   return { kolo: k, fronta: F.results[0]?.n || 0, stranky: R.results.map((r) => ({ ...r, h1: JSON.parse(r.h1 || '[]'), problemy: JSON.parse(r.problemy || '[]') })),
-    historie: H.results.reverse(), opravy: O.results, index: await index(db, k?.web), weby: Object.fromEntries(await Promise.all(WEBY.map(async (W) => [host(W), await index(db, k?.web, host(W))]))), problemy: PROBLEMY, plan: plan || {}, wp: false };
+    historie: H.results.reverse(), opravy: O.results, index: await index(db, k?.web), weby: Object.fromEntries(await Promise.all(WEBY.map(async (W) => [host(W), await index(db, k?.web, host(W))]))), problemy: PROBLEMY, plan: plan || {}, wp: false, ukoly: U.results };
 }
 export const ulozPlan = (db, d) => { if (typeof d.plan !== 'object' || JSON.stringify(d.plan).length > 20000) throw new Error('Neplatný plán'); return ulozStav(db, 'plan', d.plan); };

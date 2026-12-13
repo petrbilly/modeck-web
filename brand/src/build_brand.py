@@ -129,7 +129,7 @@ t = open(os.path.join(here, 'interni', 'pruvodce.html'), encoding='utf-8').read(
 open(os.path.join(out, 'publikace', 'pruvodce', 'index.html'), 'w', encoding='utf-8').write(menu.vloz(t, 'pub-pruvodce'))
 print('OK publikace/pruvodce/index.html')
 # SEO (vzor brand manuálu AMiT) – /prehled/seo/ a podstránky, jedno HTML, záložku pozná podle adresy
-for k, kl in [('', 'seo-index'), ('stranky', 'seo-stranky'), ('nove', 'seo-nove'), ('opravy', 'seo-opravy'), ('plan', 'seo-plan')]:
+for k, kl in [('', 'seo-index'), ('kroky', 'seo-kroky'), ('stranky', 'seo-stranky'), ('nove', 'seo-nove'), ('opravy', 'seo-opravy'), ('plan', 'seo-plan')]:
     d = os.path.join(out, 'prehled', 'seo', k)
     os.makedirs(d, exist_ok=True)
     t = open(os.path.join(here, 'interni', 'seo.html'), encoding='utf-8').read()
