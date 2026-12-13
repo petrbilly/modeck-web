@@ -6,7 +6,7 @@ import { reklamy } from '../../../lib/reklamy.js';
 import { bezici } from '../../../lib/bezici.js';
 import { objednavky } from '../../../lib/shopify.js';
 import { komunikace, vyrizeno as komVyrizeno } from '../../../lib/komunikace.js';
-import { prehled as seoPrehled, navrhy as seoNavrhy, kolo as seoKolo, krok as seoKrok, ulozPlan as seoPlan, tabulky as seoTabulky, znovu as seoZnovu, ukolySync as seoUkoly } from '../../../lib/seo.js';
+import { prehled as seoPrehled, navrhy as seoNavrhy, kolo as seoKolo, krok as seoKrok, ulozPlan as seoPlan, tabulky as seoTabulky, znovu as seoZnovu, ukolySync as seoUkoly, ulozText as seoText } from '../../../lib/seo.js';
 import { zapsat as seoZapsat } from '../../../lib/seo-zapis.js';
 import { navstevy, firmyWeb, webFirma, formulare, vyrizeno } from '../../../lib/prehled.js';
 
@@ -38,6 +38,7 @@ export async function onRequestPost({ request, env, params }) {
     if (params.co === 'kom-vyrizeno') return json(await komVyrizeno(env, d));
     if (params.co === 'vyrizeno') return json(await vyrizeno(env, d));
     if (params.co === 'seo-kolo') return json(await seoKolo(env));
+    if (params.co === 'seo-text') { await seoTabulky(env.DB); return json(await seoText(env.DB, d)); }
     if (params.co === 'seo-znovu') return json(await seoZnovu(env, d.url));
     if (params.co === 'seo-zapsat') { try { return json(await seoZapsat(env, d)); } catch (e) { return json({ chyba: e.message, propojit: !!e.propojit }, 400); } }
     if (params.co === 'seo-krok') return json(await seoKrok(env, 4));

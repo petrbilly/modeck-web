@@ -190,18 +190,26 @@ function kresliKroky(){const P=D.problemy,U=D.ukoly||[],sk={};
   <div class="ub"><div class="pq"><div><b>Proč na tom záleží</b>${e(proc)}</div><div><b>Co udělat</b>${e(jak)}</div></div>
   ${g.r.map(u=>radek(u,k,false)).join('')}${g.g.map(u=>radek(u,k,true)).join('')}</div></details>`}).join('')||'<div class="card"><p class="ok">Nic k opravě. 🎉</p></div>'}</div>`;
  o.querySelectorAll('details[data-g]').forEach(d=>d.ontoggle=()=>{OTV=new Set([...o.querySelectorAll('details[data-g][open]')].map(x=>x.dataset.g))});
- o.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>{const i=b.previousElementSibling;navigator.clipboard?.writeText(i.value);b.textContent='Zkopírováno';setTimeout(()=>b.textContent='Kopírovat',1500)});
+ o.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>{const i=b.parentElement.querySelector('input');navigator.clipboard?.writeText(i.value);b.textContent='Zkopírováno';setTimeout(()=>b.textContent='Kopírovat',1500)});
  o.querySelectorAll('[data-zk]').forEach(b=>b.onclick=()=>zkontroluj(b));
- o.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>nahrat(b))}
+ o.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>nahrat(b));
+ o.querySelectorAll('[data-ul]').forEach(b=>b.onclick=()=>ulozitKod(b));
+ o.querySelectorAll('input[data-max]').forEach(i=>i.oninput=()=>{const c=i.parentElement.querySelector('[data-pc]'),n=i.value.trim().length,m=+i.dataset.max;c.textContent=n+' / '+m+' znaků';c.style.color=n>m?'#9B1C14':''})}
 function radek(u,k,hot){const w=kde(u.url,k),pole=/^titulek/.test(k)?'titulek':/^popis/.test(k)?'popis':k==='alt'?'alt':'',s=D.stranky.find(x=>x.url===u.url)||{};
- const nv=pole&&!hot?(NAV[u.url+'|'+pole]||[]):[],ted=pole==='titulek'?s.titulek:pole==='popis'?s.popis:'';
- const zp=OK[u.url+'|'+k];
+ const ted=pole==='titulek'?(s.titulek||''):pole==='popis'?(s.popis||''):'',max=pole==='titulek'?65:pole==='popis'?160:125;
+ let nv=pole&&!hot?(NAV[u.url+'|'+pole]||[]).filter(x=>x.nova):[];
+ const ul=(D.texty||[]).find(x=>x.url===u.url&&x.pole===pole);
+ if(pole&&pole!=='alt'&&!hot){nv=nv.slice(0,1);if(ul)nv=[{nova:ul.hodnota}];else if(!nv.length)nv=[{nova:''}]}
+ const nahr=lzeNahrat(u.url,pole),zp=OK[u.url+'|'+k];
  return `<div class="ri ${hot?'ok':''}"><div class="tp"><span class="dot ${hot?'g':'r'}"></span><a class="url" href="${e(u.url)}" target="_blank" rel="noopener">${cesta(u.url)}</a>${u.info?`<span class="ch">${e(u.info)}</span>`:''}<span class="kd ${w.kod?'':'s'}">${e(w.t)}</span></div>
  ${hot?`<p class="ok" style="font-size:13.5px">Opraveno ${dt(u.opraveno)}</p>`:`
- ${ted?`<p class="m" style="font-size:13.5px">Teď: ${e(ted)} <span class="cnt">(${ted.length} znaků)</span></p>`:''}
- ${nv.filter(x=>x.nova).slice(0,pole==='alt'?12:1).map((x,i)=>`<div class="nv">${pole==='alt'?`<a class="fo" href="${e(nahled(x.stara,u.url,0))}" target="_blank" rel="noopener" title="${e(x.stara.split('/').pop().split('?')[0])}"><img src="${e(nahled(x.stara,u.url,160))}" alt="" loading="lazy"><span>Fotka ${i+1}</span></a>`:''}<input type="text" value="${e(x.nova)}" aria-label="Návrh"><button class="bt sm" data-cp>Kopírovat</button>${lzeNahrat(u.url,pole)?`<button class="bt sm hl" data-up="${e(u.url)}" data-pole="${pole}" data-src="${e(pole==='alt'?x.stara:'')}">Nahrát do Shopify</button>`:''}</div>`).join('')}
- ${w.jak?`<p class="m" style="font-size:13.5px">${e(w.jak)}</p>`:''}
- <div class="ak">${w.href?`<a class="bt sm hl" href="${e(w.href)}" target="_blank" rel="noopener">Otevřít v Shopify ↗</a>`:''}<button class="bt sm" data-zk="${e(u.url)}" data-k="${k}">Opraveno – zkontrolovat</button><span class="m" style="font-size:13px">${zp?zp:''}</span></div>`}</div>`}
+ ${pole&&pole!=='alt'?`<p class="m" style="font-size:13.5px"><b>Teď:</b> ${ted?`${e(ted)} <span class="cnt">(${ted.length} znaků)</span>`:'<i>prázdné – Google si pod odkaz vybere kus textu ze stránky sám</i>'}</p>`:''}
+ ${nv.slice(0,pole==='alt'?12:1).map((x,i)=>`<div class="nv">${pole==='alt'?`<a class="fo" href="${e(nahled(x.stara,u.url,0))}" target="_blank" rel="noopener" title="${e(x.stara.split('/').pop().split('?')[0])}"><img src="${e(nahled(x.stara,u.url,160))}" alt="" loading="lazy"><span>Fotka ${i+1}</span></a>`:`<b style="font-size:12px;min-width:44px">Nově:</b>`}<span style="flex:1;display:grid;gap:2px"><input type="text" value="${e(x.nova)}" placeholder="${pole==='popis'?'Napiš popis pro Google, 70–160 znaků':pole==='titulek'?'Napiš titulek, 30–65 znaků':'Popis fotky'}" aria-label="Nový text" data-max="${max}"><span class="cnt" data-pc>${(x.nova||'').length} / ${max} znaků${ul?' · uloženo '+dt(ul.kdy):''}</span></span><button class="bt sm" data-cp>Kopírovat</button>${nahr?`<button class="bt sm hl" data-up="${e(u.url)}" data-pole="${pole}" data-src="${e(pole==='alt'?x.stara:'')}">Nahrát do Shopify</button>`:pole&&pole!=='alt'?`<button class="bt sm hl" data-ul="${e(u.url)}" data-pole="${pole}">Uložit pro kód</button>`:''}</div>`).join('')}
+ ${w.jak?`<p class="m" style="font-size:13.5px">${e(w.jak)}</p>`:w.kod&&pole&&pole!=='alt'?`<p class="m" style="font-size:13.5px">Tenhle text je napevno v kódu e-shopu. Napiš nebo uprav ho tady a klikni <b>Uložit pro kód</b> – já ho do kódu dám.</p>`:''}
+ <div class="ak">${w.href?`<a class="bt sm" href="${e(w.href)}" target="_blank" rel="noopener">Otevřít v Shopify ↗</a>`:''}<button class="bt sm" data-zk="${e(u.url)}" data-k="${k}">Opraveno – zkontrolovat</button><span class="m" style="font-size:13px">${zp?zp:''}</span></div>`}</div>`}
+async function ulozitKod(b){const i=b.parentElement.querySelector('input');b.disabled=true;b.textContent='Ukládám…';
+ try{await api('seo-text',{url:b.dataset.ul,pole:b.dataset.pole,hodnota:i.value.trim()});b.textContent='Uloženo ✓';D=await api('seo');setTimeout(()=>{b.disabled=false;b.textContent='Uložit pro kód'},1500)}
+ catch(x){b.disabled=false;b.textContent='Uložit pro kód';alert(x.message)}}
 async function nahrat(b){const url=b.dataset.up,pole=b.dataset.pole,i=b.parentElement.querySelector('input'),hodnota=i.value.trim();
  const k=(D.ukoly.find(u=>u.url===url&&u.stav==='otevreno'&&(pole==='alt'?u.problem==='alt':u.problem.startsWith(pole)))||{}).problem;
  OTV=new Set([...o.querySelectorAll('details[data-g][open]')].map(x=>x.dataset.g));

@@ -56,6 +56,7 @@ export async function tabulky(db) {
     db.prepare('CREATE TABLE IF NOT EXISTS seo_historie(den TEXT PRIMARY KEY, idx INTEGER, potencial INTEGER, stranek INTEGER, problemu INTEGER, kategorie TEXT)'),
     db.prepare('CREATE TABLE IF NOT EXISTS seo_opravy(id INTEGER PRIMARY KEY, kdy TEXT, kdo TEXT, url TEXT, pole TEXT, stara TEXT, nova TEXT, vysledek TEXT)'),
     db.prepare('CREATE TABLE IF NOT EXISTS seo_stav(k TEXT PRIMARY KEY, v TEXT)'),
+    db.prepare('CREATE TABLE IF NOT EXISTS seo_texty(url TEXT, pole TEXT, hodnota TEXT, kdy TEXT, PRIMARY KEY(url, pole))'),
     db.prepare('CREATE TABLE IF NOT EXISTS seo_ukoly(url TEXT, problem TEXT, info TEXT, stav TEXT, prvni TEXT, opraveno TEXT, PRIMARY KEY(url, problem))')
   ]);
 }
@@ -316,6 +317,15 @@ export async function znovu(env, url) {
   return { url, problemy: P, skore: sk, titulek: d.titulek, popis: d.popis, bezAlt: d.bezAlt || 0 };
 }
 
+/* Text, který se opraví v kódu e-shopu (Petr ho napíše, Claude ho dá do kódu). */
+export async function ulozText(db, d) {
+  const url = String(d.url || ''), pole = String(d.pole || ''), h = String(d.hodnota || '').replace(/\s+/g, ' ').trim();
+  if (!/^https:\/\/([a-z]+\.)?modeck\.cz\//.test(url) || !['titulek', 'popis'].includes(pole) || h.length > 300) throw new Error('Neplatný text');
+  if (!h) await db.prepare('DELETE FROM seo_texty WHERE url=? AND pole=?').bind(url, pole).run();
+  else await db.prepare('INSERT OR REPLACE INTO seo_texty VALUES(?,?,?,?)').bind(url, pole, h, ted()).run();
+  return { ok: true };
+}
+
 export async function index(db, web, jen) {
   const R = (await db.prepare('SELECT url,web,typ,skore,potencial,problemy FROM seo_stranky WHERE v_sitemape=1 AND kontrola IS NOT NULL').all()).results.filter((r) => !jen || r.web === jen);
   let sv = 0, sk = 0, sp = 0, problemu = 0; const kat = {}, kv = {};
@@ -402,14 +412,15 @@ export async function navrhy(db) {
 
 export async function prehled(env) {
   const db = env.DB; await tabulky(db);
-  const [R, H, O, F, U] = await db.batch([
+  const [R, H, O, F, U, X] = await db.batch([
     db.prepare('SELECT url,web,typ,jazyk,prvni,kontrola,zmena,stav,ms,kb,titulek,popis,h1,skore,potencial,problemy FROM seo_stranky WHERE v_sitemape=1 ORDER BY skore IS NULL, skore, url'),
     db.prepare('SELECT * FROM seo_historie ORDER BY den DESC LIMIT 90'),
     db.prepare('SELECT kdy,kdo,url,pole,nova,vysledek FROM seo_opravy ORDER BY id DESC LIMIT 50'),
     db.prepare('SELECT COUNT(*) n FROM seo_fronta'),
-    db.prepare('SELECT url,problem,info,stav,prvni,opraveno FROM seo_ukoly WHERE stav=\'otevreno\' OR opraveno > datetime(\'now\',\'-30 days\') OR opraveno > strftime(\'%Y-%m-%dT%H:%M:%fZ\',\'now\',\'-30 days\')')]);
+    db.prepare('SELECT url,problem,info,stav,prvni,opraveno FROM seo_ukoly WHERE stav=\'otevreno\' OR opraveno > datetime(\'now\',\'-30 days\') OR opraveno > strftime(\'%Y-%m-%dT%H:%M:%fZ\',\'now\',\'-30 days\')'),
+    db.prepare('SELECT url,pole,hodnota,kdy FROM seo_texty')]);
   const k = await stav(db, 'kolo'), plan = await stav(db, 'plan');
   return { kolo: k, fronta: F.results[0]?.n || 0, stranky: R.results.map((r) => ({ ...r, h1: JSON.parse(r.h1 || '[]'), problemy: JSON.parse(r.problemy || '[]') })),
-    historie: H.results.reverse(), opravy: O.results, index: await index(db, k?.web), weby: Object.fromEntries(await Promise.all(WEBY.map(async (W) => [host(W), await index(db, k?.web, host(W))]))), problemy: PROBLEMY, plan: plan || {}, wp: false, ukoly: U.results };
+    historie: H.results.reverse(), opravy: O.results, index: await index(db, k?.web), weby: Object.fromEntries(await Promise.all(WEBY.map(async (W) => [host(W), await index(db, k?.web, host(W))]))), problemy: PROBLEMY, plan: plan || {}, wp: false, ukoly: U.results, texty: X.results };
 }
 export const ulozPlan = (db, d) => { if (typeof d.plan !== 'object' || JSON.stringify(d.plan).length > 20000) throw new Error('Neplatný plán'); return ulozStav(db, 'plan', d.plan); };
