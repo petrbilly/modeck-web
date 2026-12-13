@@ -1,0 +1,83 @@
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Modeck – brand manuál · Správa kampaní</title><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{background:#F6F4F1}body{margin:0;color:#111;font:400 15px/1.5 Inter,Arial,sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}:focus-visible{outline:3px solid #C89D7C;outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:34px 28px 60px}
+.eb{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#8A5E3E;margin:0 0 8px}
+h1{font:600 40px/1 'Inter Tight',Inter,sans-serif;letter-spacing:-.03em;margin:0}h1 em{font-style:normal;color:#8A5E3E}
+.lead{color:#5A5550;margin:8px 0 24px;max-width:720px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:22px;align-items:start}@media(max-width:980px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid #E4DED7;border-radius:18px;padding:22px 24px;margin-bottom:18px}
+.h{display:flex;align-items:baseline;gap:12px;margin:0 0 14px}.h b{font:700 13px/1 'Inter Tight',Inter,sans-serif;color:#8A5E3E}.h h2{font:600 20px/1.2 'Inter Tight',Inter,sans-serif;margin:0}
+label{display:block;margin:14px 0 6px;font-weight:600;font-size:14px}.hint{color:#6B6660;font-size:13px;margin:6px 0 0}
+input[type=text],input[type=number],input[type=date],textarea,select{width:100%;border:1px solid #CFC8C0;border-radius:10px;background:#fff;padding:11px 13px}
+textarea{min-height:170px;resize:vertical;line-height:1.55}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:6px}.seg button{border:1.5px solid #D9D4CE;background:#fff;border-radius:999px;min-height:40px;padding:0 16px;font-weight:600;cursor:pointer}.seg button[aria-pressed=true]{background:#111;color:#fff;border-color:#111}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;border:0;background:#C89D7C;color:#111;font-weight:700;font-size:16px;cursor:pointer;text-decoration:none}.btn:hover{background:#D9B293}.btn:disabled{background:#ddd;color:#888;cursor:not-allowed}.btn.k{background:#111;color:#fff}.btn.big{width:100%}
+.pv{background:#111;border-radius:14px;overflow:hidden}.pv video{display:block;width:100%;max-height:520px;background:#111}
+.note{background:#F6F4F1;border-radius:12px;padding:12px 14px;font-size:14px;color:#4A4540;margin-top:12px}.note b{color:#111}
+.warn{background:#FFE7CC;color:#7A3D00;border-radius:12px;padding:12px 14px;font-size:14px;margin-top:12px}.err{background:#FFE1E1;color:#9B1C14}.ok{background:#DDF5E8;color:#0B5E36}
+.steps{list-style:none;margin:10px 0 0;padding:0;font-size:14px}.steps li{padding:4px 0;color:#6B6660}.steps li.on{color:#111;font-weight:600}.steps li.done{color:#2F7A4E}
+.empty{color:#6B6660;background:#F6F4F1;border-radius:14px;padding:18px 20px}
+[hidden]{display:none!important}
+
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:0 0 18px}
+.seg2{display:flex;background:#fff;border:1px solid #E4DED7;border-radius:999px;padding:3px}.seg2 button{border:0;background:none;font:600 13px Inter,sans-serif;padding:7px 14px;border-radius:999px;cursor:pointer;color:#4A4540}.seg2 button[aria-pressed=true]{background:#111;color:#fff}
+.sit{margin:0 0 22px}.sit h2{display:flex;align-items:center;gap:10px;margin:0 0 12px;font:600 22px 'Inter Tight',Inter,sans-serif}.sit h2 small{font:500 13px Inter,sans-serif;color:#6B6660}
+.km{display:flex;flex-direction:column;gap:10px}
+.kp{background:#fff;border:1px solid #E4DED7;border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.kp.on{border-color:#BFD9C5}
+.kp .nm{display:flex;align-items:center;gap:10px;min-width:0}.kp .nm b{font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kp .nm button{border:0;background:none;color:#8C8680;cursor:pointer;font-size:14px;padding:2px 4px}.kp .nm button:hover{color:#111}
+.pill{font:700 11px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:4px 9px;border-radius:999px;white-space:nowrap}.pill.on{background:#E3F2E6;color:#1F6B33}.pill.off{background:#F1EBE4;color:#6B6660}
+.kp .mt{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:#4A4540}.kp .mt span b{color:#111}
+.kp .ak{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:4px;border-top:1px solid #F0ECE7;padding-top:12px}
+.kp .ak button,.kp .ak a{display:inline-flex;align-items:center;min-height:36px;padding:0 13px;border-radius:999px;border:1px solid #D9D4CE;background:#fff;font:600 13px Inter,sans-serif;color:#111;cursor:pointer;text-decoration:none;white-space:nowrap}
+.kp .ak button:hover,.kp .ak a:hover{border-color:#111}.kp .ak .zap{background:#111;color:#fff;border-color:#111}.kp .ak .del{color:#9B1C14}.kp .ak .del.pt,.kp .ak .zap.pt{background:#9B1C14;border-color:#9B1C14;color:#fff}
+.rz{display:inline-flex;align-items:center;gap:6px}.rz input{width:92px;min-height:36px;padding:0 10px;border:1px solid #D9D4CE;border-radius:10px;font:600 14px Inter,sans-serif}
+.kp .msg{font-size:13px}
+.kp .nm .rz{flex:1;min-width:0}.kp .nm .rz input{flex:1;width:auto;min-width:0}.kp .nm .rz button{display:inline-flex;align-items:center;min-height:36px;padding:0 13px;border-radius:999px;border:1px solid #111;background:#111;color:#fff;font:600 13px Inter,sans-serif;white-space:nowrap}.kp .msg.ok{color:#1F6B33}.kp .msg.er{color:#9B1C14}
+.prazdno{background:#fff;border:1px dashed #D9D4CE;border-radius:16px;padding:18px;color:#6B6660;font-size:14px}
+
+</style></head><body>
+<main class="wrap">
+<p class="eb">Interní · reklamy</p><h1>Správa <em>kampaní</em></h1>
+<p class="lead">Všechny kampaně z Mety (Facebook, Instagram) i Google Ads na jednom místě. Zapneš, pozastavíš, změníš denní rozpočet, přejmenuješ nebo smažeš, aniž bys musel do Ads Manageru nebo Google Ads. Nové kampaně: <a href="/publikace/reklama-google/">Google Ads</a> · Meta přes Propagovat u videí v <a href="/reels.html">Reels</a>.</p>
+<div class="top"><div class="seg2" id="obd"><button data-d="7" aria-pressed="false">7 dní</button><button data-d="28" aria-pressed="true">28 dní</button><button data-d="90" aria-pressed="false">90 dní</button></div><span class="hint" id="kdy">Načítám…</span></div>
+<section class="sit" id="meta"><h2>Meta <small>Facebook a Instagram</small></h2><div class="km"><p class="prazdno">Načítám…</p></div></section>
+<section class="sit" id="google"><h2>Google Ads <small>Vyhledávání, Shopping, Performance Max, Demand Gen</small></h2><div class="km"><p class="prazdno">Načítám…</p></div></section>
+<div class="note">Zapnutí kampaně začne utrácet podle denního rozpočtu, proto ho tlačítko chce potvrdit druhým kliknutím. Smazání je nevratné. Změny se v Přehledu projeví hned.</div>
+</main>
+<script>
+(function(){'use strict';
+var $=function(s,r){return(r||document).querySelector(s)},esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var cz=function(n){return Math.round(n||0).toLocaleString('cs-CZ')},kc=function(n){return cz(n)+' Kč'},D=28,K={};
+function api(c,o){return fetch('/publikace/api/'+c,Object.assign({credentials:'same-origin'},o||{})).then(function(r){return r.json().catch(function(){return{chyba:'Server neodpověděl ('+r.status+')'}}).then(function(d){if(r.status===401)location.reload();if(!r.ok||d.chyba)throw new Error(d.chyba||('Chyba '+r.status));return d})})}
+function post(c,o){return api(c,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(o)})}
+var POZN={kampan:'',sada:'rozpočet sady reklam',celkovy:'celkový rozpočet – uprav v Ads Manageru','vic-sad':'rozpočet ve více sadách – uprav v Ads Manageru',zadny:'bez rozpočtu',sdileny:'sdílený rozpočet – uprav v Google Ads'};
+function radek(x){var on=x.stav==='zapnuta',t=x.ted,klic=x.sit+':'+x.id;K[klic]=x;var lzeR=x.rozpocetUprava==='kampan'||x.rozpocetUprava==='sada';
+ return'<div class="kp'+(on?' on':'')+'" data-k="'+esc(klic)+'"><div class="nm"><span class="pill '+(on?'on':'off')+'">'+(on?'Zapnutá':'Pozastavená')+'</span><b title="'+esc(x.nazev)+'">'+esc(x.nazev)+'</b><button data-a="nazev" title="Přejmenovat" aria-label="Přejmenovat">✎</button></div>'+
+  '<div class="mt"><span>'+esc(x.typ||'')+'</span><span>rozpočet <b>'+(x.rozpocetDen?kc(x.rozpocetDen)+'/den':'–')+'</b>'+(POZN[x.rozpocetUprava]?' · '+POZN[x.rozpocetUprava]:'')+'</span><span>'+D+' dní: <b>'+kc(t.utrata)+'</b> · '+cz(t.kliky)+' kliků'+(t.kliky?' · '+kc(t.utrata/t.kliky)+'/klik':'')+(t.nakupy?' · '+cz(t.nakupy)+(x.sit==='Google'?' konverzí':' nákupů'):'')+'</span>'+(x.detail&&!/^(ACTIVE|PAUSED|ENABLED|ELIGIBLE)$/.test(x.detail)?'<span>'+esc(String(x.detail).replace(/_/g,' ').toLowerCase())+'</span>':'')+'</div>'+
+  '<div class="ak">'+(lzeR?'<span class="rz"><input type="number" min="20" max="20000" step="10" value="'+Math.round(x.rozpocetDen||0)+'" aria-label="Denní rozpočet v Kč"><button data-a="rozpocet">Uložit rozpočet</button></span>':'')+
+  (on?'<button data-a="pozastavit">Pozastavit</button>':'<button class="zap" data-a="zapnout">Zapnout</button>')+'<button class="del" data-a="smazat">Smazat</button><a href="'+esc(x.odkaz)+'" target="_blank" rel="noopener">Otevřít ↗</a></div><div class="msg" hidden></div></div>'}
+function sit(id,d,prazdne){var el=$('#'+id+' .km');
+ if(d.chyba){el.innerHTML='<p class="prazdno" style="color:#9B1C14">'+esc(d.chyba)+'</p>';return}
+ var k=d.kampane.slice().sort(function(a,b){return(b.stav==='zapnuta')-(a.stav==='zapnuta')||b.ted.utrata-a.ted.utrata});
+ el.innerHTML=k.length?k.map(radek).join(''):'<p class="prazdno">'+prazdne+'</p>'}
+function nacti(){$('#kdy').textContent='Načítám…';return api('kampane-seznam?dni='+D).then(function(d){K={};sit('meta',d.meta,'Žádná kampaň.');sit('google',d.google,'Žádná kampaň.');
+ $('#kdy').textContent='Aktualizováno '+new Date().toLocaleTimeString('cs-CZ',{hour:'2-digit',minute:'2-digit'})}).catch(function(e){$('#kdy').textContent=e.message})}
+var POT={zapnout:'Opravdu zapnout? Klikni znovu',smazat:'Opravdu smazat? Nevratné',pozastavit:null,rozpocet:null};
+document.addEventListener('click',function(e){var b=e.target.closest('.kp [data-a]');if(!b)return;var row=b.closest('.kp'),x=K[row.dataset.k],a=b.dataset.a,msg=$('.msg',row),h;
+ if(a==='nazev'){var nm=$('.nm',row),inp=$('.ren',row);if(!inp){nm.insertAdjacentHTML('beforeend','<span class="rz"><input class="ren" type="text" maxlength="200" style="width:280px" value="'+esc(x.nazev)+'"><button data-a="nazev">Uložit název</button></span>');$('.ren',row).focus();b.hidden=true;return}h=inp.value.replace(/\s+/g,' ').trim();if(!h||h===x.nazev)return}
+ if(a==='rozpocet'){h=+$('.rz input',row).value;if(!(h>=20&&h<=20000)){msg.hidden=false;msg.className='msg er';msg.textContent='Rozpočet 20–20 000 Kč/den.';return}
+  if(x.rozpocetDen&&h>x.rozpocetDen*2&&!b.dataset.p){b.dataset.p=1;b.textContent='Víc než 2× – klikni znovu';setTimeout(function(){delete b.dataset.p;b.textContent='Uložit rozpočet'},6000);return}}
+ if(POT[a]&&!b.dataset.p){var t=b.textContent;b.dataset.p=1;b.classList.add('pt');b.textContent=POT[a]+(a==='zapnout'&&x.rozpocetDen?' ('+kc(x.rozpocetDen)+'/den)':'');setTimeout(function(){delete b.dataset.p;b.classList.remove('pt');b.textContent=t},6000);return}
+ row.querySelectorAll('button').forEach(function(y){y.disabled=true});msg.hidden=false;msg.className='msg';msg.textContent='Ukládám…';
+ post('kampane-akce',{sit:x.sit,id:x.id,akce:a,hodnota:h}).then(function(){msg.className='msg ok';msg.textContent={zapnout:'Zapnuto.',pozastavit:'Pozastaveno.',rozpocet:'Rozpočet uložen.',nazev:'Přejmenováno.',smazat:'Smazáno.'}[a];setTimeout(nacti,900)})
+  .catch(function(er){row.querySelectorAll('button').forEach(function(y){y.disabled=false});delete b.dataset.p;msg.className='msg er';msg.textContent='Nepovedlo se: '+er.message})});
+$('#obd').onclick=function(e){var b=e.target.closest('button');if(!b)return;D=+b.dataset.d;this.querySelectorAll('button').forEach(function(y){y.setAttribute('aria-pressed',y===b)});nacti()};
+nacti();
+})();
+</script>
+</body></html>

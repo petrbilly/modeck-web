@@ -22,6 +22,7 @@ NAV = [
     ('pub-site', 'Publikování na sítě', '/publikace/', 'sub', 'Instagram · Facebook · YouTube · LinkedIn'),
     ('pub-meta', 'Nová reklama Meta', '/publikace/reklama/', 'sub', 'Facebook a Instagram'),
     ('pub-google', 'Nová reklama Google Ads', '/publikace/reklama-google/', 'sub', 'Vyhledávání · Performance Max · Demand Gen'),
+    ('pub-sprava', 'Správa kampaní', '/publikace/kampane/', 'sub', 'zapnout, pozastavit, rozpočet · Meta i Google'),
 ]
 
 CSS = '''

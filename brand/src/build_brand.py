@@ -118,6 +118,11 @@ os.makedirs(os.path.join(out, 'publikace', 'reklama-google'), exist_ok=True)
 t = open(os.path.join(here, 'interni', 'reklama-google.html'), encoding='utf-8').read()
 open(os.path.join(out, 'publikace', 'reklama-google', 'index.html'), 'w', encoding='utf-8').write(menu.vloz(t, 'pub-google'))
 print('OK publikace/reklama-google/index.html')
+# Správa kampaní (Meta + Google Ads: zapnout, pozastavit, rozpočet, název, smazat) – /publikace/kampane/
+os.makedirs(os.path.join(out, 'publikace', 'kampane'), exist_ok=True)
+t = open(os.path.join(here, 'interni', 'kampane.html'), encoding='utf-8').read()
+open(os.path.join(out, 'publikace', 'kampane', 'index.html'), 'w', encoding='utf-8').write(menu.vloz(t, 'pub-sprava'))
+print('OK publikace/kampane/index.html')
 # Widget statistik (malé okno, instalovatelné jako aplikace na Macu i Windows) – /prehled/widget/, bez menu
 os.makedirs(os.path.join(out, 'prehled', 'widget'), exist_ok=True)
 shutil.copy(os.path.join(here, 'interni', 'widget.html'), os.path.join(out, 'prehled', 'widget', 'index.html'))
