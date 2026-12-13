@@ -18,6 +18,10 @@ NAV = [
     (None, 'Interní', 'zamek'),
     ('prehled', 'Přehled webu', '/prehled/'),
     ('publikace', 'Publikace na sítě', '/publikace/'),
+    # podmenu Publikace na sítě: (klíč, popisek, adresa, 'sub', drobný popis)
+    ('pub-site', 'Publikování na sítě', '/publikace/', 'sub', 'Instagram · Facebook · YouTube · LinkedIn'),
+    ('pub-meta', 'Nová reklama Meta', '/publikace/reklama/', 'sub', 'Facebook a Instagram'),
+    ('pub-google', 'Nová reklama Google Ads', '/publikace/reklama-google/', 'sub', 'Vyhledávání · Performance Max · Demand Gen'),
 ]
 
 CSS = '''
@@ -35,6 +39,10 @@ body{padding-left:var(--mw)}
 .mnu nav a:hover{background:#F4F0EB;color:#111111}
 .mnu nav a[aria-current=page]{background:#F1EBE4;color:#111111;font-weight:600}
 .mnu nav a[aria-current=page]::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:3px;background:#C89D7C}
+.mnu nav a.sub{min-height:0;padding:7px 12px 7px 24px;margin-left:12px;border-left:1px solid #E4DED7;border-radius:0 10px 10px 0;flex-direction:column;align-items:flex-start;gap:1px;font-size:14px}
+.mnu nav a.sub small{font-size:11.5px;font-weight:400;color:#8C8680;line-height:1.3}
+.mnu nav a.sub[aria-current=page]::before{top:6px;bottom:6px;left:-1px}
+.mnu nav a.rod{font-weight:600;color:#111111}
 .mnu .ft{display:flex;flex-direction:column;gap:8px;padding:18px 4px 0}
 .mnu .shop{display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;border-radius:999px;background:#C89D7C;color:#111111;text-decoration:none;font-size:14px;font-weight:600}
 .mnu .shop:hover{background:#D9B293}
@@ -57,9 +65,14 @@ ZAMEK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width
 
 def html(active):
     polozky = []
-    for k, t, h in NAV:
+    for k, t, h, *x in NAV:
         if k is None:
             polozky.append(f'<div class="sk">{ZAMEK if h == "zamek" else ""}{t}</div>')
+        elif x and x[0] == 'sub':
+            cur = ' aria-current="page"' if k == active else ''
+            polozky.append(f'<a class="sub" href="{h}"{cur}>{t}<small>{x[1]}</small></a>')
+        elif k == 'publikace' and str(active).startswith('pub-'):
+            polozky.append(f'<a class="rod" href="{h}">{t}</a>')
         else:
             cur = ' aria-current="page"' if k == active else ''
             polozky.append(f'<a href="{h}"{cur}>{t}</a>')

@@ -106,17 +106,17 @@ google_obrazky.build(out)
 for k in ('prehled', 'publikace'):
     os.makedirs(os.path.join(out, k), exist_ok=True)
     t = open(os.path.join(here, 'interni', k + '.html'), encoding='utf-8').read()
-    open(os.path.join(out, k, 'index.html'), 'w', encoding='utf-8').write(menu.vloz(t, k))
+    open(os.path.join(out, k, 'index.html'), 'w', encoding='utf-8').write(menu.vloz(t, 'pub-site' if k == 'publikace' else k))
     print('OK', k + '/index.html')
 # Nová reklama z brand manuálu (tlačítko Propagovat) – /publikace/reklama/
 os.makedirs(os.path.join(out, 'publikace', 'reklama'), exist_ok=True)
 t = open(os.path.join(here, 'interni', 'reklama.html'), encoding='utf-8').read()
-open(os.path.join(out, 'publikace', 'reklama', 'index.html'), 'w', encoding='utf-8').write(menu.vloz(t, 'publikace'))
+open(os.path.join(out, 'publikace', 'reklama', 'index.html'), 'w', encoding='utf-8').write(menu.vloz(t, 'pub-meta'))
 print('OK publikace/reklama/index.html')
 # Nová reklama Google Ads (Vyhledávání, Performance Max, Demand Gen z fotek) – /publikace/reklama-google/
 os.makedirs(os.path.join(out, 'publikace', 'reklama-google'), exist_ok=True)
 t = open(os.path.join(here, 'interni', 'reklama-google.html'), encoding='utf-8').read()
-open(os.path.join(out, 'publikace', 'reklama-google', 'index.html'), 'w', encoding='utf-8').write(menu.vloz(t, 'publikace'))
+open(os.path.join(out, 'publikace', 'reklama-google', 'index.html'), 'w', encoding='utf-8').write(menu.vloz(t, 'pub-google'))
 print('OK publikace/reklama-google/index.html')
 # Widget statistik (malé okno, instalovatelné jako aplikace na Macu i Windows) – /prehled/widget/, bez menu
 os.makedirs(os.path.join(out, 'prehled', 'widget'), exist_ok=True)
