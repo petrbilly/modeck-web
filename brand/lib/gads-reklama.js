@@ -38,6 +38,8 @@ async function mutate(env, { id, tok }, ops) {
     const det = (e.details || []).flatMap((x) => x.errors || []).map((x) => {
       const kod = Object.values(x.errorCode || {})[0] || '';
       const kde = (x.location?.fieldPathElements || []).map((f) => f.fieldName + (f.index != null ? `[${f.index}]` : '')).join('.');
+      const min = x.details?.budgetPerDayMinimumErrorDetails;
+      if (kod === 'BUDGET_BELOW_PER_DAY_MINIMUM') return `Google pro tento typ kampaně chce vyšší denní rozpočet${min?.budgetPerDayMinimumMicros ? ': aspoň ' + Math.ceil(+min.budgetPerDayMinimumMicros / 1e6) + ' ' + (min.currencyCode || 'Kč') : ''}.`;
       return `${kod}${x.message ? ': ' + x.message : ''}${kde ? ' (' + kde + ')' : ''}`;
     });
     throw new Error('Google Ads: ' + (det.slice(0, 3).join('; ') || e.message || r.status).toString().slice(0, 600));

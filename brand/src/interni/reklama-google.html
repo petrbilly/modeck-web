@@ -80,7 +80,7 @@ var T={
   nadpisy:['Modeck','Systém na tvůj stůl','Čistý stůl, věci po ruce','Bez vrtání a šroubování','Monitor ve výšce očí','Doplňky kam chceš','Vyrobeno v Česku'],
   dlouhe:['Modeck – modulární systém na tvůj stůl. Čistý stůl a věci po ruce.','Prostor, který pracuje s tebou. Navrženo v Dánsku, vyrobeno v Česku.'],
   popisy:['Začni základnou. Zbytek přidáš, až budeš chtít.','Lišta po celé hraně desky, doplňky zasuneš kam chceš a kolik chceš.','Bez vrtání, bez šroubování, bez ničení desky.','Vyrobeno v Brně. Vyzkoušej si Modeck u nás v Praze.']},
- demandgen:{n:'Demand Gen',h:'Obrázková reklama v Discover, Gmailu a obsahové síti Googlu, podobná reklamě na Metě. YouTube je vypnutý.',nad:[1,5,40],pop:[1,5,90],
+ demandgen:{n:'Demand Gen',h:'Obrázková reklama v Discover, Gmailu a obsahové síti Googlu, podobná reklamě na Metě. YouTube je vypnutý. Google tu chce vyšší denní rozpočet (50 Kč odmítl, 250 Kč prošlo).',nad:[1,5,40],pop:[1,5,90],
   nadpisy:['Čistý stůl. Čistá hlava.','Modulární systém na tvůj stůl','Bez vrtání, bez šroubování'],
   popisy:['Lišta po celé hraně desky, doplňky kam chceš. Navrženo v Dánsku, vyrobeno v Česku.','Začni základnou. Zbytek přidáš, až budeš chtít.']}
 };
@@ -95,6 +95,7 @@ function typ(){var d=T[S.typ],t=S.txt[S.typ];
  $('#nadpisy').value=t?t.nadpisy:d.nadpisy.join('\n');$('#popisy').value=t?t.popisy:d.popisy.join('\n');
  $('#dlouheNadpisy').value=t?t.dlouheNadpisy:(d.dlouhe||[]).join('\n');$('#slova').value=t?t.slova:(d.slova||[]).join('\n');
  $('#nazev').value='MODECK | GOOGLE | '+d.n.toUpperCase()+' | CZ | '+dnes.getFullYear();
+ if(S.typ==='demandgen'&&(+$('#rozpocet').value||0)<250)$('#rozpocet').value=250;
  $('#odkaz').value='https://www.modeck.cz/obchod?utm_source=google&utm_medium=cpc&utm_campaign='+S.typ+'-'+dnes.toISOString().slice(0,10);
  vse()}
 $('#typ').onclick=function(e){var b=e.target.closest('button');if(!b||S.bezi)return;uloz();S.typ=b.dataset.t;this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});S.potvrdit=0;typ()};
