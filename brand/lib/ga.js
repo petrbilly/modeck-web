@@ -87,7 +87,7 @@ export async function navstevnost(env, dni) {
   for (const x of radky(souhrn)) s[x.dimensionValues[0].value] = x.metricValues.map((v) => +v.value);
   for (const x of radky(udal)) u[x.dimensionValues[1].value][x.dimensionValues[0].value] = +x.metricValues[0].value;
   const o = { dni, kdy: new Date().toISOString(), souhrn: s, udalosti: u, vyvoj: d(vyvoj), kanaly: d(kanal), produkty: d(prod), kraje: d(kraj), zdroje: d(zdroj), zeme: radky(zeme).map((x) => [x.dimensionValues[1].value, +x.metricValues[0].value]), nakupKanaly: d(formK), stranky: d(formS), dny: Object.fromEntries(d(den)), dnyNakup: Object.fromEntries(d(denF)) };
-  await env.KV.put('ga:' + SLUZBA + ':' + dni, JSON.stringify(o), { expirationTtl: 3600 });
+  await env.KV.put('ga:' + SLUZBA + ':' + dni, JSON.stringify(o), { expirationTtl: 3600 }).catch(() => {});
   return o;
 }
 

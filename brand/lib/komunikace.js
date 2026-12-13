@@ -84,7 +84,7 @@ export async function komunikace(env, { obnovit = false } = {}) {
       s?.token ? bezpecne(zpravy(s, 'instagram')) : { chyba: 'Instagram není propojený.' }
     ]);
     d = { kdy: new Date().toISOString(), komentare: { instagram: igk, facebook: fbk, youtube: ytk }, zpravy: { facebook: fbz, instagram: igz } };
-    await env.KV.put(CACHE, JSON.stringify(d), { expirationTtl: 180 });
+    await env.KV.put(CACHE, JSON.stringify(d), { expirationTtl: 180 }).catch(() => {});
   }
   const vyr = new Set(await env.KV.get(VYR, 'json') || []);
   const znac = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, v.polozky ? { polozky: v.polozky.map((x) => ({ ...x, vyrizeno: vyr.has(x.id) })) } : v]));

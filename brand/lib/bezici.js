@@ -114,6 +114,6 @@ export async function bezici(env, dni) {
   kampane.sort((a, b) => b.dnes.utrata - a.dnes.utrata || b.ted.utrata - a.ted.utrata);
   reklamy.sort((a, b) => b.ted.utrata - a.ted.utrata || b.ted.zobrazeni - a.ted.zobrazeni);
   const o = { dni, kdy: new Date().toISOString(), kampane, reklamy, chyby };
-  if (!chyby.length) await env.KV.put(klic, JSON.stringify(o), { expirationTtl: 600 });
+  if (!chyby.length) await env.KV.put(klic, JSON.stringify(o), { expirationTtl: 600 }).catch(() => {});
   return o;
 }

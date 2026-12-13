@@ -26,9 +26,9 @@ export const zMeho = (req) => req.headers.get('origin') === new URL(req.url).ori
 /* Jednoduchý limit pokusů přes KV: n pokusů za minutu na IP. */
 export async function limit(env, klic, n = 10) {
   if (!env.KV) return true;
-  const k = 'lim:' + klic, v = +(await env.KV.get(k)) || 0;
+  const k = 'lim:' + klic, v = +(await env.KV.get(k).catch(() => 0)) || 0;
   if (v >= n) return false;
-  await env.KV.put(k, String(v + 1), { expirationTtl: 60 });
+  await env.KV.put(k, String(v + 1), { expirationTtl: 60 }).catch(() => {}); /* plná KV nesmí zablokovat přihlášení */
   return true;
 }
 

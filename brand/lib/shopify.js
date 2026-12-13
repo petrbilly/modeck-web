@@ -110,6 +110,6 @@ export async function objednavky(env, dni) {
   const o = { dni, kdy: new Date().toISOString(), mena: platne[0]?.currentTotalPriceSet.shopMoney.currencyCode || 'CZK',
     ted: sec(ted), pred: 2 * dni <= 60 ? sec(pred) : null, dny,
     produkty: Object.entries(produkty).sort((a, b) => b[1] - a[1]).slice(0, 10), castecne: dni > 60 };
-  await env.KV.put(k, JSON.stringify(o), { expirationTtl: 1800 });
+  await env.KV.put(k, JSON.stringify(o), { expirationTtl: 1800 }).catch(() => {});
   return o;
 }

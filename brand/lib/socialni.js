@@ -23,14 +23,16 @@ export async function aktualne(env) {
 /* Denní záznam (volá plánovač; uloží se jen jednou za den). */
 export async function zaznamenat(env) {
   const d = den();
-  if (await env.KV.get('stat:den:' + d)) return false;
+  if (await env.KV.get('stat:den:' + d).catch(() => null)) return false;
+  await pripravit(env.DB);
+  if (await env.DB.prepare('SELECT 1 FROM stat_den WHERE den=? LIMIT 1').bind(d).first()) return false; /* záloha, když KV nejde zapsat */
   const a = await aktualne(env);
   if (!a) return false;
   await pripravit(env.DB);
   const hodnoty = [['fb_sledujici', a.facebook?.sledujici], ['ig_sledujici', a.instagram?.sledujici], ['ig_prispevky', a.instagram?.prispevky]].filter(([, v]) => Number.isFinite(v));
   if (!hodnoty.length) return false;
   await env.DB.batch(hodnoty.map(([k, v]) => env.DB.prepare('INSERT INTO stat_den(den,klic,hodnota) VALUES(?,?,?) ON CONFLICT(den,klic) DO UPDATE SET hodnota=excluded.hodnota').bind(d, k, v)));
-  await env.KV.put('stat:den:' + d, '1', { expirationTtl: 2 * 86400 });
+  await env.KV.put('stat:den:' + d, '1', { expirationTtl: 2 * 86400 }).catch(() => {});
   return true;
 }
 
