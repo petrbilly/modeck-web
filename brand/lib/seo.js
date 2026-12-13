@@ -371,7 +371,9 @@ function navrhAlt(src, r, d, vypis) {
   if (!zaklad || GENERICKE.test(zaklad) || /^modeck$/i.test(zaklad)) zaklad = 'Modeck – modulární systém na stůl';
   /* slova ze souboru, která už jsou v základu, vynechat; zbytek počeštit */
   const vZakladu = new Set(bezDia(zaklad).split(/[^a-z0-9]+/).filter(Boolean));
-  const slova = f.split(' ').filter(Boolean).filter((w) => !vZakladu.has(bezDia(w)));
+  const vse = f.split(' ').filter(Boolean);
+  /* slovo těsně před „pohled/detail“ zůstává (boční pohled), i když je v názvu produktu */
+  const slova = vse.filter((w, i) => !vZakladu.has(bezDia(w)) || /^(pohled|detail)$/i.test(vse[i + 1] || ''));
   const malo = !slova.some((w) => w.length > 2) || /^[a-f0-9]{8,}$/i.test(f);
   const cz = slova.map((w) => CESKY[bezDia(w)] ?? w).join(' ').replace(/\s+/g, ' ').trim();
   if (vypis) return malo ? '' : zkrat(cz.charAt(0).toUpperCase() + cz.slice(1), 110);
