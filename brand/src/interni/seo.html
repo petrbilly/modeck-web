@@ -135,7 +135,7 @@ function kde(url,k){let x;try{x=new URL(url)}catch{return{kod:1,t:'v kódu'}}
   if(k==='alt')return S('articles',h,'Obsah → Příspěvky na blogu → otevři článek → klikni na obrázek v textu → Upravit → Alternativní text');return{kod:1,t:'v kódu e-shopu'}}
  if(p==='/o-nas'&&/^(popis|titulek)_/.test(k))return S('pages','o-nas','Obsah → Stránky → O nás → dole „Zobrazení ve výsledcích vyhledávání“ → Upravit → Titulek / Meta popis → Uložit');
  return{kod:1,t:'v kódu e-shopu'}}
-let NAV={},OK={};
+let NAV={},OK={},OTV=null;
 async function kroky(){let n;try{[D,n]=await Promise.all([api('seo?ukoly'),api('seo-navrhy')])}catch(x){o.innerHTML=`<div class="card"><p class="er">${e(x.message)}</p></div>`;return}
  NAV={};for(const x of n.navrhy){const k=x.url+'|'+x.pole;(NAV[k]=NAV[k]||[]).push(x)}kresliKroky()}
 function kresliKroky(){const P=D.problemy,U=D.ukoly||[],sk={};
@@ -145,9 +145,10 @@ function kresliKroky(){const P=D.problemy,U=D.ukoly||[],sk={};
  o.innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><p><span class="cnt2 r">${cr} k opravě</span> <span class="cnt2 g">${cg} opraveno za 30 dní</span></p><span class="m">Seřazeno od toho, co web sráží nejvíc.</span></div>
  <p class="m">Postup: otevři skupinu → u stránky klikni <b>Otevřít v Shopify</b> → oprav podle návodu (návrh textu zkopíruj) → ulož → klikni <b>Opraveno – zkontrolovat</b>. E-shop si data ze Shopify drží v mezipaměti, takže změna se někdy projeví až za 1–5 minut. Položky „v kódu“ opravím já.</p></div>
  <div class="ul">${por.map(([k,g],i)=>{const t=P[k]?.t||k,[proc,jak]=PROC[k]||['',''];
-  return `<details class="uk" ${i===0&&g.r.length?'open':''}><summary><span class="dot ${g.r.length?'r':'g'}"></span><h3>${e(t)}</h3>${g.r.length?`<span class="cnt2 r">${g.r.length} k opravě</span>`:''}${g.g.length?`<span class="cnt2 g">${g.g.length} ✓</span>`:''}</summary>
+  return `<details class="uk" data-g="${k}" ${(OTV?OTV.has(k):i===0&&g.r.length)?'open':''}><summary><span class="dot ${g.r.length?'r':'g'}"></span><h3>${e(t)}</h3>${g.r.length?`<span class="cnt2 r">${g.r.length} k opravě</span>`:''}${g.g.length?`<span class="cnt2 g">${g.g.length} ✓</span>`:''}</summary>
   <div class="ub"><div class="pq"><div><b>Proč na tom záleží</b>${e(proc)}</div><div><b>Co udělat</b>${e(jak)}</div></div>
   ${g.r.map(u=>radek(u,k,false)).join('')}${g.g.map(u=>radek(u,k,true)).join('')}</div></details>`}).join('')||'<div class="card"><p class="ok">Nic k opravě. 🎉</p></div>'}</div>`;
+ o.querySelectorAll('details[data-g]').forEach(d=>d.ontoggle=()=>{OTV=new Set([...o.querySelectorAll('details[data-g][open]')].map(x=>x.dataset.g))});
  o.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>{const i=b.previousElementSibling;navigator.clipboard?.writeText(i.value);b.textContent='Zkopírováno';setTimeout(()=>b.textContent='Kopírovat',1500)});
  o.querySelectorAll('[data-zk]').forEach(b=>b.onclick=()=>zkontroluj(b))}
 function radek(u,k,hot){const w=kde(u.url,k),pole=/^titulek/.test(k)?'titulek':/^popis/.test(k)?'popis':k==='alt'?'alt':'',s=D.stranky.find(x=>x.url===u.url)||{};
@@ -159,7 +160,7 @@ function radek(u,k,hot){const w=kde(u.url,k),pole=/^titulek/.test(k)?'titulek':/
  ${nv.filter(x=>x.nova).slice(0,pole==='alt'?6:1).map(x=>`<div class="nv">${pole==='alt'?`<span class="cnt" style="min-width:110px">${e(x.stara.split('/').pop().split('?')[0].slice(0,28))}</span>`:''}<input type="text" value="${e(x.nova)}" aria-label="Návrh"><button class="bt sm" data-cp>Kopírovat</button></div>`).join('')}
  ${w.jak?`<p class="m" style="font-size:13.5px">${e(w.jak)}</p>`:''}
  <div class="ak">${w.href?`<a class="bt sm hl" href="${e(w.href)}" target="_blank" rel="noopener">Otevřít v Shopify ↗</a>`:''}<button class="bt sm" data-zk="${e(u.url)}" data-k="${k}">Opraveno – zkontrolovat</button><span class="m" style="font-size:13px">${zp?e(zp):''}</span></div>`}</div>`}
-async function zkontroluj(b){const url=b.dataset.zk,k=b.dataset.k;b.disabled=true;b.textContent='Kontroluji…';
+async function zkontroluj(b){const url=b.dataset.zk,k=b.dataset.k;OTV=new Set([...o.querySelectorAll('details[data-g][open]')].map(x=>x.dataset.g));b.disabled=true;b.textContent='Kontroluji…';
  try{const r=await api('seo-znovu',{url});const zust=r.problemy.some(([x])=>x===k);
   OK[url+'|'+k]=zust?'Pořád to tam je. Shopify/e-shop může mít zpoždění, zkus to za pár minut.':'';
   D=await api('seo');kresliKroky()}catch(x){b.disabled=false;b.textContent='Opraveno – zkontrolovat';b.nextElementSibling.textContent=x.message}}
