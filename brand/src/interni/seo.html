@@ -36,6 +36,7 @@ ul{list-style:none;margin:0;padding:0}.pl li{display:flex;gap:10px;align-items:f
 .ri .tp{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.ri .tp a.url{flex:1;min-width:200px}
 .ri .nv{display:flex;gap:8px;align-items:center}.ri .nv input{flex:1}.ri .ak{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .kd{font:600 12px Inter,sans-serif;padding:3px 9px;border-radius:999px;background:#EEE8E1;color:#4A4540}.kd.s{background:#E8F0FA;color:#1D4F8C}
+.fo{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;flex:none;width:72px}.fo img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid #E4DED7;background:#F6F4F1}.fo span{font-size:11px;color:#6B6660}
 .bt.sm{min-height:34px;padding:0 13px;font-size:13px}
 @media(max-width:900px){.hg{grid-template-columns:1fr}.hb{font-size:48px}.wb{grid-template-columns:1fr}}
 </style></head><body><main class="wrap"><header><p class="eb">Interní · SEO</p><h1 id="nadpis">SEO <em>index</em></h1><p class="lead" id="podnadpis">Jak jsou modeck.cz, web.modeck.cz a bio.modeck.cz připravené pro Google. Kontrola běží sama každou noc.</p></header><div id="o" style="display:grid;gap:22px"><p class="m">Načítám…</p></div></main>
@@ -136,6 +137,7 @@ function kde(url,k){let x;try{x=new URL(url)}catch{return{kod:1,t:'v kódu'}}
  if(p==='/o-nas'&&/^(popis|titulek)_/.test(k))return S('pages','o-nas','Obsah → Stránky → O nás → dole „Zobrazení ve výsledcích vyhledávání“ → Upravit → Titulek / Meta popis → Uložit');
  return{kod:1,t:'v kódu e-shopu'}}
 let NAV={},OK={},OTV=null;
+const nahled=(src,stranka,w)=>{try{const u=new URL(src,stranka);if(w&&/cdn\.shopify|\/cdn\//.test(u.href))u.searchParams.set('width',w);return u.href}catch{return src}};
 async function kroky(){let n;try{[D,n]=await Promise.all([api('seo?ukoly'),api('seo-navrhy')])}catch(x){o.innerHTML=`<div class="card"><p class="er">${e(x.message)}</p></div>`;return}
  NAV={};for(const x of n.navrhy){const k=x.url+'|'+x.pole;(NAV[k]=NAV[k]||[]).push(x)}kresliKroky()}
 function kresliKroky(){const P=D.problemy,U=D.ukoly||[],sk={};
@@ -157,7 +159,7 @@ function radek(u,k,hot){const w=kde(u.url,k),pole=/^titulek/.test(k)?'titulek':/
  return `<div class="ri ${hot?'ok':''}"><div class="tp"><span class="dot ${hot?'g':'r'}"></span><a class="url" href="${e(u.url)}" target="_blank" rel="noopener">${cesta(u.url)}</a>${u.info?`<span class="ch">${e(u.info)}</span>`:''}<span class="kd ${w.kod?'':'s'}">${e(w.t)}</span></div>
  ${hot?`<p class="ok" style="font-size:13.5px">Opraveno ${dt(u.opraveno)}</p>`:`
  ${ted?`<p class="m" style="font-size:13.5px">Teď: ${e(ted)} <span class="cnt">(${ted.length} znaků)</span></p>`:''}
- ${nv.filter(x=>x.nova).slice(0,pole==='alt'?6:1).map(x=>`<div class="nv">${pole==='alt'?`<span class="cnt" style="min-width:110px">${e(x.stara.split('/').pop().split('?')[0].slice(0,28))}</span>`:''}<input type="text" value="${e(x.nova)}" aria-label="Návrh"><button class="bt sm" data-cp>Kopírovat</button></div>`).join('')}
+ ${nv.filter(x=>x.nova).slice(0,pole==='alt'?12:1).map((x,i)=>`<div class="nv">${pole==='alt'?`<a class="fo" href="${e(nahled(x.stara,u.url,0))}" target="_blank" rel="noopener" title="${e(x.stara.split('/').pop().split('?')[0])}"><img src="${e(nahled(x.stara,u.url,160))}" alt="" loading="lazy"><span>Fotka ${i+1}</span></a>`:''}<input type="text" value="${e(x.nova)}" aria-label="Návrh"><button class="bt sm" data-cp>Kopírovat</button></div>`).join('')}
  ${w.jak?`<p class="m" style="font-size:13.5px">${e(w.jak)}</p>`:''}
  <div class="ak">${w.href?`<a class="bt sm hl" href="${e(w.href)}" target="_blank" rel="noopener">Otevřít v Shopify ↗</a>`:''}<button class="bt sm" data-zk="${e(u.url)}" data-k="${k}">Opraveno – zkontrolovat</button><span class="m" style="font-size:13px">${zp?e(zp):''}</span></div>`}</div>`}
 async function zkontroluj(b){const url=b.dataset.zk,k=b.dataset.k;OTV=new Set([...o.querySelectorAll('details[data-g][open]')].map(x=>x.dataset.g));b.disabled=true;b.textContent='Kontroluji…';
