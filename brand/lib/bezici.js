@@ -2,7 +2,7 @@
  * Meta: kampaně s effective_status ACTIVE (Marketing API, token z Publikace), denní rozpočet z kampaně nebo součet aktivních sad.
  * Google: kampaně se stavem ENABLED (Google Ads API, lib/googleads.js), denní rozpočet z campaign_budget.
  * Ke každé útrata dnes a za posledních N dní (do včerejška), kliky, zobrazení, nákupy/konverze.
- * K tomu jednotlivé běžící reklamy s náhledem (Přehled → Reklamy, které běží).
+ * K tomu útrata každé kampaně po dnech (graf v Přehledu) a jednotlivé běžící reklamy s náhledem (Přehled → Reklamy, které běží).
  * Výsledek se drží 10 minut v KV (bezi:<dni>). Chyba jedné sítě nezastaví druhou. */
 import { graph, metaUcet } from './pub/ucty.js';
 import { adsPripraveno, hledej } from './googleads.js';
@@ -27,6 +27,9 @@ async function meta(env, dni) {
     fields: `name,campaign_id,creative.thumbnail_width(600).thumbnail_height(600){thumbnail_url,image_url,object_type,video_id,title,body},insights.time_range({"since":"${datum(dni)}","until":"${datum(1)}"}){spend,impressions,inline_link_clicks,actions}`,
     effective_status: ['ACTIVE'], limit: 50 } }).catch(() => ({ data: [] })) : { data: [] };
   const kn = Object.fromEntries(k.map((c) => [c.id, c.name]));
+  const pd = k.length ? await graph(`/${act}/insights`, { token: tok, param: { fields: 'campaign_id,spend', level: 'campaign', time_increment: 1,
+    time_range: { since: datum(dni), until: datum(0) }, filtering: [{ field: 'campaign.id', operator: 'IN', value: k.map((c) => c.id) }], limit: 500 } }).catch(() => ({ data: [] })) : { data: [] };
+  const DNY = {}; for (const x of pd.data || []) (DNY[x.campaign_id] || (DNY[x.campaign_id] = {}))[x.date_start] = +x.spend || 0;
   const reklamy = (ads.data || []).map((x) => { const c = x.creative || {}, i = x.insights?.data?.[0] || {};
     return { sit: 'Meta', id: x.id, nazev: x.name, kampan: kn[x.campaign_id] || '', druh: c.video_id || c.object_type === 'VIDEO' ? 'video' : 'obrazek',
       nahled: c.image_url || c.thumbnail_url || '', text: c.title || c.body || '',
@@ -37,6 +40,7 @@ async function meta(env, dni) {
     const rozp = c.daily_budget ? +c.daily_budget / 100 : sady.reduce((a, s) => a + (+s.daily_budget || 0) / 100, 0);
     return { sit: 'Meta', id: c.id, nazev: c.name, typ: CIL[c.objective] || '', rozpocetDen: rozp || null,
       dnes: { utrata: +(D[c.id]?.spend) || 0, kliky: +(D[c.id]?.inline_link_clicks) || 0 },
+      dny: DNY[c.id] || {},
       ted: { utrata: +i.spend || 0, zobrazeni: +i.impressions || 0, kliky: +i.inline_link_clicks || 0, nakupy: akce(i.actions) } };
   }) };
 }
@@ -48,16 +52,19 @@ async function google(env, dni) {
   const zakl = "FROM campaign WHERE campaign.status = 'ENABLED'";
   const [seznam, obd, dnes] = await Promise.all([
     hledej(env, tok, p.id, `SELECT campaign.id, campaign.name, campaign.advertising_channel_type, campaign.serving_status, campaign_budget.amount_micros ${zakl}`),
-    hledej(env, tok, p.id, `SELECT campaign.id, metrics.cost_micros, metrics.clicks, metrics.impressions, metrics.conversions ${zakl} AND segments.date BETWEEN '${datum(dni)}' AND '${datum(1)}'`),
+    hledej(env, tok, p.id, `SELECT campaign.id, segments.date, metrics.cost_micros, metrics.clicks, metrics.impressions, metrics.conversions ${zakl} AND segments.date BETWEEN '${datum(dni)}' AND '${datum(1)}'`),
     hledej(env, tok, p.id, `SELECT campaign.id, metrics.cost_micros, metrics.clicks ${zakl} AND segments.date DURING TODAY`)
   ]);
   const soucet = (rows) => { const o = {}; for (const x of rows) { const id = x.campaign.id, m = x.metrics || {}, a = o[id] || (o[id] = { utrata: 0, kliky: 0, zobrazeni: 0, nakupy: 0 }); a.utrata += (+m.costMicros || 0) / 1e6; a.kliky += +m.clicks || 0; a.zobrazeni += +m.impressions || 0; a.nakupy += +m.conversions || 0; } return o; };
   const O = soucet(obd), T = soucet(dnes), nula = { utrata: 0, kliky: 0, zobrazeni: 0, nakupy: 0 };
+  const DNY = {}, dnesD = datum(0);
+  for (const x of obd) { const m = DNY[x.campaign.id] || (DNY[x.campaign.id] = {}); m[x.segments.date] = (m[x.segments.date] || 0) + (+x.metrics?.costMicros || 0) / 1e6; }
+  for (const [id, v] of Object.entries(T)) if (v.utrata) (DNY[id] || (DNY[id] = {}))[dnesD] = v.utrata;
   const reklamy = await googleReklamy(env, tok, p.id, dni).catch(() => []);
   return { reklamy, kampane: seznam.filter((x) => x.campaign.servingStatus !== 'ENDED').map((x) => ({
     sit: 'Google', id: x.campaign.id, nazev: x.campaign.name, typ: TYP[x.campaign.advertisingChannelType] || '',
     rozpocetDen: x.campaignBudget?.amountMicros ? +x.campaignBudget.amountMicros / 1e6 : null,
-    dnes: { utrata: T[x.campaign.id]?.utrata || 0, kliky: T[x.campaign.id]?.kliky || 0 }, ted: O[x.campaign.id] || nula })) };
+    dnes: { utrata: T[x.campaign.id]?.utrata || 0, kliky: T[x.campaign.id]?.kliky || 0 }, dny: DNY[x.campaign.id] || {}, ted: O[x.campaign.id] || nula })) };
 }
 
 /* Google: jednotlivé reklamy s náhledem. Performance Max = skupina podkladů (první fotka), Demand Gen a obsahová síť = první

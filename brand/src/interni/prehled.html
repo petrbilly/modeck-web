@@ -80,6 +80,10 @@ tr.sum td{font-weight:700;border-top:2px solid #E4DED7}.dot{display:inline-block
 .bk .f3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}.bk .f3 b{font-size:30px;margin:2px 0}.bk .f3 small{font-size:12px;color:#A8A29B;font-weight:500}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-bottom:18px}.two .card{margin:0;padding:20px 22px}.two .ch{margin-bottom:12px}.two .ch h2{font-size:20px}
 .mk{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}.mk div{background:#F6F4F1;border-radius:14px;padding:12px 14px}.mk b{display:block;font:600 24px/1.1 'Inter Tight',Inter,sans-serif}.mk small{color:#6B6660;font-size:12.5px}.mk b{white-space:nowrap}.mk i{font-style:normal;font-size:12px;font-weight:600;margin-left:6px;vertical-align:3px}@media (max-width:1300px){.mk b i{display:block;margin:2px 0 0;vertical-align:0}}
+.cb{display:flex;flex-direction:column;gap:12px;margin:6px 0 26px}.cb .r{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:6px 16px;align-items:center}
+.cb .n{font-size:13.5px;font-weight:600;display:flex;gap:8px;align-items:center;min-width:0}.cb .n i{width:10px;height:10px;border-radius:3px;flex:none}.cb .n em{font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cb .b{display:flex;flex-direction:column;gap:4px}.cb .b div{display:flex;align-items:center;gap:8px;font-size:12px;color:#6B6660}.cb .b s{display:block;height:9px;border-radius:5px;min-width:2px;text-decoration:none}.cb .b span{white-space:nowrap}
+@media (max-width:700px){.cb .r{grid-template-columns:1fr}}
 .rb{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
 .rb a{display:flex;flex-direction:column;text-decoration:none;color:inherit;border:1px solid #E4DED7;border-radius:16px;overflow:hidden;background:#fff;transition:border-color .15s,transform .15s}.rb a:hover{border-color:#C89D7C;transform:translateY(-2px)}
 .rb .im{position:relative;aspect-ratio:1;background:#1B1A19 center/cover no-repeat;display:grid;place-items:center;color:#9C958D;font-size:13px;text-align:center;padding:14px}
@@ -370,11 +374,19 @@ $('#ss').addEventListener('change',function(e){var c=e.target;if(!c.dataset.kid)
  post('kom-vyrizeno',{id:id,vyrizeno:c.checked}).then(function(){setTimeout(sitTop,600)}).catch(function(x){alert(x.message);c.checked=!c.checked})});
 setInterval(function(){if(!document.hidden)komNacti(false)},180000);
 
-function rb(){var el=$('#rb');api('bezi?dni='+D).then(function(d){var A=d.reklamy||[];
+var BARVY=['#C89D7C','#2B2724','#6F8FAF','#8A5E3E','#7FA07F','#B5A99A','#A26A8C','#D9C2AE'];
+function grafKampani(K){if(!K.length)return'';var rady=K.map(function(x,i){return{n:x.sit+' · '+x.nazev,c:BARVY[i%BARVY.length],map:x.dny||{},f:kc}});
+ var mu=Math.max.apply(null,K.map(function(x){return x.ted.utrata}))||1,mk=Math.max.apply(null,K.map(function(x){return x.ted.kliky}))||1;
+ return'<h3>Útrata běžících kampaní po dnech</h3>'+grafRady(rady,'Útrata běžících kampaní po dnech')+
+  '<h3 style="margin-top:22px">Srovnání kampaní · '+D+' dní</h3><div class="cb">'+K.map(function(x,i){var t=x.ted,c=BARVY[i%BARVY.length];
+   return'<div class="r"><div class="n"><i style="background:'+c+'"></i><em title="'+esc(x.nazev)+'">'+esc(x.nazev)+'</em></div><div class="b">'+
+    '<div><s style="width:'+(t.utrata/mu*100)+'%;background:'+c+'"></s><span>'+kc(t.utrata)+(x.rozpocetDen?' · rozpočet '+kc(x.rozpocetDen)+'/den':'')+'</span></div>'+
+    '<div><s style="width:'+(t.kliky/mk*100)+'%;background:'+c+';opacity:.45"></s><span>'+cz(t.kliky)+' kliků'+(t.kliky?' · '+kc(t.utrata/t.kliky)+'/klik':'')+(t.nakupy?' · '+cz(Math.round(t.nakupy))+(x.sit==='Google'?' konverzí':' nákupů'):'')+'</span></div></div></div>'}).join('')+'</div>'}
+function rb(){var el=$('#rb');api('bezi?dni='+D).then(function(d){var A=d.reklamy||[],G=grafKampani(d.kampane||[]);
  $('#rbk').textContent='Meta · Google Ads · útrata za '+D+' dní';
  var ch=(d.chyby||[]).length?'<p class="note" style="margin-top:12px">'+esc(d.chyby.join(' · '))+'</p>':'';
- if(!A.length){el.innerHTML='<p class="empty">Teď neběží žádná reklama.</p>'+ch;return}
- el.innerHTML='<div class="rb">'+A.map(function(x){var t=x.ted,g=x.sit==='Google';
+ if(!A.length){el.innerHTML=G+'<p class="empty">Teď neběží žádná reklama.</p>'+ch;return}
+ el.innerHTML=G+'<h3>Reklamy</h3><div class="rb">'+A.map(function(x){var t=x.ted,g=x.sit==='Google';
   var im=x.nahled?'<div class="im" style="background-image:url(\''+esc(x.nahled)+'\')">':x.druh==='text'?'<div class="im tx">'+esc(x.text||x.nazev):'<div class="im">'+(x.druh==='shopping'?'Shopping<br>fotky produktů z Merchant Center':'bez náhledu');
   return'<a href="'+esc(x.odkaz)+'" target="_blank" rel="noopener" title="'+esc(x.nazev+(x.text?' – '+x.text:''))+'">'+im+'<span class="st'+(g?' g':'')+'">'+x.sit+'</span>'+(x.druh==='video'?'<span class="pl">▶</span>':'')+'</div>'+
    '<div class="tx2"><b>'+esc(x.nazev)+'</b><small>'+esc(x.kampan)+(x.fotek?' · '+x.fotek+' fotek':'')+'</small><span>'+kc(t.utrata)+' · '+cz(t.kliky)+' kliků'+(t.kliky?' · '+kc(t.utrata/t.kliky)+'/klik':'')+(t.nakupy?' · '+cz(Math.round(t.nakupy))+(g?' konv.':' nák.'):'')+'</span></div></a>'}).join('')+'</div>'+ch
