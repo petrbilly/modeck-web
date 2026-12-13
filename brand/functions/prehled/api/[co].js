@@ -6,6 +6,7 @@ import { reklamy } from '../../../lib/reklamy.js';
 import { bezici } from '../../../lib/bezici.js';
 import { objednavky } from '../../../lib/shopify.js';
 import { komunikace, vyrizeno as komVyrizeno } from '../../../lib/komunikace.js';
+import { prehled as seoPrehled, navrhy as seoNavrhy, kolo as seoKolo, krok as seoKrok, ulozPlan as seoPlan, tabulky as seoTabulky } from '../../../lib/seo.js';
 import { navstevy, firmyWeb, webFirma, formulare, vyrizeno } from '../../../lib/prehled.js';
 
 const chyba = (e) => json({ chyba: e.name === 'TimeoutError' ? 'Služba neodpověděla, zkus to znovu.' : /D1_|SQLITE/.test(e.message) ? 'Databáze neodpověděla, zkus to znovu.' : e.message }, 400);
@@ -22,6 +23,8 @@ export async function onRequestGet({ request, env, params }) {
     if (params.co === 'firmy') return json(await firmyWeb(env, dni, u.searchParams.get('web') || ''));
     if (params.co === 'komunikace') return json(await komunikace(env, { obnovit: u.searchParams.has('obnovit') }));
     if (params.co === 'formulare') return json(await formulare(env, dni));
+    if (params.co === 'seo') return json({ ...(await seoPrehled(env)), spravce: true });
+    if (params.co === 'seo-navrhy') { await seoTabulky(env.DB); return json({ navrhy: await seoNavrhy(env.DB), wp: false, spravce: true }); }
   } catch (e) { return chyba(e); }
   return json({ chyba: 'Neplatný požadavek' }, 404);
 }
@@ -33,6 +36,9 @@ export async function onRequestPost({ request, env, params }) {
     if (params.co === 'firma') return json(await webFirma(env, d));
     if (params.co === 'kom-vyrizeno') return json(await komVyrizeno(env, d));
     if (params.co === 'vyrizeno') return json(await vyrizeno(env, d));
+    if (params.co === 'seo-kolo') return json(await seoKolo(env));
+    if (params.co === 'seo-krok') return json(await seoKrok(env, 4));
+    if (params.co === 'seo-plan') { await seoTabulky(env.DB); await seoPlan(env.DB, d); return json({ ok: true }); }
   } catch (e) { return chyba(e); }
   return json({ chyba: 'Neplatný požadavek' }, 404);
 }

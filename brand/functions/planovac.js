@@ -3,6 +3,7 @@
  * zámek v KV jich spotřeboval 1 440 a shodil přihlášení i cache). */
 import { beh } from '../lib/pub/site.js';
 import { zaznamenat } from '../lib/socialni.js';
+import { planovac as seo } from '../lib/seo.js';
 export async function onRequest({ request, env }) {
   const h = { 'cache-control': 'no-store', 'content-type': 'application/json' };
   const ted = Date.now();
@@ -13,6 +14,7 @@ export async function onRequest({ request, env }) {
   try {
     const v = await beh(env, { origin: new URL(request.url).origin });
     v.sledujici = await zaznamenat(env).catch((e) => 'chyba: ' + e.message); /* jednou denně stav sledujících FB a IG */
+    if (env.DB) v.seo = await seo(env).catch((e) => 'chyba: ' + e.message); /* SEO kontrola: kolo v noci, jinak 2 stránky */
     return new Response(JSON.stringify(v), { headers: h });
   }
   catch (e) { return new Response(JSON.stringify({ chyba: e.message }), { status: 500, headers: h }); }

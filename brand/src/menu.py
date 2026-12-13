@@ -24,6 +24,13 @@ NAV = [
     ('pub-google', 'Nová reklama Google Ads', '/publikace/reklama-google/', 'sub', 'Vyhledávání · Performance Max · Demand Gen'),
     ('pub-sprava', 'Správa kampaní', '/publikace/kampane/', 'sub', 'zapnout, pozastavit, rozpočet · Meta i Google'),
     ('pub-pruvodce', 'Průvodce kampaněmi', '/publikace/pruvodce/', 'sub', 'co Meta a Google nabízí · struktura pro Modeck'),
+    ('seo', 'SEO', '/prehled/seo/'),
+    # podmenu SEO (vzor brand manuálu AMiT)
+    ('seo-index', 'SEO index', '/prehled/seo/', 'sub', 'modeck.cz · web · bio'),
+    ('seo-stranky', 'Stránky webu', '/prehled/seo/stranky/', 'sub', 'skóre a co opravit u každé stránky'),
+    ('seo-nove', 'Nové na webu', '/prehled/seo/nove/', 'sub', 'nové a změněné stránky'),
+    ('seo-opravy', 'Hromadné opravy', '/prehled/seo/opravy/', 'sub', 'návrhy titulků, popisů a alt textů'),
+    ('seo-plan', 'Plán SEO', '/prehled/seo/plan/', 'sub', 'co udělat a co je hotovo'),
 ]
 
 CSS = '''
@@ -73,7 +80,7 @@ def html(active):
         elif x and x[0] == 'sub':
             cur = ' aria-current="page"' if k == active else ''
             polozky.append(f'<a class="sub" href="{h}"{cur}>{t}<small>{x[1]}</small></a>')
-        elif k == 'publikace' and str(active).startswith('pub-'):
+        elif (k == 'publikace' and str(active).startswith('pub-')) or (k == 'seo' and str(active).startswith('seo-')):
             polozky.append(f'<a class="rod" href="{h}">{t}</a>')
         else:
             cur = ' aria-current="page"' if k == active else ''
