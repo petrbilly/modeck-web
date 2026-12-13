@@ -98,7 +98,13 @@ tr.sum td{font-weight:700;border-top:2px solid #E4DED7}.dot{display:inline-block
 .pp .th{width:44px;height:44px;border-radius:8px;background:#ECE7E1 center/cover;display:grid;place-items:center;font-size:10px;color:#8C8680}.pp p{margin:0;color:#6B6660;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .st{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;margin-right:6px}.st.plan{background:#FFE7CC;color:#9A4A00}.st.hotovo{background:#DDF5E8;color:#067A43}.st.chyba{background:#FFE1E1;color:#B1080E}.st.bezi{background:#FFE7CC;color:#9A4A00}
 .jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px}.jump a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid #D9D4CE;background:#fff;text-decoration:none;font-size:14px;font-weight:600}.jump a:hover{border-color:#111}.jump a.pr{background:#111;color:#fff;border-color:#111}
-.card{scroll-margin-top:16px}
+.card,.band{scroll-margin-top:128px}
+.lista{position:sticky;top:0;z-index:40;margin:0 -14px 22px;padding:12px 14px 10px;background:rgba(244,241,236,.93);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .2s,box-shadow .2s}
+.lista.st{border-radius:0 0 18px 18px;border-bottom-color:#E4DED7;box-shadow:0 8px 24px rgba(17,17,17,.06)}
+.lista .jump{margin:0 0 10px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}.lista .jump::-webkit-scrollbar{display:none}
+.lista .jump a{flex:none;min-height:38px}.lista .jump a.ak{background:#111;color:#fff;border-color:#111}.lista .jump a.ven{margin-left:auto}
+.lista .wsel{margin:0}
+.dal{display:inline-flex;align-items:center;margin-top:16px;min-height:40px;padding:0 16px;border-radius:999px;background:#111;color:#fff;text-decoration:none;font-size:14px;font-weight:600}.dal:hover{background:#2B2724}
 @media (max-width:1000px){.bt4{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}
 @media (max-width:560px){.bt4{grid-template-columns:1fr}.mk{grid-template-columns:1fr 1fr}}
 @media (max-width:700px){.wrap{padding:28px 18px 60px}h1{font-size:40px}.card{padding:20px 18px}}
@@ -111,19 +117,22 @@ tr.sum td{font-weight:700;border-top:2px solid #E4DED7}.dot{display:inline-block
  <div class="tools"><div class="seg" id="obdobi" role="group" aria-label="Období"><button data-d="7" aria-pressed="false">7 dní</button><button data-d="28" aria-pressed="true">28 dní</button><button data-d="90" aria-pressed="false">90 dní</button></div><a href="/odhlasit">Odhlásit</a></div>
 </div>
 
-<section class="band" aria-label="Souhrn"><div class="bh"><b>Na první pohled</b><a href="#s-hss" id="bwait" hidden></a><span id="bhk"></span></div><div class="bt4">
+<div class="lista" id="lista">
+<nav class="jump" aria-label="Rozcestník"><a href="#s-top">Souhrn</a><a href="#s-hkb">Kampaně, které běží</a><a href="#s-hrb">Běžící reklamy</a><a href="#s-hwe">Návštěvy webů</a><a href="#s-hsh">Objednávky</a><a href="#s-hrk">Reklamy</a><a href="#s-hso">Sociální sítě</a><a href="#s-hga">Google Analytics</a><a href="#s-hfi">Firmy na webu</a><a href="#s-hfo">Formuláře</a><a class="ven" href="/publikace/">Publikace na sítě →</a></nav>
+<div class="wsel"><span>Web</span><div class="seg" id="web" role="group" aria-label="Web"><button data-w="" aria-pressed="true">Vše</button><button data-w="modeck.cz" aria-pressed="false">modeck.cz</button><button data-w="web.modeck.cz" aria-pressed="false">web.modeck.cz</button><button data-w="bio.modeck.cz" aria-pressed="false">bio.modeck.cz</button></div></div>
+</div>
+
+<section class="band" aria-label="Souhrn" id="s-top"><div class="bh"><b>Na první pohled</b><a href="#s-hss" id="bwait" hidden></a><span id="bhk"></span></div><div class="bt4">
 <a class="bk" href="#s-hsh" id="b-obj"><small>Objednávky</small><b>…</b><span></span></a>
 <a class="bk" href="#s-hfo" id="b-for"><small>Kontaktní formuláře</small><div class="f3"><div><b>…</b><small>dnes</small></div><div><b>…</b><small>tento týden</small></div><div><b>…</b><small>tento měsíc</small></div></div><span></span></a>
 <a class="bk" href="#s-hwe" id="b-web"><small>Lidé na webech</small><b>…</b><span></span></a>
 <a class="bk" href="#s-hrk" id="b-rek"><small>Útrata za reklamy</small><b>…</b><span></span></a>
 </div></section>
 <div class="two">
-<section class="card" aria-labelledby="hkb"><div class="ch"><h2 id="hkb">Kampaně, které běží</h2><span id="kbk"></span></div><div id="kb"><p class="empty">Načítám…</p></div></section>
+<section class="card" aria-labelledby="hkb" id="s-hkb"><div class="ch"><h2 id="hkb">Kampaně, které běží</h2><span id="kbk"></span></div><div id="kb"><p class="empty">Načítám…</p></div><a class="dal" href="#s-hrb">Graf, srovnání a vizuály běžících reklam ↓</a></section>
 <section class="card" aria-labelledby="hss" id="s-hss"><div class="ch"><h2 id="hss">Sociální sítě</h2><div class="tb" role="group" aria-label="Síť" id="sst"><button data-t="ig" aria-pressed="true">Instagram</button><button data-t="fb" aria-pressed="false">Facebook</button><button data-t="kom" aria-pressed="false">Komentáře<span class="cn" id="cn-kom"></span></button><button data-t="zpr" aria-pressed="false">Zprávy<span class="cn" id="cn-zpr"></span></button><button data-t="plan" aria-pressed="false">Plán</button></div></div><div id="ss"><p class="empty">Načítám…</p></div></section>
 </div>
 <section class="card" aria-labelledby="hrb" id="s-hrb"><div class="ch"><h2 id="hrb">Reklamy, které běží</h2><span id="rbk"></span></div><div id="rb"><p class="empty">Načítám…</p></div></section>
-<nav class="jump" aria-label="Podrobnosti"><a class="pr" href="#s-hwe">Návštěvy webů</a><a href="#s-hsh">Objednávky</a><a href="#s-hrk">Reklamy</a><a href="#s-hso">Sociální sítě</a><a href="#s-hga">Google Analytics</a><a href="#s-hfi">Firmy na webu</a><a href="#s-hfo">Formuláře</a><a href="/publikace/">Publikace na sítě →</a></nav>
-<div class="wsel"><span>Web</span><div class="seg" id="web" role="group" aria-label="Web"><button data-w="" aria-pressed="true">Vše</button><button data-w="modeck.cz" aria-pressed="false">modeck.cz</button><button data-w="web.modeck.cz" aria-pressed="false">web.modeck.cz</button><button data-w="bio.modeck.cz" aria-pressed="false">bio.modeck.cz</button></div></div>
 
 <section class="card" aria-labelledby="hwe" id="s-hwe"><div class="ch"><h2 id="hwe">Návštěvy webů</h2><span id="wek">vlastní počítadlo · stejné měření na všech webech</span></div><div id="we"><p class="empty">Načítám…</p></div></section>
 
@@ -391,6 +400,11 @@ function rb(){var el=$('#rb');api('bezi?dni='+D).then(function(d){var A=d.reklam
   return'<a href="'+esc(x.odkaz)+'" target="_blank" rel="noopener" title="'+esc(x.nazev+(x.text?' – '+x.text:''))+'">'+im+'<span class="st'+(g?' g':'')+'">'+x.sit+'</span>'+(x.druh==='video'?'<span class="pl">▶</span>':'')+'</div>'+
    '<div class="tx2"><b>'+esc(x.nazev)+'</b><small>'+esc(x.kampan)+(x.fotek?' · '+x.fotek+' fotek':'')+'</small><span>'+kc(t.utrata)+' · '+cz(t.kliky)+' kliků'+(t.kliky?' · '+kc(t.utrata/t.kliky)+'/klik':'')+(t.nakupy?' · '+cz(Math.round(t.nakupy))+(g?' konv.':' nák.'):'')+'</span></div></a>'}).join('')+'</div>'+ch
 }).catch(function(e){el.innerHTML='<p class="empty">'+esc(e.message)+'</p>'})}
+(function(){var L=document.getElementById('lista');if(!L)return;var A=[].slice.call(L.querySelectorAll('.jump a[href^="#"]')),S=A.map(function(a){return document.querySelector(a.getAttribute('href'))});
+ function akt(){var y=L.getBoundingClientRect().bottom+24,k=-1;S.forEach(function(x,i){if(x&&x.getBoundingClientRect().top<=y)k=i});
+  A.forEach(function(a,i){a.classList.toggle('ak',i===k)});L.classList.toggle('st',L.getBoundingClientRect().top<=0&&window.scrollY>0);
+  if(k>=0){var a=A[k],n=L.querySelector('.jump');if(a.offsetLeft<n.scrollLeft||a.offsetLeft+a.offsetWidth>n.scrollLeft+n.clientWidth)n.scrollTo({left:a.offsetLeft-20,behavior:'smooth'})}}
+ var t;window.addEventListener('scroll',function(){if(t)return;t=requestAnimationFrame(function(){t=0;akt()})},{passive:true});window.addEventListener('resize',akt);setTimeout(akt,300)})();
 function vse(){R.web=null;R.so=null;we();sh();rk();rb();so();ga();fi();fo();forTop();topVse()}
 komNacti(false);
 $('#obdobi').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;D=+b.dataset.d;
