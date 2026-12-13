@@ -356,16 +356,26 @@ function navrhPopisu(r, vypis) {
   if (zak.length < 110) zak = zak.replace(/[\s.]*$/, '.') + ' Bez vrtání a šroubování, vyrobeno v České republice.';
   return zkrat(zak, 155);
 }
+/* Slova z názvů souborů bez diakritiky → česky (popisky fotek Modecku). */
+const CESKY = { predni: 'přední', bocni: 'boční', zadni: 'zadní', spodni: 'spodní', horni: 'horní', sikmy: 'šikmý', sikmo: 'šikmo', pohled: 'pohled', detail: 'detail',
+  liste: 'liště', lista: 'lišta', listy: 'lišty', stolu: 'stolu', stul: 'stůl', stole: 'stole', deska: 'deska', desce: 'desce', dub: 'dub', dubova: 'dubová', dubove: 'dubové', cerna: 'černá', cerne: 'černé',
+  drzak: 'držák', drzaku: 'držáku', policka: 'polička', policce: 'poličce', mobil: 'mobil', mobilem: 'mobilem', tablet: 'tablet', tabletem: 'tabletem', notebook: 'notebook', notebookem: 'notebookem',
+  sluchatka: 'sluchátka', sluchatky: 'sluchátky', loupedeck: 'Loupedeck', monitor: 'monitor', monitorem: 'monitorem', s: 's', se: 'se', v: 'v', na: 'na', pracovni: 'pracovní', pracovnim: 'pracovním', kancelar: 'kancelář', kancelari: 'kanceláři',
+  magnet: 'magnet', magnetem: 'magnetem', magsafe: 'MagSafe', modularni: 'modulární', system: 'systém', a: 'a', bez: 'bez', s_: 's' };
+const bezDia = (t) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 function navrhAlt(src, r, d, vypis) {
-  let f = decodeURIComponent((src.split('?')[0].split('/').pop() || '')).replace(/\.[a-z0-9]+$/i, '').replace(/[-_.]+/g, ' ')
-    .replace(/\b(\d+x\d+|scaled|rotated|e\d{6,}|kopie|copy|nahled|náhled|banner|web|bila|bily|cerna|final|modeck|shopify|files|img|dsc|image|photo|screenshot|snimek|whatsapp|\d{1,4})\b/gi, ' ').replace(/\s+/g, ' ').trim();
-  let zaklad = (d.h1?.[0] || r.titulek || '').replace(/\s*[-–|]\s*MODECK\s*$/i, '').trim();
-  if (!zaklad || GENERICKE.test(zaklad)) zaklad = 'Modeck – systém na stůl';
-  const malo = f.split(' ').filter((w) => w.length > 2).length < 2 || /^[a-f0-9]{8,}$/i.test(f);
-  if (vypis) return malo ? '' : zkrat(f.charAt(0).toUpperCase() + f.slice(1), 110);
-  if (malo) f = zaklad;
-  else f = f.charAt(0).toUpperCase() + f.slice(1) + (zaklad && !f.toLowerCase().includes(zaklad.toLowerCase().slice(0, 12)) ? ' – ' + zaklad : '');
-  return zkrat(f, 110);
+  let f = decodeURIComponent((src.split('?')[0].split('/').pop() || '')).replace(/\.[a-z0-9]+$/i, '').replace(/_[a-f0-9]{6,}$/i, '').replace(/[-_.]+/g, ' ')
+    .replace(/\b(\d+x\d+|scaled|rotated|e\d{6,}|kopie|copy|nahled|náhled|banner|web|final|modeck|shopify|files|img|dsc|image|photo|screenshot|snimek|whatsapp|\d{1,4})\b/gi, ' ').replace(/\s+/g, ' ').trim();
+  /* základ = název stránky/produktu (titulek bez „| MODECK“; H1 jen když chybí, u e-shopu bývá H1 logo) */
+  let zaklad = (r.titulek || d.h1?.[0] || '').replace(/\s*[-–|]\s*MODECK\s*$/i, '').trim();
+  if (!zaklad || GENERICKE.test(zaklad) || /^modeck$/i.test(zaklad)) zaklad = 'Modeck – modulární systém na stůl';
+  /* slova ze souboru, která už jsou v základu, vynechat; zbytek počeštit */
+  const vZakladu = new Set(bezDia(zaklad).split(/[^a-z0-9]+/).filter(Boolean));
+  const slova = f.split(' ').filter(Boolean).filter((w) => !vZakladu.has(bezDia(w)));
+  const malo = !slova.some((w) => w.length > 2) || /^[a-f0-9]{8,}$/i.test(f);
+  const cz = slova.map((w) => CESKY[bezDia(w)] ?? w).join(' ').replace(/\s+/g, ' ').trim();
+  if (vypis) return malo ? '' : zkrat(cz.charAt(0).toUpperCase() + cz.slice(1), 110);
+  return zkrat(malo ? zaklad : zaklad + ' – ' + cz, 110);
 }
 export async function navrhy(db) {
   const R = (await db.prepare('SELECT url,web,typ,jazyk,wp_id,wp_typ,titulek,popis,h1,perex,obrazky,problemy,data FROM seo_stranky WHERE v_sitemape=1 AND stav=200').all()).results;
