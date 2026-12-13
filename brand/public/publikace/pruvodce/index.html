@@ -44,6 +44,12 @@ textarea{min-height:170px;resize:vertical;line-height:1.55}
 .pvd h2{font:600 clamp(24px,3vw,32px)/1.15 'Inter Tight',Inter,sans-serif;margin:46px 0 8px;letter-spacing:-.01em}.pvd h2 em{font-style:normal;color:#8A5E3E}
 .pvd h3{font:600 17px/1.3 'Inter Tight',Inter,sans-serif;margin:0 0 6px}
 .pvd p.sub{color:#5A5550;margin:0 0 18px;max-width:760px}
+.lista{position:sticky;top:0;z-index:40;margin:6px -14px 10px;padding:10px 14px;background:rgba(246,244,241,.93);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .2s,box-shadow .2s}
+.lista.st{border-radius:0 0 18px 18px;border-bottom-color:#E4DED7;box-shadow:0 8px 24px rgba(17,17,17,.06)}
+.lista .toc{margin:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.lista .toc::-webkit-scrollbar{display:none}
+.lista .toc a{flex:none}.lista .toc a.ak{background:#111;color:#fff;border-color:#111}
+.pvd h2{scroll-margin-top:80px}
+@media (max-width:900px){.lista{top:60px}.pvd h2{scroll-margin-top:140px}}
 .toc{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}.toc a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #D9D4CE;background:#fff;color:#111;text-decoration:none;font:600 13px Inter,sans-serif}.toc a:hover{border-color:#111}
 /* trychtýř */
 .fun{display:flex;flex-direction:column;gap:8px;margin:14px 0}
@@ -116,7 +122,7 @@ body{padding-left:var(--mw)}
 <main class="wrap pvd">
 <p class="eb">Interní · reklamy</p><h1>Průvodce <em>kampaněmi</em></h1>
 <p class="lead">Co všechno Meta (Facebook, Instagram) a Google Ads nabízí a jak z toho stavět kampaně pro Modeck. Na konci najdeš, kde co uděláš přímo v brand manuálu.</p>
-<nav class="toc"><a href="#trychtyr">Trychtýř</a><a href="#meta">Meta</a><a href="#google">Google Ads</a><a href="#modeck">Struktura pro Modeck</a><a href="#semafor">Semafor a rytmus</a><a href="#postup">Jak na to tady</a></nav>
+<div class="lista" id="lista"><nav class="toc"><a href="#trychtyr">Trychtýř</a><a href="#meta">Meta</a><a href="#google">Google Ads</a><a href="#modeck">Struktura pro Modeck</a><a href="#semafor">Semafor a rytmus</a><a href="#postup">Jak na to tady</a></nav></div>
 
 <h2 id="trychtyr">Kampaně podle <em>fáze nákupu</em></h2>
 <p class="sub">Člověk Modeck nejdřív musí poznat, pak o něm přemýšlet a pak koupit. Každá fáze má jiné kampaně. Začínáme od spodu (nákup a hledání), nahoru přidáváme, až funguje měření.</p>
@@ -188,4 +194,11 @@ body{padding-left:var(--mw)}
 
 <p class="zdroje">Stav k 13. 12. 2026. Zdroje: <a href="https://influee.co/blog/meta-campaign-objectives" rel="noopener">Influee – Meta campaign objectives (2026)</a> · <a href="https://adlibrary.com/posts/advantage-plus-sales-campaigns-2026" rel="noopener">AdLibrary – Advantage+ Sales 2026</a> · <a href="https://growth-onomics.com/meta-advantage-plus-placements-2026-changes/" rel="noopener">Growth-onomics – Advantage+ placements 2026</a> · <a href="https://support.google.com/google-ads/answer/10724817" rel="noopener">Google – Performance Max</a> · <a href="https://business.google.com/us/accelerate/announcements/google-ads-highlights-of-2026/" rel="noopener">Google Ads – highlights 2026</a> · rozpočet a semafor: projekt Modeck (MODECK_07, MODECK_08).</p>
 </main>
+<script>
+(function(){var L=document.getElementById('lista');if(!L)return;var A=[].slice.call(L.querySelectorAll('a[href^="#"]')),S=A.map(function(a){return document.querySelector(a.getAttribute('href'))}),n=L.querySelector('.toc');
+ function akt(){var y=L.getBoundingClientRect().bottom+30,k=-1;S.forEach(function(x,i){if(x&&x.getBoundingClientRect().top<=y)k=i});
+  A.forEach(function(a,i){a.classList.toggle('ak',i===k)});L.classList.toggle('st',window.scrollY>L.offsetTop-70);
+  if(k>=0){var a=A[k];if(a.offsetLeft<n.scrollLeft||a.offsetLeft+a.offsetWidth>n.scrollLeft+n.clientWidth)n.scrollTo({left:a.offsetLeft-20,behavior:'smooth'})}}
+ addEventListener('scroll',akt,{passive:true});addEventListener('resize',akt);akt()})();
+</script>
 </body></html>
