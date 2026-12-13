@@ -8,7 +8,15 @@
 export const DNI = [7, 28, 90];
 const VERZE = '2026-10';
 /* Udělená oprávnění (uložená při propojení). */
-export const shopifyScope = async (env) => String((await env.KV.get('shop:offline', 'json'))?.scope || '');
+export async function shopifyScope(env, potreba = '') {
+  const o = await env.KV.get('shop:offline', 'json'), sc = String(o?.scope || '');
+  if (!potreba || sc.includes(potreba)) return sc;
+  /* Oprávnění se dají změnit i v adminu obchodu (nová verze aplikace) – zjistit skutečný stav a uložit. */
+  const d = await gql(env, '{currentAppInstallation{accessScopes{handle}}}').catch(() => null);
+  const nove = (d?.currentAppInstallation?.accessScopes || []).map((x) => x.handle).join(',');
+  if (nove && o) await env.KV.put('shop:offline', JSON.stringify({ ...o, scope: nove })).catch(() => {});
+  return nove || sc;
+}
 export const shopifyPripraveno = (env) => !!(env.SHOPIFY_SHOP && env.SHOPIFY_CLIENT_ID && env.SHOPIFY_CLIENT_SECRET);
 
 /* Zápis pro SEO (Opravy krok po kroku): popisy a titulky (metapole global), alt texty fotek (fileUpdate). */

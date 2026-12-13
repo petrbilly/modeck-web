@@ -35,8 +35,8 @@ export async function zapsat(env, d, kdo = 'brand manuál') {
   const t = cil(d.url), pole = String(d.pole || ''), hodnota = String(d.hodnota || '').replace(/\s+/g, ' ').trim();
   if (!t || !t.pole.includes(pole)) throw new Error('Tohle se do Shopify nahrát nedá, opraví se v kódu e-shopu.');
   if (hodnota.length < 3 || hodnota.length > (pole === 'popis' ? 320 : pole === 'alt' ? 512 : 120)) throw new Error('Text je moc krátký nebo dlouhý.');
-  const sc = await shopifyScope(env);
   const potreba = pole === 'alt' ? 'write_files' : t.typ === 'product' ? 'write_products' : 'write_content';
+  const sc = await shopifyScope(env, potreba);
   if (!sc.includes(potreba)) throw Object.assign(new Error('Shopify zatím nedovoluje zápis. Propoj Shopify znovu a odsouhlas nová oprávnění.'), { propojit: true });
 
   const klic = pole === 'titulek' ? 'title_tag' : 'description_tag';
