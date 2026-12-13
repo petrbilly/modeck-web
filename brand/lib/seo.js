@@ -360,7 +360,7 @@ function navrhPopisu(r, vypis) {
 const CESKY = { predni: 'přední', bocni: 'boční', zadni: 'zadní', spodni: 'spodní', horni: 'horní', sikmy: 'šikmý', sikmo: 'šikmo', pohled: 'pohled', detail: 'detail',
   liste: 'liště', lista: 'lišta', listy: 'lišty', stolu: 'stolu', stul: 'stůl', stole: 'stole', deska: 'deska', desce: 'desce', dub: 'dub', dubova: 'dubová', dubove: 'dubové', cerna: 'černá', cerne: 'černé',
   drzak: 'držák', drzaku: 'držáku', policka: 'polička', policce: 'poličce', mobil: 'mobil', mobilem: 'mobilem', tablet: 'tablet', tabletem: 'tabletem', notebook: 'notebook', notebookem: 'notebookem',
-  sluchatka: 'sluchátka', sluchatky: 'sluchátky', loupedeck: 'Loupedeck', monitor: 'monitor', monitorem: 'monitorem', s: 's', se: 'se', v: 'v', na: 'na', pracovni: 'pracovní', pracovnim: 'pracovním', kancelar: 'kancelář', kancelari: 'kanceláři',
+  sluchatka: 'sluchátka', sluchatky: 'sluchátky', loupedeck: 'Loupedeck', monitor: 'monitor', monitorem: 'monitorem', s: 's', se: 'se', v: 'v', na: 'na', pracovni: 'pracovní', pracovnim: 'pracovním', pracovniho: 'pracovního', pracovnich: 'pracovních', kancelar: 'kancelář', kancelari: 'kanceláři',
   magnet: 'magnet', magnetem: 'magnetem', magsafe: 'MagSafe', modularni: 'modulární', system: 'systém', a: 'a', bez: 'bez', s_: 's' };
 const bezDia = (t) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 function navrhAlt(src, r, d, vypis) {
@@ -375,7 +375,10 @@ function navrhAlt(src, r, d, vypis) {
   const malo = !slova.some((w) => w.length > 2) || /^[a-f0-9]{8,}$/i.test(f);
   const cz = slova.map((w) => CESKY[bezDia(w)] ?? w).join(' ').replace(/\s+/g, ' ').trim();
   if (vypis) return malo ? '' : zkrat(cz.charAt(0).toUpperCase() + cz.slice(1), 110);
-  return zkrat(malo ? zaklad : zaklad + ' – ' + cz, 110);
+  if (malo || /^(pohled|detail|fotka)$/i.test(cz)) return zkrat(zaklad, 110);
+  /* „a Loupedeck přední pohled“ → „… na tablet a Loupedeck – přední pohled“ */
+  const m = cz.match(/^((?:a|s|se)\s+\S+)\s*(.*)$/);
+  return zkrat(m ? zaklad + ' ' + m[1] + (m[2] ? ' – ' + m[2] : '') : zaklad + ' – ' + cz, 110);
 }
 export async function navrhy(db) {
   const R = (await db.prepare('SELECT url,web,typ,jazyk,wp_id,wp_typ,titulek,popis,h1,perex,obrazky,problemy,data FROM seo_stranky WHERE v_sitemape=1 AND stav=200').all()).results;
