@@ -16,7 +16,7 @@ import { adsPripraveno, hledej, VERZE } from './googleads.js';
 import { tokenOAuth } from './ga.js';
 
 const CZ = 'geoTargetConstants/2203', CESTINA = 'languageConstants/1021', NEPOLIT = 'DOES_NOT_CONTAIN_EU_POLITICAL_ADVERTISING';
-const FIRMA = 'Modeck', ESHOP = 'https://www.modeck.cz';
+const FIRMA = 'Modeck', ESHOP = 'https://modeck.cz';
 
 async function pripojeni(env) {
   const p = await adsPripraveno(env);
