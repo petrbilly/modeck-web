@@ -86,7 +86,7 @@ export async function kolo(env) {
       const typ = { products: 'product', pages: 'page', collections: 'collection', blogs: 'post' }[sm] || sm;
       for (const m of t.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
         const loc = ent((m[1].match(/<loc>\s*([^<\s]+)\s*<\/loc>/) || [])[1] || ''), lm = (m[1].match(/<lastmod>\s*([^<\s]+)/) || [])[1] || '';
-        if (host(loc) === host(W)) { adresy.set(loc, { url: loc, web: host(W), typ: new URL(loc).pathname === '/' ? 'page' : typ, lastmod: lm, jazyk: 'cs' }); pocet++; }
+        if (host(loc) === host(W)) { adresy.set(loc, { url: loc, web: host(W), typ: typCesty(new URL(loc).pathname, typ), lastmod: lm, jazyk: 'cs' }); pocet++; }
       }
     };
     for (const m of mapy) await projdi(m, 0);
@@ -116,6 +116,16 @@ export async function kolo(env) {
   const web = { robots: Object.values(webInfo).every((w) => w.robots), robotsSitemap: !!webInfo['modeck.cz']?.robotsSitemap, sitemap: adresy.size, weby: webInfo, kdy: n };
   await ulozStav(db, 'kolo', { od: n, do: null, celkem: adresy.size, web });
   return { celkem: adresy.size };
+}
+
+/* Typ stránky podle adresy (modeck.cz má vlastní adresy /produkty/, /blog/…), jinak podle sitemapy. */
+function typCesty(p, typ) {
+  if (p === '/') return 'page';
+  if (/^\/(produkty|products|obchod)\/[^/]+/.test(p)) return 'product';
+  if (/^\/(obchod|collections)\/?$/.test(p) || /^\/collections\//.test(p)) return 'collection';
+  if (/^\/blog(s)?\/.+/.test(p)) return 'post';
+  if (/^\/(obchodni-podminky|podminky-|zasady-|kontaktni-informace)/.test(p)) return 'pravni';
+  return typ === 'jine' ? 'page' : typ;
 }
 
 /* Plánovač: kolo jednou denně po 0:20 v Praze (když dnes ještě neproběhlo), jinak krok. */
