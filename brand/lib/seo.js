@@ -165,6 +165,8 @@ export function rozbor(html, url) {
     if (/aria-hidden=["']true|role=["']presentation/i.test(t)) continue;
     const src = atr(t, 'src') || atr(t, 'data-src') || '';
     if (!src || src.startsWith('data:') || /\.svg(\?|$)/i.test(src) && /logo|icon|ikon/i.test(src)) continue;
+    /* záměrně prázdný alt u ozdob (ikony, piktogram, logo, sprite) je správně */
+    if (alt !== null && /ikona|icon|piktogram|wordmark|sprite|zavorka|logo/i.test(src)) continue;
     const id = ((atr(t, 'class') || '').match(/wp-image-(\d+)/) || [])[1];
     if (!bez.some((b) => b.src === src)) bez.push({ src: src.slice(0, 300), id: id ? +id : null });
   }

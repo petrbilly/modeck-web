@@ -111,12 +111,14 @@ page = f'''<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#111111">
-<title>Modeck – modulární systém na tvůj stůl</title>
+<title>Modeck na Instagramu – e-shop, novinky, video a kontakt</title>
 <meta name="description" content="Modeck – modulární systém na tvůj stůl. Navrženo v Dánsku, vyrobeno v České republice. E-shop, novinky, video a kontakt.">
 <meta property="og:title" content="Modeck – modulární systém na tvůj stůl">
 <meta property="og:description" content="Navrženo v Dánsku · Vyrobeno v České republice">
 <meta property="og:image" content="https://bio.modeck.cz/assets/hlavicka-33a5e93b.webp">
 <meta property="og:url" content="https://bio.modeck.cz/">
+<link rel="canonical" href="https://bio.modeck.cz/">
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"Organization","name":"Modeck, s.r.o.","alternateName":"MODECK","url":"https://modeck.cz/","logo":"https://bio.modeck.cz/favicon.svg","email":"info@modeck.cz","telephone":"+420774789054","address":{{"@type":"PostalAddress","streetAddress":"Pekařská 621/7","addressLocality":"Praha 5","postalCode":"155 00","addressCountry":"CZ"}},"sameAs":["https://www.instagram.com/modeck.cz/","https://www.tiktok.com/@modeck_cz","https://www.facebook.com/modeck.cz","https://web.modeck.cz/"]}}</script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 {helmet.strip()}
 </head>
