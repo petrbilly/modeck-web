@@ -1,0 +1,191 @@
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Modeck – brand manuál · Průvodce kampaněmi</title><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{background:#F6F4F1}body{margin:0;color:#111;font:400 15px/1.5 Inter,Arial,sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}:focus-visible{outline:3px solid #C89D7C;outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:34px 28px 60px}
+.eb{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#8A5E3E;margin:0 0 8px}
+h1{font:600 40px/1 'Inter Tight',Inter,sans-serif;letter-spacing:-.03em;margin:0}h1 em{font-style:normal;color:#8A5E3E}
+.lead{color:#5A5550;margin:8px 0 24px;max-width:720px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:22px;align-items:start}@media(max-width:980px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid #E4DED7;border-radius:18px;padding:22px 24px;margin-bottom:18px}
+.h{display:flex;align-items:baseline;gap:12px;margin:0 0 14px}.h b{font:700 13px/1 'Inter Tight',Inter,sans-serif;color:#8A5E3E}.h h2{font:600 20px/1.2 'Inter Tight',Inter,sans-serif;margin:0}
+label{display:block;margin:14px 0 6px;font-weight:600;font-size:14px}.hint{color:#6B6660;font-size:13px;margin:6px 0 0}
+input[type=text],input[type=number],input[type=date],textarea,select{width:100%;border:1px solid #CFC8C0;border-radius:10px;background:#fff;padding:11px 13px}
+textarea{min-height:170px;resize:vertical;line-height:1.55}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:6px}.seg button{border:1.5px solid #D9D4CE;background:#fff;border-radius:999px;min-height:40px;padding:0 16px;font-weight:600;cursor:pointer}.seg button[aria-pressed=true]{background:#111;color:#fff;border-color:#111}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;border:0;background:#C89D7C;color:#111;font-weight:700;font-size:16px;cursor:pointer;text-decoration:none}.btn:hover{background:#D9B293}.btn:disabled{background:#ddd;color:#888;cursor:not-allowed}.btn.k{background:#111;color:#fff}.btn.big{width:100%}
+.pv{background:#111;border-radius:14px;overflow:hidden}.pv video{display:block;width:100%;max-height:520px;background:#111}
+.note{background:#F6F4F1;border-radius:12px;padding:12px 14px;font-size:14px;color:#4A4540;margin-top:12px}.note b{color:#111}
+.warn{background:#FFE7CC;color:#7A3D00;border-radius:12px;padding:12px 14px;font-size:14px;margin-top:12px}.err{background:#FFE1E1;color:#9B1C14}.ok{background:#DDF5E8;color:#0B5E36}
+.steps{list-style:none;margin:10px 0 0;padding:0;font-size:14px}.steps li{padding:4px 0;color:#6B6660}.steps li.on{color:#111;font-weight:600}.steps li.done{color:#2F7A4E}
+.empty{color:#6B6660;background:#F6F4F1;border-radius:14px;padding:18px 20px}
+[hidden]{display:none!important}
+
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:0 0 18px}
+.seg2{display:flex;background:#fff;border:1px solid #E4DED7;border-radius:999px;padding:3px}.seg2 button{border:0;background:none;font:600 13px Inter,sans-serif;padding:7px 14px;border-radius:999px;cursor:pointer;color:#4A4540}.seg2 button[aria-pressed=true]{background:#111;color:#fff}
+.sit{margin:0 0 22px}.sit h2{display:flex;align-items:center;gap:10px;margin:0 0 12px;font:600 22px 'Inter Tight',Inter,sans-serif}.sit h2 small{font:500 13px Inter,sans-serif;color:#6B6660}
+.km{display:flex;flex-direction:column;gap:10px}
+.kp{background:#fff;border:1px solid #E4DED7;border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.kp.on{border-color:#BFD9C5}
+.kp .nm{display:flex;align-items:center;gap:10px;min-width:0}.kp .nm b{font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kp .nm button{border:0;background:none;color:#8C8680;cursor:pointer;font-size:14px;padding:2px 4px}.kp .nm button:hover{color:#111}
+.pill{font:700 11px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:4px 9px;border-radius:999px;white-space:nowrap}.pill.on{background:#E3F2E6;color:#1F6B33}.pill.off{background:#F1EBE4;color:#6B6660}
+.kp .mt{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:#4A4540}.kp .mt span b{color:#111}
+.kp .ak{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:4px;border-top:1px solid #F0ECE7;padding-top:12px}
+.kp .ak button,.kp .ak a{display:inline-flex;align-items:center;min-height:36px;padding:0 13px;border-radius:999px;border:1px solid #D9D4CE;background:#fff;font:600 13px Inter,sans-serif;color:#111;cursor:pointer;text-decoration:none;white-space:nowrap}
+.kp .ak button:hover,.kp .ak a:hover{border-color:#111}.kp .ak .zap{background:#111;color:#fff;border-color:#111}.kp .ak .del{color:#9B1C14}.kp .ak .del.pt,.kp .ak .zap.pt{background:#9B1C14;border-color:#9B1C14;color:#fff}
+.rz{display:inline-flex;align-items:center;gap:6px}.rz input{width:92px;min-height:36px;padding:0 10px;border:1px solid #D9D4CE;border-radius:10px;font:600 14px Inter,sans-serif}
+.kp .msg{font-size:13px}
+.kp .nm .rz{flex:1;min-width:0}.kp .nm .rz input{flex:1;width:auto;min-width:0}.kp .nm .rz button{display:inline-flex;align-items:center;min-height:36px;padding:0 13px;border-radius:999px;border:1px solid #111;background:#111;color:#fff;font:600 13px Inter,sans-serif;white-space:nowrap}.kp .msg.ok{color:#1F6B33}.kp .msg.er{color:#9B1C14}
+.prazdno{background:#fff;border:1px dashed #D9D4CE;border-radius:16px;padding:18px;color:#6B6660;font-size:14px}
+
+
+.pvd h2{font:600 clamp(24px,3vw,32px)/1.15 'Inter Tight',Inter,sans-serif;margin:46px 0 8px;letter-spacing:-.01em}.pvd h2 em{font-style:normal;color:#8A5E3E}
+.pvd h3{font:600 17px/1.3 'Inter Tight',Inter,sans-serif;margin:0 0 6px}
+.pvd p.sub{color:#5A5550;margin:0 0 18px;max-width:760px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}.toc a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #D9D4CE;background:#fff;color:#111;text-decoration:none;font:600 13px Inter,sans-serif}.toc a:hover{border-color:#111}
+/* trychtýř */
+.fun{display:flex;flex-direction:column;gap:8px;margin:14px 0}
+.fr{display:grid;grid-template-columns:170px 1fr 1fr;gap:8px;align-items:stretch}
+.fr .st{border-radius:14px;color:#fff;padding:14px 16px;display:flex;flex-direction:column;justify-content:center}.fr .st b{font:600 16px 'Inter Tight',Inter,sans-serif}.fr .st small{opacity:.8;font-size:12px}
+.fr:nth-child(1) .st{background:#111;margin-right:0}.fr:nth-child(2) .st{background:#2B2724;margin-left:10px}.fr:nth-child(3) .st{background:#8A5E3E;margin-left:20px}.fr:nth-child(4) .st{background:#C89D7C;color:#111;margin-left:30px}
+.fr .bx{background:#fff;border:1px solid #E4DED7;border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.45}.fr .bx i{font-style:normal;font:700 10.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:4px}
+.fr .bx.m i{color:#1F3F8F}.fr .bx.g i{color:#1F6B33}
+.fh{display:grid;grid-template-columns:170px 1fr 1fr;gap:8px;font:700 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8C8680;padding:0 4px}
+/* karty */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.cd{background:#fff;border:1px solid #E4DED7;border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;position:relative}
+.cd p{margin:0;font-size:13.5px;color:#3F3A35;line-height:1.5}.cd .k{font-size:12.5px;color:#6B6660}.cd .k b{color:#111}
+.cd.hl{border:2px solid #C89D7C}.cd.off{opacity:.6}
+.tag{display:inline-flex;align-self:flex-start;font:700 10.5px Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;padding:4px 8px;border-radius:7px}
+.tag.m{background:#E6ECFA;color:#1F3F8F}.tag.g{background:#E3F2E6;color:#1F6B33}.tag.d{background:#C89D7C;color:#111}.tag.x{background:#EEE9E3;color:#6B6660}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:860px){.two2{grid-template-columns:1fr}.fr,.fh{grid-template-columns:1fr}.fr .st{margin-left:0!important}}
+.lst{margin:0;padding-left:18px;font-size:13.5px;line-height:1.55;color:#3F3A35}.lst li{margin:3px 0}
+/* struktura Modecku */
+.str{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;align-items:stretch}
+.sb{border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px;color:#111;background:#fff;border:1px solid #E4DED7}
+.sb .kc{font:600 26px 'Inter Tight',Inter,sans-serif}.sb .kc small{font:500 13px Inter,sans-serif;color:#6B6660}
+.bar{height:12px;border-radius:6px;display:flex;overflow:hidden;margin:14px 0 6px}.bar span{display:block}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:#4A4540}.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.sem{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}@media (max-width:760px){.sem{grid-template-columns:1fr}}
+.sm{border-radius:16px;padding:16px;color:#111}.sm b{font:600 17px 'Inter Tight',Inter,sans-serif;display:block;margin-bottom:4px}.sm p{margin:0;font-size:13.5px}
+.sm.z{background:#E3F2E6}.sm.o{background:#FBEFD9}.sm.c{background:#F8E1DD}
+/* postup */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.stp{background:#fff;border:1px solid #E4DED7;border-radius:16px;padding:16px;position:relative}.stp::before{counter-increment:s;content:counter(s);position:absolute;top:14px;right:16px;font:600 28px 'Inter Tight',Inter,sans-serif;color:#E4DED7}
+.stp b{display:block;font:600 15.5px 'Inter Tight',Inter,sans-serif;margin-bottom:4px;padding-right:30px}.stp p{margin:0;font-size:13.5px;color:#3F3A35}.stp a{color:#8A5E3E;font-weight:600}
+.zdroje{font-size:12.5px;color:#6B6660;margin-top:40px}.zdroje a{color:#6B6660}
+</style><style>
+:root{--mw:248px}
+body{padding-left:var(--mw)}
+.mnu{position:fixed;inset:0 auto 0 0;width:var(--mw);z-index:50;display:flex;flex-direction:column;background:#FFFFFF;border-right:1px solid #E4DED7;font-family:Inter,system-ui,sans-serif;box-sizing:border-box;padding:22px 14px 18px;overflow-y:auto}
+.mnu *{box-sizing:border-box}
+.mnu .br{display:flex;flex-direction:column;gap:8px;padding:4px 10px 22px;text-decoration:none}
+.mnu .br img{height:24px;width:auto;align-self:flex-start;display:block}
+.mnu .br span{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#8A5E3E}
+.mnu nav{display:flex;flex-direction:column;gap:2px;flex:1}
+.mnu .sk{margin:16px 10px 6px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#8C8680;display:flex;align-items:center;gap:6px}
+.mnu .sk svg{width:12px;height:12px}
+.mnu nav a{position:relative;display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:10px;text-decoration:none;font-size:15px;font-weight:500;color:#3F3A35}
+.mnu nav a:hover{background:#F4F0EB;color:#111111}
+.mnu nav a[aria-current=page]{background:#F1EBE4;color:#111111;font-weight:600}
+.mnu nav a[aria-current=page]::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:3px;background:#C89D7C}
+.mnu nav a.sub{min-height:0;padding:7px 12px 7px 24px;margin-left:12px;border-left:1px solid #E4DED7;border-radius:0 10px 10px 0;flex-direction:column;align-items:flex-start;gap:1px;font-size:14px}
+.mnu nav a.sub small{font-size:11.5px;font-weight:400;color:#8C8680;line-height:1.3}
+.mnu nav a.sub[aria-current=page]::before{top:6px;bottom:6px;left:-1px}
+.mnu nav a.rod{font-weight:600;color:#111111}
+.mnu .ft{display:flex;flex-direction:column;gap:8px;padding:18px 4px 0}
+.mnu .shop{display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;border-radius:999px;background:#C89D7C;color:#111111;text-decoration:none;font-size:14px;font-weight:600}
+.mnu .shop:hover{background:#D9B293}
+.mnu .ft .wl{font-size:13px;color:#6B6660;text-decoration:none;padding:0 8px}.mnu .ft .wl:hover{color:#111111}
+.mnu-top{display:none}
+.mnu a:focus-visible,.mnu-top button:focus-visible{outline:3px solid #C89D7C;outline-offset:2px}
+@media (max-width:900px){
+ body{padding-left:0;padding-top:60px}
+ .mnu-top{display:flex;position:fixed;inset:0 0 auto 0;height:60px;z-index:51;align-items:center;justify-content:space-between;padding:0 16px;background:rgba(255,255,255,.96);border-bottom:1px solid #E4DED7;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+ .mnu-top img{height:22px;display:block}
+ .mnu-top button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid #D9D4CE;border-radius:999px;background:#FFFFFF;font:600 14px Inter,sans-serif;color:#111111;cursor:pointer}
+ .mnu{top:60px;transform:translateX(-100%);transition:transform .25s ease;box-shadow:0 20px 50px rgba(17,17,17,.12)}
+ body.mnu-on .mnu{transform:none}
+}
+@media (prefers-reduced-motion:reduce){.mnu{transition:none}}
+</style>
+</head><body>
+<div class="mnu-top"><a href="/" aria-label="Modeck – úvod brand manuálu"><img src="/assets/ostatni/modeck-logo-tmave.svg" alt="Modeck"></a><button type="button" aria-expanded="false" aria-controls="mnu" onclick="var o=document.body.classList.toggle('mnu-on');this.setAttribute('aria-expanded',o)">Menu</button></div><aside class="mnu" id="mnu"><a class="br" href="/" aria-label="Modeck – úvod brand manuálu"><img src="/assets/ostatni/modeck-logo-tmave.svg" alt="Modeck"><span>Brand manuál</span></a><nav aria-label="Sekce brand manuálu"><a href="/">Úvod</a><div class="sk">Značka</div><a href="/logo.html">Logo a barvy</a><div class="sk">Kampaně</div><a href="/online.html">Online kampaně</a><a href="/reels.html">Reels</a><div class="sk">Obsah</div><a href="/fotky.html">Fotky</a><a href="/videa.html">Videa</a><a href="/kontakt.html">Kontakt</a><div class="sk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Interní</div><a href="/prehled/">Přehled webu</a><a class="rod" href="/publikace/">Publikace na sítě</a><a class="sub" href="/publikace/">Publikování na sítě<small>Instagram · Facebook · YouTube · LinkedIn</small></a><a class="sub" href="/publikace/reklama/">Nová reklama Meta<small>Facebook a Instagram</small></a><a class="sub" href="/publikace/reklama-google/">Nová reklama Google Ads<small>Vyhledávání · Performance Max · Demand Gen</small></a><a class="sub" href="/publikace/kampane/">Správa kampaní<small>zapnout, pozastavit, rozpočet · Meta i Google</small></a><a class="sub" href="/publikace/pruvodce/" aria-current="page">Průvodce kampaněmi<small>co Meta a Google nabízí · struktura pro Modeck</small></a></nav><div class="ft"><a class="shop" href="https://www.modeck.cz" target="_blank" rel="noopener">E-shop ↗</a><a class="wl" href="https://web.modeck.cz" target="_blank" rel="noopener">web.modeck.cz ↗</a></div></aside>
+<main class="wrap pvd">
+<p class="eb">Interní · reklamy</p><h1>Průvodce <em>kampaněmi</em></h1>
+<p class="lead">Co všechno Meta (Facebook, Instagram) a Google Ads nabízí a jak z toho stavět kampaně pro Modeck. Na konci najdeš, kde co uděláš přímo v brand manuálu.</p>
+<nav class="toc"><a href="#trychtyr">Trychtýř</a><a href="#meta">Meta</a><a href="#google">Google Ads</a><a href="#modeck">Struktura pro Modeck</a><a href="#semafor">Semafor a rytmus</a><a href="#postup">Jak na to tady</a></nav>
+
+<h2 id="trychtyr">Kampaně podle <em>fáze nákupu</em></h2>
+<p class="sub">Člověk Modeck nejdřív musí poznat, pak o něm přemýšlet a pak koupit. Každá fáze má jiné kampaně. Začínáme od spodu (nákup a hledání), nahoru přidáváme, až funguje měření.</p>
+<div class="fh"><span>Fáze</span><span>Meta (Facebook, Instagram)</span><span>Google Ads</span></div>
+<div class="fun">
+ <div class="fr"><div class="st"><b>Povědomí</b><small>„Co to je?“</small></div><div class="bx m"><i>Meta</i>Cíl <b>Povědomí</b> nebo <b>Interakce</b>: video a Reels, levný dosah, sběr lidí, kteří video dokoukali.</div><div class="bx g"><i>Google</i><b>Demand Gen</b> v Discover a Gmailu (u nás bez YouTube), <b>obsahová síť</b>.</div></div>
+ <div class="fr"><div class="st"><b>Zvažování</b><small>„Hodí se mi to?“</small></div><div class="bx m"><i>Meta</i>Cíl <b>Návštěvnost</b> (vstup pro nový pixel), karusel základna + doplňky, video s detailem lišty.</div><div class="bx g"><i>Google</i><b>Vyhledávání</b> na dotazy jako organizér na stůl, podstavec pod monitor; <b>Demand Gen</b> na podobné publikum.</div></div>
+ <div class="fr"><div class="st"><b>Nákup</b><small>„Beru.“</small></div><div class="bx m"><i>Meta</i>Cíl <b>Prodej</b> (Advantage+), optimalizace na nákup; remarketing na návštěvníky webu a košíku.</div><div class="bx g"><i>Google</i><b>Vyhledávání</b> na značku „modeck“, <b>Shopping</b> z Merchant Center, později <b>Performance Max</b>.</div></div>
+ <div class="fr"><div class="st"><b>Věrnost</b><small>„Přikoupím doplněk.“</small></div><div class="bx m"><i>Meta</i>Vlastní publikum <b>zákazníků</b>: nabídka doplňků (držák na mobil, polička…).</div><div class="bx g"><i>Google</i>Seznam zákazníků v Performance Max / Demand Gen jako signál.</div></div>
+</div>
+
+<h2 id="meta">Meta: <em>6 cílů</em> kampaně</h2>
+<p class="sub">Cíl se volí při založení a nejde změnit, změna znamená novou kampaň a nové učení. U Modecku je hlavní <b>Prodej</b>; <b>Návštěvnost</b> jen na rozjezd nového pixelu.</p>
+<div class="cards">
+ <div class="cd"><span class="tag m">Povědomí</span><h3>Dosah a zapamatování</h3><p>Ukáže reklamu co nejvíc lidem za nejnižší cenu. Na video a představení značky.</p><span class="k">Modeck: <b>později</b>, až poběží prodej</span></div>
+ <div class="cd"><span class="tag m">Návštěvnost</span><h3>Kliky na web</h3><p>Optimalizuje na proklik nebo načtení stránky. Levné kliky, ale ne nutně kupující.</p><span class="k">Modeck: <b>na start nového pixelu</b>; Propagovat ho umí</span></div>
+ <div class="cd"><span class="tag m">Interakce</span><h3>Reakce, zprávy, sledující</h3><p>Lajky, komentáře, zprávy, zhlédnutí videa. Pro růst profilu a sběr publika.</p><span class="k">Modeck: <b>volitelně</b> pro Reels</span></div>
+ <div class="cd"><span class="tag m">Kontakty</span><h3>Formuláře a poptávky</h3><p>Formulář přímo na Facebooku/Instagramu nebo na webu.</p><span class="k">Modeck: <b>B2B a velkoobchod</b></span></div>
+ <div class="cd off"><span class="tag x">Aplikace</span><h3>Instalace aplikace</h3><p>Propagace mobilní aplikace.</p><span class="k">Modeck: <b>nepoužíváme</b></span></div>
+ <div class="cd hl"><span class="tag d">Prodej · hlavní</span><h3>Nákupy na e-shopu</h3><p>Optimalizuje na nákup přes Meta pixel. Advantage+ je od února 2026 výchozí: publikum, umístění, rozpočet i kreativa jsou automatické, dají se ale vypnout.</p><span class="k">Modeck: <b>hlavní kampaň</b>; Propagovat ho umí</span></div>
+</div>
+<div class="two2" style="margin-top:12px">
+ <div class="cd"><h3>Formáty</h3><ul class="lst"><li><b>Video a Reels</b> 9:16 – ukázka lišty, cvaknutí magnetu, před/po stole</li><li><b>Obrázek</b> 1:1 nebo 4:5 – detail, benefity</li><li><b>Karusel</b> – základna + doplňky, každý snímek jiný doplněk</li><li><b>Sbírka / katalog</b> – produkty ze Shopify (vyžaduje katalog)</li></ul></div>
+ <div class="cd"><h3>Umístění a cílení</h3><ul class="lst"><li><b>Advantage+ umístění</b>: Feed, Stories, Reels, Marketplace, Messenger… U cílů Prodej, Kontakty, Interakce a Aplikace se od října 2026 umístění v sadě ručně nevybírají; Povědomí a Návštěvnost je vybrat mohou.</li><li><b>Publikum</b>: široké (Advantage+), vlastní (návštěvníci webu, košík, zákazníci, kdo dokoukal video), podobná publika.</li><li><b>Učení</b>: změna rozpočtu nad ~20 %, nová kreativa nebo cílení restartují učení – měnit max. jednou týdně.</li></ul></div>
+</div>
+
+<h2 id="google">Google Ads: <em>typy kampaní</em></h2>
+<p class="sub">Google nemá „cíle“ jako Meta, ale typy kampaní podle toho, kde se reklama ukáže. Klíčová je strategie nabídek a měření konverzí.</p>
+<div class="cards">
+ <div class="cd hl"><span class="tag d">Vyhledávání · první</span><h3>Textové reklamy na dotazy</h3><p>Ukáže se, když někdo hledá. Klíčová slova ve frázové nebo přesné shodě, vylučující slova. Nově <b>AI Max</b> rozšiřuje dotazy a texty.</p><span class="k">Modeck: <b>značka + nákupní dotazy</b>; tady v Nová reklama Google Ads</span></div>
+ <div class="cd"><span class="tag g">Shopping</span><h3>Produkty s fotkou a cenou</h3><p>Reklamy z produktového feedu v Merchant Center (Shopify). Bez klíčových slov, Google páruje sám.</p><span class="k">Modeck: <b>pozastavená kampaň DESKS</b>; nejdřív zkontrolovat Merchant Center</span></div>
+ <div class="cd"><span class="tag g">Performance Max</span><h3>Všude najednou</h3><p>Jedna kampaň přes Vyhledávání, Shopping, Discover, Gmail, obsahovou síť, Mapy a YouTube. Potřebuje měřené nákupy, signály publika a hodně podkladů.</p><span class="k">Modeck: <b>až po prvních nákupech</b>; test ukázal sílu „Slabá“</span></div>
+ <div class="cd"><span class="tag g">Demand Gen</span><h3>Obrázky v Discover a Gmailu</h3><p>Vizuální reklama podobná Metě, kanály volitelné (u nás YouTube vypnutý). Vyšší minimum: 50 Kč/den Google odmítl, 250 Kč prošlo.</p><span class="k">Modeck: <b>povědomí a remarketing</b>, od 250 Kč/den</span></div>
+ <div class="cd"><span class="tag g">Obsahová síť</span><h3>Bannery na webech</h3><p>Levný dosah na partnerských webech Googlu. Spíš remarketing než akvizice.</p><span class="k">Modeck: <b>volitelně</b>, remarketing</span></div>
+ <div class="cd off"><span class="tag x">Video · YouTube</span><h3>Video reklamy</h3><p>In-stream, Shorts, in-feed. Potřebuje video na YouTube kanálu.</p><span class="k">Modeck: <b>odloženo</b> (YouTube až po auditu)</span></div>
+</div>
+<div class="two2" style="margin-top:12px">
+ <div class="cd"><h3>Strategie nabídek</h3><ul class="lst"><li><b>Maximalizace kliků</b> – start bez dat o nákupech (naše Vyhledávání, Demand Gen)</li><li><b>Maximalizace konverzí</b> – jakmile se měří nákupy (naše PMax)</li><li><b>Cílová CPA</b> – „chci nákup do 1 000 Kč“, po cca 15–30 nákupech</li><li><b>Cílová ROAS</b> – návratnost, až bude víc objednávek</li></ul></div>
+ <div class="cd"><h3>Klíčová slova Modecku</h3><ul class="lst"><li><b>Ano:</b> modeck, organizér na stůl, podstavec / nástavec pod monitor, organizace pracovního stolu, polička na stůl, držák na mobil na stůl</li><li><b>Vyloučit:</b> [psací stůl], [pracovní stůl] v přesné shodě (hledají celý stůl), výškově nastavitelný</li><li>Hledanost ověřit v Plánovači klíčových slov.</li></ul></div>
+</div>
+
+<h2 id="modeck">Doporučená <em>struktura</em> pro Modeck</h2>
+<p class="sub">Test na 30 dní za 12 000 Kč (podle rozpočtu z MODECK_08). Málo kampaní, ať se rozpočet netříští a systémy se mají z čeho učit.</p>
+<div class="bar"><span style="width:58.3%;background:#111"></span><span style="width:12.5%;background:#8A5E3E"></span><span style="width:20.8%;background:#4E8A5D"></span><span style="width:8.4%;background:#D9D4CE"></span></div>
+<div class="leg"><span><i style="background:#111"></i>Meta noví zákazníci 7 000 Kč</span><span><i style="background:#8A5E3E"></i>Meta remarketing 1 500 Kč</span><span><i style="background:#4E8A5D"></i>Google Vyhledávání 2 500 Kč</span><span><i style="background:#D9D4CE"></i>Rezerva 1 000 Kč</span></div>
+<div class="str" style="margin-top:14px">
+ <div class="sb"><span class="tag m">Meta · Prodej</span><b>Noví zákazníci</b><span class="kc">~233 Kč<small>/den</small></span><p class="k" style="margin:0;font-size:13px">1 kampaň, 3–4 kreativy: Reels s lištou, karusel doplňků, statika s benefity.</p></div>
+ <div class="sb"><span class="tag m">Meta · Prodej</span><b>Remarketing</b><span class="kc">~50 Kč<small>/den</small></span><p class="k" style="margin:0;font-size:13px">Návštěvníci webu a košíku: překonání obav, pozvánka do Prahy vyzkoušet.</p></div>
+ <div class="sb"><span class="tag g">Google · Vyhledávání</span><b>Značka + nákupní dotazy</b><span class="kc">~83 Kč<small>/den</small></span><p class="k" style="margin:0;font-size:13px">„modeck“ a dotazy s nákupním úmyslem; vylučující slova.</p></div>
+ <div class="sb"><span class="tag x">Rezerva</span><b>Na to, co vyjde</b><span class="kc">1 000 Kč</span><p class="k" style="margin:0;font-size:13px">Přidat tam, kde je nejnižší cena za nákup.</p></div>
+</div>
+<p class="note" style="margin-top:12px"><b>Podmínka startu:</b> testovací objednávka potvrdí, že Meta i Google vidí košík a nákup (pixel, Google tag). Bez toho se kampaně na prodej nemají z čeho učit. <b>Doplňky samostatně</b> nepropagovat novým lidem, jen stávajícím zákazníkům. <b>Performance Max</b> až po prvních nákupech.</p>
+
+<h2 id="semafor">Semafor a <em>týdenní rytmus</em></h2>
+<div class="sem">
+ <div class="sm z"><b>Zelená · CPA do 1 000 Kč</b><p>Po aspoň 10 nákupech přidat rozpočet o 20–30 %.</p></div>
+ <div class="sm o"><b>Oranžová · 1 000–1 400 Kč</b><p>Měnit kreativu a cílovou stránku, rozpočet nezvyšovat.</p></div>
+ <div class="sm c"><b>Červená · nad 1 400 Kč</b><p>Nebo 3 000 Kč utraceno bez nákupu při ověřeném měření → zastavit.</p></div>
+</div>
+<div class="cd" style="margin-top:12px"><h3>Každé pondělí</h3><ul class="lst"><li>Přehled → útrata, objednávky, cena za nákup za 7 a 28 dní (graf běžících kampaní).</li><li>Únava kreativy: CTR pod 1 % nebo frekvence nad 3–4 → nová kreativa.</li><li>Jedna změna týdně (rozpočet ±20 %, nová kreativa), ať se neresetuje učení.</li><li>Konkurence: balolo.de, solomko-table.com v Meta Ad Library.</li></ul></div>
+
+<h2 id="postup">Jak na to <em>tady</em></h2>
+<div class="steps">
+ <div class="stp"><b>Video na Metu</b><p>V <a href="/reels.html">Reels</a> nebo <a href="/online.html">Online kampaních</a> klikni u videa na <b>Propagovat</b>. Funguje po ověření firmy u Mety.</p></div>
+ <div class="stp"><b>Reklama na Googlu</b><p><a href="/publikace/reklama-google/">Nová reklama Google Ads</a>: Vyhledávání, Performance Max nebo Demand Gen, vždy pozastavená.</p></div>
+ <div class="stp"><b>Zapnout a řídit</b><p><a href="/publikace/kampane/">Správa kampaní</a>: zapnout, pozastavit, rozpočet, přejmenovat, smazat – Meta i Google.</p></div>
+ <div class="stp"><b>Vyhodnotit</b><p><a href="/prehled/#s-hkb">Přehled</a>: běžící kampaně, graf útraty, náhledy reklam, objednávky. Nebo widget na ploše.</p></div>
+</div>
+
+<p class="zdroje">Stav k 13. 12. 2026. Zdroje: <a href="https://influee.co/blog/meta-campaign-objectives" rel="noopener">Influee – Meta campaign objectives (2026)</a> · <a href="https://adlibrary.com/posts/advantage-plus-sales-campaigns-2026" rel="noopener">AdLibrary – Advantage+ Sales 2026</a> · <a href="https://growth-onomics.com/meta-advantage-plus-placements-2026-changes/" rel="noopener">Growth-onomics – Advantage+ placements 2026</a> · <a href="https://support.google.com/google-ads/answer/10724817" rel="noopener">Google – Performance Max</a> · <a href="https://business.google.com/us/accelerate/announcements/google-ads-highlights-of-2026/" rel="noopener">Google Ads – highlights 2026</a> · rozpočet a semafor: projekt Modeck (MODECK_07, MODECK_08).</p>
+</main>
+</body></html>

@@ -123,6 +123,11 @@ os.makedirs(os.path.join(out, 'publikace', 'kampane'), exist_ok=True)
 t = open(os.path.join(here, 'interni', 'kampane.html'), encoding='utf-8').read()
 open(os.path.join(out, 'publikace', 'kampane', 'index.html'), 'w', encoding='utf-8').write(menu.vloz(t, 'pub-sprava'))
 print('OK publikace/kampane/index.html')
+# Průvodce kampaněmi (co Meta a Google nabízí, struktura pro Modeck) – /publikace/pruvodce/
+os.makedirs(os.path.join(out, 'publikace', 'pruvodce'), exist_ok=True)
+t = open(os.path.join(here, 'interni', 'pruvodce.html'), encoding='utf-8').read()
+open(os.path.join(out, 'publikace', 'pruvodce', 'index.html'), 'w', encoding='utf-8').write(menu.vloz(t, 'pub-pruvodce'))
+print('OK publikace/pruvodce/index.html')
 # Widget statistik (malé okno, instalovatelné jako aplikace na Macu i Windows) – /prehled/widget/, bez menu
 os.makedirs(os.path.join(out, 'prehled', 'widget'), exist_ok=True)
 shutil.copy(os.path.join(here, 'interni', 'widget.html'), os.path.join(out, 'prehled', 'widget', 'index.html'))

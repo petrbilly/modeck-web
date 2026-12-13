@@ -23,6 +23,7 @@ NAV = [
     ('pub-meta', 'Nová reklama Meta', '/publikace/reklama/', 'sub', 'Facebook a Instagram'),
     ('pub-google', 'Nová reklama Google Ads', '/publikace/reklama-google/', 'sub', 'Vyhledávání · Performance Max · Demand Gen'),
     ('pub-sprava', 'Správa kampaní', '/publikace/kampane/', 'sub', 'zapnout, pozastavit, rozpočet · Meta i Google'),
+    ('pub-pruvodce', 'Průvodce kampaněmi', '/publikace/pruvodce/', 'sub', 'co Meta a Google nabízí · struktura pro Modeck'),
 ]
 
 CSS = '''
