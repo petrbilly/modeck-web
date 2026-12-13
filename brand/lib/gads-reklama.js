@@ -39,6 +39,10 @@ async function mutate(env, { id, tok }, ops) {
       const kod = Object.values(x.errorCode || {})[0] || '';
       const kde = (x.location?.fieldPathElements || []).map((f) => f.fieldName + (f.index != null ? `[${f.index}]` : '')).join('.');
       const min = x.details?.budgetPerDayMinimumErrorDetails;
+      const pol = [...(x.details?.policyFindingDetails?.policyTopicEntries || []).map((t) => t.topic + (t.type ? ' (' + t.type + ')' : '')),
+        ...(x.details?.policyViolationDetails ? [x.details.policyViolationDetails.externalPolicyName || x.details.policyViolationDetails.externalPolicyDescription] : [])].filter(Boolean);
+      const txt = x.trigger?.stringValue ? ' – text „' + x.trigger.stringValue + '“' : '';
+      if (pol.length) return `Google zamítl reklamu kvůli pravidlu: ${pol.join(', ')}${txt}${kde ? ' (' + kde + ')' : ''}`;
       if (kod === 'BUDGET_BELOW_PER_DAY_MINIMUM') return `Google pro tento typ kampaně chce vyšší denní rozpočet${min?.budgetPerDayMinimumMicros ? ': aspoň ' + Math.ceil(+min.budgetPerDayMinimumMicros / 1e6) + ' ' + (min.currencyCode || 'Kč') : ''}.`;
       return `${kod}${x.message ? ': ' + x.message : ''}${kde ? ' (' + kde + ')' : ''}`;
     });
