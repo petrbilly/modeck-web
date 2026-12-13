@@ -296,7 +296,7 @@ export async function index(db, web, jen) {
 }
 
 /* ---------- Návrhy hromadných oprav ---------- */
-const SLABA = /\s+(a|i|s|se|v|ve|z|ze|k|ke|o|u|na|do|pro|mezi|the|and|of|for|with|to|in|on|by)$/i;
+const SLABA = /\s+(a|i|s|se|v|ve|z|ze|k|ke|o|u|na|do|pro|mezi|za|po|od|bez|před|přes|nad|pod|the|and|of|for|with|to|in|on|by)$/i;
 const zkrat = (s, n) => { s = s.replace(/\s+/g, ' ').trim(); if (s.length <= n) return s; const c = s.slice(0, n - 1), v = c.lastIndexOf('. ');
   if (v >= n * 0.6) return c.slice(0, v + 1);
   let r = c.slice(0, Math.max(c.lastIndexOf(' '), n * 0.6)).replace(/[\s,.;:–-]+$/, ''); while (SLABA.test(r)) r = r.replace(SLABA, ''); return r + '…'; };
