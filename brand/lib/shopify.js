@@ -1,14 +1,18 @@
 /* Objednávky e-shopu modeck.cz ze Shopify (Admin GraphQL API).
  * Aplikace „Modeck přehled“ z Shopify Dev Dashboardu (org MODECK, oprávnění read_orders, read_products, starší postup
  * instalace). Proměnné: SHOPIFY_SHOP (xxx.myshopify.com), SHOPIFY_CLIENT_ID; secret SHOPIFY_CLIENT_SECRET.
+ * Od 13. 12. 2026 i zápis pro SEO (write_products, write_content, write_files) – viz lib/seo-zapis.js.
  * Přístup: /prehled/shopify → souhlas v adminu obchodu → /prehled/shopify/zpet uloží expirující offline token (1 h) + refresh token (90 dní, obnovuje se sám) do KV `shop:offline`.
  * Záloha: client credentials grant (token 24 h, KV `shop:token`) – funguje jen pro obchod ve stejné organizaci. read_orders vidí jen posledních 60 dní,
  * takže srovnání u 90 dní je jen částečné. Testovací a zrušené objednávky se nepočítají. Výsledek se drží 30 min v KV. */
 export const DNI = [7, 28, 90];
 const VERZE = '2026-10';
+/* Udělená oprávnění (uložená při propojení). */
+export const shopifyScope = async (env) => String((await env.KV.get('shop:offline', 'json'))?.scope || '');
 export const shopifyPripraveno = (env) => !!(env.SHOPIFY_SHOP && env.SHOPIFY_CLIENT_ID && env.SHOPIFY_CLIENT_SECRET);
 
-const SCOPE = 'read_orders,read_products';
+/* Zápis pro SEO (Opravy krok po kroku): popisy a titulky (metapole global), alt texty fotek (fileUpdate). */
+const SCOPE = 'read_orders,read_products,write_products,read_content,write_content,read_files,write_files';
 const enc = new TextEncoder();
 const b64 = (u) => btoa(String.fromCharCode(...u)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
@@ -68,7 +72,7 @@ async function token(env, znovu = false) {
   return j.access_token;
 }
 
-async function gql(env, query, variables) {
+export async function gql(env, query, variables) {
   for (let pokus = 0; pokus < 2; pokus++) {
     const r = await fetch(`https://${env.SHOPIFY_SHOP}/admin/api/${VERZE}/graphql.json`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-shopify-access-token': await token(env, pokus > 0) }, body: JSON.stringify({ query, variables }), signal: AbortSignal.timeout(25000) });
     if (r.status === 401 && pokus === 0) continue;
