@@ -423,7 +423,8 @@ async function predvyplnit(){try{const q=JSON.parse(localStorage.getItem('modeck
  try{const U=d.urls||[d.url],F=[];for(const u of U){const r=await fetch(u);if(!r.ok)throw new Error('HTTP '+r.status);const b=await r.blob();
    F.push(new File([b],(U.length===1&&d.soubor)||decodeURIComponent(u.split('/').pop()),{type:b.type&&b.type!=='application/octet-stream'?b.type:(/\.mp4$/i.test(u)?'video/mp4':'image/jpeg')}))}
   pridat(F);
-  n.innerHTML=`<b>Z brand manuálu:</b> ${esc(d.nazev||'materiál')}. Text je předvyplněný, zkontroluj ho, vyber sítě a čas a naplánuj.`;
+  let ob='';if(d.obal)try{const r=await fetch(d.obal);if(!r.ok)throw 0;const b=await r.blob();pridatObal(new File([b],decodeURIComponent(d.obal.split('/').pop()),{type:b.type&&b.type.startsWith('image/')?b.type:'image/jpeg'}));ob=' Náhled videa je z brand manuálu.'}catch{ob=' Náhled videa se nepodařilo načíst, sítě ho vezmou z videa.'}
+  n.innerHTML=`<b>Z brand manuálu:</b> ${esc(d.nazev||'materiál')}. Text je předvyplněný, zkontroluj ho, vyber sítě a čas a naplánuj.${esc(ob)}`;
  }catch(e){n.innerHTML=`<b>Soubor se nepodařilo načíst</b> (${esc(e.message)}). Stáhni ho v brand manuálu a přetáhni sem.`}
  vse()}
 nactiUcty();nactiPrispevky();predvyplnit();

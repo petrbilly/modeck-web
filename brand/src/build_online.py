@@ -94,7 +94,7 @@ $('.chip').forEach(function(c){c.onclick=function(){$('.chip').forEach(function(
 $('[data-view]').forEach(function(b){b.onclick=function(){$('[data-view]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});$('.grid')[0].classList.toggle('rows',b.dataset.view==='rows')}});
 $('.pv[data-prev]').forEach(function(p){var v;p.onmouseenter=function(){if(!v){v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.src=p.dataset.prev;p.appendChild(v);v.onplaying=function(){v.classList.add('on')}}v.play().catch(function(){})};p.onmouseleave=function(){if(v){v.pause();v.classList.remove('on')}}});
 $('[data-prop]').forEach(function(b){b.onclick=function(){var d=JSON.parse(b.dataset.prop);d.t=Date.now();d.url=new URL(d.url,location.href).href;try{localStorage.setItem('modeck:propagovat',JSON.stringify(d))}catch(e){}location.href='/publikace/reklama/'}});
-$('[data-pub]').forEach(function(b){b.onclick=function(){var d=JSON.parse(b.dataset.pub);d.t=Date.now();d.urls=d.urls.map(function(u){return new URL(u,location.href).href});try{localStorage.setItem('modeck:publikovat',JSON.stringify(d))}catch(e){}location.href='/publikace/'}});
+$('[data-pub]').forEach(function(b){b.onclick=function(){var d=JSON.parse(b.dataset.pub);d.t=Date.now();d.urls=d.urls.map(function(u){return new URL(u,location.href).href});if(d.obal)d.obal=new URL(d.obal,location.href).href;try{localStorage.setItem('modeck:publikovat',JSON.stringify(d))}catch(e){}location.href='/publikace/'}});
 function badges(L){var o=[],now=Date.now(),f=function(t,c){var d=new Date(t);return d.getDate()+'. '+(d.getMonth()+1)+'.'+(c?' '+d.getHours()+':'+String(d.getMinutes()).padStart(2,'0'):'')},s=function(x){var m={instagram:'IG',facebook:'FB',youtube:'YT'};return x.cile.map(function(c){return m[c.sit]}).join(' · ')};
  var h=L.filter(function(x){return x.stav==='hotovo'}).pop(),p=L.filter(function(x){return x.stav==='plan'&&Date.parse(x.kdy)>now-6e5})[0],r=L.filter(function(x){return x.stav==='bezi'||(x.stav==='plan'&&Date.parse(x.kdy)<=now-6e5)})[0],e=L.filter(function(x){return x.stav==='chyba'}).pop();
  if(h)o.push(['ok','✓ Zveřejněno '+f(h.kdy)+' · '+s(h)]);if(r)o.push(['pl','Zveřejňuje se…']);if(p)o.push(['pl','🕒 Naplánováno '+f(p.kdy,1)+' · '+s(p)]);if(e&&!h)o.push(['er','⚠ Chyba při zveřejnění']);
@@ -163,6 +163,11 @@ def _yt(body):
     return re.sub(r'\s*#Shorts\s*$', '', m.group(1).strip()), m.group(2).strip()
 
 
+def _thumb(c, jmeno):
+    """Thumbnail kampaně pro vlastní náhled videa v Publikaci (None, když v kampani není)."""
+    return next((f for f in c['all'] if '/2_thumbnaily/' in f and f.rsplit('/', 1)[-1].startswith(jmeno)), None)
+
+
 def publikace(c, i):
     """Co tlačítko Publikovat předá do /publikace/ (None = formát na sítě nepatří)."""
     slug = c['page'].replace('online-', '').replace('.html', '')
@@ -171,10 +176,10 @@ def publikace(c, i):
     if i['kind'] == 'video':
         if dim == '1080×1920':
             n, popis = _yt(_txt(c, 'YouTube Shorts'))
-            return {'typ': 'reel', 'klic': 'v9x16', 'text': reel, 'ytNazev': n, 'texty': {'youtube': popis} if popis else {}}
+            return {'typ': 'reel', 'klic': 'v9x16', 'text': reel, 'ytNazev': n, 'texty': {'youtube': popis} if popis else {}, 'obal': _thumb(c, 'thumbnail_Shorts-Reels')}
         if dim == '1920×1080':
             n, popis = _yt(next((t['body'] for t in c['texts'] if t['title'].startswith('YouTube') and 'Shorts' not in t['title']), ''))
-            return {'typ': 'video', 'klic': 'v16x9', 'text': popis, 'ytNazev': n}
+            return {'typ': 'video', 'klic': 'v16x9', 'text': popis, 'ytNazev': n, 'obal': _thumb(c, 'thumbnail_YouTube')}
         return {'typ': 'prispevek', 'klic': 'v' + {'1080×1350': '4x5', '1080×1080': '1x1'}.get(dim, dim), 'text': reel}
     if i['kind'] == 'karusel' and i.get('zip') and 'stories' not in i['zip']:
         return {'typ': 'prispevek', 'klic': 'k' + ('4x5' if dim == '1080×1350' else '1x1'), 'text': kar}

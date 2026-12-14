@@ -237,7 +237,8 @@ class Component extends DCLogic {
     var t = c.claim + '\n\n' + c.caption + '\n\n#modeck #homeoffice #desksetup #pracovnistul';
     try {
       localStorage.setItem('modeck:publikovat', JSON.stringify({ t: Date.now(), typ: 'reel', zdroj: 'reel:' + c.num, url: new URL(c.reel, location.href).href,
-        soubor: c.reelFile, nazev: 'Reel ' + c.num + ' · ' + c.title, text: t, ytNazev: c.title + ' – ' + c.claim + ' | Modeck' }));
+        soubor: c.reelFile, nazev: 'Reel ' + c.num + ' · ' + c.title, text: t, ytNazev: c.title + ' – ' + c.claim + ' | Modeck',
+        obal: c.formats && c.formats[0] && c.formats[0].thumb ? new URL(c.formats[0].thumb, location.href).href : null }));
     } catch (e) {}
     location.href = '/publikace/';
   }
