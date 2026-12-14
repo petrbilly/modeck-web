@@ -7,6 +7,7 @@ import * as rek from '../../../lib/reklama.js';
 import * as gads from '../../../lib/gads-reklama.js';
 import * as sprava from '../../../lib/sprava.js';
 import { beh } from '../../../lib/pub/site.js';
+import { doporuceni } from '../../../lib/pub/doporuceni.js';
 
 const chyba = (e) => json({ chyba: e.name === 'TimeoutError' ? 'Služba neodpověděla, zkus to znovu.' : /D1_|SQLITE/.test(e.message) ? 'Databáze neodpověděla, zkus to znovu.' : e.message }, 400);
 
@@ -21,6 +22,7 @@ export async function onRequest({ request: req, env, params }) {
       if (akce === 'reklama-video-stav') return json(await rek.stavVidea(env, u.searchParams.get('id')));
       if (akce === 'zdroje') return json(await zdroje(env));
       if (akce === 'prispevky') return json(await seznam(env, u.origin));
+      if (akce === 'doporuceni') return json(await doporuceni(env, { typ: u.searchParams.get('typ') || 'reel', site: (u.searchParams.get('site') || '').split(',').filter(Boolean) }));
       /* Stav jednoho příspěvku; zároveň posune jeho zveřejňování (funguje i bez plánovače, dokud je stránka otevřená). */
       if (akce === 'stav') { const id = +u.searchParams.get('id'); if (!id) throw new Error('Neplatný požadavek'); await beh(env, { prispevek: id, origin: u.origin }); return json((await seznam(env, u.origin, { jen: id }))[0] || null); }
       return json({ chyba: 'Neplatný požadavek' }, 404);

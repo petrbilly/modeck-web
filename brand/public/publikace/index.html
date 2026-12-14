@@ -83,6 +83,10 @@ textarea{min-height:190px;resize:vertical;line-height:1.55}textarea:focus,input:
 .sit{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;margin:4px 4px 0 0;background:#eee;color:#4a4a4a;text-decoration:none}
 .sit.hotovo{background:#DDF5E8;color:#067a43}.sit.chyba{background:#FFE1E1;color:#b1080e}.sit.bezi,.sit.ceka{background:#FFE7CC;color:#9A4A00}.sit.zruseno{background:#eee;color:#888;text-decoration:line-through}
 .err-t{color:#b1080e;font-size:12px;margin-top:4px}
+.dop{margin-top:14px;padding:14px 16px;border:1px solid var(--l);border-radius:12px;background:#FBF7F3}.dop:empty{display:none}.dop .lab{margin:0 0 8px}
+.dop .chips{display:flex;flex-wrap:wrap;gap:8px}.dop .chip{border:1px solid #d9cfc5;background:#fff;border-radius:999px;padding:7px 14px;font:600 14px Inter,sans-serif;cursor:pointer;color:#111}
+.dop .chip small{color:var(--g2);font-weight:500;margin-left:6px}.dop .chip.best{border-color:var(--oak);background:var(--oak)}.dop .chip.best small{color:#3b2a1e}.dop .chip[aria-pressed=true]{outline:2px solid #111;outline-offset:1px}
+.dop .hint{font-size:12px}.dop .ted{margin:0 0 10px;font-size:13px}
 .mat{display:grid;grid-template-columns:1fr;gap:16px}.mat.dva{grid-template-columns:1fr 1fr}@media(max-width:700px){.mat.dva{grid-template-columns:1fr}}
 .mat .drop{min-height:118px;display:flex;flex-direction:column;justify-content:center}
 .mat [hidden]{display:none!important}.obal .f{margin-top:14px}.obal .f img{aspect-ratio:auto;max-height:240px;object-fit:contain;background:#111}
@@ -166,6 +170,7 @@ body{padding-left:var(--mw)}
 <section class="card" aria-labelledby="h4"><div class="h"><b>05</b><h2 id="h4">Kdy</h2></div>
  <div class="seg" role="group" aria-label="Kdy zveřejnit" id="kdy"><button data-k="hned" aria-pressed="true">Hned</button><button data-k="planovat" aria-pressed="false">Naplánovat</button></div>
  <div id="casw" hidden><label class="lab" for="cas">Datum a čas (čas v Praze)</label><input type="datetime-local" id="cas" style="max-width:280px"></div>
+ <div class="dop" id="dop" aria-live="polite"></div>
  <p class="hint" id="kdyh"></p>
 </section>
 <div class="warn" id="warn"></div>
@@ -183,7 +188,7 @@ const SIT={instagram:{n:'Instagram',c:'#C13584',z:'IG'},facebook:{n:'Facebook',c
 const TYPY={reel:{n:'Reel / Short',s:['instagram','facebook','youtube']},prispevek:{n:'Příspěvek',s:['instagram','facebook']},story:{n:'Story',s:['instagram','facebook']},video:{n:'Video na YouTube',s:['youtube','facebook']}};
 const LIM={instagram:2200,facebook:63206,youtube:5000},CAST=50*1024*1024,STAVY={plan:'🕒 Naplánováno',bezi:'Zveřejňuje se…',hotovo:'✓ Zveřejněno',chyba:'⚠ Chyba',zruseno:'Zrušeno'},CSTAV={ceka:'čeká',bezi:'zpracovává se',hotovo:'✓',chyba:'chyba',zruseno:'zrušeno'};
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-const S={typ:'reel',soubory:[],obal:null,ucty:null,vybrane:new Set(['instagram','facebook','youtube']),texty:{},tab:null,kdy:'hned',pv:null,potvrdit:0,odesila:false,prispevky:[],mesic:null,den:null};
+const S={typ:'reel',soubory:[],obal:null,dop:null,dopKlic:'',casAuto:false,ucty:null,vybrane:new Set(['instagram','facebook','youtube']),texty:{},tab:null,kdy:'hned',pv:null,potvrdit:0,odesila:false,prispevky:[],mesic:null,den:null};
 const dt=t=>new Date(t).toLocaleString('cs-CZ',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'});
 const delka=t=>[...String(t||'')].length;
 async function api(c,o={}){const r=await fetch('/publikace/api/'+c,{credentials:'same-origin',...o});let d;try{d=await r.json()}catch{d={chyba:'Server neodpověděl (HTTP '+r.status+')'}}if(r.status===401){location.reload()}if(!r.ok||(d&&d.chyba))throw new Error((d&&d.chyba)||('HTTP '+r.status));return d}
@@ -288,7 +293,7 @@ function tabs(){
 $('#tabs').onclick=e=>{const t=e.target.closest('[data-tab]')?.dataset.tab;if(!t)return;S.tab=S.tab===t?null:t;S.pv=t;vse()};
 $('#owntext').oninput=e=>{S.texty[S.tab]=e.target.value;vse()};
 $('#ownreset').onclick=()=>{delete S.texty[S.tab];vse()};
-$('#ytn').oninput=vse;$('#cas').oninput=vse;
+$('#ytn').oninput=vse;$('#cas').oninput=()=>{S.casAuto=false;vse()};
 $('#ytcopy').onclick=e=>{navigator.clipboard.writeText(($('#ytn').value?$('#ytn').value+'\n\n':'')+textPro('youtube')).then(()=>{e.target.textContent='Zkopírováno ✓';setTimeout(()=>e.target.textContent='Zkopírovat název a popis',2000)})};
 
 /* ---- 04 Kam ---- */
@@ -302,7 +307,22 @@ function kanalyK(){
 $('#chans').onclick=e=>{const s=e.target.closest('[data-ch]')?.dataset.ch;if(!s)return;S.vybrane.has(s)?S.vybrane.delete(s):S.vybrane.add(s);vse()};
 
 /* ---- 05 Kdy ---- */
-$('#kdy').onclick=e=>{const k=e.target.closest('[data-k]')?.dataset.k;if(!k)return;S.kdy=k;document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));$('#casw').hidden=k!=='planovat';if(k==='planovat'&&!$('#cas').value){const d=new Date(Date.now()+864e5);d.setHours(9,0,0,0);$('#cas').value=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16)}vse()};
+$('#kdy').onclick=e=>{const k=e.target.closest('[data-k]')?.dataset.k;if(!k)return;S.kdy=k;document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));$('#casw').hidden=k!=='planovat';if(k==='planovat'&&!$('#cas').value){const n=S.dop?.doporuceni?.[0];if(n)nastavCas(n.kdy);else{const d=new Date(Date.now()+864e5);d.setHours(9,0,0,0);$('#cas').value=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16)}S.casAuto=true}vse()};
+/* ---- Doporučený čas (lib/pub/doporuceni.js): podle sítí a formátu, bez kolizí s jinými příspěvky ---- */
+const vstupCas=t=>{const d=new Date(t);return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16)};
+function nastavCas(t){$('#cas').value=vstupCas(t)}
+const dden=t=>new Date(t).toLocaleString('cs-CZ',{weekday:'short',day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'});
+let dopT=null;
+function nactiDop(){const s=vybraneSite(),k=S.typ+'|'+s.join(',');if(k===S.dopKlic)return;S.dopKlic=k;clearTimeout(dopT);
+ if(!s.length){S.dop=null;kresliDop();return}
+ dopT=setTimeout(async()=>{try{const d=await api('doporuceni?'+new URLSearchParams({typ:S.typ,site:s.join(',')}));if(S.dopKlic!==k)return;S.dop=d;
+  const n=d.doporuceni[0];if(n&&S.kdy==='planovat'&&S.casAuto)nastavCas(n.kdy);kresliDop();stavBtn()}catch{S.dop=null;kresliDop()}},300)}
+function kresliDop(){const d=S.dop,el=$('#dop');if(!d||!d.doporuceni.length){el.innerHTML='';return}
+ const cas=$('#cas').value,t=d.ted;
+ const ted=S.kdy==='hned'&&t?`<p class="ted">${t.kolize?'⚠ Teď je to moc blízko jinému příspěvku na stejné síti.':t.noc?'🌙 Teď je noc, příspěvek by zapadl.':t.skore>=80?'✓ Teď je dobrý čas ('+t.skore+' % nejlepšího).':'Teď je slabší čas ('+t.skore+' % nejlepšího). Vyplatí se naplánovat:'}</p>`:'';
+ el.innerHTML=`<span class="lab">Doporučený čas</span>${ted}<div class="chips">${d.doporuceni.map((x,i)=>`<button type="button" class="chip${i===0?' best':''}" data-dop="${x.kdy}" aria-pressed="${S.kdy==='planovat'&&cas===vstupCas(x.kdy)}">${i===0?'★ ':''}${dden(x.kdy)}<small>${i===0?'nejlepší':x.skore+' %'}</small></button>`).join('')}</div>
+ <p class="hint">${esc(d.zdroje.join(' · '))}. ${esc(d.pravidla)}</p>`}
+$('#dop').onclick=e=>{const t=e.target.closest('[data-dop]')?.dataset.dop;if(!t)return;if(S.kdy!=='planovat')document.querySelector('#kdy [data-k="planovat"]').click();nastavCas(t);S.casAuto=false;vse()};
 
 /* ---- Kontroly ---- */
 function varovani(){
@@ -362,6 +382,7 @@ function vse(){
  $('#textcard').style.display=S.typ==='story'?'none':'';
  $('#yt').hidden=!vybraneSite().includes('youtube');$('#ytaudit').hidden=!!S.ucty.youtube.audit;$('#ytc').textContent=delka($('#ytn').value)+' / 100';
  $('#komw').hidden=!vybraneSite().some(s=>s!=='youtube');
+ nactiDop();kresliDop();
  $('#obalw').hidden=!maObal();$('#mat').classList.toggle('dva',maObal());if(maObal())obalInfo();
  $('#dropt').textContent=maObal()?'Přetáhni sem video':'Přetáhni sem video nebo fotky';$('#dropi').textContent=maObal()?'nebo klikni a vyber · MP4, MOV':'nebo klikni a vyber · MP4, MOV, JPG, PNG, WebP';
 }
@@ -374,7 +395,7 @@ $('#send').onclick=async()=>{
    media:S.soubory.map(s=>({klic:s.klic,typ:s.typ,w:s.w,h:s.h,d:s.d,nazev:s.f.name})),kdy:S.kdy==='planovat'?new Date($('#cas').value).toISOString():null,zdroj:S.zdroj||null,
    obal:maObal()&&S.obal?.klic?{klic:S.obal.klic,w:S.obal.w,h:S.obal.h}:null,
    yt:{nazev:$('#ytn').value,viditelnost:$('#ytv').value,kategorie:$('#ytk').value}});
-  vysledek(p);$('#resw').hidden=false;$('#resw').scrollIntoView({behavior:'smooth'});nactiPrispevky();
+  vysledek(p);S.dopKlic='';$('#resw').hidden=false;$('#resw').scrollIntoView({behavior:'smooth'});nactiPrispevky();
  }catch(e){$('#res').innerHTML=`<p class="warn"><b>Nepodařilo se odeslat.</b> ${esc(e.message)}</p>`;$('#resw').hidden=false}
  S.odesila=false;stavBtn();
 };
@@ -424,7 +445,7 @@ async function predvyplnit(){try{const q=JSON.parse(localStorage.getItem('modeck
    F.push(new File([b],(U.length===1&&d.soubor)||decodeURIComponent(u.split('/').pop()),{type:b.type&&b.type!=='application/octet-stream'?b.type:(/\.mp4$/i.test(u)?'video/mp4':'image/jpeg')}))}
   pridat(F);
   let ob='';if(d.obal)try{const r=await fetch(d.obal);if(!r.ok)throw 0;const b=await r.blob();pridatObal(new File([b],decodeURIComponent(d.obal.split('/').pop()),{type:b.type&&b.type.startsWith('image/')?b.type:'image/jpeg'}));ob=' Náhled videa je z brand manuálu.'}catch{ob=' Náhled videa se nepodařilo načíst, sítě ho vezmou z videa.'}
-  n.innerHTML=`<b>Z brand manuálu:</b> ${esc(d.nazev||'materiál')}. Text je předvyplněný, zkontroluj ho, vyber sítě a čas a naplánuj.${esc(ob)}`;
+  n.innerHTML=`<b>Z brand manuálu:</b> ${esc(d.nazev||'materiál')}. Text je předvyplněný a čas je nastavený na doporučený. Zkontroluj to a naplánuj.${esc(ob)}`;
  }catch(e){n.innerHTML=`<b>Soubor se nepodařilo načíst</b> (${esc(e.message)}). Stáhni ho v brand manuálu a přetáhni sem.`}
  vse()}
 nactiUcty();nactiPrispevky();predvyplnit();
