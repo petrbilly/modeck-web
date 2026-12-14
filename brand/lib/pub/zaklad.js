@@ -21,6 +21,13 @@ export const TYPY = {
 };
 export const LIMITY = { instagram: 2200, facebook: 63206, youtube: 5000 };
 export const ted = () => new Date().toISOString();
+/* Den v týdnu (1 = pondělí), hodina a klíč dne v pražském čase. */
+const fmtPraha = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Prague', weekday: 'short', hour: '2-digit', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit' });
+const DNY = { Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6, Sun: 7 };
+export function mistni(t) {
+  const p = Object.fromEntries(fmtPraha.formatToParts(new Date(t)).map((x) => [x.type, x.value]));
+  return { den: DNY[p.weekday], hod: +p.hour % 24, klic: `${p.year}-${p.month}-${p.day}` };
+}
 
 let tabulky = null;
 export const pripravit = (db) => tabulky ||= db.batch([

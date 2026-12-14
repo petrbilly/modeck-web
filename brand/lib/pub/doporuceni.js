@@ -1,7 +1,9 @@
 /* Doporučený čas zveřejnění (Publikace → krok Kdy, výchozí čas při Naplánovat a z tlačítka Publikovat v brand manuálu).
  *
  * Skóre slotu (den × hodina v čase Praha) pro každou vybranou síť, pak průměr přes sítě:
- *  - Facebook: aktivita podle Metricoolu pro stránku Modeck (getBestTimeToPostByNetwork, 14. 12. 2026, Europe/Prague).
+ *  Výchozí data (platí, dokud se nenaučíme z vlastních příspěvků, viz uceni.js):
+ *  - Facebook: křivka aktivity podle dne a hodiny (snímek 12/2026, Europe/Prague): špička všední dny 10 a 12 h,
+ *    pak 16–18 h, víkend slabší. Odpovídá i obecným datům 2026 (Buffer: dopoledne st–čt; Sprout: út–st 12–20 h).
  *  - Instagram: obecná data 2026 (Buffer 9,6 mil. příspěvků: čt 9:00, st 12:00, st 18:00; Sprout Social: všední dny
  *    odpoledne, víkendy a brzká rána slabší). Když Meta vrátí online_followers (účet ≥ 100 sledujících a oprávnění
  *    instagram_manage_insights), smíchá se 50 : 50 s tím, kdy jsou online sledující @modeck.cz.
@@ -9,20 +11,15 @@
  *    YouTube video: Buffer 2026 (neděle 10:00, sobota 10–15, čtvrtek 17–18).
  * Pravidla: jen 7–22 h, nejdřív za 45 minut, na jedné síti nejvýš jeden Reel / příspěvek / video za den
  * a mezi příspěvky na stejné síti aspoň 3 hodiny (Story 2 hodiny, Story se do denního limitu nepočítá).
+ * Učení: od UCIT_OD změřených vlastních příspěvků na síti se skóre násobí faktorem podle toho, jak příspěvky
+ * zveřejněné v daném okně (všední den / víkend × blok hodin) dopadly proti mediánu sítě (uceni.js).
  * Vrací nejlepší čas + 2 alternativy v jiné dny a skóre okamžiku „teď“. */
 import { graph, metaUcet } from './ucty.js';
-import { pripravit, SITE } from './zaklad.js';
+import { pripravit, SITE, mistni } from './zaklad.js';
+import { faktory, blok, UCIT_OD } from './uceni.js';
+export { mistni };
 
-const TZ = 'Europe/Prague';
-const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: TZ, weekday: 'short', hour: '2-digit', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit' });
-const DNY = { Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6, Sun: 7 };
-/* Den v týdnu (1 = pondělí), hodina a klíč dne v pražském čase. */
-export function mistni(t) {
-  const p = Object.fromEntries(fmt.formatToParts(new Date(t)).map((x) => [x.type, x.value]));
-  return { den: DNY[p.weekday], hod: +p.hour % 24, klic: `${p.year}-${p.month}-${p.day}` };
-}
-
-/* Facebook – Metricool, stránka Modeck, po–ne × 0–23 h. */
+/* Facebook – výchozí křivka aktivity, po–ne × 0–23 h. */
 const FB = [
   [1479, 1099, 1002, 958, 1209, 1661, 3603, 6297, 9750, 13034, 15247, 14246, 14786, 12605, 11489, 12061, 12500, 13011, 12488, 10820, 9156, 6029, 4361, 2657],
   [1684, 1201, 1098, 1012, 1214, 1668, 3596, 6232, 9414, 12324, 14999, 13949, 14646, 12497, 11781, 11693, 12454, 12232, 12120, 10991, 9295, 6412, 4617, 2781],
@@ -90,17 +87,18 @@ async function obsazeno(env, site) {
   return r.results.map((x) => ({ t: Date.parse(x.kdy), typ: x.typ, sit: x.sit, den: mistni(x.kdy).klic }));
 }
 
-const ZDROJ = {
-  facebook: 'Facebook: aktivita fanoušků podle Metricoolu',
-  instagram: 'Instagram: obecná data 2026 (Buffer, Sprout Social)',
-  instagramVlastni: 'Instagram: kdy jsou online tvoji sledující + obecná data',
-  youtube: 'YouTube: obecná data 2026 (Buffer)'
-};
+const NAZEV = { facebook: 'Facebook', instagram: 'Instagram', youtube: 'YouTube' };
+const ZAKLAD = { facebook: 'výchozí křivka aktivity', instagram: 'obecná data 2026 (Buffer, Sprout Social)', youtube: 'obecná data 2026 (Buffer)' };
+function zdroj(s, ig, F) {
+  const u = F[s] || { n: 0 }, z = s === 'instagram' && ig ? 'kdy jsou online tvoji sledující + obecná data' : ZAKLAD[s];
+  return `${NAZEV[s]}: ${u.f ? `učí se z ${u.n} tvých příspěvků + ${z}` : `${z}, učení od ${UCIT_OD} změřených příspěvků (zatím ${u.n})`}`;
+}
 
 export async function doporuceni(env, { typ = 'reel', site = [] } = {}) {
   site = site.filter((s) => SITE.includes(s));
   if (!site.length) return { doporuceni: [], ted: null, zdroje: [] };
-  const [ig, obs] = await Promise.all([site.includes('instagram') ? igOnline(env).catch(() => null) : null, obsazeno(env, site).catch(() => [])]);
+  const [ig, obs, F] = await Promise.all([site.includes('instagram') ? igOnline(env).catch(() => null) : null, obsazeno(env, site).catch(() => []), faktory(env, site).catch(() => ({}))]);
+  const uceni = (s, den, hod) => F[s]?.f?.[(den >= 6 ? 'k-' : 'v-') + blok(hod)] ?? 1;
   const story = typ === 'story', mezera = (story ? 2 : 3) * 36e5;
   const hodnot = (t) => {
     const m = mistni(t);
@@ -109,7 +107,7 @@ export async function doporuceni(env, { typ = 'reel', site = [] } = {}) {
       if (Math.abs(o.t - t) < mezera) return { s: 0, m, kolize: true };
       if (!story && o.typ !== 'story' && o.den === m.klic) return { s: 0, m, kolize: true };
     }
-    const s = site.reduce((a, x) => a + skore(x, typ, m.den, m.hod, ig), 0) / site.length;
+    const s = site.reduce((a, x) => a + skore(x, typ, m.den, m.hod, ig) * uceni(x, m.den, m.hod), 0) / site.length;
     return { s, m };
   };
   const start = Math.ceil((Date.now() + 45 * 6e4) / 36e5) * 36e5, kandidati = [];
@@ -122,7 +120,8 @@ export async function doporuceni(env, { typ = 'reel', site = [] } = {}) {
   return {
     doporuceni: vyber.map((k) => ({ kdy: new Date(k.t).toISOString(), skore: proc(k.s) })),
     ted: { skore: tedH.s ? proc(tedH.s) : 0, kolize: !!tedH.kolize, noc: !tedH.s && !tedH.kolize },
-    zdroje: site.map((s) => s === 'instagram' && ig ? ZDROJ.instagramVlastni : ZDROJ[s]),
+    zdroje: site.map((s) => zdroj(s, ig, F)),
+    uceni: Object.fromEntries(site.map((s) => [s, { zmereno: F[s]?.n || 0, aktivni: !!F[s]?.f }])),
     pravidla: story ? 'Mezi Stories na stejné síti aspoň 2 hodiny.' : 'Nejvýš jeden příspěvek denně na síť, rozestup aspoň 3 hodiny, jen 7–22 h.'
   };
 }

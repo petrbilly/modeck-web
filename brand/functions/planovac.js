@@ -3,6 +3,7 @@
  * zámek v KV jich spotřeboval 1 440 a shodil přihlášení i cache). */
 import { beh } from '../lib/pub/site.js';
 import { zaznamenat } from '../lib/socialni.js';
+import { merit } from '../lib/pub/uceni.js';
 export async function onRequest({ request, env }) {
   const h = { 'cache-control': 'no-store', 'content-type': 'application/json' };
   const ted = Date.now();
@@ -13,6 +14,7 @@ export async function onRequest({ request, env }) {
   try {
     const v = await beh(env, { origin: new URL(request.url).origin });
     v.sledujici = await zaznamenat(env).catch((e) => 'chyba: ' + e.message); /* jednou denně stav sledujících FB a IG */
+    v.zmereno = await merit(env, 3).catch((e) => 'chyba: ' + e.message); /* učení: výkon zveřejněných příspěvků (doporučený čas) */
     return new Response(JSON.stringify(v), { headers: h });
   }
   catch (e) { return new Response(JSON.stringify({ chyba: e.message }), { status: 500, headers: h }); }
