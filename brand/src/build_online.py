@@ -180,7 +180,8 @@ def publikace(c, i):
         if dim == '1920×1080':
             n, popis = _yt(next((t['body'] for t in c['texts'] if t['title'].startswith('YouTube') and 'Shorts' not in t['title']), ''))
             return {'typ': 'video', 'klic': 'v16x9', 'text': popis, 'ytNazev': n, 'obal': _thumb(c, 'thumbnail_YouTube')}
-        return {'typ': 'prispevek', 'klic': 'v' + {'1080×1350': '4x5', '1080×1080': '1x1'}.get(dim, dim), 'text': reel}
+        return {'typ': 'prispevek', 'klic': 'v' + {'1080×1350': '4x5', '1080×1080': '1x1'}.get(dim, dim), 'text': reel,
+                'obal': _thumb(c, 'thumbnail_Facebook-LinkedIn' if dim == '1080×1350' else 'thumbnail_ctverec')}
     if i['kind'] == 'karusel' and i.get('zip') and 'stories' not in i['zip']:
         return {'typ': 'prispevek', 'klic': 'k' + ('4x5' if dim == '1080×1350' else '1x1'), 'text': kar}
     return None

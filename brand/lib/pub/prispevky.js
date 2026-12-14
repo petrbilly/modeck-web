@@ -15,7 +15,7 @@ export async function zalozit(env, d) {
   const V = M.filter((m) => m.typ === 'video'), F = M.filter((m) => m.typ === 'image');
   /* Vlastní náhled (cover / thumbnail) u Reelu a videa na YouTube. Bez něj si ho sítě vezmou z videa.
    * Ukládá se do `media` jako fotka s příznakem obal, aby se po 14 dnech smazal z R2 spolu s videem. */
-  const obal = ['reel', 'video'].includes(typ) && jeKlic(d.obal?.klic) && /\.jpg$/.test(d.obal.klic) ? { klic: d.obal.klic, typ: 'image', obal: true, w: +d.obal.w || 0, h: +d.obal.h || 0 } : null;
+  const obal = (['reel', 'video'].includes(typ) || (typ === 'prispevek' && M.length === 1 && V.length === 1)) && jeKlic(d.obal?.klic) && /\.jpg$/.test(d.obal.klic) ? { klic: d.obal.klic, typ: 'image', obal: true, w: +d.obal.w || 0, h: +d.obal.h || 0 } : null;
   const text = String(d.text || '').replace(/\r\n?/g, '\n').slice(0, 63206), texty = {};
   for (const s of site) if (typeof d.texty?.[s] === 'string' && d.texty[s] !== text) texty[s] = d.texty[s].replace(/\r\n?/g, '\n');
   const tx = (s) => texty[s] ?? text, yt = { nazev: String(d.yt?.nazev || '').trim().slice(0, 100), viditelnost: d.yt?.viditelnost || 'public', kategorie: String(d.yt?.kategorie || '26') };

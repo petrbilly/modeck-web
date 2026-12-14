@@ -224,7 +224,9 @@ function kresli(){
 }
 $('#files').onclick=e=>{const k=e.target.closest('[data-del]')?.dataset.del;if(k)odebrat(S.soubory.find(s=>s.k===k))};
 /* Vlastní náhled (cover / thumbnail) u Reelu a videa na YouTube. Bez něj si ho sítě vezmou z videa. */
-const maObal=()=>S.typ==='reel'||S.typ==='video';
+/* Náhled u Reelu, videa na YouTube a u Příspěvku s jedním videem (Instagram ho zveřejní jako Reel, Facebook jako video). */
+const jedenVideo=()=>S.soubory.length===1&&S.soubory[0].typ==='video';
+const maObal=()=>S.typ==='reel'||S.typ==='video'||(S.typ==='prispevek'&&jedenVideo());
 function pridatObal(f){if(!f||!/^image\/(jpeg|png|webp)$/.test(f.type))return;odebratObal();
  const z={f,typ:'image',url:URL.createObjectURL(f),stav:'nahrávám',pr:0,klic:null,chyba:null,k:'obal'+Math.random().toString(36).slice(2)};
  S.obal=z;kresliObal();obrazek(z,1920,1.9*1024**2).then(()=>{if(S.obal===z){kresliObal();nahrat(z)}})}
@@ -238,9 +240,10 @@ const od=$('#obaldrop');od.onclick=()=>$('#obalin').click();od.onkeydown=e=>{if(
 od.addEventListener('drop',e=>pridatObal([...e.dataTransfer.files].find(f=>f.type.startsWith('image/'))));
 $('#obalin').onchange=e=>{pridatObal(e.target.files[0]);e.target.value=''};
 $('#obalf').onclick=e=>{if(e.target.closest('[data-obaldel]'))odebratObal()};
-function obalInfo(){const z=S.obal,cil=S.typ==='reel'?'9:16 (1080 × 1920)':'16:9 (1280 × 720)';
+function obalInfo(){const z=S.obal,v=S.soubory.find(s=>s.typ==='video');
+ const [cr,cil]=S.typ==='reel'?[9/16,'9:16 (1080 × 1920)']:S.typ==='video'?[16/9,'16:9 (1280 × 720)']:v&&v.w?[v.w/v.h,`stejný jako video (${v.w} × ${v.h})`]:[4/5,'stejný jako video'];
  let t=z?`Náhled ${z.w?z.w+' × '+z.h+'. ':''}`:'Bez vlastního náhledu si ho sítě vezmou z videa. ';
- if(z&&z.w){const r=z.w/z.h,ok=S.typ==='reel'?Math.abs(r-9/16)<.03:Math.abs(r-16/9)<.05;if(!ok)t+=`Doporučený poměr je ${cil}, jinak ho síť ořízne. `}else if(!z)t+=`Doporučeno ${cil}, JPG nebo PNG.`;
+ if(z&&z.w){if(Math.abs(z.w/z.h-cr)/cr>.04)t+=`Doporučený poměr je ${cil}, jinak ho síť ořízne. `}else if(!z)t+=`Doporučený poměr ${cil}, JPG nebo PNG.`;
  const s=vybraneSite();if(z&&s.includes('youtube'))t+='YouTube: vlastní náhled funguje jen na ověřeném kanálu, u Shorts se ve feedu většinou neukáže.';
  $('#obalh').textContent=t.trim()}
 
@@ -348,7 +351,7 @@ function vse(){
  $('#komw').hidden=!vybraneSite().some(s=>s!=='youtube');
  nactiDop();kresliDop();
  $('#obalw').hidden=!maObal();$('#mat').classList.toggle('dva',maObal());if(maObal())obalInfo();
- $('#dropt').textContent=maObal()?'Přetáhni sem video':'Přetáhni sem video nebo fotky';$('#dropi').textContent=maObal()?'nebo klikni a vyber · MP4, MOV':'nebo klikni a vyber · MP4, MOV, JPG, PNG, WebP';
+ const jenVideo=S.typ==='reel'||S.typ==='video';$('#dropt').textContent=jenVideo?'Přetáhni sem video':'Přetáhni sem video nebo fotky';$('#dropi').textContent=jenVideo?'nebo klikni a vyber · MP4, MOV':'nebo klikni a vyber · MP4, MOV, JPG, PNG, WebP';
 }
 $('#send').onclick=async()=>{
  if(!S.potvrdit){S.potvrdit=setTimeout(()=>{S.potvrdit=0;stavBtn()},6000);stavBtn();return}
