@@ -354,11 +354,15 @@ function info(){const v=S.soubory.find(s=>s.typ==='video'),f=S.soubory.filter(s=
  $('#vinfo').textContent=t;$('#mh').textContent=S.typ==='prispevek'?'video, nebo až 10 fotek':'jeden soubor'}
 
 /* ---- Náhled ---- */
+/* Dovětek na Instagramu (stejně jako lib/pub/zaklad.js → sDovetkem). */
+function sDovetkem(t){t=String(t||'').trimEnd();if(!t.trim()||/více info na webu/i.test(t))return t;const r=t.split('\n');let i=r.length;
+ while(i>0&&(/^\s*$/.test(r[i-1])||/^\s*(#[\p{L}\p{N}_]+\s*)+$/u.test(r[i-1])))i--;const D='Více info na webu nebo v biu.';
+ if(i===r.length)return t+'\n\n'+D;if(i===0)return D+'\n\n'+t;return r.slice(0,i).join('\n').trimEnd()+'\n\n'+D+'\n\n'+r.slice(i).join('\n').trim()}
 function nahled(){
  const sity=vybraneSite();if(!sity.includes(S.pv))S.pv=sity[0]||null;
  $('#pvt').innerHTML=sity.map(s=>`<button class="tab" data-pv="${s}" aria-pressed="${S.pv===s}">${SIT[s].n}</button>`).join('');
  if(!S.pv){$('#pv').innerHTML='<p class="empty">Vyber síť.</p>';return}
- const s=S.pv,u=S.ucty,o=s==='youtube'?u.youtube.kanal:s==='instagram'?u.meta.ig:u.meta.stranka,t=S.typ==='story'?'':textPro(s),z=S.soubory[0];
+ const s=S.pv,u=S.ucty,o=s==='youtube'?u.youtube.kanal:s==='instagram'?u.meta.ig:u.meta.stranka,t=S.typ==='story'?'':s==='instagram'?sDovetkem(textPro(s)):textPro(s),z=S.soubory[0];
  const kr={instagram:125,facebook:480,youtube:160}[s],ch=[...t],tt=ch.length>kr?esc(ch.slice(0,kr).join(''))+'<span class="more">… více</span>':esc(t);
  const med=z?(z.typ==='video'?`<video src="${z.url}"${maObal()&&S.obal?` poster="${S.obal.url}"`:''} controls muted playsinline preload="metadata"></video>`:`<img src="${z.url}" alt="">`)+(S.soubory.length>1?`<span style="position:absolute;top:8px;right:10px;background:rgba(0,0,0,.6);color:#fff;border-radius:12px;padding:1px 8px;font-size:12px">1/${S.soubory.length}</span>`:''):'';
  const m=z?`<div class="m" style="position:relative">${med}</div>`:'<div class="m e">Bez fotky nebo videa</div>';

@@ -100,3 +100,15 @@ export async function uklid(env) {
   }
   return r.results.length;
 }
+
+/* Dovětek pod text na Instagramu (rozhodl Petr 14. 12.): vloží se před hashtagy na konci, když v textu ještě není. */
+export const DOVETEK_IG = 'Více info na webu nebo v biu.';
+export function sDovetkem(t) {
+  t = String(t || '').trimEnd();
+  if (!t.trim() || /více info na webu/i.test(t)) return t;
+  const r = t.split('\n'); let i = r.length;
+  while (i > 0 && (/^\s*$/.test(r[i - 1]) || /^\s*(#[\p{L}\p{N}_]+\s*)+$/u.test(r[i - 1]))) i--;
+  if (i === r.length) return t + '\n\n' + DOVETEK_IG;
+  if (i === 0) return DOVETEK_IG + '\n\n' + t;
+  return r.slice(0, i).join('\n').trimEnd() + '\n\n' + DOVETEK_IG + '\n\n' + r.slice(i).join('\n').trim();
+}

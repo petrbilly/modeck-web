@@ -3,11 +3,11 @@
  * při dalším běhu plánovače. Facebook a YouTube jsou hotové v jednom kroku (YouTube nahrává video přímo z R2).
  * Spouští: plánovač (Worker s cronem → /planovac), tlačítko „Zveřejnit hned“ a kontrola stavu z aplikace. */
 import { graph, metaUcet, ytToken, VERZE, GRAPH } from './ucty.js';
-import { pripravit, odkazMedia, ted, uklid } from './zaklad.js';
+import { pripravit, odkazMedia, ted, uklid, sDovetkem } from './zaklad.js';
 
 /* Adresa, ze které si sítě stahují soubory: tam, kde publikace právě běží (náhled i ostrá verze). */
 const ORIGIN = (env) => env._origin || env.BRAND_URL || 'https://brand.modeck.cz';
-const textPro = (p, sit) => { const t = JSON.parse(p.texty || '{}'); return t[sit] ?? p.text ?? ''; };
+const textPro = (p, sit) => { const t = JSON.parse(p.texty || '{}'), x = t[sit] ?? p.text ?? ''; return sit === 'instagram' && p.typ !== 'story' ? sDovetkem(x) : x; };
 const media = (p) => JSON.parse(p.media || '[]').filter((m) => !m.obal);
 /* Vlastní náhled (cover / thumbnail). Když chybí, sítě si náhled vezmou z videa. */
 const obal = (p) => JSON.parse(p.media || '[]').find((m) => m.obal) || null;
