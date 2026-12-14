@@ -83,8 +83,9 @@ textarea{min-height:190px;resize:vertical;line-height:1.55}textarea:focus,input:
 .sit{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;margin:4px 4px 0 0;background:#eee;color:#4a4a4a;text-decoration:none}
 .sit.hotovo{background:#DDF5E8;color:#067a43}.sit.chyba{background:#FFE1E1;color:#b1080e}.sit.bezi,.sit.ceka{background:#FFE7CC;color:#9A4A00}.sit.zruseno{background:#eee;color:#888;text-decoration:line-through}
 .err-t{color:#b1080e;font-size:12px;margin-top:4px}
-.obal{margin-top:18px;padding-top:16px;border-top:1px solid var(--l)}.obal .row{align-items:flex-start}.obal .f{width:150px;flex:none}.obal .f img{aspect-ratio:auto;max-height:220px;object-fit:contain;background:#111}
-.obal .lab{margin-top:0}.obal .opt{color:var(--g2);font-weight:400}
+.mat{display:grid;grid-template-columns:1fr;gap:16px}.mat.dva{grid-template-columns:1fr 1fr}@media(max-width:700px){.mat.dva{grid-template-columns:1fr}}
+.mat .drop{min-height:118px;display:flex;flex-direction:column;justify-content:center}
+.mat [hidden]{display:none!important}.obal .f{margin-top:14px}.obal .f img{aspect-ratio:auto;max-height:240px;object-fit:contain;background:#111}
 </style><style>
 :root{--mw:248px}
 body{padding-left:var(--mw)}
@@ -136,13 +137,16 @@ body{padding-left:var(--mw)}
 </section>
 
 <section class="card" aria-labelledby="h1"><div class="h"><b>02</b><h2 id="h1">Materiál</h2><span id="mh"></span></div>
- <div class="drop" id="drop" role="button" tabindex="0" aria-describedby="dropi"><strong>Přetáhni sem video nebo fotky</strong><small id="dropi">nebo klikni a vyber · MP4, MOV, JPG, PNG, WebP</small></div>
+ <div class="mat" id="mat">
+  <div><div class="drop" id="drop" role="button" tabindex="0" aria-describedby="dropi"><strong id="dropt">Přetáhni sem video nebo fotky</strong><small id="dropi">nebo klikni a vyber · MP4, MOV, JPG, PNG, WebP</small></div>
+   <div class="files" id="files"></div></div>
+  <div class="obal" id="obalw" hidden>
+   <div class="drop" id="obaldrop" role="button" tabindex="0" aria-describedby="obali"><strong>Přetáhni sem náhled</strong><small id="obali">thumbnail · nepovinné · JPG, PNG</small></div>
+   <div id="obalf"></div><p class="hint" id="obalh"></p>
+   <input type="file" id="obalin" accept="image/jpeg,image/png,image/webp" hidden></div>
+ </div>
  <input type="file" id="file" accept="video/mp4,video/quicktime,video/x-m4v,image/jpeg,image/png,image/webp" multiple hidden>
- <p class="note" id="zdrojn" hidden></p><div class="files" id="files"></div><p class="hint" id="vinfo"></p>
- <div class="obal" id="obalw" hidden><span class="lab">Náhled videa <span class="opt">(nepovinné)</span></span>
-  <div class="row"><div id="obalf"></div><div style="flex:1;min-width:200px"><button class="btn o s" type="button" id="obalbtn">Přidat vlastní náhled</button>
-  <p class="hint" id="obalh"></p></div></div>
-  <input type="file" id="obalin" accept="image/jpeg,image/png,image/webp" hidden></div>
+ <p class="note" id="zdrojn" hidden></p><p class="hint" id="vinfo"></p>
 </section>
 
 <section class="card" aria-labelledby="h2" id="textcard"><div class="h"><b>03</b><h2 id="h2">Text</h2><span>stejný pro všechny sítě</span></div>
@@ -258,11 +262,15 @@ function pridatObal(f){if(!f||!/^image\/(jpeg|png|webp)$/.test(f.type))return;od
 function odebratObal(){const z=S.obal;if(!z)return;URL.revokeObjectURL(z.url);if(z.up&&!z.klic)post('nahrat-zrusit',z.up).catch(()=>{});S.obal=null;kresliObal()}
 function kresliObal(){const z=S.obal;
  $('#obalf').innerHTML=z?`<div class="f" data-f="${z.k}"><img src="${z.url}" alt="Vlastní náhled"><button class="x" data-obaldel aria-label="Odebrat náhled">×</button><div class="st"><span></span><div class="bar"><i></i></div></div></div>`:'';
- if(z)stavF(z);$('#obalbtn').textContent=z?'Vyměnit náhled':'Přidat vlastní náhled';vse()}
-$('#obalbtn').onclick=()=>$('#obalin').click();$('#obalin').onchange=e=>{pridatObal(e.target.files[0]);e.target.value=''};
+ if(z)stavF(z);vse()}
+const od=$('#obaldrop');od.onclick=()=>$('#obalin').click();od.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#obalin').click()}};
+['dragenter','dragover'].forEach(t=>od.addEventListener(t,e=>{e.preventDefault();od.classList.add('on')}));
+['dragleave','drop'].forEach(t=>od.addEventListener(t,e=>{e.preventDefault();od.classList.remove('on')}));
+od.addEventListener('drop',e=>pridatObal([...e.dataTransfer.files].find(f=>f.type.startsWith('image/'))));
+$('#obalin').onchange=e=>{pridatObal(e.target.files[0]);e.target.value=''};
 $('#obalf').onclick=e=>{if(e.target.closest('[data-obaldel]'))odebratObal()};
 function obalInfo(){const z=S.obal,cil=S.typ==='reel'?'9:16 (1080 × 1920)':'16:9 (1280 × 720)';
- let t=z?`Obrázek ${z.w?z.w+' × '+z.h+'. ':''}`:'Bez vlastního náhledu si ho sítě vezmou z videa. ';
+ let t=z?`Náhled ${z.w?z.w+' × '+z.h+'. ':''}`:'Bez vlastního náhledu si ho sítě vezmou z videa. ';
  if(z&&z.w){const r=z.w/z.h,ok=S.typ==='reel'?Math.abs(r-9/16)<.03:Math.abs(r-16/9)<.05;if(!ok)t+=`Doporučený poměr je ${cil}, jinak ho síť ořízne. `}else if(!z)t+=`Doporučeno ${cil}, JPG nebo PNG.`;
  const s=vybraneSite();if(z&&s.includes('youtube'))t+='YouTube: vlastní náhled funguje jen na ověřeném kanálu, u Shorts se ve feedu většinou neukáže.';
  $('#obalh').textContent=t.trim()}
@@ -354,7 +362,8 @@ function vse(){
  $('#textcard').style.display=S.typ==='story'?'none':'';
  $('#yt').hidden=!vybraneSite().includes('youtube');$('#ytaudit').hidden=!!S.ucty.youtube.audit;$('#ytc').textContent=delka($('#ytn').value)+' / 100';
  $('#komw').hidden=!vybraneSite().some(s=>s!=='youtube');
- $('#obalw').hidden=!maObal()||!S.soubory.some(s=>s.typ==='video');if(!$('#obalw').hidden)obalInfo();
+ $('#obalw').hidden=!maObal();$('#mat').classList.toggle('dva',maObal());if(maObal())obalInfo();
+ $('#dropt').textContent=maObal()?'Přetáhni sem video':'Přetáhni sem video nebo fotky';$('#dropi').textContent=maObal()?'nebo klikni a vyber · MP4, MOV':'nebo klikni a vyber · MP4, MOV, JPG, PNG, WebP';
 }
 $('#send').onclick=async()=>{
  if(!S.potvrdit){S.potvrdit=setTimeout(()=>{S.potvrdit=0;stavBtn()},6000);stavBtn();return}
