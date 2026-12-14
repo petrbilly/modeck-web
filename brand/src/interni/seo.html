@@ -129,7 +129,7 @@ function kde(url,k){let x;try{x=new URL(url)}catch{return{kod:1,t:'v kódu'}}
  if(x.host!=='modeck.cz')return{kod:1,t:'web/bio – opraví Claude'};
  const S=(co,q,jak)=>({kod:0,t:'v Shopify',href:`${ADM}/${co}?query=${encodeURIComponent(q)}`,jak});
  if(/^\/produkty\//.test(p)){if(/^popis_/.test(k))return S('products',h,'Produkty → otevři produkt → dole „Zobrazení ve výsledcích vyhledávání“ → Upravit → Meta popis → Uložit');
-  if(k==='alt')return S('products',h,'Produkty → otevři produkt → klikni na fotku → Přidat alternativní text → Uložit');
+  if(k==='alt')return{kod:1,t:'v kódu e-shopu',jak:'Fotky produktů mají popisky v Shopify vyplněné, jen je e-shop u náhledů v galerii nezobrazoval. Opraveno v kódu e-shopu (čeká na nasazení), pak to zezelená samo.'};
   if(k==='malo_textu')return S('products',h,'Produkty → otevři produkt → Popis');
   return{kod:1,t:'v kódu e-shopu'}}
  if(/^\/blog\/.+/.test(p)){if(/^(popis|titulek)_/.test(k))return S('articles',h.replace(/[^\p{L}\p{N}-]+$/u,''),'Obsah → Příspěvky na blogu → otevři článek → dole „Zobrazení ve výsledcích vyhledávání“ → Upravit → Titulek stránky / Meta popis → Uložit');
@@ -139,7 +139,7 @@ function kde(url,k){let x;try{x=new URL(url)}catch{return{kod:1,t:'v kódu'}}
 let NAV={},OK={},OTV=null;
 /* Co jde nahrát rovnou do Shopify (stejné jako lib/seo-zapis.js cil()) */
 const lzeNahrat=(url,pole)=>{try{const x=new URL(url);if(x.host!=='modeck.cz')return false;const p=x.pathname;
- if(/^\/produkty\/[^/]+$/.test(p))return pole==='popis'||pole==='alt';if(/^\/blog\/[^/]+$/.test(p)||p==='/o-nas')return pole==='titulek'||pole==='popis';return false}catch{return false}};
+ if(/^\/produkty\/[^/]+$/.test(p))return pole==='popis';if(/^\/blog\/[^/]+$/.test(p)||p==='/o-nas')return pole==='titulek'||pole==='popis';return false}catch{return false}};
 const nahled=(src,stranka,w)=>{try{const u=new URL(src,stranka);if(w&&/cdn\.shopify|\/cdn\//.test(u.href))u.searchParams.set('width',w);return u.href}catch{return src}};
 async function kroky(){let n;try{[D,n]=await Promise.all([api('seo?ukoly'),api('seo-navrhy')])}catch(x){o.innerHTML=`<div class="card"><p class="er">${e(x.message)}</p></div>`;return}
  NAV={};for(const x of n.navrhy){const k=x.url+'|'+x.pole;(NAV[k]=NAV[k]||[]).push(x)}kresliKroky()}
@@ -161,7 +161,7 @@ function kresliKroky(){const P=D.problemy,U=D.ukoly||[],sk={};
  o.querySelectorAll('input[data-max]').forEach(i=>i.oninput=()=>{const c=i.parentElement.querySelector('[data-pc]'),n=i.value.trim().length,m=+i.dataset.max;c.textContent=n+' / '+m+' znaků';c.style.color=n>m?'#9B1C14':''})}
 function radek(u,k,hot){const w=kde(u.url,k),pole=/^titulek/.test(k)?'titulek':/^popis/.test(k)?'popis':k==='alt'?'alt':'',s=D.stranky.find(x=>x.url===u.url)||{};
  const ted=pole==='titulek'?(s.titulek||''):pole==='popis'?(s.popis||''):'',max=pole==='titulek'?65:pole==='popis'?160:125;
- let nv=pole&&!hot?(NAV[u.url+'|'+pole]||[]).filter(x=>x.nova):[];
+ let nv=pole&&!hot&&!(pole==='alt'&&/\/produkty\//.test(u.url))?(NAV[u.url+'|'+pole]||[]).filter(x=>x.nova):[];
  const ul=(D.texty||[]).find(x=>x.url===u.url&&x.pole===pole);
  if(pole&&pole!=='alt'&&!hot){nv=nv.slice(0,1);if(ul)nv=[{nova:ul.hodnota}];else if(!nv.length)nv=[{nova:''}]}
  const nahr=lzeNahrat(u.url,pole),zp=OK[u.url+'|'+k];
