@@ -1,8 +1,8 @@
 # Modeck – web (web.modeck.cz), brand manuál (brand.modeck.cz) a Instagram bio (bio.modeck.cz)
 
-Statická verze one pageru Modeck. Weby se přesouvají z Netlify na **Cloudflare Pages** (projekty `modeck-web`, `modeck-brand`, `modeck-bio`), které nasazují automaticky z větve `main`.
+Statická verze one pageru Modeck. Weby běží na **Cloudflare Pages** (projekty `modeck-web`, `modeck-brand`, `modeck-bio`, od 9. 12. 2026), které nasazují automaticky z větve `main`.
 
-**Dokud běží i Netlify:** do zprávy commitu přidej `[skip netlify]`, jinak Netlify spustí tři placená nasazení. Nepoužívej `[skip ci]` – ten přeskočí i Cloudflare.
+**Dokud nejsou smazané projekty v Netlify:** do zprávy commitu přidej `[skip netlify]`, jinak Netlify spustí tři placená nasazení. (`netlify.toml` už jsou z repa pryč, projekty v Netlify ale ještě existují.) Nepoužívej `[skip ci]` – ten přeskočí i Cloudflare.
 
 | Web | Cloudflare projekt | Root directory | Build output |
 |---|---|---|---|
@@ -20,7 +20,7 @@ Hlavičky (cache) jsou v `_headers` v každé složce `public`. Kontaktní formu
 - `src/runtime.js` – malý runtime pro šablonu (`{{…}}`, `sc-for`, `sc-if`, události, `setState`)
 - `src/konfigurator.html/.css/.js` – konfigurátor; build ho vloží do sekce `#vyber` na značku `<!-- KONFIGURATOR -->` (fotky v `public/assets/konf-1/`, při změně fotek založ novou složku kvůli cache)
 - `blobmap.json` – převod adres assetů z návrhu (`/_blob/<id>`) na soubory v `public/assets/`
-- `netlify.toml` – starý Netlify (po vypnutí Netlify smazat), na Cloudflare dělá totéž `public/_headers`
+- `public/_headers` – hlavičky cache pro Cloudflare Pages
 - `functions/api/kontakt.js` – odeslání kontaktního formuláře přes Resend
 
 ## Aktualizace
@@ -37,7 +37,7 @@ Knihovna morphdom (MIT, © Patrick Steele-Idem) je v `public/morphdom.min.js`.
 
 ## Brand manuál (brand.modeck.cz)
 
-Složka `brand/` je samostatný web pro druhý Netlify projekt (Base directory: `brand`).
+Složka `brand/` je samostatný web pro Cloudflare projekt `modeck-brand` (Root directory: `brand`, Build output: `public`).
 
 - `brand/src/project/*.dc.html` – zdroj stránek z návrhu (Úvod, Logo, Reels, Fotky, Videa, Kontakt + komponenta Header)
 - `brand/src/build_online.py` + `brand/src/online.json` – sekce Online (přehled a detail kampaní), soubory v `brand/public/assets/kampane-1/` (dlouhá cache, při změně souborů založ novou složku)
@@ -61,7 +61,7 @@ Světlá varianta a levé menu (od 9. 12. 2026): menu je v `brand/src/menu.py` (
 
 ## Instagram bio (bio.modeck.cz)
 
-Složka `bio/` je samostatný web pro třetí Netlify projekt `modeck-bio` (Base directory: `bio/public`, CNAME `bio` → `modeck-bio.netlify.app`).
+Složka `bio/` je samostatný web pro Cloudflare projekt `modeck-bio` (Root directory: `bio`, Build output: `public`, CNAME `bio` → `modeck-bio.pages.dev`).
 Odkaz do profilu Instagramu: `https://bio.modeck.cz/?utm_source=instagram&utm_medium=social&utm_campaign=link_in_bio`
 
 - `bio/src/project/Main.dc.html` – zdroj stránky z návrhu (Claude Design, „Modeck – Instagram bio“)
