@@ -13,6 +13,9 @@ export async function zalozit(env, d) {
   const M = (d.media || []).filter((m) => jeKlic(m.klic) && ['video', 'image'].includes(m.typ)).slice(0, 10)
     .map((m) => ({ klic: m.klic, typ: m.typ, w: +m.w || 0, h: +m.h || 0, d: +m.d || 0, nazev: String(m.nazev || '').slice(0, 120) }));
   const V = M.filter((m) => m.typ === 'video'), F = M.filter((m) => m.typ === 'image');
+  /* Vlastní náhled (cover / thumbnail) u Reelu a videa na YouTube. Bez něj si ho sítě vezmou z videa.
+   * Ukládá se do `media` jako fotka s příznakem obal, aby se po 14 dnech smazal z R2 spolu s videem. */
+  const obal = ['reel', 'video'].includes(typ) && jeKlic(d.obal?.klic) && /\.jpg$/.test(d.obal.klic) ? { klic: d.obal.klic, typ: 'image', obal: true, w: +d.obal.w || 0, h: +d.obal.h || 0 } : null;
   const text = String(d.text || '').replace(/\r\n?/g, '\n').slice(0, 63206), texty = {};
   for (const s of site) if (typeof d.texty?.[s] === 'string' && d.texty[s] !== text) texty[s] = d.texty[s].replace(/\r\n?/g, '\n');
   const tx = (s) => texty[s] ?? text, yt = { nazev: String(d.yt?.nazev || '').trim().slice(0, 100), viditelnost: d.yt?.viditelnost || 'public', kategorie: String(d.yt?.kategorie || '26') };
@@ -40,7 +43,7 @@ export async function zalozit(env, d) {
   if (chyby.length) throw new Error(chyby.join(' '));
 
   const p = await env.DB.prepare(`INSERT INTO pub_prispevky(vytvoreno,kdy,typ,text,texty,komentar,yt,media,stav,zdroj) VALUES(?,?,?,?,?,?,?,?,'plan',?) RETURNING id`)
-    .bind(ted(), kdy, typ, text, JSON.stringify(texty), String(d.komentar || '').trim().slice(0, 2200) || null, JSON.stringify(yt), JSON.stringify(M), /^[a-z]+:[\w-]{1,40}$/.test(d.zdroj || '') ? d.zdroj : null).first();
+    .bind(ted(), kdy, typ, text, JSON.stringify(texty), String(d.komentar || '').trim().slice(0, 2200) || null, JSON.stringify(yt), JSON.stringify(obal ? [...M, obal] : M), /^[a-z]+:[\w-]{1,40}$/.test(d.zdroj || '') ? d.zdroj : null).first();
   await env.DB.batch(site.map((s) => env.DB.prepare("INSERT INTO pub_cile(prispevek,sit,stav,krok,upraveno) VALUES(?,?,'ceka','{}',?)").bind(p.id, s, ted())));
   return { id: p.id, kdy };
 }
@@ -54,9 +57,9 @@ export async function seznam(env, origin, { jen = null } = {}) {
   const c = await env.DB.prepare(`SELECT id, prispevek, sit, stav, odkaz, chyba, upraveno FROM pub_cile WHERE prispevek IN (${ids.map(() => '?').join(',')})`).bind(...ids).all();
   const po = {}; for (const x of c.results) (po[x.prispevek] ||= []).push(x);
   return Promise.all(p.results.map(async (x) => {
-    const M = JSON.parse(x.media || '[]'), f = M.find((m) => m.typ === 'image');
+    const M = JSON.parse(x.media || '[]'), f = M.find((m) => m.obal) || M.find((m) => m.typ === 'image');
     return { id: x.id, kdy: x.kdy, vytvoreno: x.vytvoreno, typ: x.typ, stav: x.stav, text: x.text, nazev: JSON.parse(x.yt || '{}').nazev || '',
-      soubory: M.length, video: M.some((m) => m.typ === 'video'), nahled: f && !x.smazano_media && env.MEDIA ? await odkazMedia(env, origin, f.klic, 2) : '',
+      soubory: M.filter((m) => !m.obal).length, video: M.some((m) => m.typ === 'video'), nahled: f && !x.smazano_media && env.MEDIA ? await odkazMedia(env, origin, f.klic, 2) : '',
       cile: (po[x.id] || []).sort((a, b) => SITE.indexOf(a.sit) - SITE.indexOf(b.sit)) };
   }));
 }

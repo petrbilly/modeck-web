@@ -2,13 +2,20 @@
  * Instagram potřebuje kontejner, který Meta zpracuje (u videa i minuty), takže se stav kontroluje
  * při dalším běhu plánovače. Facebook a YouTube jsou hotové v jednom kroku (YouTube nahrává video přímo z R2).
  * Spouští: plánovač (Worker s cronem → /planovac), tlačítko „Zveřejnit hned“ a kontrola stavu z aplikace. */
-import { graph, metaUcet, ytToken, VERZE } from './ucty.js';
+import { graph, metaUcet, ytToken, VERZE, GRAPH } from './ucty.js';
 import { pripravit, odkazMedia, ted, uklid } from './zaklad.js';
 
 /* Adresa, ze které si sítě stahují soubory: tam, kde publikace právě běží (náhled i ostrá verze). */
 const ORIGIN = (env) => env._origin || env.BRAND_URL || 'https://brand.modeck.cz';
 const textPro = (p, sit) => { const t = JSON.parse(p.texty || '{}'); return t[sit] ?? p.text ?? ''; };
-const media = (p) => JSON.parse(p.media || '[]');
+const media = (p) => JSON.parse(p.media || '[]').filter((m) => !m.obal);
+/* Vlastní náhled (cover / thumbnail). Když chybí, sítě si náhled vezmou z videa. */
+const obal = (p) => JSON.parse(p.media || '[]').find((m) => m.obal) || null;
+async function obalData(env, O) {
+  const o = await env.MEDIA?.get(O.klic);
+  if (!o) throw new Error('soubor náhledu už v úložišti není');
+  return new Blob([await o.arrayBuffer()], { type: 'image/jpeg' });
+}
 const urlMedia = (env, m) => odkazMedia(env, ORIGIN(env), m.klic, 72);
 
 /* ---------- Instagram ---------- */
@@ -21,7 +28,12 @@ async function instagram(env, p, k) {
 
   if (!k.kontejner) {
     if (p.typ === 'story') k.kontejner = await kontejner(M[0], { media_type: 'STORIES' });
-    else if (p.typ === 'reel' || (M.length === 1 && M[0].typ === 'video')) k.kontejner = await kontejner(M[0], { media_type: 'REELS', caption: text, share_to_feed: true });
+    else if (p.typ === 'reel' || (M.length === 1 && M[0].typ === 'video')) {
+      const O = obal(p), zaklad = { media_type: 'REELS', caption: text, share_to_feed: true };
+      if (!O) k.kontejner = await kontejner(M[0], zaklad);
+      else try { k.kontejner = await kontejner(M[0], { ...zaklad, cover_url: await urlMedia(env, O) }); }
+      catch (e) { if (e.docasna) throw e; k.nahled_chyba = e.message; k.kontejner = await kontejner(M[0], zaklad); }
+    }
     else if (M.length === 1) k.kontejner = await kontejner(M[0], { caption: text });
     else {
       if (!k.deti) { k.deti = []; for (const x of M.slice(0, 10)) k.deti.push(await kontejner(x, x.typ === 'video' ? { media_type: 'VIDEO', is_carousel_item: true } : { is_carousel_item: true })); }
@@ -45,6 +57,17 @@ async function instagram(env, p, k) {
 }
 
 /* ---------- Facebook ---------- */
+/* Vlastní náhled videa / Reelu: POST /{video_id}/thumbnails (soubor + is_preferred). Chyba náhledu příspěvek nezastaví. */
+async function fbNahled(env, p, k, video_id, token) {
+  const O = obal(p); if (!O) return;
+  try {
+    const f = new FormData();
+    f.set('is_preferred', 'true'); f.set('access_token', token); f.set('source', await obalData(env, O), 'nahled.jpg');
+    const r = await fetch(`${GRAPH}/${video_id}/thumbnails`, { method: 'POST', body: f, signal: AbortSignal.timeout(30000) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || d.error) throw new Error(d.error?.error_user_msg || d.error?.message || 'HTTP ' + r.status);
+  } catch (e) { k.nahled_chyba = e.message; }
+}
 async function rupload(video_id, token, url) {
   const r = await fetch(`https://rupload.facebook.com/video-upload/${VERZE}/${video_id}`, { method: 'POST', headers: { authorization: 'OAuth ' + token, file_url: url } });
   const d = await r.json().catch(() => ({}));
@@ -58,6 +81,7 @@ async function facebook(env, p, k) {
   if (p.typ === 'reel') {
     const z = await graph(`/${s.id}/video_reels`, { metoda: 'POST', token, param: { upload_phase: 'start' } });
     await rupload(z.video_id, token, await urlMedia(env, V));
+    await fbNahled(env, p, k, z.video_id, token);
     await graph(`/${s.id}/video_reels`, { metoda: 'POST', token, param: { upload_phase: 'finish', video_id: z.video_id, video_state: 'PUBLISHED', description: text } });
     id = z.video_id; odkaz = `https://www.facebook.com/reel/${id}`;
   } else if (p.typ === 'story') {
@@ -75,6 +99,7 @@ async function facebook(env, p, k) {
     const yt = JSON.parse(p.yt || '{}');
     const z = await graph(`/${s.id}/videos`, { metoda: 'POST', token, host: `https://graph-video.facebook.com/${VERZE}`, cas: 120000, param: { file_url: await urlMedia(env, V), description: text, title: p.typ === 'video' ? yt.nazev : undefined } });
     id = z.id; odkaz = `https://www.facebook.com/${s.id}/videos/${id}`;
+    await fbNahled(env, p, k, id, token);
   } else if (M.length === 1) {
     const z = await graph(`/${s.id}/photos`, { metoda: 'POST', token, param: { url: await urlMedia(env, M[0]), caption: text } });
     id = z.post_id || z.id; odkaz = `https://www.facebook.com/${id}`;
@@ -90,7 +115,7 @@ async function facebook(env, p, k) {
 }
 
 /* ---------- YouTube ---------- */
-async function youtube(env, p) {
+async function youtube(env, p, k) {
   const V = media(p).find((x) => x.typ === 'video');
   if (!V) throw new Error('YouTube potřebuje video.');
   if (!env.MEDIA) throw new Error('Chybí úložiště R2.');
@@ -106,6 +131,12 @@ async function youtube(env, p) {
   const r = await fetch(s.headers.get('location'), { method: 'PUT', headers: { 'content-type': o.httpMetadata?.contentType || 'video/mp4', 'content-length': String(o.size) }, body: o.body });
   const d = await r.json().catch(() => ({}));
   if (!r.ok || !d.id) throw new Error('YouTube video nepřevzal: ' + (d.error?.message || 'HTTP ' + r.status));
+  /* Vlastní náhled: thumbnails.set (JPG do 2 MB). Funguje jen na ověřeném kanálu (YouTube Studio → Nastavení → Kanál → Dostupnost funkcí). */
+  const O = obal(p);
+  if (O) try {
+    const t = await fetch(`https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=${d.id}&uploadType=media`, { method: 'POST', headers: { authorization: 'Bearer ' + tok, 'content-type': 'image/jpeg' }, body: await obalData(env, O) });
+    if (!t.ok) { const e = await t.json().catch(() => ({})); throw new Error((e.error?.message || 'HTTP ' + t.status) + (t.status === 403 ? ' (kanál asi nemá ověřené vlastní miniatury)' : '')); }
+  } catch (e) { k.nahled_chyba = e.message; }
   return { ext_id: d.id, odkaz: (p.typ === 'reel' ? 'https://youtube.com/shorts/' : 'https://youtu.be/') + d.id };
 }
 
@@ -120,7 +151,10 @@ async function krok(env, c, p) {
   try {
     const v = await SITE_FN[c.sit](env, p, k);
     if (v === 'bezi') await db.prepare("UPDATE pub_cile SET stav='bezi', krok=?, zamek=NULL, upraveno=? WHERE id=?").bind(JSON.stringify(k), ted(), c.id).run();
-    else await db.prepare("UPDATE pub_cile SET stav='hotovo', krok=?, ext_id=?, odkaz=?, chyba=?, zamek=NULL, upraveno=? WHERE id=?").bind(JSON.stringify(k), String(v.ext_id || ''), v.odkaz || '', k.koment_chyba ? 'Příspěvek vyšel, ale první komentář ne: ' + k.koment_chyba : null, ted(), c.id).run();
+    else {
+      const pozn = [k.koment_chyba && 'první komentář ne: ' + k.koment_chyba, k.nahled_chyba && 'vlastní náhled ne (použije se snímek z videa): ' + k.nahled_chyba].filter(Boolean);
+      await db.prepare("UPDATE pub_cile SET stav='hotovo', krok=?, ext_id=?, odkaz=?, chyba=?, zamek=NULL, upraveno=? WHERE id=?").bind(JSON.stringify(k), String(v.ext_id || ''), v.odkaz || '', pozn.length ? 'Příspěvek vyšel, ale ' + pozn.join('; ') : null, ted(), c.id).run();
+    }
   } catch (e) {
     const pokusy = (c.pokusy || 0) + 1, znovu = e.docasna && pokusy < 4;
     await db.prepare('UPDATE pub_cile SET stav=?, krok=?, chyba=?, pokusy=?, zamek=NULL, upraveno=? WHERE id=?').bind(znovu ? 'bezi' : 'chyba', JSON.stringify(k), String(e.message).slice(0, 600), pokusy, ted(), c.id).run();
