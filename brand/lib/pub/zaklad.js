@@ -94,7 +94,13 @@ export async function uklid(env) {
   const hranice = new Date(Date.now() - 14 * 864e5).toISOString();
   const r = await env.DB.prepare("SELECT id, media FROM pub_prispevky WHERE smazano_media=0 AND stav IN ('hotovo','chyba','zruseno') AND kdy<? LIMIT 20").bind(hranice).all();
   for (const p of r.results) {
-    const klice = JSON.parse(p.media || '[]').map((m) => m.klic).filter(jeKlic);
+    let klice = JSON.parse(p.media || '[]').map((m) => m.klic).filter(jeKlic);
+    /* Stejný soubor může mít víc příspěvků (každá síť naplánovaná na jiný čas) – nemažeme, co jiný příspěvek ještě potřebuje. */
+    if (klice.length) {
+      const jine = await env.DB.prepare("SELECT media FROM pub_prispevky WHERE id<>? AND smazano_media=0 AND (stav IN ('plan','bezi') OR kdy>=?)").bind(p.id, hranice).all();
+      const drzi = new Set(jine.results.flatMap((x) => JSON.parse(x.media || '[]').map((m) => m.klic)));
+      klice = klice.filter((k) => !drzi.has(k));
+    }
     if (klice.length) await env.MEDIA.delete(klice);
     await env.DB.prepare('UPDATE pub_prispevky SET smazano_media=1 WHERE id=?').bind(p.id).run();
   }

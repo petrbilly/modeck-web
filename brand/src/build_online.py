@@ -221,6 +221,8 @@ def item(i, c=None):
 
 def build(out):
     data = json.load(open(os.path.join(HERE, 'online.json'), encoding='utf-8'))
+    # Názvy kampaní pro Publikaci (náhled v kalendáři ukazuje, ze které kampaně příspěvek je)
+    json.dump({c['page'].replace('online-', '').replace('.html', ''): c['title'] for c in data}, open(os.path.join(out, 'assets', 'online-nazvy.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     cards = ''
     for c in data:
         cnt = {k: sum(1 for i in c['items'] if i['kind'] == k) for k, _ in TABS}

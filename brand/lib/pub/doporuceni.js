@@ -100,25 +100,33 @@ export async function doporuceni(env, { typ = 'reel', site = [] } = {}) {
   const [ig, obs, F] = await Promise.all([site.includes('instagram') ? igOnline(env).catch(() => null) : null, obsazeno(env, site).catch(() => []), faktory(env, site).catch(() => ({}))]);
   const uceni = (s, den, hod) => F[s]?.f?.[(den >= 6 ? 'k-' : 'v-') + blok(hod)] ?? 1;
   const story = typ === 'story', mezera = (story ? 2 : 3) * 36e5;
-  const hodnot = (t) => {
+  const hodnot = (t, S = site) => {
     const m = mistni(t);
     if (m.hod < 7 || m.hod > 22) return { s: 0, m };
-    for (const s of site) for (const o of obs.filter((x) => x.sit === s)) {
+    for (const s of S) for (const o of obs.filter((x) => x.sit === s)) {
       if (Math.abs(o.t - t) < mezera) return { s: 0, m, kolize: true };
       if (!story && o.typ !== 'story' && o.den === m.klic) return { s: 0, m, kolize: true };
     }
-    const s = site.reduce((a, x) => a + skore(x, typ, m.den, m.hod, ig) * uceni(x, m.den, m.hod), 0) / site.length;
+    const s = S.reduce((a, x) => a + skore(x, typ, m.den, m.hod, ig) * uceni(x, m.den, m.hod), 0) / S.length;
     return { s, m };
   };
-  const start = Math.ceil((Date.now() + 45 * 6e4) / 36e5) * 36e5, kandidati = [];
-  for (let t = start; t < Date.now() + 7 * 864e5; t += 36e5) { const h = hodnot(t); if (h.s > 0) kandidati.push({ t, ...h }); }
-  kandidati.sort((a, b) => b.s - a.s);
-  const vyber = [], dny = new Set();
-  for (const k of kandidati) { if (dny.has(k.m.klic)) continue; vyber.push(k); dny.add(k.m.klic); if (vyber.length === 3) break; }
-  const max = kandidati[0]?.s || 1, proc = (s) => Math.round(100 * s / max);
+  const start = Math.ceil((Date.now() + 45 * 6e4) / 36e5) * 36e5;
+  /* Nejlepší 3 časy (každý v jiný den) pro danou skupinu sítí. */
+  const nejlepsi = (S) => {
+    const kandidati = [];
+    for (let t = start; t < Date.now() + 7 * 864e5; t += 36e5) { const h = hodnot(t, S); if (h.s > 0) kandidati.push({ t, ...h }); }
+    kandidati.sort((a, b) => b.s - a.s);
+    const vyber = [], dny = new Set();
+    for (const k of kandidati) { if (dny.has(k.m.klic)) continue; vyber.push(k); dny.add(k.m.klic); if (vyber.length === 3) break; }
+    const max = kandidati[0]?.s || 1;
+    return { vyber: vyber.map((k) => ({ kdy: new Date(k.t).toISOString(), skore: Math.round(100 * k.s / max) })), max };
+  };
+  const spolu = nejlepsi(site), proc = (s) => Math.round(100 * s / spolu.max);
   const tedH = hodnot(Date.now());
   return {
-    doporuceni: vyber.map((k) => ({ kdy: new Date(k.t).toISOString(), skore: proc(k.s) })),
+    doporuceni: spolu.vyber,
+    /* Každá síť zvlášť: vlastní nejlepší čas (Instagram, Facebook a YouTube mají jiné špičky). */
+    zvlast: site.length > 1 ? Object.fromEntries(site.map((s) => [s, nejlepsi([s]).vyber])) : null,
     ted: { skore: tedH.s ? proc(tedH.s) : 0, kolize: !!tedH.kolize, noc: !tedH.s && !tedH.kolize },
     zdroje: site.map((s) => zdroj(s, ig, F)),
     uceni: Object.fromEntries(site.map((s) => [s, { zmereno: F[s]?.n || 0, aktivni: !!F[s]?.f }])),

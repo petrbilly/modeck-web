@@ -57,9 +57,10 @@ export async function seznam(env, origin, { jen = null } = {}) {
   const c = await env.DB.prepare(`SELECT id, prispevek, sit, stav, odkaz, chyba, upraveno FROM pub_cile WHERE prispevek IN (${ids.map(() => '?').join(',')})`).bind(...ids).all();
   const po = {}; for (const x of c.results) (po[x.prispevek] ||= []).push(x);
   return Promise.all(p.results.map(async (x) => {
-    const M = JSON.parse(x.media || '[]'), f = M.find((m) => m.obal) || M.find((m) => m.typ === 'image');
+    const M = JSON.parse(x.media || '[]'), f = M.find((m) => m.obal) || M.find((m) => m.typ === 'image'), v = M.find((m) => m.typ === 'video');
     return { id: x.id, kdy: x.kdy, vytvoreno: x.vytvoreno, typ: x.typ, stav: x.stav, text: x.text, nazev: JSON.parse(x.yt || '{}').nazev || '',
       soubory: M.filter((m) => !m.obal).length, video: M.some((m) => m.typ === 'video'), nahled: f && !x.smazano_media && env.MEDIA ? await odkazMedia(env, origin, f.klic, 2) : '',
+      nahledVideo: v && !f && !x.smazano_media && env.MEDIA ? await odkazMedia(env, origin, v.klic, 2) : '', zdroj: x.zdroj || '',
       cile: (po[x.id] || []).sort((a, b) => SITE.indexOf(a.sit) - SITE.indexOf(b.sit)) };
   }));
 }
