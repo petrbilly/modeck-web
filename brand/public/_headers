@@ -3,5 +3,5 @@
   Cache-Control: public, max-age=31536000, immutable
 
 /tmp-yt/*
-  Access-Control-Allow-Origin: https://brand.modeck.cz
+  Access-Control-Allow-Origin: *
   Cache-Control: no-store
