@@ -1,5 +1,649 @@
 [
  {
+  "page": "online-otestuj-zdarma.html",
+  "title": "Otestuj Modeck zdarma",
+  "desc": "Hledáme parťáky do týmu: nábor tvůrců obsahu. Video s Patrikem, karusel, stories, bannery a animace s produktem.",
+  "music": "Aves – Funny Thing About Love (No Lead Vocals), licence Artlist",
+  "cover": "assets/kampane-4/otestuj-zdarma/2_thumbnaily/thumbnail_YouTube_1920x1080.jpg",
+  "zip": "modeck-otestuj-zdarma.zip",
+  "all": [
+   "assets/kampane-4/otestuj-zdarma/1_videa/video_16x9_YouTube-web_1920x1080.mp4",
+   "assets/kampane-4/otestuj-zdarma/1_videa/video_1x1_Facebook-LinkedIn-X_1080x1080.mp4",
+   "assets/kampane-4/otestuj-zdarma/1_videa/video_4x5_Instagram-Facebook-LinkedIn_1080x1350.mp4",
+   "assets/kampane-4/otestuj-zdarma/1_videa/video_9x16_Reels-Stories-TikTok-Shorts_1080x1920.mp4",
+   "assets/kampane-4/otestuj-zdarma/2_thumbnaily/thumbnail_Facebook-LinkedIn_1080x1350.jpg",
+   "assets/kampane-4/otestuj-zdarma/2_thumbnaily/thumbnail_Shorts-Reels-TikTok_1080x1920.jpg",
+   "assets/kampane-4/otestuj-zdarma/2_thumbnaily/thumbnail_YouTube_1920x1080.jpg",
+   "assets/kampane-4/otestuj-zdarma/2_thumbnaily/thumbnail_ctverec_1080x1080.jpg",
+   "assets/kampane-4/otestuj-zdarma/2_thumbnaily/thumbnail_mrizka-Instagram_1080x1440.jpg",
+   "assets/kampane-4/otestuj-zdarma/3_karusely/LinkedIn_karusel_4x5.pdf",
+   "assets/kampane-4/otestuj-zdarma/3_karusely/karusel_1x1/karusel_1x1_1.jpg",
+   "assets/kampane-4/otestuj-zdarma/3_karusely/karusel_1x1/karusel_1x1_2.jpg",
+   "assets/kampane-4/otestuj-zdarma/3_karusely/karusel_1x1/karusel_1x1_3.jpg",
+   "assets/kampane-4/otestuj-zdarma/3_karusely/karusel_1x1/karusel_1x1_4.jpg",
+   "assets/kampane-4/otestuj-zdarma/3_karusely/karusel_1x1/karusel_1x1_5.jpg",
+   "assets/kampane-4/otestuj-zdarma/3_karusely/karusel_1x1/karusel_1x1_6.jpg",
+   "assets/kampane-4/otestuj-zdarma/3_karusely/karusel_1x1/karusel_1x1_7.jpg",
+   "assets/kampane-4/otestuj-zdarma/3_karusely/karusel_1x1/karusel_1x1_8.jpg",
+   "assets/kampane-4/otestuj-zdarma/3_karusely/karusel_4x5/karusel_4x5_1.jpg",
+   "assets/kampane-4/otestuj-zdarma/3_karusely/karusel_4x5/karusel_4x5_2.jpg",
+   "assets/kampane-4/otestuj-zdarma/3_karusely/karusel_4x5/karusel_4x5_3.jpg",
+   "assets/kampane-4/otestuj-zdarma/3_karusely/karusel_4x5/karusel_4x5_4.jpg",
+   "assets/kampane-4/otestuj-zdarma/3_karusely/karusel_4x5/karusel_4x5_5.jpg",
+   "assets/kampane-4/otestuj-zdarma/3_karusely/karusel_4x5/karusel_4x5_6.jpg",
+   "assets/kampane-4/otestuj-zdarma/3_karusely/karusel_4x5/karusel_4x5_7.jpg",
+   "assets/kampane-4/otestuj-zdarma/3_karusely/karusel_4x5/karusel_4x5_8.jpg",
+   "assets/kampane-4/otestuj-zdarma/3_karusely/stories_9x16/stories_9x16_1.jpg",
+   "assets/kampane-4/otestuj-zdarma/3_karusely/stories_9x16/stories_9x16_2.jpg",
+   "assets/kampane-4/otestuj-zdarma/3_karusely/stories_9x16/stories_9x16_3.jpg",
+   "assets/kampane-4/otestuj-zdarma/3_karusely/stories_9x16/stories_9x16_4.jpg",
+   "assets/kampane-4/otestuj-zdarma/3_karusely/stories_9x16/stories_9x16_5.jpg",
+   "assets/kampane-4/otestuj-zdarma/3_karusely/stories_9x16/stories_9x16_6.jpg",
+   "assets/kampane-4/otestuj-zdarma/3_karusely/stories_9x16/stories_9x16_7.jpg",
+   "assets/kampane-4/otestuj-zdarma/3_karusely/stories_9x16/stories_9x16_8.jpg",
+   "assets/kampane-4/otestuj-zdarma/4_bannery/banner_1000x1500.jpg",
+   "assets/kampane-4/otestuj-zdarma/4_bannery/banner_1200x1200.jpg",
+   "assets/kampane-4/otestuj-zdarma/4_bannery/banner_1200x628.jpg",
+   "assets/kampane-4/otestuj-zdarma/4_bannery/banner_160x600.jpg",
+   "assets/kampane-4/otestuj-zdarma/4_bannery/banner_300x250.jpg",
+   "assets/kampane-4/otestuj-zdarma/4_bannery/banner_300x600.jpg",
+   "assets/kampane-4/otestuj-zdarma/4_bannery/banner_320x100.jpg",
+   "assets/kampane-4/otestuj-zdarma/4_bannery/banner_336x280.jpg",
+   "assets/kampane-4/otestuj-zdarma/4_bannery/banner_480x480.jpg",
+   "assets/kampane-4/otestuj-zdarma/4_bannery/banner_728x90.jpg",
+   "assets/kampane-4/otestuj-zdarma/4_bannery/banner_960x1200.jpg",
+   "assets/kampane-4/otestuj-zdarma/4_bannery/banner_970x250.jpg",
+   "assets/kampane-4/otestuj-zdarma/5_animace/animace_do_e-mailu_540x540.gif",
+   "assets/kampane-4/otestuj-zdarma/5_animace/animovany-banner_160x600.gif",
+   "assets/kampane-4/otestuj-zdarma/5_animace/animovany-banner_300x250.gif",
+   "assets/kampane-4/otestuj-zdarma/5_animace/animovany-banner_300x600.gif",
+   "assets/kampane-4/otestuj-zdarma/5_animace/animovany-banner_480x480.gif",
+   "assets/kampane-4/otestuj-zdarma/5_animace/animovany-banner_728x90.gif",
+   "assets/kampane-4/otestuj-zdarma/6_texty/texty-pro-site.txt",
+   "assets/kampane-4/otestuj-zdarma/6_texty/titulky.srt"
+  ],
+  "bytes": 54592175,
+  "txt": "assets/kampane-4/otestuj-zdarma/6_texty/texty-pro-site.txt",
+  "srt": "assets/kampane-4/otestuj-zdarma/6_texty/titulky.srt",
+  "items": [
+   {
+    "kind": "video",
+    "title": "Reels, Stories, TikTok a Shorts",
+    "where": "Instagram, Facebook, TikTok, YouTube Shorts",
+    "dim": "1080 × 1920",
+    "note": "49 s · se zvukem",
+    "file": "assets/kampane-4/otestuj-zdarma/1_videa/video_9x16_Reels-Stories-TikTok-Shorts_1080x1920.mp4",
+    "ext": "MP4",
+    "bytes": 13849925,
+    "open": [
+     "assets/kampane-4/otestuj-zdarma/1_videa/video_9x16_Reels-Stories-TikTok-Shorts_1080x1920.mp4"
+    ],
+    "preview": "assets/kampane-4/otestuj-zdarma/_n/v9x16.mp4",
+    "thumb": "assets/kampane-4/otestuj-zdarma/_n/v9x16.webp"
+   },
+   {
+    "kind": "video",
+    "title": "Příspěvek na výšku",
+    "where": "LinkedIn, Instagram, Facebook",
+    "dim": "1080 × 1350",
+    "note": "49 s · se zvukem",
+    "file": "assets/kampane-4/otestuj-zdarma/1_videa/video_4x5_Instagram-Facebook-LinkedIn_1080x1350.mp4",
+    "ext": "MP4",
+    "bytes": 11516693,
+    "open": [
+     "assets/kampane-4/otestuj-zdarma/1_videa/video_4x5_Instagram-Facebook-LinkedIn_1080x1350.mp4"
+    ],
+    "preview": "assets/kampane-4/otestuj-zdarma/_n/v4x5.mp4",
+    "thumb": "assets/kampane-4/otestuj-zdarma/_n/v4x5.webp"
+   },
+   {
+    "kind": "video",
+    "title": "Čtverec",
+    "where": "Facebook Ads, LinkedIn, X",
+    "dim": "1080 × 1080",
+    "note": "49 s · se zvukem",
+    "file": "assets/kampane-4/otestuj-zdarma/1_videa/video_1x1_Facebook-LinkedIn-X_1080x1080.mp4",
+    "ext": "MP4",
+    "bytes": 11500527,
+    "open": [
+     "assets/kampane-4/otestuj-zdarma/1_videa/video_1x1_Facebook-LinkedIn-X_1080x1080.mp4"
+    ],
+    "preview": "assets/kampane-4/otestuj-zdarma/_n/v1x1.mp4",
+    "thumb": "assets/kampane-4/otestuj-zdarma/_n/v1x1.webp"
+   },
+   {
+    "kind": "video",
+    "title": "Na šířku",
+    "where": "YouTube, web, LinkedIn",
+    "dim": "1920 × 1080",
+    "note": "49 s · se zvukem",
+    "file": "assets/kampane-4/otestuj-zdarma/1_videa/video_16x9_YouTube-web_1920x1080.mp4",
+    "ext": "MP4",
+    "bytes": 11510115,
+    "open": [
+     "assets/kampane-4/otestuj-zdarma/1_videa/video_16x9_YouTube-web_1920x1080.mp4"
+    ],
+    "preview": "assets/kampane-4/otestuj-zdarma/_n/v16x9.mp4",
+    "thumb": "assets/kampane-4/otestuj-zdarma/_n/v16x9.webp"
+   },
+   {
+    "kind": "thumbnail",
+    "title": "Thumbnail pro Shorts a Reels",
+    "where": "YouTube Shorts, Instagram, Facebook, TikTok",
+    "dim": "1080 × 1920",
+    "note": "statický",
+    "file": "assets/kampane-4/otestuj-zdarma/2_thumbnaily/thumbnail_Shorts-Reels-TikTok_1080x1920.jpg",
+    "ext": "JPG",
+    "bytes": 142702,
+    "open": [
+     "assets/kampane-4/otestuj-zdarma/2_thumbnaily/thumbnail_Shorts-Reels-TikTok_1080x1920.jpg"
+    ],
+    "thumb": "assets/kampane-4/otestuj-zdarma/_n/tShorts-Reels-TikTok.webp"
+   },
+   {
+    "kind": "thumbnail",
+    "title": "Thumbnail pro YouTube",
+    "where": "YouTube, web",
+    "dim": "1920 × 1080",
+    "note": "statický",
+    "file": "assets/kampane-4/otestuj-zdarma/2_thumbnaily/thumbnail_YouTube_1920x1080.jpg",
+    "ext": "JPG",
+    "bytes": 156327,
+    "open": [
+     "assets/kampane-4/otestuj-zdarma/2_thumbnaily/thumbnail_YouTube_1920x1080.jpg"
+    ],
+    "thumb": "assets/kampane-4/otestuj-zdarma/_n/tYouTube.webp"
+   },
+   {
+    "kind": "thumbnail",
+    "title": "Thumbnail do mřížky profilu",
+    "where": "Instagram",
+    "dim": "1080 × 1440",
+    "note": "statický",
+    "file": "assets/kampane-4/otestuj-zdarma/2_thumbnaily/thumbnail_mrizka-Instagram_1080x1440.jpg",
+    "ext": "JPG",
+    "bytes": 145521,
+    "open": [
+     "assets/kampane-4/otestuj-zdarma/2_thumbnaily/thumbnail_mrizka-Instagram_1080x1440.jpg"
+    ],
+    "thumb": "assets/kampane-4/otestuj-zdarma/_n/tmrizka-Instagram.webp"
+   },
+   {
+    "kind": "thumbnail",
+    "title": "Thumbnail na výšku",
+    "where": "Facebook, LinkedIn",
+    "dim": "1080 × 1350",
+    "note": "statický",
+    "file": "assets/kampane-4/otestuj-zdarma/2_thumbnaily/thumbnail_Facebook-LinkedIn_1080x1350.jpg",
+    "ext": "JPG",
+    "bytes": 147739,
+    "open": [
+     "assets/kampane-4/otestuj-zdarma/2_thumbnaily/thumbnail_Facebook-LinkedIn_1080x1350.jpg"
+    ],
+    "thumb": "assets/kampane-4/otestuj-zdarma/_n/tFacebook-LinkedIn.webp"
+   },
+   {
+    "kind": "thumbnail",
+    "title": "Thumbnail čtverec",
+    "where": "Facebook, X, LinkedIn",
+    "dim": "1080 × 1080",
+    "note": "statický",
+    "file": "assets/kampane-4/otestuj-zdarma/2_thumbnaily/thumbnail_ctverec_1080x1080.jpg",
+    "ext": "JPG",
+    "bytes": 141027,
+    "open": [
+     "assets/kampane-4/otestuj-zdarma/2_thumbnaily/thumbnail_ctverec_1080x1080.jpg"
+    ],
+    "thumb": "assets/kampane-4/otestuj-zdarma/_n/tctverec.webp"
+   },
+   {
+    "kind": "karusel",
+    "title": "Karusel na výšku",
+    "where": "Instagram, Facebook",
+    "dim": "1080 × 1350",
+    "note": "8 obrázků",
+    "zip": "modeck-otestuj-zdarma-karusel_4x5.zip",
+    "files": [
+     "assets/kampane-4/otestuj-zdarma/3_karusely/karusel_4x5/karusel_4x5_1.jpg",
+     "assets/kampane-4/otestuj-zdarma/3_karusely/karusel_4x5/karusel_4x5_2.jpg",
+     "assets/kampane-4/otestuj-zdarma/3_karusely/karusel_4x5/karusel_4x5_3.jpg",
+     "assets/kampane-4/otestuj-zdarma/3_karusely/karusel_4x5/karusel_4x5_4.jpg",
+     "assets/kampane-4/otestuj-zdarma/3_karusely/karusel_4x5/karusel_4x5_5.jpg",
+     "assets/kampane-4/otestuj-zdarma/3_karusely/karusel_4x5/karusel_4x5_6.jpg",
+     "assets/kampane-4/otestuj-zdarma/3_karusely/karusel_4x5/karusel_4x5_7.jpg",
+     "assets/kampane-4/otestuj-zdarma/3_karusely/karusel_4x5/karusel_4x5_8.jpg"
+    ],
+    "bytes": 1135516,
+    "open": [
+     "assets/kampane-4/otestuj-zdarma/3_karusely/karusel_4x5/karusel_4x5_1.jpg",
+     "assets/kampane-4/otestuj-zdarma/3_karusely/karusel_4x5/karusel_4x5_2.jpg",
+     "assets/kampane-4/otestuj-zdarma/3_karusely/karusel_4x5/karusel_4x5_3.jpg",
+     "assets/kampane-4/otestuj-zdarma/3_karusely/karusel_4x5/karusel_4x5_4.jpg",
+     "assets/kampane-4/otestuj-zdarma/3_karusely/karusel_4x5/karusel_4x5_5.jpg",
+     "assets/kampane-4/otestuj-zdarma/3_karusely/karusel_4x5/karusel_4x5_6.jpg",
+     "assets/kampane-4/otestuj-zdarma/3_karusely/karusel_4x5/karusel_4x5_7.jpg",
+     "assets/kampane-4/otestuj-zdarma/3_karusely/karusel_4x5/karusel_4x5_8.jpg"
+    ],
+    "thumb": "assets/kampane-4/otestuj-zdarma/_n/karusel_4x5.webp"
+   },
+   {
+    "kind": "karusel",
+    "title": "Karusel čtverec",
+    "where": "Facebook Ads, Meta karusel",
+    "dim": "1080 × 1080",
+    "note": "8 obrázků",
+    "zip": "modeck-otestuj-zdarma-karusel_1x1.zip",
+    "files": [
+     "assets/kampane-4/otestuj-zdarma/3_karusely/karusel_1x1/karusel_1x1_1.jpg",
+     "assets/kampane-4/otestuj-zdarma/3_karusely/karusel_1x1/karusel_1x1_2.jpg",
+     "assets/kampane-4/otestuj-zdarma/3_karusely/karusel_1x1/karusel_1x1_3.jpg",
+     "assets/kampane-4/otestuj-zdarma/3_karusely/karusel_1x1/karusel_1x1_4.jpg",
+     "assets/kampane-4/otestuj-zdarma/3_karusely/karusel_1x1/karusel_1x1_5.jpg",
+     "assets/kampane-4/otestuj-zdarma/3_karusely/karusel_1x1/karusel_1x1_6.jpg",
+     "assets/kampane-4/otestuj-zdarma/3_karusely/karusel_1x1/karusel_1x1_7.jpg",
+     "assets/kampane-4/otestuj-zdarma/3_karusely/karusel_1x1/karusel_1x1_8.jpg"
+    ],
+    "bytes": 1032873,
+    "open": [
+     "assets/kampane-4/otestuj-zdarma/3_karusely/karusel_1x1/karusel_1x1_1.jpg",
+     "assets/kampane-4/otestuj-zdarma/3_karusely/karusel_1x1/karusel_1x1_2.jpg",
+     "assets/kampane-4/otestuj-zdarma/3_karusely/karusel_1x1/karusel_1x1_3.jpg",
+     "assets/kampane-4/otestuj-zdarma/3_karusely/karusel_1x1/karusel_1x1_4.jpg",
+     "assets/kampane-4/otestuj-zdarma/3_karusely/karusel_1x1/karusel_1x1_5.jpg",
+     "assets/kampane-4/otestuj-zdarma/3_karusely/karusel_1x1/karusel_1x1_6.jpg",
+     "assets/kampane-4/otestuj-zdarma/3_karusely/karusel_1x1/karusel_1x1_7.jpg",
+     "assets/kampane-4/otestuj-zdarma/3_karusely/karusel_1x1/karusel_1x1_8.jpg"
+    ],
+    "thumb": "assets/kampane-4/otestuj-zdarma/_n/karusel_1x1.webp"
+   },
+   {
+    "kind": "karusel",
+    "title": "Stories statické",
+    "where": "Instagram a Facebook Stories",
+    "dim": "1080 × 1920",
+    "note": "8 obrázků",
+    "zip": "modeck-otestuj-zdarma-stories_9x16.zip",
+    "files": [
+     "assets/kampane-4/otestuj-zdarma/3_karusely/stories_9x16/stories_9x16_1.jpg",
+     "assets/kampane-4/otestuj-zdarma/3_karusely/stories_9x16/stories_9x16_2.jpg",
+     "assets/kampane-4/otestuj-zdarma/3_karusely/stories_9x16/stories_9x16_3.jpg",
+     "assets/kampane-4/otestuj-zdarma/3_karusely/stories_9x16/stories_9x16_4.jpg",
+     "assets/kampane-4/otestuj-zdarma/3_karusely/stories_9x16/stories_9x16_5.jpg",
+     "assets/kampane-4/otestuj-zdarma/3_karusely/stories_9x16/stories_9x16_6.jpg",
+     "assets/kampane-4/otestuj-zdarma/3_karusely/stories_9x16/stories_9x16_7.jpg",
+     "assets/kampane-4/otestuj-zdarma/3_karusely/stories_9x16/stories_9x16_8.jpg"
+    ],
+    "bytes": 1048833,
+    "open": [
+     "assets/kampane-4/otestuj-zdarma/3_karusely/stories_9x16/stories_9x16_1.jpg",
+     "assets/kampane-4/otestuj-zdarma/3_karusely/stories_9x16/stories_9x16_2.jpg",
+     "assets/kampane-4/otestuj-zdarma/3_karusely/stories_9x16/stories_9x16_3.jpg",
+     "assets/kampane-4/otestuj-zdarma/3_karusely/stories_9x16/stories_9x16_4.jpg",
+     "assets/kampane-4/otestuj-zdarma/3_karusely/stories_9x16/stories_9x16_5.jpg",
+     "assets/kampane-4/otestuj-zdarma/3_karusely/stories_9x16/stories_9x16_6.jpg",
+     "assets/kampane-4/otestuj-zdarma/3_karusely/stories_9x16/stories_9x16_7.jpg",
+     "assets/kampane-4/otestuj-zdarma/3_karusely/stories_9x16/stories_9x16_8.jpg"
+    ],
+    "thumb": "assets/kampane-4/otestuj-zdarma/_n/stories_9x16.webp"
+   },
+   {
+    "kind": "karusel",
+    "title": "Karusel pro LinkedIn",
+    "where": "LinkedIn, nahrát jako dokument",
+    "dim": "1080 × 1350",
+    "note": "8 stran",
+    "file": "assets/kampane-4/otestuj-zdarma/3_karusely/LinkedIn_karusel_4x5.pdf",
+    "ext": "PDF",
+    "bytes": 790794,
+    "open": [
+     "assets/kampane-4/otestuj-zdarma/3_karusely/karusel_4x5/karusel_4x5_1.jpg",
+     "assets/kampane-4/otestuj-zdarma/3_karusely/karusel_4x5/karusel_4x5_2.jpg",
+     "assets/kampane-4/otestuj-zdarma/3_karusely/karusel_4x5/karusel_4x5_3.jpg",
+     "assets/kampane-4/otestuj-zdarma/3_karusely/karusel_4x5/karusel_4x5_4.jpg",
+     "assets/kampane-4/otestuj-zdarma/3_karusely/karusel_4x5/karusel_4x5_5.jpg",
+     "assets/kampane-4/otestuj-zdarma/3_karusely/karusel_4x5/karusel_4x5_6.jpg",
+     "assets/kampane-4/otestuj-zdarma/3_karusely/karusel_4x5/karusel_4x5_7.jpg",
+     "assets/kampane-4/otestuj-zdarma/3_karusely/karusel_4x5/karusel_4x5_8.jpg"
+    ],
+    "thumb": "assets/kampane-4/otestuj-zdarma/_n/karusel_4x5.webp"
+   },
+   {
+    "kind": "animace",
+    "title": "Animace do e-mailu",
+    "where": "Newsletter, web",
+    "dim": "540 × 540",
+    "note": "smyčka",
+    "file": "assets/kampane-4/otestuj-zdarma/5_animace/animace_do_e-mailu_540x540.gif",
+    "ext": "GIF",
+    "bytes": 201929,
+    "open": [
+     "assets/kampane-4/otestuj-zdarma/5_animace/animace_do_e-mailu_540x540.gif"
+    ],
+    "thumb": "assets/kampane-4/otestuj-zdarma/_n/gif.webp"
+   },
+   {
+    "kind": "animace",
+    "title": "Animovaný banner",
+    "where": "Google Ads, Sklik",
+    "dim": "300 × 250",
+    "note": "3 záběry",
+    "file": "assets/kampane-4/otestuj-zdarma/5_animace/animovany-banner_300x250.gif",
+    "ext": "GIF",
+    "bytes": 92880,
+    "open": [
+     "assets/kampane-4/otestuj-zdarma/5_animace/animovany-banner_300x250.gif"
+    ],
+    "thumb": "assets/kampane-4/otestuj-zdarma/_n/a300x250.webp"
+   },
+   {
+    "kind": "animace",
+    "title": "Animovaný banner",
+    "where": "Google Ads, Sklik",
+    "dim": "300 × 600",
+    "note": "3 záběry",
+    "file": "assets/kampane-4/otestuj-zdarma/5_animace/animovany-banner_300x600.gif",
+    "ext": "GIF",
+    "bytes": 148386,
+    "open": [
+     "assets/kampane-4/otestuj-zdarma/5_animace/animovany-banner_300x600.gif"
+    ],
+    "thumb": "assets/kampane-4/otestuj-zdarma/_n/a300x600.webp"
+   },
+   {
+    "kind": "animace",
+    "title": "Animovaný banner",
+    "where": "Google Ads",
+    "dim": "160 × 600",
+    "note": "3 záběry",
+    "file": "assets/kampane-4/otestuj-zdarma/5_animace/animovany-banner_160x600.gif",
+    "ext": "GIF",
+    "bytes": 83275,
+    "open": [
+     "assets/kampane-4/otestuj-zdarma/5_animace/animovany-banner_160x600.gif"
+    ],
+    "thumb": "assets/kampane-4/otestuj-zdarma/_n/a160x600.webp"
+   },
+   {
+    "kind": "animace",
+    "title": "Animovaný banner",
+    "where": "Google Ads",
+    "dim": "728 × 90",
+    "note": "3 záběry",
+    "file": "assets/kampane-4/otestuj-zdarma/5_animace/animovany-banner_728x90.gif",
+    "ext": "GIF",
+    "bytes": 74412,
+    "open": [
+     "assets/kampane-4/otestuj-zdarma/5_animace/animovany-banner_728x90.gif"
+    ],
+    "thumb": "assets/kampane-4/otestuj-zdarma/_n/a728x90.webp"
+   },
+   {
+    "kind": "animace",
+    "title": "Animovaný banner",
+    "where": "Sklik",
+    "dim": "480 × 480",
+    "note": "3 záběry",
+    "file": "assets/kampane-4/otestuj-zdarma/5_animace/animovany-banner_480x480.gif",
+    "ext": "GIF",
+    "bytes": 146939,
+    "open": [
+     "assets/kampane-4/otestuj-zdarma/5_animace/animovany-banner_480x480.gif"
+    ],
+    "thumb": "assets/kampane-4/otestuj-zdarma/_n/a480x480.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Příspěvek s odkazem",
+    "where": "LinkedIn, Facebook, Google Ads",
+    "dim": "1200 × 628",
+    "note": "statický",
+    "file": "assets/kampane-4/otestuj-zdarma/4_bannery/banner_1200x628.jpg",
+    "ext": "JPG",
+    "bytes": 86556,
+    "open": [
+     "assets/kampane-4/otestuj-zdarma/4_bannery/banner_1200x628.jpg"
+    ],
+    "thumb": "assets/kampane-4/otestuj-zdarma/_n/b1200x628.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Čtverec",
+    "where": "Google Ads, Meta Ads",
+    "dim": "1200 × 1200",
+    "note": "statický",
+    "file": "assets/kampane-4/otestuj-zdarma/4_bannery/banner_1200x1200.jpg",
+    "ext": "JPG",
+    "bytes": 168237,
+    "open": [
+     "assets/kampane-4/otestuj-zdarma/4_bannery/banner_1200x1200.jpg"
+    ],
+    "thumb": "assets/kampane-4/otestuj-zdarma/_n/b1200x1200.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Na výšku",
+    "where": "Google Ads, Meta Ads",
+    "dim": "960 × 1200",
+    "note": "statický",
+    "file": "assets/kampane-4/otestuj-zdarma/4_bannery/banner_960x1200.jpg",
+    "ext": "JPG",
+    "bytes": 124748,
+    "open": [
+     "assets/kampane-4/otestuj-zdarma/4_bannery/banner_960x1200.jpg"
+    ],
+    "thumb": "assets/kampane-4/otestuj-zdarma/_n/b960x1200.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Pin",
+    "where": "Pinterest",
+    "dim": "1000 × 1500",
+    "note": "statický",
+    "file": "assets/kampane-4/otestuj-zdarma/4_bannery/banner_1000x1500.jpg",
+    "ext": "JPG",
+    "bytes": 129204,
+    "open": [
+     "assets/kampane-4/otestuj-zdarma/4_bannery/banner_1000x1500.jpg"
+    ],
+    "thumb": "assets/kampane-4/otestuj-zdarma/_n/b1000x1500.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Banner",
+    "where": "Google Ads, Sklik",
+    "dim": "300 × 250",
+    "note": "statický",
+    "file": "assets/kampane-4/otestuj-zdarma/4_bannery/banner_300x250.jpg",
+    "ext": "JPG",
+    "bytes": 20072,
+    "open": [
+     "assets/kampane-4/otestuj-zdarma/4_bannery/banner_300x250.jpg"
+    ],
+    "thumb": "assets/kampane-4/otestuj-zdarma/_n/b300x250.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Banner",
+    "where": "Google Ads",
+    "dim": "336 × 280",
+    "note": "statický",
+    "file": "assets/kampane-4/otestuj-zdarma/4_bannery/banner_336x280.jpg",
+    "ext": "JPG",
+    "bytes": 23644,
+    "open": [
+     "assets/kampane-4/otestuj-zdarma/4_bannery/banner_336x280.jpg"
+    ],
+    "thumb": "assets/kampane-4/otestuj-zdarma/_n/b336x280.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Banner na výšku",
+    "where": "Google Ads, Sklik",
+    "dim": "300 × 600",
+    "note": "statický",
+    "file": "assets/kampane-4/otestuj-zdarma/4_bannery/banner_300x600.jpg",
+    "ext": "JPG",
+    "bytes": 32554,
+    "open": [
+     "assets/kampane-4/otestuj-zdarma/4_bannery/banner_300x600.jpg"
+    ],
+    "thumb": "assets/kampane-4/otestuj-zdarma/_n/b300x600.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Skyscraper",
+    "where": "Google Ads",
+    "dim": "160 × 600",
+    "note": "statický",
+    "file": "assets/kampane-4/otestuj-zdarma/4_bannery/banner_160x600.jpg",
+    "ext": "JPG",
+    "bytes": 15813,
+    "open": [
+     "assets/kampane-4/otestuj-zdarma/4_bannery/banner_160x600.jpg"
+    ],
+    "thumb": "assets/kampane-4/otestuj-zdarma/_n/b160x600.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Leaderboard",
+    "where": "Google Ads",
+    "dim": "728 × 90",
+    "note": "statický",
+    "file": "assets/kampane-4/otestuj-zdarma/4_bannery/banner_728x90.jpg",
+    "ext": "JPG",
+    "bytes": 15987,
+    "open": [
+     "assets/kampane-4/otestuj-zdarma/4_bannery/banner_728x90.jpg"
+    ],
+    "thumb": "assets/kampane-4/otestuj-zdarma/_n/b728x90.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Billboard",
+    "where": "Google Ads",
+    "dim": "970 × 250",
+    "note": "statický",
+    "file": "assets/kampane-4/otestuj-zdarma/4_bannery/banner_970x250.jpg",
+    "ext": "JPG",
+    "bytes": 46109,
+    "open": [
+     "assets/kampane-4/otestuj-zdarma/4_bannery/banner_970x250.jpg"
+    ],
+    "thumb": "assets/kampane-4/otestuj-zdarma/_n/b970x250.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Mobilní banner",
+    "where": "Google Ads, Sklik",
+    "dim": "320 × 100",
+    "note": "statický",
+    "file": "assets/kampane-4/otestuj-zdarma/4_bannery/banner_320x100.jpg",
+    "ext": "JPG",
+    "bytes": 9513,
+    "open": [
+     "assets/kampane-4/otestuj-zdarma/4_bannery/banner_320x100.jpg"
+    ],
+    "thumb": "assets/kampane-4/otestuj-zdarma/_n/b320x100.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Čtverec",
+    "where": "Sklik",
+    "dim": "480 × 480",
+    "note": "statický",
+    "file": "assets/kampane-4/otestuj-zdarma/4_bannery/banner_480x480.jpg",
+    "ext": "JPG",
+    "bytes": 42120,
+    "open": [
+     "assets/kampane-4/otestuj-zdarma/4_bannery/banner_480x480.jpg"
+    ],
+    "thumb": "assets/kampane-4/otestuj-zdarma/_n/b480x480.webp"
+   }
+  ],
+  "texts": [
+   {
+    "title": "Instagram a Facebook · Reels",
+    "sub": "1_videa 9x16 + thumbnail Shorts-Reels-TikTok",
+    "body": "Otestuj Modeck zdarma. Hledáme parťáky do týmu 👇\nTvoříš obsah a baví tě design? Nepotřebuješ miliony sledujících. Žádné slevové kódy na 5 %: dostaneš od nás kompletní Modeck do svého studia nebo kanclu. Na oplátku ho budeš promovat, testovat na maximum a pomůžeš nám s vývojem.\n📩 Napiš nám do zpráv, co umíš a co děláš. Bereme jen pár lidí.\nVíce info na webu nebo v biu.\n\n#modeck #spoluprace #influencer #tvurceobsahu #ugc #homeoffice #desksetup"
+   },
+   {
+    "title": "Instagram a Facebook · karusel",
+    "sub": "3_karusely/karusel_4x5 (8 obrázků)",
+    "body": "Otestuj Modeck zdarma 👉 Hledáme parťáky do týmu.\nKoho hledáme, co dostaneš, co za to a jak se přidat. Všechno v osmi slidech.\n\n📩 Napiš nám do zpráv, co umíš a co děláš. Bereme jen pár lidí.\nVíce info na webu nebo v biu.\n\n#modeck #spoluprace #influencer #tvurceobsahu #ugc #homeoffice #desksetup"
+   },
+   {
+    "title": "Instagram a Facebook · Stories",
+    "sub": "video 9x16 nebo 3_karusely/stories_9x16",
+    "body": "1. snímek: Hlasování: Tvoříš obsah? → Jasně / Zatím ne\n3. snímek: Otázka: Co tvoříš? (nálepka s otázkou)\n8. snímek: Nálepka s odkazem: Chci se přidat\nOdkaz: https://modeck.cz/pro-influencery?utm_source=instagram&utm_medium=stories&utm_campaign=otestuj-zdarma"
+   },
+   {
+    "title": "TikTok",
+    "sub": "video 9x16",
+    "body": "Hledáme parťáky do týmu 👀 Tvoříš obsah a baví tě design? Dostaneš kompletní Modeck. Napiš nám do zpráv, bereme jen pár lidí. #modeck #spoluprace #tvurceobsahu #desksetup #ugc"
+   },
+   {
+    "title": "YouTube Shorts",
+    "sub": "video 9x16 + thumbnail Shorts",
+    "body": "Titulek: Otestuj Modeck zdarma · hledáme parťáky do týmu #Shorts\n\nPopis:\nTvoříš obsah a baví tě design? Dostaneš od nás kompletní Modeck. Přihlas se: https://modeck.cz/pro-influencery?utm_source=youtube&utm_medium=shorts&utm_campaign=otestuj-zdarma\n#modeck #spoluprace #tvurceobsahu"
+   },
+   {
+    "title": "YouTube",
+    "sub": "video 16x9 + thumbnail YouTube 1920x1080",
+    "body": "Titulek: Hledáme parťáky do týmu · Otestuj Modeck zdarma\n\nPopis:\nTvorba obsahu občas bolí. Hledáme lidi, co mají stejný workspace DNA jako my. Nepotřebuješ miliony sledujících. Dostaneš od nás kompletní Modeck do svého studia nebo kanclu, budeš ho testovat na maximum, promovat a pomůžeš nám s vývojem.\nPřihlas se: https://modeck.cz/pro-influencery?utm_source=youtube&utm_medium=video&utm_campaign=otestuj-zdarma\nNebo napiš Petrovi: petr@modeck.cz\n\nModeck je modulární systém na tvůj stůl. Navrženo v Dánsku. Vyrobeno v České republice.\n#modeck #spoluprace #tvurceobsahu"
+   },
+   {
+    "title": "LinkedIn · video",
+    "sub": "video 4x5 (nebo 1x1) + thumbnail Facebook-LinkedIn",
+    "body": "Hledáme parťáky do týmu Modecku. 👇\nTvoříte obsah a baví vás design? Za spolupráci dostanete kompletní Modeck do svého studia nebo kanceláře. Budete ho testovat v každodenní práci, ukazovat ho svým sledujícím a pomůžete nám s vývojem. Bereme jen pár lidí.\nPřihláška: https://modeck.cz/pro-influencery?utm_source=linkedin&utm_medium=video&utm_campaign=otestuj-zdarma\n\n#modeck #spoluprace #tvurceobsahu #homeoffice"
+   },
+   {
+    "title": "LinkedIn · karusel (dokument)",
+    "sub": "3_karusely/LinkedIn_karusel_4x5.pdf, nahrát jako Dokument, název: Otestuj Modeck zdarma",
+    "body": "Hledáme parťáky do týmu Modecku. 👇\nKoho hledáme, co dostanete a jak se přidat. Bereme jen pár lidí.\nPřihláška: https://modeck.cz/pro-influencery?utm_source=linkedin&utm_medium=karusel&utm_campaign=otestuj-zdarma\n\n#modeck #spoluprace #tvurceobsahu"
+   },
+   {
+    "title": "LinkedIn · obrázek s odkazem",
+    "sub": "banner_1200x628",
+    "body": "Otestuj Modeck zdarma. Hledáme parťáky do týmu, tvůrce obsahu se smyslem pro design:\nhttps://modeck.cz/pro-influencery?utm_source=linkedin&utm_medium=obrazek&utm_campaign=otestuj-zdarma"
+   },
+   {
+    "title": "X (Twitter)",
+    "sub": "video 16x9 nebo 1x1",
+    "body": "Hledáme parťáky do týmu. Tvoříš obsah? Dostaneš kompletní Modeck 👉 https://modeck.cz/pro-influencery?utm_source=x&utm_medium=video&utm_campaign=otestuj-zdarma #modeck #tvurceobsahu"
+   },
+   {
+    "title": "Pinterest",
+    "sub": "banner_1000x1500",
+    "body": "Název: Otestuj Modeck zdarma – hledáme parťáky do týmu\nPopis: Tvoříš obsah a baví tě design? Za spolupráci dostaneš kompletní Modeck do svého studia.\nOdkaz: https://modeck.cz/pro-influencery?utm_source=pinterest&utm_medium=pin&utm_campaign=otestuj-zdarma"
+   },
+   {
+    "title": "Meta Ads",
+    "sub": "video 9x16, 4x5, 1x1 · karusel 1x1 · banner 1200x1200",
+    "body": "Hlavní text: Tvoříš obsah a baví tě design? Hledáme parťáky do týmu. Za spolupráci dostaneš kompletní Modeck. Bereme jen pár lidí.\nNadpis: Otestuj Modeck zdarma\nPopis: Hledáme parťáky do týmu\nTlačítko: Poslat zprávu (nebo Další info)\nOdkaz: https://modeck.cz/pro-influencery?utm_source=meta&utm_medium=reklama&utm_campaign=otestuj-zdarma"
+   },
+   {
+    "title": "Google Ads a Sklik",
+    "sub": "4_bannery, 5_animace · nadpisy do 30 znaků, popisky do 90",
+    "body": "Nadpisy: Otestuj Modeck zdarma | Hledáme parťáky do týmu | Pro tvůrce obsahu | Kompletní Modeck za spolupráci | Bereme jen pár lidí\nPopisky: Tvoříš obsah a baví tě design? Za spolupráci dostaneš kompletní Modeck. | Nepotřebuješ miliony sledujících. Napiš nám, co umíš.\nCílová URL: https://modeck.cz/pro-influencery?utm_source=google&utm_medium=display&utm_campaign=otestuj-zdarma"
+   },
+   {
+    "title": "E-mail a newsletter",
+    "sub": "5_animace/animace_do_e-mailu_540x540.gif",
+    "body": "Předmět: Otestuj Modeck zdarma? Hledáme parťáky\nPreheader: Pro tvůrce obsahu, kteří mají rádi design. Bereme jen pár lidí.\nText: Ahoj, hledáme pár lidí, co tvoří obsah a mají stejný workspace DNA jako my. Nepotřebuješ miliony sledujících. Dostaneš kompletní Modeck do svého studia, budeš ho testovat na maximum a pomůžeš nám s vývojem. Stačí odpovědět na tenhle e-mail nebo napsat Petrovi na petr@modeck.cz.\nTlačítko: Chci se přidat → https://modeck.cz/pro-influencery?utm_source=email&utm_medium=newsletter&utm_campaign=otestuj-zdarma"
+   },
+   {
+    "title": "Popisky pro nevidomé (ALT)",
+    "sub": "obrázky a bannery",
+    "body": "Modeck z březové překližky s monitorem, magnetickým držákem na mobil a tablet a bočním držákem na notebook, nápis Otestuj Modeck zdarma, Hledáme parťáky do týmu."
+   },
+   {
+    "title": "Přepis hlasu",
+    "sub": "1_videa",
+    "body": "Tvorba obsahu na sociální sítě občas bolí. Ale co kdyby tě za tvůj talent někdo královsky odměnil? Hledáme parťáky do týmu. Lidi, co mají stejný workspace DNA jako máme my. Pokud umíš tvořit obsah a baví tě design, poslouchej. Nepotřebujeme miliony sledujících. Hledáme lidi, co mají buňky na to promovat Modeck, testovat ho na maximum a pomoct nám s vývojem. A co za to? Žádné slevové kódy na 5 %. Dostaneš od nás kompletní stůl Modeck v plné palbě do svého studia nebo kanclu. Napiš nám hned teď do zpráv, co umíš, co děláš a jak společně odpálíme Modeck do vesmíru. Bereme jen pár lidí, tak na nic nečekej."
+   }
+  ]
+ },
+ {
   "page": "online-co-je-modeck-karusel.html",
   "title": "Co je Modeck",
   "desc": "Co je Modeck a k čemu slouží: karusel, stories, videa, bannery a animace. Na konci pozvánka do konfigurátoru a na kafe do Prahy 5.",
