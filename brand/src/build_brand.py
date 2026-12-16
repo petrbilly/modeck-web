@@ -88,12 +88,16 @@ mountDC(Component, document.getElementById('tpl'), document.getElementById('app'
 </body>
 </html>
 '''
-    open(os.path.join(out, fn), 'w', encoding='utf-8').write(menu.vloz(sub(page), ACTIVE[name]))
+    hotovo = menu.vloz(sub(page), ACTIVE[name])
+    if fn == 'index.html':  # zvoneček se žádostmi o přístup (jen pro Petra), viz src/zvonek.js
+        hotovo = hotovo.replace('</body>', '<script src="/zvonek.js" defer></script>\n</body>', 1)
+    open(os.path.join(out, fn), 'w', encoding='utf-8').write(hotovo)
     print('OK', fn)
 
 shutil.copy(os.path.join(repo, 'src', 'runtime.js'), os.path.join(out, 'runtime.js'))
 shutil.copy(os.path.join(repo, 'src', 'morphdom.min.js'), os.path.join(out, 'morphdom.min.js'))
 shutil.copy(os.path.join(here, 'downloads.js'), os.path.join(out, 'downloads.js'))
+shutil.copy(os.path.join(here, 'zvonek.js'), os.path.join(out, 'zvonek.js'))
 shutil.copy(os.path.join(repo, 'public', 'assets', 'modeck-piktogram.svg'), os.path.join(out, 'favicon.svg'))
 
 import build_online  # sekce Online (kampaně), viz src/build_online.py

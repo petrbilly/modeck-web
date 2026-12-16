@@ -6,6 +6,7 @@
     "/publikace",
     "/publikace/*",
     "/prihlaseni",
+    "/prihlaseni/*",
     "/odhlasit",
     "/m/*",
     "/planovac"
