@@ -98,7 +98,7 @@ LINKEDIN · OBRÁZEK S ODKAZEM
 soubory: banner_1200x628
 ================================================================
 Nový článek na blogu: Jak vznikl Modeck. Dva a půl roku vývoje, desítky vzorků a jeden nápad.
-https://modeck.cz/blog/jak-vznikl-modeck-video?utm_source=linkedin&utm_medium=obrazek&utm_campaign=jak-vznikl-modeck
+https://modeck.cz/blog/jak-vznikl-modeck-video?utm_source=linkedin&utm_medium=post&utm_campaign=jak-vznikl-modeck
 
 
 ================================================================
@@ -125,7 +125,7 @@ Hlavní text: Opustil jsem dreamjob a dva a půl roku ladil jeden nápad. Tohle 
 Nadpis: Jak vznikl Modeck
 Popis: Článek + pětiminutové video
 Tlačítko: Zjistit více
-Odkaz: https://modeck.cz/blog/jak-vznikl-modeck-video?utm_source=meta&utm_medium=reklama&utm_campaign=jak-vznikl-modeck
+Odkaz: https://modeck.cz/blog/jak-vznikl-modeck-video?utm_source=meta&utm_medium=paid&utm_campaign=jak-vznikl-modeck
 
 
 ================================================================
@@ -144,7 +144,7 @@ soubory: 5_animace/animace_do_e-mailu_540x540.gif
 Předmět: Jak vznikl Modeck (a proč první návrh skončil v koši)
 Preheader: Dva a půl roku vývoje v jednom článku a pětiminutovém videu.
 Text: Natočili jsme video o tom, jak Modeck vznikal. Od dreamjobu přes designéry z Dánska až po magnety, které všechno drží na svém místě.
-Tlačítko: Přečíst příběh → https://modeck.cz/blog/jak-vznikl-modeck-video?utm_source=email&utm_medium=newsletter&utm_campaign=jak-vznikl-modeck
+Tlačítko: Přečíst příběh → https://modeck.cz/blog/jak-vznikl-modeck-video?utm_source=newsletter&utm_medium=email&utm_campaign=jak-vznikl-modeck
 
 
 ================================================================

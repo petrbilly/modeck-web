@@ -211,7 +211,8 @@ def item(i, c=None):
         prop = ''
         if i['kind'] == 'video':
             pr = {'url': i['file'], 'nazev': f"{c['title']} · {i['title']} {i['dim']}", 'kampan': c['title'], 'slug': slug,
-                  'text': _txt(c, 'Instagram a Facebook · Reels'), 'nadpis': 'Modulární systém na tvůj stůl'}
+                  'text': _txt(c, 'Instagram a Facebook · Reels'), 'nadpis': 'Modulární systém na tvůj stůl', 'utm': c.get('utm', slug), 'cil': c.get('cil', 'https://modeck.cz/obchod'),
+                  'obsah': {'1080 × 1920': 'reel-9x16', '1080 × 1350': 'video-4x5', '1080 × 1080': 'video-1x1', '1920 × 1080': 'video-16x9'}.get(i['dim'], 'video')}
             prop = f'<button type="button" class="b s o pr" data-prop="{jattr(pr)}">{MEG}Propagovat</button>'
         btn = f'<div class="bt">{btn}<button type="button" class="b s pb" data-pub="{jattr(pub)}">{PUB}Publikovat</button>{prop}</div>'
     zda = f' data-zdroj="{e(zd)}"' if zd else ''
@@ -238,7 +239,7 @@ def build(out):
 <div class="acts"><button type="button" class="b" data-zip="{e(c['zip'])}" data-files="{jattr(c['all'])}">{DL}Stáhnout vše · {round(c['bytes'] / 1e6)} MB</button><a class="b o" href="#texty">Texty pro agenturu</a></div></section>
 <div class="bar"><div class="chips" role="group" aria-label="Filtr formátů">{chips}</div><div class="seg" role="group" aria-label="Zobrazení"><button type="button" data-view="grid" aria-pressed="true">{IC_GRID}Dlaždice</button><button type="button" data-view="rows" aria-pressed="false">{IC_ROWS}Řádky</button></div></div>
 <div class="grid">{''.join(item(i, c) for i in c['items'])}</div>
-<section class="txt" id="texty"><div class="hd"><div><h2>Texty pro agenturu</h2><p class="lead" style="margin-top:10px">Připravené pro každou síť. Klikni na Kopírovat a vlož.</p></div><div class="acts"><button type="button" class="b s" data-copyall>Kopírovat všechny texty</button><a class="b s o" href="{e(c['txt'])}" download>{DL}Texty TXT</a>{f'<a class="b s o" href="{e(c["srt"])}" download>{DL}Titulky SRT</a>' if c.get('srt') else ''}</div></div>{texts}
+<section class="txt" id="texty"><div class="hd"><div><h2>Texty pro agenturu</h2><p class="lead" style="margin-top:10px">Připravené pro každou síť. Klikni na Kopírovat a vlož. Odkazy mají UTM podle <a href="utm.html" style="color:#8A5E3E;font-weight:600">pravidel pro agenturu</a>.</p></div><div class="acts"><button type="button" class="b s" data-copyall>Kopírovat všechny texty</button><a class="b s o" href="{e(c['txt'])}" download>{DL}Texty TXT</a>{f'<a class="b s o" href="{e(c["srt"])}" download>{DL}Titulky SRT</a>' if c.get('srt') else ''}</div></div>{texts}
 {f'<p class="lead" style="font-size:15px;margin-top:22px">Hudba ve videu: {e(c["music"])}</p>' if c.get('music') else ''}</section>
 <dialog aria-label="Náhled formátu"><div class="lb"><div class="st"></div><span class="cp"></span><div class="acts"><button type="button" class="b s o pr">← Předchozí</button><button type="button" class="b s o nx">Další →</button><a class="b s dl" download>{DL}Stáhnout</a><button type="button" class="b s o cl">Zavřít</button></div></div></dialog>'''
         open(os.path.join(out, c['page']), 'w', encoding='utf-8').write(page(c['title'], body))

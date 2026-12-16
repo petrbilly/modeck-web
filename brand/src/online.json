@@ -47,11 +47,11 @@
    "assets/kampane-7/otestuj-zdarma/5_animace/animovany-banner_300x600.gif",
    "assets/kampane-7/otestuj-zdarma/5_animace/animovany-banner_480x480.gif",
    "assets/kampane-7/otestuj-zdarma/5_animace/animovany-banner_728x90.gif",
-   "assets/kampane-7/otestuj-zdarma/6_texty/texty-pro-site.txt",
+   "assets/kampane-7/otestuj-zdarma/6_texty/texty-pro-site-v2.txt",
    "assets/kampane-7/otestuj-zdarma/6_texty/titulky.srt"
   ],
   "bytes": 51284249,
-  "txt": "assets/kampane-7/otestuj-zdarma/6_texty/texty-pro-site.txt",
+  "txt": "assets/kampane-7/otestuj-zdarma/6_texty/texty-pro-site-v2.txt",
   "srt": "assets/kampane-7/otestuj-zdarma/6_texty/titulky.srt",
   "items": [
    {
@@ -564,7 +564,7 @@
    {
     "title": "LinkedIn · obrázek s odkazem",
     "sub": "banner_1200x628",
-    "body": "Otestuj Modeck zdarma. Hledáme parťáky do týmu, tvůrce obsahu se smyslem pro design:\nhttps://modeck.cz/pro-influencery?utm_source=linkedin&utm_medium=obrazek&utm_campaign=otestuj-zdarma"
+    "body": "Otestuj Modeck zdarma. Hledáme parťáky do týmu, tvůrce obsahu se smyslem pro design:\nhttps://modeck.cz/pro-influencery?utm_source=linkedin&utm_medium=post&utm_campaign=otestuj-zdarma"
    },
    {
     "title": "X (Twitter)",
@@ -579,17 +579,17 @@
    {
     "title": "Meta Ads",
     "sub": "video 9x16, 4x5, 1x1 · karusel 1x1 · banner 1200x1200",
-    "body": "Hlavní text: Tvoříš obsah a baví tě design? Hledáme parťáky do týmu. Za spolupráci dostaneš kompletní Modeck. Bereme jen pár lidí.\nNadpis: Otestuj Modeck zdarma\nPopis: Hledáme parťáky do týmu\nTlačítko: Poslat zprávu (nebo Další info)\nOdkaz: https://modeck.cz/pro-influencery?utm_source=meta&utm_medium=reklama&utm_campaign=otestuj-zdarma"
+    "body": "Hlavní text: Tvoříš obsah a baví tě design? Hledáme parťáky do týmu. Za spolupráci dostaneš kompletní Modeck. Bereme jen pár lidí.\nNadpis: Otestuj Modeck zdarma\nPopis: Hledáme parťáky do týmu\nTlačítko: Poslat zprávu (nebo Další info)\nOdkaz: https://modeck.cz/pro-influencery?utm_source=meta&utm_medium=paid&utm_campaign=otestuj-zdarma"
    },
    {
     "title": "Google Ads a Sklik",
     "sub": "4_bannery, 5_animace · nadpisy do 30 znaků, popisky do 90",
-    "body": "Nadpisy: Otestuj Modeck zdarma | Hledáme parťáky do týmu | Pro tvůrce obsahu | Kompletní Modeck za spolupráci | Bereme jen pár lidí\nPopisky: Tvoříš obsah a baví tě design? Za spolupráci dostaneš kompletní Modeck. | Nepotřebuješ miliony sledujících. Ozvi se nám na sítích @modeckeu.\nTlačítko v banneru: Ozvi se nám → (vede na naše sociální sítě)\nCílová URL Google Ads: https://bio.modeck.cz/?utm_source=google&utm_medium=banner&utm_campaign=otestuj-zdarma\nCílová URL Sklik: https://bio.modeck.cz/?utm_source=sklik&utm_medium=banner&utm_campaign=otestuj-zdarma"
+    "body": "Nadpisy: Otestuj Modeck zdarma | Hledáme parťáky do týmu | Pro tvůrce obsahu | Kompletní Modeck za spolupráci | Bereme jen pár lidí\nPopisky: Tvoříš obsah a baví tě design? Za spolupráci dostaneš kompletní Modeck. | Nepotřebuješ miliony sledujících. Ozvi se nám na sítích @modeckeu.\nTlačítko v banneru: Ozvi se nám → (vede na naše sociální sítě)\nCílová URL Google Ads: https://bio.modeck.cz/?utm_source=google&utm_medium=display&utm_campaign=otestuj-zdarma\nCílová URL Sklik: https://bio.modeck.cz/?utm_source=seznam&utm_medium=display&utm_campaign=otestuj-zdarma"
    },
    {
     "title": "E-mail a newsletter",
     "sub": "5_animace/animace_do_e-mailu_540x540.gif",
-    "body": "Předmět: Otestuj Modeck zdarma? Hledáme parťáky\nPreheader: Pro tvůrce obsahu, kteří mají rádi design. Bereme jen pár lidí.\nText: Ahoj, hledáme pár lidí, co tvoří obsah a mají stejný workspace DNA jako my. Nepotřebuješ miliony sledujících. Dostaneš kompletní Modeck do svého studia, budeš ho testovat na maximum a pomůžeš nám s vývojem. Stačí odpovědět na tenhle e-mail nebo napsat Petrovi na petr@modeck.cz.\nTlačítko: Chci se přidat → https://modeck.cz/pro-influencery?utm_source=email&utm_medium=newsletter&utm_campaign=otestuj-zdarma"
+    "body": "Předmět: Otestuj Modeck zdarma? Hledáme parťáky\nPreheader: Pro tvůrce obsahu, kteří mají rádi design. Bereme jen pár lidí.\nText: Ahoj, hledáme pár lidí, co tvoří obsah a mají stejný workspace DNA jako my. Nepotřebuješ miliony sledujících. Dostaneš kompletní Modeck do svého studia, budeš ho testovat na maximum a pomůžeš nám s vývojem. Stačí odpovědět na tenhle e-mail nebo napsat Petrovi na petr@modeck.cz.\nTlačítko: Chci se přidat → https://modeck.cz/pro-influencery?utm_source=newsletter&utm_medium=email&utm_campaign=otestuj-zdarma"
    },
    {
     "title": "Popisky pro nevidomé (ALT)",
@@ -601,7 +601,10 @@
     "sub": "1_videa",
     "body": "Tvorba obsahu na sociální sítě občas bolí. Ale co kdyby tě za tvůj talent někdo královsky odměnil? Hledáme parťáky do týmu. Lidi, co mají stejný workspace DNA jako máme my. Pokud umíš tvořit obsah a baví tě design, poslouchej. Nepotřebujeme miliony sledujících. Hledáme lidi, co mají buňky na to promovat Modeck, testovat ho na maximum a pomoct nám s vývojem. A co za to? Žádné slevové kódy na 5 %. Dostaneš od nás kompletní stůl Modeck v plné palbě do svého studia nebo kanclu. Napiš nám hned teď do zpráv, co umíš, co děláš a jak společně odpálíme Modeck do vesmíru. Bereme jen pár lidí, tak na nic nečekej."
    }
-  ]
+  ],
+  "utm": "otestuj-zdarma",
+  "cil": "https://modeck.cz/pro-influencery",
+  "cil_banner": "https://bio.modeck.cz/"
  },
  {
   "page": "online-co-je-modeck-karusel.html",
@@ -663,10 +666,10 @@
    "assets/kampane-3/co-je-modeck/4_bannery/banner_970x250.jpg",
    "assets/kampane-3/co-je-modeck/4_bannery/banner_320x100.jpg",
    "assets/kampane-3/co-je-modeck/4_bannery/banner_480x480.jpg",
-   "assets/kampane-3/co-je-modeck/6_texty/texty-pro-site.txt"
+   "assets/kampane-3/co-je-modeck/6_texty/texty-pro-site-v2.txt"
   ],
   "bytes": 16200255,
-  "txt": "assets/kampane-3/co-je-modeck/6_texty/texty-pro-site.txt",
+  "txt": "assets/kampane-3/co-je-modeck/6_texty/texty-pro-site-v2.txt",
   "srt": "",
   "items": [
    {
@@ -1207,7 +1210,7 @@
    {
     "title": "LinkedIn · obrázek s odkazem",
     "sub": "banner_1200x628",
-    "body": "Co je Modeck? Modulární systém na tvůj stůl. Poskládej si ho v konfigurátoru:\nhttps://web.modeck.cz/?utm_source=linkedin&utm_medium=obrazek&utm_campaign=co-je-modeck#konfigurator"
+    "body": "Co je Modeck? Modulární systém na tvůj stůl. Poskládej si ho v konfigurátoru:\nhttps://web.modeck.cz/?utm_source=linkedin&utm_medium=post&utm_campaign=co-je-modeck#konfigurator"
    },
    {
     "title": "X (Twitter)",
@@ -1222,7 +1225,7 @@
    {
     "title": "Meta Ads",
     "sub": "video 9x16, 4x5, 1x1 · karusel 1x1 · banner 1200x1200",
-    "body": "Hlavní text: Není to stůl. Je to modulární základna, kterou postavíš na svůj stůl. Doplňky zasuneš, kam chceš. Bez vrtání a šroubování.\nNadpis: Poskládej si svůj Modeck\nPopis: Systém od 5 399 Kč\nTlačítko: Nakupovat\nOdkaz: https://web.modeck.cz/?utm_source=meta&utm_medium=reklama&utm_campaign=co-je-modeck#konfigurator"
+    "body": "Hlavní text: Není to stůl. Je to modulární základna, kterou postavíš na svůj stůl. Doplňky zasuneš, kam chceš. Bez vrtání a šroubování.\nNadpis: Poskládej si svůj Modeck\nPopis: Systém od 5 399 Kč\nTlačítko: Nakupovat\nOdkaz: https://web.modeck.cz/?utm_source=meta&utm_medium=paid&utm_campaign=co-je-modeck#konfigurator"
    },
    {
     "title": "Google Ads a Sklik",
@@ -1232,14 +1235,16 @@
    {
     "title": "E-mail a newsletter",
     "sub": "5_animace/animace_do_e-mailu_540x540.gif",
-    "body": "Předmět: Co je vlastně Modeck? (a kde si ho osahat)\nPreheader: Osm obrázků a víš všechno. Pak si ho poskládej online, nebo přijď na kafe.\nText: Modeck není stůl. Je to modulární základna, kterou postavíš na stůl, který už máš. Doplňky zasuneš do lišty, kam chceš a kolik chceš. Poskládej si ho v konfigurátoru, nebo přijď do naší kanceláře v Praze 5. Kafe je na nás.\nTlačítko: Poskládat Modeck → https://web.modeck.cz/?utm_source=email&utm_medium=newsletter&utm_campaign=co-je-modeck#konfigurator"
+    "body": "Předmět: Co je vlastně Modeck? (a kde si ho osahat)\nPreheader: Osm obrázků a víš všechno. Pak si ho poskládej online, nebo přijď na kafe.\nText: Modeck není stůl. Je to modulární základna, kterou postavíš na stůl, který už máš. Doplňky zasuneš do lišty, kam chceš a kolik chceš. Poskládej si ho v konfigurátoru, nebo přijď do naší kanceláře v Praze 5. Kafe je na nás.\nTlačítko: Poskládat Modeck → https://web.modeck.cz/?utm_source=newsletter&utm_medium=email&utm_campaign=co-je-modeck#konfigurator"
    },
    {
     "title": "Popisky pro nevidomé (ALT)",
     "sub": "k jednotlivým slidům karuselu",
     "body": "1: Modeck s březovou překližkovou deskou, magnetickým mobilem, tabletem, notebookem a poličkou, nápis Co je Modeck?\n2: Samotná základna Modeck s deskou z březové překližky, nápis Není to stůl, je to základna.\n3: Ruka zacvakne magnetický držák na hranu desky z překližky.\n4: Modeck z překližky s držáky a ceník: držák na mobil 599 Kč, na tablet 699 Kč, boční držák na notebook 829 Kč, polička 999 Kč, systém od 5 399 Kč.\n5: Modeck z překližky s monitorem, mobilem, tabletem a poličkou s knihou.\n6: Patrik z boku u pracovního místa s Modeckem stříhá video a ťuká do tabletu, seznam: programátoři, grafici, architekti, tvůrci obsahu, home office.\n7: Konfigurátor na web.modeck.cz s vybranými doplňky.\n8: Pozvánka na kafe: Pekařská 621/7, Jinonice, Praha 5, kafe je na nás, tlačítko Rádi tě uvidíme, tak zdar, modeck.cz."
    }
-  ]
+  ],
+  "utm": "co-je-modeck",
+  "cil": "https://web.modeck.cz/#konfigurator"
  },
  {
   "page": "online-jak-vznikl-karusel.html",
@@ -1301,10 +1306,10 @@
    "assets/kampane-3/jak-vznikl-modeck/4_bannery/banner_970x250.jpg",
    "assets/kampane-3/jak-vznikl-modeck/4_bannery/banner_320x100.jpg",
    "assets/kampane-3/jak-vznikl-modeck/4_bannery/banner_480x480.jpg",
-   "assets/kampane-3/jak-vznikl-modeck/6_texty/texty-pro-site.txt"
+   "assets/kampane-3/jak-vznikl-modeck/6_texty/texty-pro-site-v2.txt"
   ],
   "bytes": 18832977,
-  "txt": "assets/kampane-3/jak-vznikl-modeck/6_texty/texty-pro-site.txt",
+  "txt": "assets/kampane-3/jak-vznikl-modeck/6_texty/texty-pro-site-v2.txt",
   "srt": "",
   "items": [
    {
@@ -1845,7 +1850,7 @@
    {
     "title": "LinkedIn · obrázek s odkazem",
     "sub": "banner_1200x628",
-    "body": "Nový článek na blogu: Jak vznikl Modeck. Dva a půl roku vývoje, desítky vzorků a jeden nápad.\nhttps://modeck.cz/blog/jak-vznikl-modeck-video?utm_source=linkedin&utm_medium=obrazek&utm_campaign=jak-vznikl-modeck"
+    "body": "Nový článek na blogu: Jak vznikl Modeck. Dva a půl roku vývoje, desítky vzorků a jeden nápad.\nhttps://modeck.cz/blog/jak-vznikl-modeck-video?utm_source=linkedin&utm_medium=post&utm_campaign=jak-vznikl-modeck"
    },
    {
     "title": "X (Twitter)",
@@ -1860,7 +1865,7 @@
    {
     "title": "Meta Ads",
     "sub": "video 9x16, 4x5, 1x1 · karusel 1x1 · banner 1200x1200",
-    "body": "Hlavní text: Opustil jsem dreamjob a dva a půl roku ladil jeden nápad. Tohle je příběh Modecku.\nNadpis: Jak vznikl Modeck\nPopis: Článek + pětiminutové video\nTlačítko: Zjistit více\nOdkaz: https://modeck.cz/blog/jak-vznikl-modeck-video?utm_source=meta&utm_medium=reklama&utm_campaign=jak-vznikl-modeck"
+    "body": "Hlavní text: Opustil jsem dreamjob a dva a půl roku ladil jeden nápad. Tohle je příběh Modecku.\nNadpis: Jak vznikl Modeck\nPopis: Článek + pětiminutové video\nTlačítko: Zjistit více\nOdkaz: https://modeck.cz/blog/jak-vznikl-modeck-video?utm_source=meta&utm_medium=paid&utm_campaign=jak-vznikl-modeck"
    },
    {
     "title": "Google Ads a Sklik",
@@ -1870,14 +1875,16 @@
    {
     "title": "E-mail a newsletter",
     "sub": "5_animace/animace_do_e-mailu_540x540.gif",
-    "body": "Předmět: Jak vznikl Modeck (a proč první návrh skončil v koši)\nPreheader: Dva a půl roku vývoje v jednom článku a pětiminutovém videu.\nText: Natočili jsme video o tom, jak Modeck vznikal. Od dreamjobu přes designéry z Dánska až po magnety, které všechno drží na svém místě.\nTlačítko: Přečíst příběh → https://modeck.cz/blog/jak-vznikl-modeck-video?utm_source=email&utm_medium=newsletter&utm_campaign=jak-vznikl-modeck"
+    "body": "Předmět: Jak vznikl Modeck (a proč první návrh skončil v koši)\nPreheader: Dva a půl roku vývoje v jednom článku a pětiminutovém videu.\nText: Natočili jsme video o tom, jak Modeck vznikal. Od dreamjobu přes designéry z Dánska až po magnety, které všechno drží na svém místě.\nTlačítko: Přečíst příběh → https://modeck.cz/blog/jak-vznikl-modeck-video?utm_source=newsletter&utm_medium=email&utm_campaign=jak-vznikl-modeck"
    },
    {
     "title": "Popisky pro nevidomé (ALT)",
     "sub": "k jednotlivým slidům karuselu",
     "body": "1: Dřevěný prototyp Modecku s vypáleným logem, nápis Jak vznikl Modeck – nový článek na blogu.\n2: Střižna s monitory, Petr opustil dreamjob v kreativní branži.\n3: Skupina cestovatelů v horách u sedla Thorung La.\n4: Papírové skici pracovní plochy s nápisy bordel a modulár.\n5: Návrh Modecku v CAD programu.\n6: Ruka drží dřevěný prototyp desky.\n7: Petr přichytí mobil magnetickým držákem k liště Modecku.\n8: Tlačítko Nový článek – Jak vznikl Modeck z bia a Modeck s deskou z překližky."
    }
-  ]
+  ],
+  "utm": "jak-vznikl-modeck",
+  "cil": "https://modeck.cz/blog/jak-vznikl-modeck-video"
  },
  {
   "page": "online-vylepsi-prostredi.html",
@@ -1939,11 +1946,11 @@
    "assets/kampane-1/vylepsi-prostredi/5_animace/animovany-banner_300x600.gif",
    "assets/kampane-1/vylepsi-prostredi/5_animace/animovany-banner_480x480.gif",
    "assets/kampane-1/vylepsi-prostredi/5_animace/animovany-banner_728x90.gif",
-   "assets/kampane-1/vylepsi-prostredi/6_texty/texty-pro-site.txt",
+   "assets/kampane-1/vylepsi-prostredi/6_texty/texty-pro-site-v2.txt",
    "assets/kampane-1/vylepsi-prostredi/6_texty/titulky.srt"
   ],
   "bytes": 46909357,
-  "txt": "assets/kampane-1/vylepsi-prostredi/6_texty/texty-pro-site.txt",
+  "txt": "assets/kampane-1/vylepsi-prostredi/6_texty/texty-pro-site-v2.txt",
   "srt": "assets/kampane-1/vylepsi-prostredi/6_texty/titulky.srt",
   "items": [
    {
@@ -2454,7 +2461,7 @@
    {
     "title": "Instagram a Facebook · Stories",
     "sub": "video 9x16 nebo 3_karusely/stories_9x16",
-    "body": "1. snímek: Hlasování: Jak to vypadá kolem tvého monitoru? → „Mám pořádek“ / „Radši se neptej“\n3.–6. snímek: Anketa: Co by sis vybral jako první? → Mobil / Tablet / Polička / Notebook\n8. snímek: Odkaz (nálepka): Poskládej si svůj Modeck\nOdkaz: https://www.modeck.cz/obchod?utm_source=instagram&utm_medium=stories&utm_campaign=vylepsi-prostredi"
+    "body": "1. snímek: Hlasování: Jak to vypadá kolem tvého monitoru? → „Mám pořádek“ / „Radši se neptej“\n3.–6. snímek: Anketa: Co by sis vybral jako první? → Mobil / Tablet / Polička / Notebook\n8. snímek: Odkaz (nálepka): Poskládej si svůj Modeck\nOdkaz: https://modeck.cz/obchod?utm_source=instagram&utm_medium=stories&utm_campaign=vylepsi-prostredi"
    },
    {
     "title": "TikTok",
@@ -2464,27 +2471,27 @@
    {
     "title": "YouTube Shorts",
     "sub": "video 9x16 + thumbnail Shorts",
-    "body": "Titulek: Vylepši si svoje pracovní prostředí za pár vteřin #Shorts\n\nPopis:\nModeck je modulární základna pro lidi, kteří u počítače tráví hodně času. Monitor jde nahoru, věci do lišty a ty máš čistší pracovní plochu.\n\nCo si můžeš přidat:\n• magnetický držák na mobil\n• magnetický držák na tablet\n• poličku na levou i pravou stranu\n• boční držák na notebook\n\nBez vrtání, bez šroubování, bez ničení desky. Navrženo v Dánsku, vyrobeno v České republice.\n\nhttps://www.modeck.cz/obchod?utm_source=youtube&utm_medium=shorts&utm_campaign=vylepsi-prostredi\n\n#Shorts #modeck #desksetup #homeoffice"
+    "body": "Titulek: Vylepši si svoje pracovní prostředí za pár vteřin #Shorts\n\nPopis:\nModeck je modulární základna pro lidi, kteří u počítače tráví hodně času. Monitor jde nahoru, věci do lišty a ty máš čistší pracovní plochu.\n\nCo si můžeš přidat:\n• magnetický držák na mobil\n• magnetický držák na tablet\n• poličku na levou i pravou stranu\n• boční držák na notebook\n\nBez vrtání, bez šroubování, bez ničení desky. Navrženo v Dánsku, vyrobeno v České republice.\n\nhttps://modeck.cz/obchod?utm_source=youtube&utm_medium=shorts&utm_campaign=vylepsi-prostredi\n\n#Shorts #modeck #desksetup #homeoffice"
    },
    {
     "title": "YouTube",
     "sub": "video 16x9 + thumbnail YouTube 1920x1080 + titulky SRT",
-    "body": "Titulek: Modeck: modulární základna, která ti uklidí pracovní plochu\n\nPopis:\nModeck je modulární základna pro lidi, kteří u počítače tráví hodně času. Monitor jde nahoru, věci do lišty a ty máš čistší pracovní plochu.\n\nCo si můžeš přidat:\n• magnetický držák na mobil\n• magnetický držák na tablet\n• poličku na levou i pravou stranu\n• boční držák na notebook\n\nBez vrtání, bez šroubování, bez ničení desky. Navrženo v Dánsku, vyrobeno v České republice.\n\n👉 https://www.modeck.cz/obchod?utm_source=youtube&utm_medium=video&utm_campaign=vylepsi-prostredi\nInstagram: @modeck.cz · TikTok: @modeck_cz\n\nHudba: WOOLFSON – Lakeside Cafe (licence Artlist)\n\nKlíčová slova: modeck, home office, desk setup, držák na mobil, držák na tablet, držák na notebook, ergonomie, organizace pracovní plochy, český design"
+    "body": "Titulek: Modeck: modulární základna, která ti uklidí pracovní plochu\n\nPopis:\nModeck je modulární základna pro lidi, kteří u počítače tráví hodně času. Monitor jde nahoru, věci do lišty a ty máš čistší pracovní plochu.\n\nCo si můžeš přidat:\n• magnetický držák na mobil\n• magnetický držák na tablet\n• poličku na levou i pravou stranu\n• boční držák na notebook\n\nBez vrtání, bez šroubování, bez ničení desky. Navrženo v Dánsku, vyrobeno v České republice.\n\n👉 https://modeck.cz/obchod?utm_source=youtube&utm_medium=video&utm_campaign=vylepsi-prostredi\nInstagram: @modeck.cz · TikTok: @modeck_cz\n\nHudba: WOOLFSON – Lakeside Cafe (licence Artlist)\n\nKlíčová slova: modeck, home office, desk setup, držák na mobil, držák na tablet, držák na notebook, ergonomie, organizace pracovní plochy, český design"
    },
    {
     "title": "LinkedIn · video",
     "sub": "video 4x5 (nebo 1x1) + thumbnail Facebook-LinkedIn",
-    "body": "Kolikrát denně hledáš mobil, který leží metr od tebe?\n\nNás to štvalo taky. Tak jsme navrhli Modeck: modulární základnu, která zvedne monitor a všemu ostatnímu dá své místo.\n\n→ Základnu postavíš za chvilku. Bez vrtání a bez šroubování.\n→ Doplňky zasuneš do lišty po celé hraně desky.\n→ Změní se ti práce? Přesuneš je jinam.\n\nZačneš základnou a zbytek přidáš, až ho budeš potřebovat. Dává to smysl doma i ve firmě, kde má každý jiný způsob práce.\n\nNavrženo v Dánsku. Vyrobeno v České republice.\n\nChceš si Modeck osahat? Napiš nám, v pražské kanceláři ti ho ukážeme.\n\n👉 https://www.modeck.cz/obchod?utm_source=linkedin&utm_medium=video&utm_campaign=vylepsi-prostredi\n\n#modeck #homeoffice #workspace #ceskydesign #produktivita"
+    "body": "Kolikrát denně hledáš mobil, který leží metr od tebe?\n\nNás to štvalo taky. Tak jsme navrhli Modeck: modulární základnu, která zvedne monitor a všemu ostatnímu dá své místo.\n\n→ Základnu postavíš za chvilku. Bez vrtání a bez šroubování.\n→ Doplňky zasuneš do lišty po celé hraně desky.\n→ Změní se ti práce? Přesuneš je jinam.\n\nZačneš základnou a zbytek přidáš, až ho budeš potřebovat. Dává to smysl doma i ve firmě, kde má každý jiný způsob práce.\n\nNavrženo v Dánsku. Vyrobeno v České republice.\n\nChceš si Modeck osahat? Napiš nám, v pražské kanceláři ti ho ukážeme.\n\n👉 https://modeck.cz/obchod?utm_source=linkedin&utm_medium=video&utm_campaign=vylepsi-prostredi\n\n#modeck #homeoffice #workspace #ceskydesign #produktivita"
    },
    {
     "title": "LinkedIn · karusel (dokument)",
     "sub": "3_karusely/LinkedIn_karusel_4x5.pdf, nahrát jako Dokument",
-    "body": "Název dokumentu: Modeck: vylepši si svoje pracovní prostředí\n\n8 slajdů o tom, jak si vylepšit pracovní prostředí. Bez nářadí. 👇\n\nZákladna. Lišta. Čtyři doplňky. A k tomu jedno pravidlo: kup jen to, co opravdu používáš.\n\nKterý doplněk by u tebe ve firmě zmizel jako první?\n\n👉 https://www.modeck.cz/obchod?utm_source=linkedin&utm_medium=karusel&utm_campaign=vylepsi-prostredi\n\n#modeck #homeoffice #workspace #ceskydesign"
+    "body": "Název dokumentu: Modeck: vylepši si svoje pracovní prostředí\n\n8 slajdů o tom, jak si vylepšit pracovní prostředí. Bez nářadí. 👇\n\nZákladna. Lišta. Čtyři doplňky. A k tomu jedno pravidlo: kup jen to, co opravdu používáš.\n\nKterý doplněk by u tebe ve firmě zmizel jako první?\n\n👉 https://modeck.cz/obchod?utm_source=linkedin&utm_medium=karusel&utm_campaign=vylepsi-prostredi\n\n#modeck #homeoffice #workspace #ceskydesign"
    },
    {
     "title": "LinkedIn · obrázek s odkazem",
     "sub": "banner_1200x628",
-    "body": "Začni základnou. Zbytek přidáš, až budeš chtít. Modeck se přizpůsobí tomu, jak pracuješ. Vyrobeno v Česku.\n\nTitulek odkazu: Modeck: vylepši si svoje pracovní prostředí\n👉 https://www.modeck.cz/obchod?utm_source=linkedin&utm_medium=post&utm_campaign=vylepsi-prostredi"
+    "body": "Začni základnou. Zbytek přidáš, až budeš chtít. Modeck se přizpůsobí tomu, jak pracuješ. Vyrobeno v Česku.\n\nTitulek odkazu: Modeck: vylepši si svoje pracovní prostředí\n👉 https://modeck.cz/obchod?utm_source=linkedin&utm_medium=post&utm_campaign=vylepsi-prostredi"
    },
    {
     "title": "X (Twitter)",
@@ -2494,22 +2501,22 @@
    {
     "title": "Pinterest",
     "sub": "banner_1000x1500",
-    "body": "Název: Modulární základna pro tvůj home office\nPopis: Inspirace pro čistší pracovní plochu: základna s lištou, do které přidáš držák na mobil, tablet, notebook nebo poličku. Bez vrtání a šroubování. Český výrobek Modeck.\nOdkaz: https://www.modeck.cz/obchod?utm_source=pinterest&utm_medium=pin&utm_campaign=vylepsi-prostredi"
+    "body": "Název: Modulární základna pro tvůj home office\nPopis: Inspirace pro čistší pracovní plochu: základna s lištou, do které přidáš držák na mobil, tablet, notebook nebo poličku. Bez vrtání a šroubování. Český výrobek Modeck.\nOdkaz: https://modeck.cz/obchod?utm_source=pinterest&utm_medium=pin&utm_campaign=vylepsi-prostredi"
    },
    {
     "title": "Meta Ads",
     "sub": "video 9x16, 4x5, 1x1 · karusel 1x1 · banner 1200x1200",
-    "body": "Hlavní text:\n1. Mobil, tablet i notebook po ruce. A pracovní plocha konečně čistá. Modeck je modulární základna bez vrtání a šroubování.\n2. Začni základnou. Zbytek přidáš, až budeš chtít. Modeck se přizpůsobí tomu, jak pracuješ. Vyrobeno v Česku.\n3. Nejsme korporát. Jsme lidi, co nesnáší bordel kolem monitoru. Proto jsme vymysleli Modeck. Nevíš si rady? Zvedne to Petr.\n\nNadpisy:\n- Vylepši si pracovní prostředí\n- Začni základnou\n- Bez vrtání. Bez šroubování.\n- Vyrobeno v Česku\n- Poskládej si svůj Modeck\n\nPopisky:\n- Doplňky podle sebe\n- Záruka 2 roky\n\nTlačítko: Nakoupit\nOdkaz: https://www.modeck.cz/obchod?utm_source=meta&utm_medium=paid&utm_campaign=vylepsi-prostredi"
+    "body": "Hlavní text:\n1. Mobil, tablet i notebook po ruce. A pracovní plocha konečně čistá. Modeck je modulární základna bez vrtání a šroubování.\n2. Začni základnou. Zbytek přidáš, až budeš chtít. Modeck se přizpůsobí tomu, jak pracuješ. Vyrobeno v Česku.\n3. Nejsme korporát. Jsme lidi, co nesnáší bordel kolem monitoru. Proto jsme vymysleli Modeck. Nevíš si rady? Zvedne to Petr.\n\nNadpisy:\n- Vylepši si pracovní prostředí\n- Začni základnou\n- Bez vrtání. Bez šroubování.\n- Vyrobeno v Česku\n- Poskládej si svůj Modeck\n\nPopisky:\n- Doplňky podle sebe\n- Záruka 2 roky\n\nTlačítko: Nakoupit\nOdkaz: https://modeck.cz/obchod?utm_source=meta&utm_medium=paid&utm_campaign=vylepsi-prostredi"
    },
    {
     "title": "Google Ads a Sklik",
     "sub": "4_bannery, 5_animace · nadpisy do 30 znaků, popisky do 90",
-    "body": "Nadpisy:\n- Modulární základna Modeck\n- Vylepši si pracovní prostředí\n- Začni základnou\n- Bez vrtání a šroubování\n- Vyrobeno v České republice\n- Magnetický držák na mobil\n- Magnetický držák na tablet\n- Boční držák na notebook\n- Poskládej si svůj Modeck\n- Čistší pracovní plocha\n- Systém Modeck od 5 399 Kč\n- Záruka 2 roky\n\nDlouhý nadpis:\n- Modulární základna Modeck: vylepši si pracovní prostředí bez vrtání a šroubování\n\nPopisky:\n- Modulární základna s lištou. Držák na mobil, tablet, notebook i polička. Vyber si sám.\n- Začni základnou. Zbytek přidáš, až budeš chtít. Bez vrtání a bez ničení desky.\n- Monitor výš, věci po ruce a čistší pracovní plocha. Navrženo v Dánsku, vyrobeno v ČR.\n- Nevíš, co vybrat? Zavolej Petrovi na 774 789 054. Poradí ti s celou sestavou.\n\nNázev firmy: Modeck\nOdkaz Google: https://www.modeck.cz/obchod?utm_source=google&utm_medium=cpc&utm_campaign=vylepsi-prostredi\nOdkaz Sklik: https://www.modeck.cz/obchod?utm_source=seznam&utm_medium=cpc&utm_campaign=vylepsi-prostredi"
+    "body": "Nadpisy:\n- Modulární základna Modeck\n- Vylepši si pracovní prostředí\n- Začni základnou\n- Bez vrtání a šroubování\n- Vyrobeno v České republice\n- Magnetický držák na mobil\n- Magnetický držák na tablet\n- Boční držák na notebook\n- Poskládej si svůj Modeck\n- Čistší pracovní plocha\n- Systém Modeck od 5 399 Kč\n- Záruka 2 roky\n\nDlouhý nadpis:\n- Modulární základna Modeck: vylepši si pracovní prostředí bez vrtání a šroubování\n\nPopisky:\n- Modulární základna s lištou. Držák na mobil, tablet, notebook i polička. Vyber si sám.\n- Začni základnou. Zbytek přidáš, až budeš chtít. Bez vrtání a bez ničení desky.\n- Monitor výš, věci po ruce a čistší pracovní plocha. Navrženo v Dánsku, vyrobeno v ČR.\n- Nevíš, co vybrat? Zavolej Petrovi na 774 789 054. Poradí ti s celou sestavou.\n\nNázev firmy: Modeck\nOdkaz Google: https://modeck.cz/obchod?utm_source=google&utm_medium=cpc&utm_campaign=vylepsi-prostredi\nOdkaz Sklik: https://modeck.cz/obchod?utm_source=seznam&utm_medium=cpc&utm_campaign=vylepsi-prostredi"
    },
    {
     "title": "E-mail a newsletter",
     "sub": "5_animace/animace_do_e-mailu_540x540.gif",
-    "body": "Předmět: Tvoje pracovní prostředí si zaslouží upgrade\nPreheader: Bez vrtačky. Slibujeme.\n\nAhoj,\n\nznáš to. Mobil někde pod papíry, tablet opřený o hrnek a notebook tam, kde zrovna překáží.\n\nModeck to srovná. Je to modulární základna s lištou, do které si přidáš přesně to, co používáš: držák na mobil, na tablet, poličku nebo držák na notebook.\n\nNic nevrtáš. Nic nešroubuješ. A desku si nezničíš.\n\nZačni základnou. Zbytek přidáš, až budeš chtít.\n\n[ Poskládej si svůj Modeck ]\n\nKdyby cokoli, zavolej mi na 774 789 054.\nPetr z Modecku\n\nOdkaz tlačítka: https://www.modeck.cz/obchod?utm_source=newsletter&utm_medium=email&utm_campaign=vylepsi-prostredi"
+    "body": "Předmět: Tvoje pracovní prostředí si zaslouží upgrade\nPreheader: Bez vrtačky. Slibujeme.\n\nAhoj,\n\nznáš to. Mobil někde pod papíry, tablet opřený o hrnek a notebook tam, kde zrovna překáží.\n\nModeck to srovná. Je to modulární základna s lištou, do které si přidáš přesně to, co používáš: držák na mobil, na tablet, poličku nebo držák na notebook.\n\nNic nevrtáš. Nic nešroubuješ. A desku si nezničíš.\n\nZačni základnou. Zbytek přidáš, až budeš chtít.\n\n[ Poskládej si svůj Modeck ]\n\nKdyby cokoli, zavolej mi na 774 789 054.\nPetr z Modecku\n\nOdkaz tlačítka: https://modeck.cz/obchod?utm_source=newsletter&utm_medium=email&utm_campaign=vylepsi-prostredi"
    },
    {
     "title": "Popisky pro nevidomé (ALT)",
@@ -2521,7 +2528,9 @@
     "sub": "",
     "body": "Vylepši si svoje pracovní prostředí. Modeck je modulární základna. Vyber si magnetický držák na mobil nebo tablet, poličky a držák na notebook. Magnetické doplňky přesuneš nebo vyměníš. Bez vrtání, bez šroubování, bez ničení desky. Máš čistší pracovní plochu a věci po ruce. Začni základnou. Zbytek přidáš, až budeš chtít. Modeck.cz"
    }
-  ]
+  ],
+  "utm": "vylepsi-prostredi",
+  "cil": "https://modeck.cz/obchod"
  },
  {
   "page": "online-jeden-system.html",
@@ -2583,11 +2592,11 @@
    "assets/kampane-1/jeden-system/5_animace/animovany-banner_300x600.gif",
    "assets/kampane-1/jeden-system/5_animace/animovany-banner_480x480.gif",
    "assets/kampane-1/jeden-system/5_animace/animovany-banner_728x90.gif",
-   "assets/kampane-1/jeden-system/6_texty/texty-pro-site.txt",
+   "assets/kampane-1/jeden-system/6_texty/texty-pro-site-v2.txt",
    "assets/kampane-1/jeden-system/6_texty/titulky.srt"
   ],
   "bytes": 52529035,
-  "txt": "assets/kampane-1/jeden-system/6_texty/texty-pro-site.txt",
+  "txt": "assets/kampane-1/jeden-system/6_texty/texty-pro-site-v2.txt",
   "srt": "assets/kampane-1/jeden-system/6_texty/titulky.srt",
   "items": [
    {
@@ -3098,7 +3107,7 @@
    {
     "title": "Instagram a Facebook · Stories",
     "sub": "video 9x16 nebo 3_karusely/stories_9x16",
-    "body": "1. snímek: Posuvník (emoji 🖱️): Jak moc potřebuješ upgrade?\n3.–6. snímek: Kvíz: Který doplněk drží na magnet? → Polička / Mobil a tablet ✅ / Notebook\n8. snímek: Odkaz (nálepka): Vyber si doplňky\nOdkaz: https://www.modeck.cz/obchod?utm_source=instagram&utm_medium=stories&utm_campaign=jeden-system"
+    "body": "1. snímek: Posuvník (emoji 🖱️): Jak moc potřebuješ upgrade?\n3.–6. snímek: Kvíz: Který doplněk drží na magnet? → Polička / Mobil a tablet ✅ / Notebook\n8. snímek: Odkaz (nálepka): Vyber si doplňky\nOdkaz: https://modeck.cz/obchod?utm_source=instagram&utm_medium=stories&utm_campaign=jeden-system"
    },
    {
     "title": "TikTok",
@@ -3108,27 +3117,27 @@
    {
     "title": "YouTube Shorts",
     "sub": "video 9x16 + thumbnail Shorts",
-    "body": "Titulek: Jeden systém, nekonečné možnosti 🖱️ #Shorts\n\nPopis:\nModeck je modulární systém, který si poskládáš podle toho, jak pracuješ. Začneš základnou a přidáš jen to, co opravdu používáš.\n\nVyber si:\n• magnetický držák na mobil\n• magnetický držák na tablet\n• poličku na levou i pravou stranu\n• boční držák na notebook\n\nNebo si kup jen základnu a zbytek dokoupíš později. Navrženo v Dánsku, vyrobeno v České republice.\n\nhttps://www.modeck.cz/obchod?utm_source=youtube&utm_medium=shorts&utm_campaign=jeden-system\n\n#Shorts #modeck #desksetup #homeoffice"
+    "body": "Titulek: Jeden systém, nekonečné možnosti 🖱️ #Shorts\n\nPopis:\nModeck je modulární systém, který si poskládáš podle toho, jak pracuješ. Začneš základnou a přidáš jen to, co opravdu používáš.\n\nVyber si:\n• magnetický držák na mobil\n• magnetický držák na tablet\n• poličku na levou i pravou stranu\n• boční držák na notebook\n\nNebo si kup jen základnu a zbytek dokoupíš později. Navrženo v Dánsku, vyrobeno v České republice.\n\nhttps://modeck.cz/obchod?utm_source=youtube&utm_medium=shorts&utm_campaign=jeden-system\n\n#Shorts #modeck #desksetup #homeoffice"
    },
    {
     "title": "YouTube",
     "sub": "video 16x9 + thumbnail YouTube 1920x1080 + titulky SRT",
-    "body": "Titulek: Modeck: jeden systém, nekonečné možnosti\n\nPopis:\nModeck je modulární systém, který si poskládáš podle toho, jak pracuješ. Začneš základnou a přidáš jen to, co opravdu používáš.\n\nVyber si:\n• magnetický držák na mobil\n• magnetický držák na tablet\n• poličku na levou i pravou stranu\n• boční držák na notebook\n\nNebo si kup jen základnu a zbytek dokoupíš později. Navrženo v Dánsku, vyrobeno v České republice.\n\n👉 https://www.modeck.cz/obchod?utm_source=youtube&utm_medium=video&utm_campaign=jeden-system\nInstagram: @modeck.cz · TikTok: @modeck_cz\n\nHudba: Ziggy – Starlight Reflection (licence Artlist)\n\nKlíčová slova: modeck, modulární systém, desk setup, home office, držák na mobil, držák na tablet, polička, držák na notebook, český výrobek"
+    "body": "Titulek: Modeck: jeden systém, nekonečné možnosti\n\nPopis:\nModeck je modulární systém, který si poskládáš podle toho, jak pracuješ. Začneš základnou a přidáš jen to, co opravdu používáš.\n\nVyber si:\n• magnetický držák na mobil\n• magnetický držák na tablet\n• poličku na levou i pravou stranu\n• boční držák na notebook\n\nNebo si kup jen základnu a zbytek dokoupíš později. Navrženo v Dánsku, vyrobeno v České republice.\n\n👉 https://modeck.cz/obchod?utm_source=youtube&utm_medium=video&utm_campaign=jeden-system\nInstagram: @modeck.cz · TikTok: @modeck_cz\n\nHudba: Ziggy – Starlight Reflection (licence Artlist)\n\nKlíčová slova: modeck, modulární systém, desk setup, home office, držák na mobil, držák na tablet, polička, držák na notebook, český výrobek"
    },
    {
     "title": "LinkedIn · video",
     "sub": "video 4x5 (nebo 1x1) + thumbnail Facebook-LinkedIn",
-    "body": "Proč kupovat všechno najednou?\n\nU Modecku nemusíš. Je to modulární systém: koupíš základnu a doplňky přidáváš podle toho, jak se mění tvoje práce.\n\nDnes mobil. Za měsíc tablet. Až přijde nový notebook, dostane svůj držák.\n\nŽádné zbytečné věci. Žádné vrtání. Jen to, co reálně používáš.\n\nPro firmy to znamená jednu základnu pro všechny a každému doplňky na míru: jiné pro vývojáře, jiné pro grafika, jiné pro manažera.\n\nZajímá tě B2B spolupráce? Napiš nám zprávu nebo na petr@modeck.cz.\n\n👉 https://www.modeck.cz/obchod?utm_source=linkedin&utm_medium=video&utm_campaign=jeden-system\n\n#modeck #homeoffice #workspace #ceskydesign #produktivita"
+    "body": "Proč kupovat všechno najednou?\n\nU Modecku nemusíš. Je to modulární systém: koupíš základnu a doplňky přidáváš podle toho, jak se mění tvoje práce.\n\nDnes mobil. Za měsíc tablet. Až přijde nový notebook, dostane svůj držák.\n\nŽádné zbytečné věci. Žádné vrtání. Jen to, co reálně používáš.\n\nPro firmy to znamená jednu základnu pro všechny a každému doplňky na míru: jiné pro vývojáře, jiné pro grafika, jiné pro manažera.\n\nZajímá tě B2B spolupráce? Napiš nám zprávu nebo na petr@modeck.cz.\n\n👉 https://modeck.cz/obchod?utm_source=linkedin&utm_medium=video&utm_campaign=jeden-system\n\n#modeck #homeoffice #workspace #ceskydesign #produktivita"
    },
    {
     "title": "LinkedIn · karusel (dokument)",
     "sub": "3_karusely/LinkedIn_karusel_4x5.pdf, nahrát jako Dokument",
-    "body": "Název dokumentu: Modeck: jeden systém, nekonečné možnosti\n\nJeden systém pro celý tým. A každý si ho poskládá jinak. 👇\n\nProgramátor chce tablet jako druhou obrazovku. Manažer mobil na očích. Grafik poličku na zápisník.\n\nCo by sis vybral ty?\n\n👉 https://www.modeck.cz/obchod?utm_source=linkedin&utm_medium=karusel&utm_campaign=jeden-system\n\n#modeck #homeoffice #workspace #ceskydesign"
+    "body": "Název dokumentu: Modeck: jeden systém, nekonečné možnosti\n\nJeden systém pro celý tým. A každý si ho poskládá jinak. 👇\n\nProgramátor chce tablet jako druhou obrazovku. Manažer mobil na očích. Grafik poličku na zápisník.\n\nCo by sis vybral ty?\n\n👉 https://modeck.cz/obchod?utm_source=linkedin&utm_medium=karusel&utm_campaign=jeden-system\n\n#modeck #homeoffice #workspace #ceskydesign"
    },
    {
     "title": "LinkedIn · obrázek s odkazem",
     "sub": "banner_1200x628",
-    "body": "Jeden systém, který se přizpůsobí tobě. Základna s lištou a doplňky, které přesuneš, kdy chceš.\n\nTitulek odkazu: Modeck: jeden systém, nekonečné možnosti\n👉 https://www.modeck.cz/obchod?utm_source=linkedin&utm_medium=post&utm_campaign=jeden-system"
+    "body": "Jeden systém, který se přizpůsobí tobě. Základna s lištou a doplňky, které přesuneš, kdy chceš.\n\nTitulek odkazu: Modeck: jeden systém, nekonečné možnosti\n👉 https://modeck.cz/obchod?utm_source=linkedin&utm_medium=post&utm_campaign=jeden-system"
    },
    {
     "title": "X (Twitter)",
@@ -3138,22 +3147,22 @@
    {
     "title": "Pinterest",
     "sub": "banner_1000x1500",
-    "body": "Název: Jeden systém, nekonečné možnosti pro tvůj setup\nPopis: Modulární systém Modeck: základna s lištou a doplňky podle tebe. Držák na mobil, tablet, notebook nebo polička. Inspirace pro home office a desk setup.\nOdkaz: https://www.modeck.cz/obchod?utm_source=pinterest&utm_medium=pin&utm_campaign=jeden-system"
+    "body": "Název: Jeden systém, nekonečné možnosti pro tvůj setup\nPopis: Modulární systém Modeck: základna s lištou a doplňky podle tebe. Držák na mobil, tablet, notebook nebo polička. Inspirace pro home office a desk setup.\nOdkaz: https://modeck.cz/obchod?utm_source=pinterest&utm_medium=pin&utm_campaign=jeden-system"
    },
    {
     "title": "Meta Ads",
     "sub": "video 9x16, 4x5, 1x1 · karusel 1x1 · banner 1200x1200",
-    "body": "Hlavní text:\n1. Mobil, tablet, polička, notebook. Vyber si jen to, co fakt používáš. Zbytek dokoupíš později.\n2. Jeden systém, který se přizpůsobí tobě. Základna s lištou a doplňky, které přesuneš, kdy chceš.\n3. Nemusíš kupovat všechno hned. Stačí základna. Modeck poroste s tebou. Vyrobeno v Česku.\n\nNadpisy:\n- Jeden systém. Tvoje pravidla.\n- Stačí základna\n- Vyber si své doplňky\n- Zbytek dokoupíš později\n- Nekonečné možnosti\n\nPopisky:\n- Vyrobeno v Česku\n- Bez vrtání, bez šroubů\n\nTlačítko: Nakoupit\nOdkaz: https://www.modeck.cz/obchod?utm_source=meta&utm_medium=paid&utm_campaign=jeden-system"
+    "body": "Hlavní text:\n1. Mobil, tablet, polička, notebook. Vyber si jen to, co fakt používáš. Zbytek dokoupíš později.\n2. Jeden systém, který se přizpůsobí tobě. Základna s lištou a doplňky, které přesuneš, kdy chceš.\n3. Nemusíš kupovat všechno hned. Stačí základna. Modeck poroste s tebou. Vyrobeno v Česku.\n\nNadpisy:\n- Jeden systém. Tvoje pravidla.\n- Stačí základna\n- Vyber si své doplňky\n- Zbytek dokoupíš později\n- Nekonečné možnosti\n\nPopisky:\n- Vyrobeno v Česku\n- Bez vrtání, bez šroubů\n\nTlačítko: Nakoupit\nOdkaz: https://modeck.cz/obchod?utm_source=meta&utm_medium=paid&utm_campaign=jeden-system"
    },
    {
     "title": "Google Ads a Sklik",
     "sub": "4_bannery, 5_animace · nadpisy do 30 znaků, popisky do 90",
-    "body": "Nadpisy:\n- Modulární systém Modeck\n- Jeden systém, tisíc možností\n- Stačí základna\n- Zbytek dokoupíš později\n- Vyber si své doplňky\n- Magnetický držák na mobil\n- Magnetický držák na tablet\n- Polička vlevo i vpravo\n- Držák na notebook\n- Vyrobeno v České republice\n- Systém Modeck od 5 399 Kč\n- Bez vrtání a šroubování\n\nDlouhý nadpis:\n- Modulární systém Modeck: začni základnou a doplňky si vyber podle sebe\n\nPopisky:\n- Jeden systém, nekonečné možnosti. Vyber si doplňky podle toho, co potřebuješ.\n- Kup si jen základnu a zbytek dokoupíš později. Bez vrtání, bez šroubování.\n- Držák na mobil, tablet, notebook nebo polička. Zasuneš do lišty, kam chceš.\n- Navrženo v Dánsku, vyrobeno v České republice. Záruka 2 roky. Objednej na modeck.cz.\n\nNázev firmy: Modeck\nOdkaz Google: https://www.modeck.cz/obchod?utm_source=google&utm_medium=cpc&utm_campaign=jeden-system\nOdkaz Sklik: https://www.modeck.cz/obchod?utm_source=seznam&utm_medium=cpc&utm_campaign=jeden-system"
+    "body": "Nadpisy:\n- Modulární systém Modeck\n- Jeden systém, tisíc možností\n- Stačí základna\n- Zbytek dokoupíš později\n- Vyber si své doplňky\n- Magnetický držák na mobil\n- Magnetický držák na tablet\n- Polička vlevo i vpravo\n- Držák na notebook\n- Vyrobeno v České republice\n- Systém Modeck od 5 399 Kč\n- Bez vrtání a šroubování\n\nDlouhý nadpis:\n- Modulární systém Modeck: začni základnou a doplňky si vyber podle sebe\n\nPopisky:\n- Jeden systém, nekonečné možnosti. Vyber si doplňky podle toho, co potřebuješ.\n- Kup si jen základnu a zbytek dokoupíš později. Bez vrtání, bez šroubování.\n- Držák na mobil, tablet, notebook nebo polička. Zasuneš do lišty, kam chceš.\n- Navrženo v Dánsku, vyrobeno v České republice. Záruka 2 roky. Objednej na modeck.cz.\n\nNázev firmy: Modeck\nOdkaz Google: https://modeck.cz/obchod?utm_source=google&utm_medium=cpc&utm_campaign=jeden-system\nOdkaz Sklik: https://modeck.cz/obchod?utm_source=seznam&utm_medium=cpc&utm_campaign=jeden-system"
    },
    {
     "title": "E-mail a newsletter",
     "sub": "5_animace/animace_do_e-mailu_540x540.gif",
-    "body": "Předmět: Jeden systém. A co si vybereš ty?\nPreheader: Mobil, tablet, polička nebo notebook.\n\nAhoj,\n\nmáme pro tebe jednoduchou hru. Roluj a zastav se, až uvidíš svůj doplněk.\n\n📱 Magnetický držák na mobil\n📲 Magnetický držák na tablet\n📚 Polička na levou i pravou stranu\n💻 Boční držák na notebook\n\nNevíš? Nevadí. Kup si jen základnu a zbytek dokoupíš později. Modeck počká.\n\n[ Vyber si doplňky ]\n\nKdyby cokoli, zavolej mi na 774 789 054.\nPetr z Modecku\n\nOdkaz tlačítka: https://www.modeck.cz/obchod?utm_source=newsletter&utm_medium=email&utm_campaign=jeden-system"
+    "body": "Předmět: Jeden systém. A co si vybereš ty?\nPreheader: Mobil, tablet, polička nebo notebook.\n\nAhoj,\n\nmáme pro tebe jednoduchou hru. Roluj a zastav se, až uvidíš svůj doplněk.\n\n📱 Magnetický držák na mobil\n📲 Magnetický držák na tablet\n📚 Polička na levou i pravou stranu\n💻 Boční držák na notebook\n\nNevíš? Nevadí. Kup si jen základnu a zbytek dokoupíš později. Modeck počká.\n\n[ Vyber si doplňky ]\n\nKdyby cokoli, zavolej mi na 774 789 054.\nPetr z Modecku\n\nOdkaz tlačítka: https://modeck.cz/obchod?utm_source=newsletter&utm_medium=email&utm_campaign=jeden-system"
    },
    {
     "title": "Popisky pro nevidomé (ALT)",
@@ -3165,7 +3174,9 @@
     "sub": "",
     "body": "Jeden systém. Nekonečné možnosti. Modeck je modulární systém. Vyber si doplňky podle toho, co potřebuješ. Magnetický držák na mobil. Na tablet. Poličky. Nebo držák na notebook. Nebo si kup jen základnu a zbytek dokoupíš později. Modeck.cz"
    }
-  ]
+  ],
+  "utm": "jeden-system",
+  "cil": "https://modeck.cz/obchod"
  },
  {
   "page": "online-vyrobeno-v-cesku.html",
@@ -3227,11 +3238,11 @@
    "assets/kampane-1/vyrobeno-v-cesku/5_animace/animovany-banner_300x600.gif",
    "assets/kampane-1/vyrobeno-v-cesku/5_animace/animovany-banner_480x480.gif",
    "assets/kampane-1/vyrobeno-v-cesku/5_animace/animovany-banner_728x90.gif",
-   "assets/kampane-1/vyrobeno-v-cesku/6_texty/texty-pro-site.txt",
+   "assets/kampane-1/vyrobeno-v-cesku/6_texty/texty-pro-site-v2.txt",
    "assets/kampane-1/vyrobeno-v-cesku/6_texty/titulky.srt"
   ],
   "bytes": 49943186,
-  "txt": "assets/kampane-1/vyrobeno-v-cesku/6_texty/texty-pro-site.txt",
+  "txt": "assets/kampane-1/vyrobeno-v-cesku/6_texty/texty-pro-site-v2.txt",
   "srt": "assets/kampane-1/vyrobeno-v-cesku/6_texty/titulky.srt",
   "items": [
    {
@@ -3742,7 +3753,7 @@
    {
     "title": "Instagram a Facebook · Stories",
     "sub": "video 9x16 nebo 3_karusely/stories_9x16",
-    "body": "1. snímek: Hlasování: Kupuješ radši české výrobky? → „Jasně“ / „Když dává smysl“\n3.–7. snímek: Kvíz: Kde se Modeck vyrábí? → V Asii / V Česku ✅ / V Dánsku\n8. snímek: Odkaz (nálepka): Kup si svůj Modeck\nOdkaz: https://www.modeck.cz/obchod?utm_source=instagram&utm_medium=stories&utm_campaign=vyrobeno-v-cesku"
+    "body": "1. snímek: Hlasování: Kupuješ radši české výrobky? → „Jasně“ / „Když dává smysl“\n3.–7. snímek: Kvíz: Kde se Modeck vyrábí? → V Asii / V Česku ✅ / V Dánsku\n8. snímek: Odkaz (nálepka): Kup si svůj Modeck\nOdkaz: https://modeck.cz/obchod?utm_source=instagram&utm_medium=stories&utm_campaign=vyrobeno-v-cesku"
    },
    {
     "title": "TikTok",
@@ -3752,27 +3763,27 @@
    {
     "title": "YouTube Shorts",
     "sub": "video 9x16 + thumbnail Shorts",
-    "body": "Titulek: Vyrobeno v Česku: takhle vzniká Modeck 🇨🇿 #Shorts\n\nPopis:\nModeck je modulární systém, který si postavíš na pracovní plochu. Navrhli jsme ho v Dánsku a vyrábíme ho v České republice.\n\nCo se s každým kusem děje:\n• výkres\n• ohýbání oceli\n• svařování\n• broušení\n• lakování\n• kontrola každého kusu\n\nŽádná linka na druhém konci světa. Z české dílny rovnou k tobě.\n\nhttps://www.modeck.cz/obchod?utm_source=youtube&utm_medium=shorts&utm_campaign=vyrobeno-v-cesku\n\n#Shorts #modeck #desksetup #homeoffice"
+    "body": "Titulek: Vyrobeno v Česku: takhle vzniká Modeck 🇨🇿 #Shorts\n\nPopis:\nModeck je modulární systém, který si postavíš na pracovní plochu. Navrhli jsme ho v Dánsku a vyrábíme ho v České republice.\n\nCo se s každým kusem děje:\n• výkres\n• ohýbání oceli\n• svařování\n• broušení\n• lakování\n• kontrola každého kusu\n\nŽádná linka na druhém konci světa. Z české dílny rovnou k tobě.\n\nhttps://modeck.cz/obchod?utm_source=youtube&utm_medium=shorts&utm_campaign=vyrobeno-v-cesku\n\n#Shorts #modeck #desksetup #homeoffice"
    },
    {
     "title": "YouTube",
     "sub": "video 16x9 + thumbnail YouTube 1920x1080 + titulky SRT",
-    "body": "Titulek: Modeck: vyrobeno v Česku, kus po kuse\n\nPopis:\nModeck je modulární systém, který si postavíš na pracovní plochu. Navrhli jsme ho v Dánsku a vyrábíme ho v České republice.\n\nCo se s každým kusem děje:\n• výkres\n• ohýbání oceli\n• svařování\n• broušení\n• lakování\n• kontrola každého kusu\n\nŽádná linka na druhém konci světa. Z české dílny rovnou k tobě.\n\n👉 https://www.modeck.cz/obchod?utm_source=youtube&utm_medium=video&utm_campaign=vyrobeno-v-cesku\nInstagram: @modeck.cz · TikTok: @modeck_cz\n\nHudba: Anton Vlasov – Current (licence Artlist)\n\nKlíčová slova: modeck, vyrobeno v česku, český výrobek, výroba, svařování, ohýbání oceli, home office, desk setup, modulární systém"
+    "body": "Titulek: Modeck: vyrobeno v Česku, kus po kuse\n\nPopis:\nModeck je modulární systém, který si postavíš na pracovní plochu. Navrhli jsme ho v Dánsku a vyrábíme ho v České republice.\n\nCo se s každým kusem děje:\n• výkres\n• ohýbání oceli\n• svařování\n• broušení\n• lakování\n• kontrola každého kusu\n\nŽádná linka na druhém konci světa. Z české dílny rovnou k tobě.\n\n👉 https://modeck.cz/obchod?utm_source=youtube&utm_medium=video&utm_campaign=vyrobeno-v-cesku\nInstagram: @modeck.cz · TikTok: @modeck_cz\n\nHudba: Anton Vlasov – Current (licence Artlist)\n\nKlíčová slova: modeck, vyrobeno v česku, český výrobek, výroba, svařování, ohýbání oceli, home office, desk setup, modulární systém"
    },
    {
     "title": "LinkedIn · video",
     "sub": "video 4x5 (nebo 1x1) + thumbnail Facebook-LinkedIn",
-    "body": "Proč vyrábíme v Česku, i když by jinde bylo levněji?\n\nModeck jsme navrhli v Dánsku. Vyrábíme ho tady: ocel ohýbáme, svařujeme, brousíme a lakujeme v české dílně. Každý kus před odesláním přeměříme.\n\n→ Víme, kdo na čem dělal.\n→ Kvalitu kontrolujeme sami, ne podle fotky od dodavatele.\n→ Když firma potřebuje úpravu, domluvíme se rychle a česky.\n\nHledáte vybavení pro tým, které má původ? Napište na petr@modeck.cz.\n\n👉 https://www.modeck.cz/obchod?utm_source=linkedin&utm_medium=video&utm_campaign=vyrobeno-v-cesku\n\n#modeck #homeoffice #workspace #ceskydesign #produktivita"
+    "body": "Proč vyrábíme v Česku, i když by jinde bylo levněji?\n\nModeck jsme navrhli v Dánsku. Vyrábíme ho tady: ocel ohýbáme, svařujeme, brousíme a lakujeme v české dílně. Každý kus před odesláním přeměříme.\n\n→ Víme, kdo na čem dělal.\n→ Kvalitu kontrolujeme sami, ne podle fotky od dodavatele.\n→ Když firma potřebuje úpravu, domluvíme se rychle a česky.\n\nHledáte vybavení pro tým, které má původ? Napište na petr@modeck.cz.\n\n👉 https://modeck.cz/obchod?utm_source=linkedin&utm_medium=video&utm_campaign=vyrobeno-v-cesku\n\n#modeck #homeoffice #workspace #ceskydesign #produktivita"
    },
    {
     "title": "LinkedIn · karusel (dokument)",
     "sub": "3_karusely/LinkedIn_karusel_4x5.pdf, nahrát jako Dokument",
-    "body": "Název dokumentu: Modeck: vyrobeno v Česku, kus po kuse\n\nOd výkresu po kontrolu. Takhle vzniká Modeck. 👇\n\n8 slajdů o tom, co se s ocelí děje, než vám přijde domů nebo do kanceláře.\n\nCo je pro vás u vybavení důležitější: cena, nebo původ?\n\n👉 https://www.modeck.cz/obchod?utm_source=linkedin&utm_medium=karusel&utm_campaign=vyrobeno-v-cesku\n\n#modeck #homeoffice #workspace #ceskydesign"
+    "body": "Název dokumentu: Modeck: vyrobeno v Česku, kus po kuse\n\nOd výkresu po kontrolu. Takhle vzniká Modeck. 👇\n\n8 slajdů o tom, co se s ocelí děje, než vám přijde domů nebo do kanceláře.\n\nCo je pro vás u vybavení důležitější: cena, nebo původ?\n\n👉 https://modeck.cz/obchod?utm_source=linkedin&utm_medium=karusel&utm_campaign=vyrobeno-v-cesku\n\n#modeck #homeoffice #workspace #ceskydesign"
    },
    {
     "title": "LinkedIn · obrázek s odkazem",
     "sub": "banner_1200x628",
-    "body": "Navrženo v Dánsku. Vyrobeno v České republice. Modulární systém, který ti uklidí pracovní plochu.\n\nTitulek odkazu: Modeck: vyrobeno v Česku, kus po kuse\n👉 https://www.modeck.cz/obchod?utm_source=linkedin&utm_medium=post&utm_campaign=vyrobeno-v-cesku"
+    "body": "Navrženo v Dánsku. Vyrobeno v České republice. Modulární systém, který ti uklidí pracovní plochu.\n\nTitulek odkazu: Modeck: vyrobeno v Česku, kus po kuse\n👉 https://modeck.cz/obchod?utm_source=linkedin&utm_medium=post&utm_campaign=vyrobeno-v-cesku"
    },
    {
     "title": "X (Twitter)",
@@ -3782,22 +3793,22 @@
    {
     "title": "Pinterest",
     "sub": "banner_1000x1500",
-    "body": "Název: Vyrobeno v Česku: modulární systém Modeck\nPopis: Jak vzniká Modeck: výkres, ohýbání oceli, svařování, broušení, lakování a kontrola každého kusu. Navrženo v Dánsku, vyrobeno v České republice. Inspirace pro home office a desk setup.\nOdkaz: https://www.modeck.cz/obchod?utm_source=pinterest&utm_medium=pin&utm_campaign=vyrobeno-v-cesku"
+    "body": "Název: Vyrobeno v Česku: modulární systém Modeck\nPopis: Jak vzniká Modeck: výkres, ohýbání oceli, svařování, broušení, lakování a kontrola každého kusu. Navrženo v Dánsku, vyrobeno v České republice. Inspirace pro home office a desk setup.\nOdkaz: https://modeck.cz/obchod?utm_source=pinterest&utm_medium=pin&utm_campaign=vyrobeno-v-cesku"
    },
    {
     "title": "Meta Ads",
     "sub": "video 9x16, 4x5, 1x1 · karusel 1x1 · banner 1200x1200",
-    "body": "Hlavní text:\n1. Žádná linka na druhém konci světa. Modeck ohýbáme, svařujeme a lakujeme v Česku. Kus po kuse.\n2. Navrženo v Dánsku. Vyrobeno v České republice. Modulární systém, který ti uklidí pracovní plochu.\n3. Každý Modeck přeměříme, než ho pošleme dál. Z české dílny rovnou k tobě.\n\nNadpisy:\n- Vyrobeno v Česku\n- Kus po kuse\n- Z české dílny rovnou k tobě\n- Navrženo v Dánsku\n- Od výkresu po lak\n\nPopisky:\n- Česká výroba\n- Záruka 2 roky\n\nTlačítko: Nakoupit\nOdkaz: https://www.modeck.cz/obchod?utm_source=meta&utm_medium=paid&utm_campaign=vyrobeno-v-cesku"
+    "body": "Hlavní text:\n1. Žádná linka na druhém konci světa. Modeck ohýbáme, svařujeme a lakujeme v Česku. Kus po kuse.\n2. Navrženo v Dánsku. Vyrobeno v České republice. Modulární systém, který ti uklidí pracovní plochu.\n3. Každý Modeck přeměříme, než ho pošleme dál. Z české dílny rovnou k tobě.\n\nNadpisy:\n- Vyrobeno v Česku\n- Kus po kuse\n- Z české dílny rovnou k tobě\n- Navrženo v Dánsku\n- Od výkresu po lak\n\nPopisky:\n- Česká výroba\n- Záruka 2 roky\n\nTlačítko: Nakoupit\nOdkaz: https://modeck.cz/obchod?utm_source=meta&utm_medium=paid&utm_campaign=vyrobeno-v-cesku"
    },
    {
     "title": "Google Ads a Sklik",
     "sub": "4_bannery, 5_animace · nadpisy do 30 znaků, popisky do 90",
-    "body": "Nadpisy:\n- Vyrobeno v Česku\n- Modeck kus po kuse\n- Z české dílny k tobě\n- Navrženo v Dánsku\n- Vyrobeno v ČR\n- Modulární systém Modeck\n- Od výkresu po lak\n- Každý kus přeměříme\n- Česká výroba Modeck\n- Systém Modeck od 5 399 Kč\n- Bez vrtání a šroubování\n- Kup si svůj Modeck\n\nDlouhý nadpis:\n- Modeck: modulární systém navržený v Dánsku a vyrobený v Česku\n\nPopisky:\n- Modeck ohýbáme, svařujeme, brousíme a lakujeme v Česku. Kus po kuse.\n- Navrženo v Dánsku, vyrobeno v České republice. Záruka 2 roky.\n- Modulární systém s lištou a doplňky. Bez vrtání, bez šroubování.\n- Každý kus přeměříme, než ho pošleme. Objednej na modeck.cz.\n\nNázev firmy: Modeck\nOdkaz Google: https://www.modeck.cz/obchod?utm_source=google&utm_medium=cpc&utm_campaign=vyrobeno-v-cesku\nOdkaz Sklik: https://www.modeck.cz/obchod?utm_source=seznam&utm_medium=cpc&utm_campaign=vyrobeno-v-cesku"
+    "body": "Nadpisy:\n- Vyrobeno v Česku\n- Modeck kus po kuse\n- Z české dílny k tobě\n- Navrženo v Dánsku\n- Vyrobeno v ČR\n- Modulární systém Modeck\n- Od výkresu po lak\n- Každý kus přeměříme\n- Česká výroba Modeck\n- Systém Modeck od 5 399 Kč\n- Bez vrtání a šroubování\n- Kup si svůj Modeck\n\nDlouhý nadpis:\n- Modeck: modulární systém navržený v Dánsku a vyrobený v Česku\n\nPopisky:\n- Modeck ohýbáme, svařujeme, brousíme a lakujeme v Česku. Kus po kuse.\n- Navrženo v Dánsku, vyrobeno v České republice. Záruka 2 roky.\n- Modulární systém s lištou a doplňky. Bez vrtání, bez šroubování.\n- Každý kus přeměříme, než ho pošleme. Objednej na modeck.cz.\n\nNázev firmy: Modeck\nOdkaz Google: https://modeck.cz/obchod?utm_source=google&utm_medium=cpc&utm_campaign=vyrobeno-v-cesku\nOdkaz Sklik: https://modeck.cz/obchod?utm_source=seznam&utm_medium=cpc&utm_campaign=vyrobeno-v-cesku"
    },
    {
     "title": "E-mail a newsletter",
     "sub": "5_animace/animace_do_e-mailu_540x540.gif",
-    "body": "Předmět: Vyrobeno v Česku. Kus po kuse.\nPreheader: Podívej se, jak vzniká tvůj Modeck.\n\nAhoj,\n\nvíš, kde se dělá tvůj Modeck? Kousek od nás.\n\n✏️ Začíná výkresem.\n🔩 Ocel ohneme,\n🔥 svaříme,\n🪵 zabrousíme\n🎨 a nalakujeme.\n📏 Každý kus nakonec přeměříme.\n\nNavrženo v Dánsku, vyrobeno v České republice. Z české dílny rovnou k tobě.\n\n[ Kup si svůj Modeck ]\n\nKdyby cokoli, zavolej mi na 774 789 054.\nPetr z Modecku\n\nOdkaz tlačítka: https://www.modeck.cz/obchod?utm_source=newsletter&utm_medium=email&utm_campaign=vyrobeno-v-cesku"
+    "body": "Předmět: Vyrobeno v Česku. Kus po kuse.\nPreheader: Podívej se, jak vzniká tvůj Modeck.\n\nAhoj,\n\nvíš, kde se dělá tvůj Modeck? Kousek od nás.\n\n✏️ Začíná výkresem.\n🔩 Ocel ohneme,\n🔥 svaříme,\n🪵 zabrousíme\n🎨 a nalakujeme.\n📏 Každý kus nakonec přeměříme.\n\nNavrženo v Dánsku, vyrobeno v České republice. Z české dílny rovnou k tobě.\n\n[ Kup si svůj Modeck ]\n\nKdyby cokoli, zavolej mi na 774 789 054.\nPetr z Modecku\n\nOdkaz tlačítka: https://modeck.cz/obchod?utm_source=newsletter&utm_medium=email&utm_campaign=vyrobeno-v-cesku"
    },
    {
     "title": "Popisky pro nevidomé (ALT)",
@@ -3809,7 +3820,9 @@
     "sub": "",
     "body": "Modeck je modulární systém na tvůj stůl. Vyrobeno v Česku. Od prvního výkresu. Ocel ohýbáme. Svařujeme. Brousíme. Lakujeme. A každý kus přeměříme. Navrženo v Dánsku. Vyrobeno v České republice. Modeck. Z české dílny rovnou k tobě. modeck.cz"
    }
-  ]
+  ],
+  "utm": "vyrobeno-v-cesku",
+  "cil": "https://modeck.cz/obchod"
  },
  {
   "page": "online-poctive-z-ceska.html",
@@ -4453,6 +4466,8 @@
     "sub": "",
     "body": "Poctivě jsme vymýšleli a vyvíjeli Modeck více než dva roky. Vymysleli jsme vše do posledního detailu a několikrát testovali, aby Modeck vydržel tu nejtěžší zátěž. Ve vlastní dílně na Moravě jsme ladili vše do posledního detailu, abychom ti dodali poctivý kus železa, zabalený do funkčního designu na tvůj stůl. Modeck je modulární podstavec na tvůj stůl. Vylaď si svůj pracovní prostor. Poctivě vyrobeno v Čechách. Poskládej si svůj Modeck. modeck.cz"
    }
-  ]
+  ],
+  "utm": "poctive-z-ceska",
+  "cil": "https://modeck.cz/obchod"
  }
 ]

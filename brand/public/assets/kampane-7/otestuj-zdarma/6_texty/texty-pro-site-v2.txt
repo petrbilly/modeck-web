@@ -90,7 +90,7 @@ LINKEDIN · OBRÁZEK S ODKAZEM
 soubory: banner_1200x628
 ================================================================
 Otestuj Modeck zdarma. Hledáme parťáky do týmu, tvůrce obsahu se smyslem pro design:
-https://modeck.cz/pro-influencery?utm_source=linkedin&utm_medium=obrazek&utm_campaign=otestuj-zdarma
+https://modeck.cz/pro-influencery?utm_source=linkedin&utm_medium=post&utm_campaign=otestuj-zdarma
 
 ================================================================
 X (TWITTER)
@@ -114,7 +114,7 @@ Hlavní text: Tvoříš obsah a baví tě design? Hledáme parťáky do týmu. Z
 Nadpis: Otestuj Modeck zdarma
 Popis: Hledáme parťáky do týmu
 Tlačítko: Poslat zprávu (nebo Další info)
-Odkaz: https://modeck.cz/pro-influencery?utm_source=meta&utm_medium=reklama&utm_campaign=otestuj-zdarma
+Odkaz: https://modeck.cz/pro-influencery?utm_source=meta&utm_medium=paid&utm_campaign=otestuj-zdarma
 
 ================================================================
 GOOGLE ADS A SKLIK
@@ -123,8 +123,8 @@ soubory: 4_bannery, 5_animace · nadpisy do 30 znaků, popisky do 90
 Nadpisy: Otestuj Modeck zdarma | Hledáme parťáky do týmu | Pro tvůrce obsahu | Kompletní Modeck za spolupráci | Bereme jen pár lidí
 Popisky: Tvoříš obsah a baví tě design? Za spolupráci dostaneš kompletní Modeck. | Nepotřebuješ miliony sledujících. Ozvi se nám na sítích @modeckeu.
 Tlačítko v banneru: Ozvi se nám → (vede na naše sociální sítě)
-Cílová URL Google Ads: https://bio.modeck.cz/?utm_source=google&utm_medium=banner&utm_campaign=otestuj-zdarma
-Cílová URL Sklik: https://bio.modeck.cz/?utm_source=sklik&utm_medium=banner&utm_campaign=otestuj-zdarma
+Cílová URL Google Ads: https://bio.modeck.cz/?utm_source=google&utm_medium=display&utm_campaign=otestuj-zdarma
+Cílová URL Sklik: https://bio.modeck.cz/?utm_source=seznam&utm_medium=display&utm_campaign=otestuj-zdarma
 
 ================================================================
 E-MAIL A NEWSLETTER
@@ -133,7 +133,7 @@ soubory: 5_animace/animace_do_e-mailu_540x540.gif
 Předmět: Otestuj Modeck zdarma? Hledáme parťáky
 Preheader: Pro tvůrce obsahu, kteří mají rádi design. Bereme jen pár lidí.
 Text: Ahoj, hledáme pár lidí, co tvoří obsah a mají stejný workspace DNA jako my. Nepotřebuješ miliony sledujících. Dostaneš kompletní Modeck do svého studia, budeš ho testovat na maximum a pomůžeš nám s vývojem. Stačí odpovědět na tenhle e-mail nebo napsat Petrovi na petr@modeck.cz.
-Tlačítko: Chci se přidat → https://modeck.cz/pro-influencery?utm_source=email&utm_medium=newsletter&utm_campaign=otestuj-zdarma
+Tlačítko: Chci se přidat → https://modeck.cz/pro-influencery?utm_source=newsletter&utm_medium=email&utm_campaign=otestuj-zdarma
 
 ================================================================
 ALT TEXTY

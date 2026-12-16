@@ -104,7 +104,7 @@ LINKEDIN · OBRÁZEK S ODKAZEM
 soubory: banner_1200x628
 ================================================================
 Co je Modeck? Modulární systém na tvůj stůl. Poskládej si ho v konfigurátoru:
-https://web.modeck.cz/?utm_source=linkedin&utm_medium=obrazek&utm_campaign=co-je-modeck#konfigurator
+https://web.modeck.cz/?utm_source=linkedin&utm_medium=post&utm_campaign=co-je-modeck#konfigurator
 
 
 ================================================================
@@ -131,7 +131,7 @@ Hlavní text: Není to stůl. Je to modulární základna, kterou postavíš na 
 Nadpis: Poskládej si svůj Modeck
 Popis: Systém od 5 399 Kč
 Tlačítko: Nakupovat
-Odkaz: https://web.modeck.cz/?utm_source=meta&utm_medium=reklama&utm_campaign=co-je-modeck#konfigurator
+Odkaz: https://web.modeck.cz/?utm_source=meta&utm_medium=paid&utm_campaign=co-je-modeck#konfigurator
 
 
 ================================================================
@@ -150,7 +150,7 @@ soubory: 5_animace/animace_do_e-mailu_540x540.gif
 Předmět: Co je vlastně Modeck? (a kde si ho osahat)
 Preheader: Osm obrázků a víš všechno. Pak si ho poskládej online, nebo přijď na kafe.
 Text: Modeck není stůl. Je to modulární základna, kterou postavíš na stůl, který už máš. Doplňky zasuneš do lišty, kam chceš a kolik chceš. Poskládej si ho v konfigurátoru, nebo přijď do naší kanceláře v Praze 5. Kafe je na nás.
-Tlačítko: Poskládat Modeck → https://web.modeck.cz/?utm_source=email&utm_medium=newsletter&utm_campaign=co-je-modeck#konfigurator
+Tlačítko: Poskládat Modeck → https://web.modeck.cz/?utm_source=newsletter&utm_medium=email&utm_campaign=co-je-modeck#konfigurator
 
 
 ================================================================

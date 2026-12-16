@@ -70,8 +70,9 @@ $('#od').value=f(new Date(dnes.getTime()+864e5));$('#od').min=f(dnes);
 $('#vnazev').textContent=D.nazev||'Video';$('#video').src=D.url;
 $('#nazev').value='MODECK | '+(D.kampan||D.nazev||'Video').toUpperCase().slice(0,50)+' | CZ | '+dnes.getFullYear();
 $('#text').value=D.text||'';$('#nadpis').value=(D.nadpis||'Modulární systém na tvůj stůl').slice(0,40);
-var utm='utm_source=meta&utm_medium=paid&utm_campaign='+encodeURIComponent((D.slug||'brand-manual').toLowerCase());
-$('#odkaz').value='https://modeck.cz/obchod?'+utm;
+var utm='utm_source=meta&utm_medium=paid&utm_campaign='+encodeURIComponent((D.utm||D.slug||'brand-manual').toLowerCase())+'&utm_content='+(D.obsah||'video');
+var cil=D.cil||'https://modeck.cz/obchod',hs=cil.indexOf('#')>-1?cil.slice(cil.indexOf('#')):'';cil=hs?cil.slice(0,cil.indexOf('#')):cil;
+$('#odkaz').value=cil+(cil.indexOf('?')>-1?'&':'?')+utm+hs;
 function seg(id,key,cb){$(id).onclick=function(e){var b=e.target.closest('button');if(!b)return;S[key]=b.dataset[key==='rezim'?'r':'c'];this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});cb&&cb();vse()}}
 seg('#rezim','rezim',function(){$('#nova').hidden=S.rezim!=='nova';$('#sadaw').hidden=S.rezim!=='sada'});seg('#cil','cil');
 ['rozpocet','od','do','vekod','vekdo','text','nadpis','odkaz','nazev','sada'].forEach(function(i){$('#'+i).addEventListener('input',vse)});
