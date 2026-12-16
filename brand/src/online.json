@@ -1,56 +1,289 @@
 [
  {
-  "page": "online-jak-vznikl-karusel.html",
-  "title": "Jak vznikl Modeck · karusel",
-  "desc": "Příběh značky v osmi slidech: od dreamjobu přes skici a prototypy až po magnety. Poslední slide a story posílají na nový článek v biu.",
-  "cover": "assets/kampane-2/jak-vznikl-karusel/2_thumbnaily/obal_16x9_1920x1080.jpg",
-  "zip": "modeck-jak-vznikl-karusel.zip",
+  "page": "online-co-je-modeck-karusel.html",
+  "title": "Co je Modeck",
+  "desc": "Co je Modeck a k čemu slouží: karusel, stories, videa, bannery a animace. Na konci pozvánka do konfigurátoru a na kafe do Prahy 5.",
+  "music": "Echo LaRoux – Autumn in London, licence Artlist",
+  "cover": "assets/kampane-3/co-je-modeck/2_thumbnaily/thumbnail_YouTube_1920x1080.jpg",
+  "zip": "modeck-co-je-modeck.zip",
   "all": [
-   "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_1.jpg",
-   "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_2.jpg",
-   "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_3.jpg",
-   "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_4.jpg",
-   "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_5.jpg",
-   "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_6.jpg",
-   "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_7.jpg",
-   "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_8.jpg",
-   "assets/kampane-2/jak-vznikl-karusel/3_karusely/stories_9x16/stories_9x16_1.jpg",
-   "assets/kampane-2/jak-vznikl-karusel/3_karusely/LinkedIn_karusel_4x5.pdf",
-   "assets/kampane-2/jak-vznikl-karusel/2_thumbnaily/obal_16x9_1920x1080.jpg",
-   "assets/kampane-2/jak-vznikl-karusel/6_texty/texty-pro-site.txt"
+   "assets/kampane-3/co-je-modeck/1_videa/video_9x16_Reels-Stories-TikTok-Shorts_1080x1920.mp4",
+   "assets/kampane-3/co-je-modeck/1_videa/video_4x5_Instagram-Facebook-LinkedIn_1080x1350.mp4",
+   "assets/kampane-3/co-je-modeck/1_videa/video_1x1_Facebook-LinkedIn-X_1080x1080.mp4",
+   "assets/kampane-3/co-je-modeck/1_videa/video_16x9_YouTube-web_1920x1080.mp4",
+   "assets/kampane-3/co-je-modeck/2_thumbnaily/thumbnail_Shorts-Reels-TikTok_1080x1920.jpg",
+   "assets/kampane-3/co-je-modeck/2_thumbnaily/thumbnail_YouTube_1920x1080.jpg",
+   "assets/kampane-3/co-je-modeck/2_thumbnaily/thumbnail_mrizka-Instagram_1080x1440.jpg",
+   "assets/kampane-3/co-je-modeck/2_thumbnaily/thumbnail_Facebook-LinkedIn_1080x1350.jpg",
+   "assets/kampane-3/co-je-modeck/2_thumbnaily/thumbnail_ctverec_1080x1080.jpg",
+   "assets/kampane-3/co-je-modeck/3_karusely/karusel_4x5/karusel_4x5_1.jpg",
+   "assets/kampane-3/co-je-modeck/3_karusely/karusel_4x5/karusel_4x5_2.jpg",
+   "assets/kampane-3/co-je-modeck/3_karusely/karusel_4x5/karusel_4x5_3.jpg",
+   "assets/kampane-3/co-je-modeck/3_karusely/karusel_4x5/karusel_4x5_4.jpg",
+   "assets/kampane-3/co-je-modeck/3_karusely/karusel_4x5/karusel_4x5_5.jpg",
+   "assets/kampane-3/co-je-modeck/3_karusely/karusel_4x5/karusel_4x5_6.jpg",
+   "assets/kampane-3/co-je-modeck/3_karusely/karusel_4x5/karusel_4x5_7.jpg",
+   "assets/kampane-3/co-je-modeck/3_karusely/karusel_4x5/karusel_4x5_8.jpg",
+   "assets/kampane-3/co-je-modeck/3_karusely/karusel_1x1/karusel_1x1_1.jpg",
+   "assets/kampane-3/co-je-modeck/3_karusely/karusel_1x1/karusel_1x1_2.jpg",
+   "assets/kampane-3/co-je-modeck/3_karusely/karusel_1x1/karusel_1x1_3.jpg",
+   "assets/kampane-3/co-je-modeck/3_karusely/karusel_1x1/karusel_1x1_4.jpg",
+   "assets/kampane-3/co-je-modeck/3_karusely/karusel_1x1/karusel_1x1_5.jpg",
+   "assets/kampane-3/co-je-modeck/3_karusely/karusel_1x1/karusel_1x1_6.jpg",
+   "assets/kampane-3/co-je-modeck/3_karusely/karusel_1x1/karusel_1x1_7.jpg",
+   "assets/kampane-3/co-je-modeck/3_karusely/karusel_1x1/karusel_1x1_8.jpg",
+   "assets/kampane-3/co-je-modeck/3_karusely/stories_9x16/stories_9x16_1.jpg",
+   "assets/kampane-3/co-je-modeck/3_karusely/stories_9x16/stories_9x16_2.jpg",
+   "assets/kampane-3/co-je-modeck/3_karusely/stories_9x16/stories_9x16_3.jpg",
+   "assets/kampane-3/co-je-modeck/3_karusely/stories_9x16/stories_9x16_4.jpg",
+   "assets/kampane-3/co-je-modeck/3_karusely/stories_9x16/stories_9x16_5.jpg",
+   "assets/kampane-3/co-je-modeck/3_karusely/stories_9x16/stories_9x16_6.jpg",
+   "assets/kampane-3/co-je-modeck/3_karusely/stories_9x16/stories_9x16_7.jpg",
+   "assets/kampane-3/co-je-modeck/3_karusely/stories_9x16/stories_9x16_8.jpg",
+   "assets/kampane-3/co-je-modeck/3_karusely/LinkedIn_karusel_4x5.pdf",
+   "assets/kampane-3/co-je-modeck/5_animace/animace_do_e-mailu_540x540.gif",
+   "assets/kampane-3/co-je-modeck/5_animace/animovany-banner_300x250.gif",
+   "assets/kampane-3/co-je-modeck/5_animace/animovany-banner_300x600.gif",
+   "assets/kampane-3/co-je-modeck/5_animace/animovany-banner_160x600.gif",
+   "assets/kampane-3/co-je-modeck/5_animace/animovany-banner_728x90.gif",
+   "assets/kampane-3/co-je-modeck/5_animace/animovany-banner_480x480.gif",
+   "assets/kampane-3/co-je-modeck/4_bannery/banner_1200x628.jpg",
+   "assets/kampane-3/co-je-modeck/4_bannery/banner_1200x1200.jpg",
+   "assets/kampane-3/co-je-modeck/4_bannery/banner_960x1200.jpg",
+   "assets/kampane-3/co-je-modeck/4_bannery/banner_1000x1500.jpg",
+   "assets/kampane-3/co-je-modeck/4_bannery/banner_300x250.jpg",
+   "assets/kampane-3/co-je-modeck/4_bannery/banner_336x280.jpg",
+   "assets/kampane-3/co-je-modeck/4_bannery/banner_300x600.jpg",
+   "assets/kampane-3/co-je-modeck/4_bannery/banner_160x600.jpg",
+   "assets/kampane-3/co-je-modeck/4_bannery/banner_728x90.jpg",
+   "assets/kampane-3/co-je-modeck/4_bannery/banner_970x250.jpg",
+   "assets/kampane-3/co-je-modeck/4_bannery/banner_320x100.jpg",
+   "assets/kampane-3/co-je-modeck/4_bannery/banner_480x480.jpg",
+   "assets/kampane-3/co-je-modeck/6_texty/texty-pro-site.txt"
   ],
-  "bytes": 3265179,
-  "txt": "assets/kampane-2/jak-vznikl-karusel/6_texty/texty-pro-site.txt",
+  "bytes": 16200255,
+  "txt": "assets/kampane-3/co-je-modeck/6_texty/texty-pro-site.txt",
+  "srt": "",
   "items": [
+   {
+    "kind": "video",
+    "title": "Reels, Stories, TikTok a Shorts",
+    "where": "Instagram, Facebook, TikTok, YouTube Shorts",
+    "dim": "1080 × 1920",
+    "note": "26 s · se zvukem",
+    "file": "assets/kampane-3/co-je-modeck/1_videa/video_9x16_Reels-Stories-TikTok-Shorts_1080x1920.mp4",
+    "ext": "MP4",
+    "bytes": 2200970,
+    "open": [
+     "assets/kampane-3/co-je-modeck/1_videa/video_9x16_Reels-Stories-TikTok-Shorts_1080x1920.mp4"
+    ],
+    "preview": "assets/kampane-3/co-je-modeck/_n/v9x16.mp4",
+    "thumb": "assets/kampane-3/co-je-modeck/_n/v9x16.webp"
+   },
+   {
+    "kind": "video",
+    "title": "Příspěvek na výšku",
+    "where": "LinkedIn, Instagram, Facebook",
+    "dim": "1080 × 1350",
+    "note": "26 s · se zvukem",
+    "file": "assets/kampane-3/co-je-modeck/1_videa/video_4x5_Instagram-Facebook-LinkedIn_1080x1350.mp4",
+    "ext": "MP4",
+    "bytes": 2354456,
+    "open": [
+     "assets/kampane-3/co-je-modeck/1_videa/video_4x5_Instagram-Facebook-LinkedIn_1080x1350.mp4"
+    ],
+    "preview": "assets/kampane-3/co-je-modeck/_n/v4x5.mp4",
+    "thumb": "assets/kampane-3/co-je-modeck/_n/v4x5.webp"
+   },
+   {
+    "kind": "video",
+    "title": "Čtverec",
+    "where": "Facebook Ads, LinkedIn, X",
+    "dim": "1080 × 1080",
+    "note": "26 s · se zvukem",
+    "file": "assets/kampane-3/co-je-modeck/1_videa/video_1x1_Facebook-LinkedIn-X_1080x1080.mp4",
+    "ext": "MP4",
+    "bytes": 1931194,
+    "open": [
+     "assets/kampane-3/co-je-modeck/1_videa/video_1x1_Facebook-LinkedIn-X_1080x1080.mp4"
+    ],
+    "preview": "assets/kampane-3/co-je-modeck/_n/v1x1.mp4",
+    "thumb": "assets/kampane-3/co-je-modeck/_n/v1x1.webp"
+   },
+   {
+    "kind": "video",
+    "title": "Na šířku",
+    "where": "YouTube, web, LinkedIn",
+    "dim": "1920 × 1080",
+    "note": "26 s · se zvukem",
+    "file": "assets/kampane-3/co-je-modeck/1_videa/video_16x9_YouTube-web_1920x1080.mp4",
+    "ext": "MP4",
+    "bytes": 2440605,
+    "open": [
+     "assets/kampane-3/co-je-modeck/1_videa/video_16x9_YouTube-web_1920x1080.mp4"
+    ],
+    "preview": "assets/kampane-3/co-je-modeck/_n/v16x9.mp4",
+    "thumb": "assets/kampane-3/co-je-modeck/_n/v16x9.webp"
+   },
+   {
+    "kind": "thumbnail",
+    "title": "Thumbnail pro Shorts a Reels",
+    "where": "YouTube Shorts, Instagram, Facebook, TikTok",
+    "dim": "1080 × 1920",
+    "note": "statický",
+    "file": "assets/kampane-3/co-je-modeck/2_thumbnaily/thumbnail_Shorts-Reels-TikTok_1080x1920.jpg",
+    "ext": "JPG",
+    "bytes": 217785,
+    "open": [
+     "assets/kampane-3/co-je-modeck/2_thumbnaily/thumbnail_Shorts-Reels-TikTok_1080x1920.jpg"
+    ],
+    "thumb": "assets/kampane-3/co-je-modeck/_n/tShorts-Reels-TikTok.webp"
+   },
+   {
+    "kind": "thumbnail",
+    "title": "Thumbnail pro YouTube",
+    "where": "YouTube, web",
+    "dim": "1920 × 1080",
+    "note": "statický",
+    "file": "assets/kampane-3/co-je-modeck/2_thumbnaily/thumbnail_YouTube_1920x1080.jpg",
+    "ext": "JPG",
+    "bytes": 241091,
+    "open": [
+     "assets/kampane-3/co-je-modeck/2_thumbnaily/thumbnail_YouTube_1920x1080.jpg"
+    ],
+    "thumb": "assets/kampane-3/co-je-modeck/_n/tYouTube.webp"
+   },
+   {
+    "kind": "thumbnail",
+    "title": "Thumbnail do mřížky profilu",
+    "where": "Instagram",
+    "dim": "1080 × 1440",
+    "note": "statický",
+    "file": "assets/kampane-3/co-je-modeck/2_thumbnaily/thumbnail_mrizka-Instagram_1080x1440.jpg",
+    "ext": "JPG",
+    "bytes": 237250,
+    "open": [
+     "assets/kampane-3/co-je-modeck/2_thumbnaily/thumbnail_mrizka-Instagram_1080x1440.jpg"
+    ],
+    "thumb": "assets/kampane-3/co-je-modeck/_n/tmrizka-Instagram.webp"
+   },
+   {
+    "kind": "thumbnail",
+    "title": "Thumbnail na výšku",
+    "where": "Facebook, LinkedIn",
+    "dim": "1080 × 1350",
+    "note": "statický",
+    "file": "assets/kampane-3/co-je-modeck/2_thumbnaily/thumbnail_Facebook-LinkedIn_1080x1350.jpg",
+    "ext": "JPG",
+    "bytes": 238953,
+    "open": [
+     "assets/kampane-3/co-je-modeck/2_thumbnaily/thumbnail_Facebook-LinkedIn_1080x1350.jpg"
+    ],
+    "thumb": "assets/kampane-3/co-je-modeck/_n/tFacebook-LinkedIn.webp"
+   },
+   {
+    "kind": "thumbnail",
+    "title": "Thumbnail čtverec",
+    "where": "Facebook, X, LinkedIn",
+    "dim": "1080 × 1080",
+    "note": "statický",
+    "file": "assets/kampane-3/co-je-modeck/2_thumbnaily/thumbnail_ctverec_1080x1080.jpg",
+    "ext": "JPG",
+    "bytes": 193033,
+    "open": [
+     "assets/kampane-3/co-je-modeck/2_thumbnaily/thumbnail_ctverec_1080x1080.jpg"
+    ],
+    "thumb": "assets/kampane-3/co-je-modeck/_n/tctverec.webp"
+   },
    {
     "kind": "karusel",
     "title": "Karusel na výšku",
     "where": "Instagram, Facebook",
     "dim": "1080 × 1350",
     "note": "8 obrázků",
-    "zip": "modeck-jak-vznikl-karusel-karusel_4x5.zip",
+    "zip": "modeck-co-je-modeck-karusel_4x5.zip",
     "files": [
-     "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_1.jpg",
-     "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_2.jpg",
-     "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_3.jpg",
-     "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_4.jpg",
-     "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_5.jpg",
-     "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_6.jpg",
-     "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_7.jpg",
-     "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_8.jpg"
+     "assets/kampane-3/co-je-modeck/3_karusely/karusel_4x5/karusel_4x5_1.jpg",
+     "assets/kampane-3/co-je-modeck/3_karusely/karusel_4x5/karusel_4x5_2.jpg",
+     "assets/kampane-3/co-je-modeck/3_karusely/karusel_4x5/karusel_4x5_3.jpg",
+     "assets/kampane-3/co-je-modeck/3_karusely/karusel_4x5/karusel_4x5_4.jpg",
+     "assets/kampane-3/co-je-modeck/3_karusely/karusel_4x5/karusel_4x5_5.jpg",
+     "assets/kampane-3/co-je-modeck/3_karusely/karusel_4x5/karusel_4x5_6.jpg",
+     "assets/kampane-3/co-je-modeck/3_karusely/karusel_4x5/karusel_4x5_7.jpg",
+     "assets/kampane-3/co-je-modeck/3_karusely/karusel_4x5/karusel_4x5_8.jpg"
     ],
-    "bytes": 1530359,
+    "bytes": 1286566,
     "open": [
-     "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_1.jpg",
-     "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_2.jpg",
-     "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_3.jpg",
-     "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_4.jpg",
-     "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_5.jpg",
-     "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_6.jpg",
-     "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_7.jpg",
-     "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_8.jpg"
+     "assets/kampane-3/co-je-modeck/3_karusely/karusel_4x5/karusel_4x5_1.jpg",
+     "assets/kampane-3/co-je-modeck/3_karusely/karusel_4x5/karusel_4x5_2.jpg",
+     "assets/kampane-3/co-je-modeck/3_karusely/karusel_4x5/karusel_4x5_3.jpg",
+     "assets/kampane-3/co-je-modeck/3_karusely/karusel_4x5/karusel_4x5_4.jpg",
+     "assets/kampane-3/co-je-modeck/3_karusely/karusel_4x5/karusel_4x5_5.jpg",
+     "assets/kampane-3/co-je-modeck/3_karusely/karusel_4x5/karusel_4x5_6.jpg",
+     "assets/kampane-3/co-je-modeck/3_karusely/karusel_4x5/karusel_4x5_7.jpg",
+     "assets/kampane-3/co-je-modeck/3_karusely/karusel_4x5/karusel_4x5_8.jpg"
     ],
-    "thumb": "assets/kampane-2/jak-vznikl-karusel/_n/karusel_4x5.webp"
+    "thumb": "assets/kampane-3/co-je-modeck/_n/karusel_4x5.webp"
+   },
+   {
+    "kind": "karusel",
+    "title": "Karusel čtverec",
+    "where": "Facebook Ads, Meta karusel",
+    "dim": "1080 × 1080",
+    "note": "8 obrázků",
+    "zip": "modeck-co-je-modeck-karusel_1x1.zip",
+    "files": [
+     "assets/kampane-3/co-je-modeck/3_karusely/karusel_1x1/karusel_1x1_1.jpg",
+     "assets/kampane-3/co-je-modeck/3_karusely/karusel_1x1/karusel_1x1_2.jpg",
+     "assets/kampane-3/co-je-modeck/3_karusely/karusel_1x1/karusel_1x1_3.jpg",
+     "assets/kampane-3/co-je-modeck/3_karusely/karusel_1x1/karusel_1x1_4.jpg",
+     "assets/kampane-3/co-je-modeck/3_karusely/karusel_1x1/karusel_1x1_5.jpg",
+     "assets/kampane-3/co-je-modeck/3_karusely/karusel_1x1/karusel_1x1_6.jpg",
+     "assets/kampane-3/co-je-modeck/3_karusely/karusel_1x1/karusel_1x1_7.jpg",
+     "assets/kampane-3/co-je-modeck/3_karusely/karusel_1x1/karusel_1x1_8.jpg"
+    ],
+    "bytes": 1015254,
+    "open": [
+     "assets/kampane-3/co-je-modeck/3_karusely/karusel_1x1/karusel_1x1_1.jpg",
+     "assets/kampane-3/co-je-modeck/3_karusely/karusel_1x1/karusel_1x1_2.jpg",
+     "assets/kampane-3/co-je-modeck/3_karusely/karusel_1x1/karusel_1x1_3.jpg",
+     "assets/kampane-3/co-je-modeck/3_karusely/karusel_1x1/karusel_1x1_4.jpg",
+     "assets/kampane-3/co-je-modeck/3_karusely/karusel_1x1/karusel_1x1_5.jpg",
+     "assets/kampane-3/co-je-modeck/3_karusely/karusel_1x1/karusel_1x1_6.jpg",
+     "assets/kampane-3/co-je-modeck/3_karusely/karusel_1x1/karusel_1x1_7.jpg",
+     "assets/kampane-3/co-je-modeck/3_karusely/karusel_1x1/karusel_1x1_8.jpg"
+    ],
+    "thumb": "assets/kampane-3/co-je-modeck/_n/karusel_1x1.webp"
+   },
+   {
+    "kind": "karusel",
+    "title": "Stories statické",
+    "where": "Instagram a Facebook Stories",
+    "dim": "1080 × 1920",
+    "note": "8 obrázků",
+    "zip": "modeck-co-je-modeck-stories_9x16.zip",
+    "files": [
+     "assets/kampane-3/co-je-modeck/3_karusely/stories_9x16/stories_9x16_1.jpg",
+     "assets/kampane-3/co-je-modeck/3_karusely/stories_9x16/stories_9x16_2.jpg",
+     "assets/kampane-3/co-je-modeck/3_karusely/stories_9x16/stories_9x16_3.jpg",
+     "assets/kampane-3/co-je-modeck/3_karusely/stories_9x16/stories_9x16_4.jpg",
+     "assets/kampane-3/co-je-modeck/3_karusely/stories_9x16/stories_9x16_5.jpg",
+     "assets/kampane-3/co-je-modeck/3_karusely/stories_9x16/stories_9x16_6.jpg",
+     "assets/kampane-3/co-je-modeck/3_karusely/stories_9x16/stories_9x16_7.jpg",
+     "assets/kampane-3/co-je-modeck/3_karusely/stories_9x16/stories_9x16_8.jpg"
+    ],
+    "bytes": 1207331,
+    "open": [
+     "assets/kampane-3/co-je-modeck/3_karusely/stories_9x16/stories_9x16_1.jpg",
+     "assets/kampane-3/co-je-modeck/3_karusely/stories_9x16/stories_9x16_2.jpg",
+     "assets/kampane-3/co-je-modeck/3_karusely/stories_9x16/stories_9x16_3.jpg",
+     "assets/kampane-3/co-je-modeck/3_karusely/stories_9x16/stories_9x16_4.jpg",
+     "assets/kampane-3/co-je-modeck/3_karusely/stories_9x16/stories_9x16_5.jpg",
+     "assets/kampane-3/co-je-modeck/3_karusely/stories_9x16/stories_9x16_6.jpg",
+     "assets/kampane-3/co-je-modeck/3_karusely/stories_9x16/stories_9x16_7.jpg",
+     "assets/kampane-3/co-je-modeck/3_karusely/stories_9x16/stories_9x16_8.jpg"
+    ],
+    "thumb": "assets/kampane-3/co-je-modeck/_n/stories_9x16.webp"
    },
    {
     "kind": "karusel",
@@ -58,63 +291,987 @@
     "where": "LinkedIn, nahrát jako dokument",
     "dim": "1080 × 1350",
     "note": "8 stran",
-    "file": "assets/kampane-2/jak-vznikl-karusel/3_karusely/LinkedIn_karusel_4x5.pdf",
+    "file": "assets/kampane-3/co-je-modeck/3_karusely/LinkedIn_karusel_4x5.pdf",
     "ext": "PDF",
-    "bytes": 1402399,
+    "bytes": 1242100,
     "open": [
-     "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_1.jpg",
-     "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_2.jpg",
-     "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_3.jpg",
-     "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_4.jpg",
-     "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_5.jpg",
-     "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_6.jpg",
-     "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_7.jpg",
-     "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_8.jpg"
+     "assets/kampane-3/co-je-modeck/3_karusely/karusel_4x5/karusel_4x5_1.jpg",
+     "assets/kampane-3/co-je-modeck/3_karusely/karusel_4x5/karusel_4x5_2.jpg",
+     "assets/kampane-3/co-je-modeck/3_karusely/karusel_4x5/karusel_4x5_3.jpg",
+     "assets/kampane-3/co-je-modeck/3_karusely/karusel_4x5/karusel_4x5_4.jpg",
+     "assets/kampane-3/co-je-modeck/3_karusely/karusel_4x5/karusel_4x5_5.jpg",
+     "assets/kampane-3/co-je-modeck/3_karusely/karusel_4x5/karusel_4x5_6.jpg",
+     "assets/kampane-3/co-je-modeck/3_karusely/karusel_4x5/karusel_4x5_7.jpg",
+     "assets/kampane-3/co-je-modeck/3_karusely/karusel_4x5/karusel_4x5_8.jpg"
     ],
-    "thumb": "assets/kampane-2/jak-vznikl-karusel/_n/karusel_4x5.webp"
+    "thumb": "assets/kampane-3/co-je-modeck/_n/karusel_4x5.webp"
    },
    {
-    "kind": "karusel",
-    "title": "Story",
-    "where": "Instagram a Facebook Stories",
-    "dim": "1080 × 1920",
-    "note": "1 obrázek",
-    "zip": "modeck-jak-vznikl-karusel-stories_9x16.zip",
-    "files": [
-     "assets/kampane-2/jak-vznikl-karusel/3_karusely/stories_9x16/stories_9x16_1.jpg"
-    ],
-    "bytes": 164285,
+    "kind": "animace",
+    "title": "Animace do e-mailu",
+    "where": "Newsletter, web",
+    "dim": "540 × 540",
+    "note": "smyčka",
+    "file": "assets/kampane-3/co-je-modeck/5_animace/animace_do_e-mailu_540x540.gif",
+    "ext": "GIF",
+    "bytes": 322278,
     "open": [
-     "assets/kampane-2/jak-vznikl-karusel/3_karusely/stories_9x16/stories_9x16_1.jpg"
+     "assets/kampane-3/co-je-modeck/5_animace/animace_do_e-mailu_540x540.gif"
     ],
-    "thumb": "assets/kampane-2/jak-vznikl-karusel/_n/stories_9x16.webp"
+    "thumb": "assets/kampane-3/co-je-modeck/_n/gif.webp"
+   },
+   {
+    "kind": "animace",
+    "title": "Animovaný banner",
+    "where": "Google Ads, Sklik",
+    "dim": "300 × 250",
+    "note": "4 záběry",
+    "file": "assets/kampane-3/co-je-modeck/5_animace/animovany-banner_300x250.gif",
+    "ext": "GIF",
+    "bytes": 121697,
+    "open": [
+     "assets/kampane-3/co-je-modeck/5_animace/animovany-banner_300x250.gif"
+    ],
+    "thumb": "assets/kampane-3/co-je-modeck/_n/a300x250.webp"
+   },
+   {
+    "kind": "animace",
+    "title": "Animovaný banner",
+    "where": "Google Ads, Sklik",
+    "dim": "300 × 600",
+    "note": "4 záběry",
+    "file": "assets/kampane-3/co-je-modeck/5_animace/animovany-banner_300x600.gif",
+    "ext": "GIF",
+    "bytes": 106829,
+    "open": [
+     "assets/kampane-3/co-je-modeck/5_animace/animovany-banner_300x600.gif"
+    ],
+    "thumb": "assets/kampane-3/co-je-modeck/_n/a300x600.webp"
+   },
+   {
+    "kind": "animace",
+    "title": "Animovaný banner",
+    "where": "Google Ads",
+    "dim": "160 × 600",
+    "note": "4 záběry",
+    "file": "assets/kampane-3/co-je-modeck/5_animace/animovany-banner_160x600.gif",
+    "ext": "GIF",
+    "bytes": 122261,
+    "open": [
+     "assets/kampane-3/co-je-modeck/5_animace/animovany-banner_160x600.gif"
+    ],
+    "thumb": "assets/kampane-3/co-je-modeck/_n/a160x600.webp"
+   },
+   {
+    "kind": "animace",
+    "title": "Animovaný banner",
+    "where": "Google Ads",
+    "dim": "728 × 90",
+    "note": "4 záběry",
+    "file": "assets/kampane-3/co-je-modeck/5_animace/animovany-banner_728x90.gif",
+    "ext": "GIF",
+    "bytes": 76888,
+    "open": [
+     "assets/kampane-3/co-je-modeck/5_animace/animovany-banner_728x90.gif"
+    ],
+    "thumb": "assets/kampane-3/co-je-modeck/_n/a728x90.webp"
+   },
+   {
+    "kind": "animace",
+    "title": "Animovaný banner",
+    "where": "Sklik",
+    "dim": "480 × 480",
+    "note": "4 záběry",
+    "file": "assets/kampane-3/co-je-modeck/5_animace/animovany-banner_480x480.gif",
+    "ext": "GIF",
+    "bytes": 138173,
+    "open": [
+     "assets/kampane-3/co-je-modeck/5_animace/animovany-banner_480x480.gif"
+    ],
+    "thumb": "assets/kampane-3/co-je-modeck/_n/a480x480.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Příspěvek s odkazem",
+    "where": "LinkedIn, Facebook, Google Ads",
+    "dim": "1200 × 628",
+    "note": "statický",
+    "file": "assets/kampane-3/co-je-modeck/4_bannery/banner_1200x628.jpg",
+    "ext": "JPG",
+    "bytes": 60669,
+    "open": [
+     "assets/kampane-3/co-je-modeck/4_bannery/banner_1200x628.jpg"
+    ],
+    "thumb": "assets/kampane-3/co-je-modeck/_n/b1200x628.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Čtverec",
+    "where": "Google Ads, Meta Ads",
+    "dim": "1200 × 1200",
+    "note": "statický",
+    "file": "assets/kampane-3/co-je-modeck/4_bannery/banner_1200x1200.jpg",
+    "ext": "JPG",
+    "bytes": 94556,
+    "open": [
+     "assets/kampane-3/co-je-modeck/4_bannery/banner_1200x1200.jpg"
+    ],
+    "thumb": "assets/kampane-3/co-je-modeck/_n/b1200x1200.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Na výšku",
+    "where": "Google Ads, Meta Ads",
+    "dim": "960 × 1200",
+    "note": "statický",
+    "file": "assets/kampane-3/co-je-modeck/4_bannery/banner_960x1200.jpg",
+    "ext": "JPG",
+    "bytes": 95977,
+    "open": [
+     "assets/kampane-3/co-je-modeck/4_bannery/banner_960x1200.jpg"
+    ],
+    "thumb": "assets/kampane-3/co-je-modeck/_n/b960x1200.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Pin",
+    "where": "Pinterest",
+    "dim": "1000 × 1500",
+    "note": "statický",
+    "file": "assets/kampane-3/co-je-modeck/4_bannery/banner_1000x1500.jpg",
+    "ext": "JPG",
+    "bytes": 110240,
+    "open": [
+     "assets/kampane-3/co-je-modeck/4_bannery/banner_1000x1500.jpg"
+    ],
+    "thumb": "assets/kampane-3/co-je-modeck/_n/b1000x1500.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Banner",
+    "where": "Google Ads, Sklik",
+    "dim": "300 × 250",
+    "note": "statický",
+    "file": "assets/kampane-3/co-je-modeck/4_bannery/banner_300x250.jpg",
+    "ext": "JPG",
+    "bytes": 13020,
+    "open": [
+     "assets/kampane-3/co-je-modeck/4_bannery/banner_300x250.jpg"
+    ],
+    "thumb": "assets/kampane-3/co-je-modeck/_n/b300x250.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Banner",
+    "where": "Google Ads",
+    "dim": "336 × 280",
+    "note": "statický",
+    "file": "assets/kampane-3/co-je-modeck/4_bannery/banner_336x280.jpg",
+    "ext": "JPG",
+    "bytes": 15387,
+    "open": [
+     "assets/kampane-3/co-je-modeck/4_bannery/banner_336x280.jpg"
+    ],
+    "thumb": "assets/kampane-3/co-je-modeck/_n/b336x280.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Banner na výšku",
+    "where": "Google Ads, Sklik",
+    "dim": "300 × 600",
+    "note": "statický",
+    "file": "assets/kampane-3/co-je-modeck/4_bannery/banner_300x600.jpg",
+    "ext": "JPG",
+    "bytes": 23191,
+    "open": [
+     "assets/kampane-3/co-je-modeck/4_bannery/banner_300x600.jpg"
+    ],
+    "thumb": "assets/kampane-3/co-je-modeck/_n/b300x600.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Skyscraper",
+    "where": "Google Ads",
+    "dim": "160 × 600",
+    "note": "statický",
+    "file": "assets/kampane-3/co-je-modeck/4_bannery/banner_160x600.jpg",
+    "ext": "JPG",
+    "bytes": 13982,
+    "open": [
+     "assets/kampane-3/co-je-modeck/4_bannery/banner_160x600.jpg"
+    ],
+    "thumb": "assets/kampane-3/co-je-modeck/_n/b160x600.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Leaderboard",
+    "where": "Google Ads",
+    "dim": "728 × 90",
+    "note": "statický",
+    "file": "assets/kampane-3/co-je-modeck/4_bannery/banner_728x90.jpg",
+    "ext": "JPG",
+    "bytes": 12143,
+    "open": [
+     "assets/kampane-3/co-je-modeck/4_bannery/banner_728x90.jpg"
+    ],
+    "thumb": "assets/kampane-3/co-je-modeck/_n/b728x90.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Billboard",
+    "where": "Google Ads",
+    "dim": "970 × 250",
+    "note": "statický",
+    "file": "assets/kampane-3/co-je-modeck/4_bannery/banner_970x250.jpg",
+    "ext": "JPG",
+    "bytes": 25852,
+    "open": [
+     "assets/kampane-3/co-je-modeck/4_bannery/banner_970x250.jpg"
+    ],
+    "thumb": "assets/kampane-3/co-je-modeck/_n/b970x250.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Mobilní banner",
+    "where": "Google Ads, Sklik",
+    "dim": "320 × 100",
+    "note": "statický",
+    "file": "assets/kampane-3/co-je-modeck/4_bannery/banner_320x100.jpg",
+    "ext": "JPG",
+    "bytes": 5473,
+    "open": [
+     "assets/kampane-3/co-je-modeck/4_bannery/banner_320x100.jpg"
+    ],
+    "thumb": "assets/kampane-3/co-je-modeck/_n/b320x100.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Čtverec",
+    "where": "Sklik",
+    "dim": "480 × 480",
+    "note": "statický",
+    "file": "assets/kampane-3/co-je-modeck/4_bannery/banner_480x480.jpg",
+    "ext": "JPG",
+    "bytes": 25618,
+    "open": [
+     "assets/kampane-3/co-je-modeck/4_bannery/banner_480x480.jpg"
+    ],
+    "thumb": "assets/kampane-3/co-je-modeck/_n/b480x480.webp"
    }
   ],
   "texts": [
    {
-    "title": "Instagram a Facebook · karusel",
-    "sub": "3_karusely karusel_4x5 (8 slidů)",
-    "body": "Jak vznikl Modeck? V osmi slidech. 👉\nDreamjob, cesty, skici, designéři z Dánska, prototypy, které nefungovaly… a nakonec magnety. Cvak.\nCelý příběh i pětiminutové video najdeš v novém článku na blogu. Odkaz je v biu.\nVíce info na webu nebo v biu.\n\n#modeck #pribehznacky #vyrobenovcesku #homeoffice #workspace #desksetup #startup"
+    "title": "Instagram a Facebook · Reels",
+    "sub": "1_videa 9x16 + thumbnail Shorts-Reels-TikTok",
+    "body": "Co je Modeck? Za 25 vteřin. 👉\nNení to stůl. Je to modulární základna, kterou postavíš na svůj stůl. Doplňky zasuneš do lišty, kam chceš a kolik chceš. Bez vrtání, bez šroubování, bez ničení desky.\n🖥️ Poskládej si ho v konfigurátoru\n☕ Nebo přijď na kafe do Prahy 5. Kafe je na nás.\nVíce info na webu nebo v biu.\n\n#modeck #homeoffice #workspace #desksetup #ergonomie #vyrobenovcesku #pracovnimisto"
    },
    {
-    "title": "Facebook · karusel s odkazem",
-    "sub": "stejné slidy, na Facebooku přímý odkaz",
-    "body": "Jak vznikl Modeck? V osmi slidech. 👉\nDreamjob, cesty, skici, designéři z Dánska, prototypy, které nefungovaly… a nakonec magnety. Cvak.\nCelý příběh i pětiminutové video najdeš v novém článku na blogu:\nhttps://modeck.cz/blog/jak-vznikl-modeck-video?utm_source=facebook&utm_medium=karusel&utm_campaign=jak-vznikl-modeck\n\n#modeck #pribehznacky #vyrobenovcesku"
+    "title": "Instagram a Facebook · karusel",
+    "sub": "3_karusely/karusel_4x5 (8 obrázků)",
+    "body": "Co je Modeck? 👉 Osm slidů a víš všechno.\nNení to stůl. Je to modulární základna, kterou postavíš na svůj stůl. Lišta po celé hraně, doplňky zasuneš, kam chceš a kolik chceš. Bez vrtání, bez šroubování, bez ničení desky.\n\n🖥️ Poskládej si ho v konfigurátoru na web.modeck.cz\n☕ Nebo přijď na kafe do Prahy 5 a vyzkoušej všechno naživo. Kafe je na nás.\nOdkaz na konfigurátor i kontakt najdeš v biu.\nVíce info na webu nebo v biu.\n\n#modeck #homeoffice #workspace #desksetup #ergonomie #vyrobenovcesku #pracovnimisto"
    },
    {
     "title": "Instagram a Facebook · Stories",
-    "sub": "stories_9x16 – upozornění na nový článek v biu",
-    "body": "Samolepka s odkazem (spodní třetina je volná):\nhttps://modeck.cz/blog/jak-vznikl-modeck-video?utm_source=instagram&utm_medium=story&utm_campaign=jak-vznikl-modeck\nText samolepky: Číst článek"
+    "sub": "video 9x16 nebo 3_karusely/stories_9x16",
+    "body": "1. snímek: Hlasování: Máš na stole pořádek? → Jasně / Radši se neptej\n4. snímek: Anketa: Co by sis vybral jako první? → Mobil / Tablet / Notebook / Polička\n7. snímek: Odkaz (nálepka): Poskládej si ho\nOdkaz: https://web.modeck.cz/?utm_source=instagram&utm_medium=stories&utm_campaign=co-je-modeck#konfigurator\n8. snímek: Nálepka s odkazem na kontakt: https://modeck.cz/kontakt"
+   },
+   {
+    "title": "TikTok",
+    "sub": "video 9x16",
+    "body": "Není to stůl. Je to základna, kterou postavíš na svůj stůl 👀 Doplňky si zacvakneš, kam chceš. Co bys dal jako první? #modeck #desksetup #homeoffice #setup #ceskydesign"
+   },
+   {
+    "title": "YouTube Shorts",
+    "sub": "video 9x16 + thumbnail Shorts",
+    "body": "Titulek: Co je Modeck? Modulární systém na tvůj stůl #Shorts\n\nPopis:\nZákladna s lištou po celé hraně desky, doplňky zasuneš, kam chceš. Poskládej si ho: https://web.modeck.cz/?utm_source=youtube&utm_medium=shorts&utm_campaign=co-je-modeck#konfigurator\n#modeck #desksetup #homeoffice"
+   },
+   {
+    "title": "YouTube",
+    "sub": "video 16x9 + thumbnail YouTube 1920x1080",
+    "body": "Titulek: Co je Modeck · modulární systém na tvůj stůl\n\nPopis:\nModeck není stůl. Je to modulární základna, kterou postavíš na stůl, který už máš. Lišta po celé hraně desky, magnetický držák na mobil a tablet, boční držák na notebook a polička. Bez vrtání, bez šroubování, bez ničení desky.\nKonfigurátor: https://web.modeck.cz/?utm_source=youtube&utm_medium=video&utm_campaign=co-je-modeck#konfigurator\nPřijď si ho osahat do kanceláře v Praze 5 (Pekařská 621/7, po domluvě, kafe je na nás): +420 774 789 054\n\nNavrženo v Dánsku. Vyrobeno v České republice.\n#modeck #homeoffice #ergonomie"
+   },
+   {
+    "title": "LinkedIn · video",
+    "sub": "video 4x5 (nebo 1x1) + thumbnail Facebook-LinkedIn",
+    "body": "Trávíte u stolu hodiny? Tohle je Modeck. 👇\nModulární základna, kterou postavíte na stávající stůl. Monitor ve výšce očí, mobil a tablet na magnetech, notebook bokem. Bez vrtání a šroubování. Navrženo v Dánsku, vyrobeno v České republice.\nKonfigurátor: https://web.modeck.cz/?utm_source=linkedin&utm_medium=video&utm_campaign=co-je-modeck#konfigurator\n\n#modeck #homeoffice #ergonomie #vyrobenovcesku"
    },
    {
     "title": "LinkedIn · karusel (dokument)",
-    "sub": "LinkedIn_karusel_4x5.pdf, název dokumentu: Jak vznikl Modeck",
-    "body": "Jak vzniká český produkt od nápadu po výrobu? 👇\nOpustil jsem dreamjob v kreativní branži a dva a půl roku ladil jeden nápad: modulární systém, který postavíš na svůj stůl. Designéři z Dánska, desítky prototypů, které nefungovaly, a nakonec magnety, které všechno drží na svém místě.\nCelý příběh a pětiminutové video jsou na blogu:\nhttps://modeck.cz/blog/jak-vznikl-modeck-video?utm_source=linkedin&utm_medium=karusel&utm_campaign=jak-vznikl-modeck\n\n#modeck #startup #vyrobenovcesku #produktovydesign #homeoffice"
+    "sub": "3_karusely/LinkedIn_karusel_4x5.pdf, nahrát jako Dokument, název: Co je Modeck",
+    "body": "Trávíte u stolu hodiny? Tohle je Modeck. 👇\nModulární základna, kterou postavíte na stávající stůl. Monitor ve výšce očí, mobil a tablet na magnetech, notebook bokem. Doplňky se zasouvají do lišty po celé hraně desky, bez vrtání a šroubování.\n\nSestavu si poskládáte v konfigurátoru: https://web.modeck.cz/?utm_source=linkedin&utm_medium=karusel&utm_campaign=co-je-modeck#konfigurator\nNebo se zastavte v naší kanceláři v Praze 5 a vyzkoušejte si všechno naživo. Kafe je na nás.\n\n#modeck #homeoffice #ergonomie #vyrobenovcesku #b2b"
+   },
+   {
+    "title": "LinkedIn · obrázek s odkazem",
+    "sub": "banner_1200x628",
+    "body": "Co je Modeck? Modulární systém na tvůj stůl. Poskládej si ho v konfigurátoru:\nhttps://web.modeck.cz/?utm_source=linkedin&utm_medium=obrazek&utm_campaign=co-je-modeck#konfigurator"
+   },
+   {
+    "title": "X (Twitter)",
+    "sub": "video 16x9 nebo 1x1",
+    "body": "Není to stůl. Je to základna. Doplňky zasuneš, kam chceš 👉 https://web.modeck.cz/?utm_source=x&utm_medium=video&utm_campaign=co-je-modeck#konfigurator #modeck #desksetup"
+   },
+   {
+    "title": "Pinterest",
+    "sub": "banner_1000x1500",
+    "body": "Název: Co je Modeck – modulární systém na tvůj stůl\nPopis: Základna s lištou po celé hraně desky. Magnetický držák na mobil a tablet, boční držák na notebook, polička. Bez vrtání a šroubování.\nOdkaz: https://web.modeck.cz/?utm_source=pinterest&utm_medium=pin&utm_campaign=co-je-modeck#konfigurator"
+   },
+   {
+    "title": "Meta Ads",
+    "sub": "video 9x16, 4x5, 1x1 · karusel 1x1 · banner 1200x1200",
+    "body": "Hlavní text: Není to stůl. Je to modulární základna, kterou postavíš na svůj stůl. Doplňky zasuneš, kam chceš. Bez vrtání a šroubování.\nNadpis: Poskládej si svůj Modeck\nPopis: Systém od 5 399 Kč\nTlačítko: Nakupovat\nOdkaz: https://web.modeck.cz/?utm_source=meta&utm_medium=reklama&utm_campaign=co-je-modeck#konfigurator"
+   },
+   {
+    "title": "Google Ads a Sklik",
+    "sub": "4_bannery, 5_animace · nadpisy do 30 znaků, popisky do 90",
+    "body": "Nadpisy: Co je Modeck? | Modulární systém na stůl | Bez vrtání a šroubování | Poskládej si svůj Modeck | Systém od 5 399 Kč\nPopisky: Základna s lištou po celé hraně desky. Doplňky zasuneš, kam chceš. | Vyzkoušej si Modeck v Praze 5. Kafe je na nás.\nCílová URL: https://web.modeck.cz/?utm_source=google&utm_medium=display&utm_campaign=co-je-modeck#konfigurator"
+   },
+   {
+    "title": "E-mail a newsletter",
+    "sub": "5_animace/animace_do_e-mailu_540x540.gif",
+    "body": "Předmět: Co je vlastně Modeck? (a kde si ho osahat)\nPreheader: Osm obrázků a víš všechno. Pak si ho poskládej online, nebo přijď na kafe.\nText: Modeck není stůl. Je to modulární základna, kterou postavíš na stůl, který už máš. Doplňky zasuneš do lišty, kam chceš a kolik chceš. Poskládej si ho v konfigurátoru, nebo přijď do naší kanceláře v Praze 5. Kafe je na nás.\nTlačítko: Poskládat Modeck → https://web.modeck.cz/?utm_source=email&utm_medium=newsletter&utm_campaign=co-je-modeck#konfigurator"
    },
    {
     "title": "Popisky pro nevidomé (ALT)",
-    "sub": "k jednotlivým slidům",
-    "body": "1: Dřevěný prototyp Modecku s vypáleným logem, nápis Jak vznikl Modeck – nový článek na blogu.\n2: Střižna s monitory, Petr opustil dreamjob v kreativní branži.\n3: Skupina cestovatelů v horách u sedla Thorung La.\n4: Papírové skici pracovní plochy s nápisy bordel a modulár.\n5: Návrh Modecku v CAD programu.\n6: Ruka drží dřevěný prototyp desky.\n7: Petr přichytí mobil magnetickým držákem k liště Modecku.\n8: Tlačítko Nový článek – Jak vznikl Modeck z bia a Modeck s doplňky."
+    "sub": "k jednotlivým slidům karuselu",
+    "body": "1: Modeck s březovou překližkovou deskou, magnetickým mobilem, tabletem, notebookem a poličkou, nápis Co je Modeck?\n2: Samotná základna Modeck s deskou z březové překližky, nápis Není to stůl, je to základna.\n3: Ruka zacvakne magnetický držák na hranu desky z překližky.\n4: Modeck z překližky s držáky a ceník: držák na mobil 599 Kč, na tablet 699 Kč, boční držák na notebook 829 Kč, polička 999 Kč, systém od 5 399 Kč.\n5: Modeck z překližky s monitorem, mobilem, tabletem a poličkou s knihou.\n6: Patrik z boku u pracovního místa s Modeckem stříhá video a ťuká do tabletu, seznam: programátoři, grafici, architekti, tvůrci obsahu, home office.\n7: Konfigurátor na web.modeck.cz s vybranými doplňky.\n8: Pozvánka na kafe: Pekařská 621/7, Jinonice, Praha 5, kafe je na nás, tlačítko Rádi tě uvidíme, tak zdar, modeck.cz."
+   }
+  ]
+ },
+ {
+  "page": "online-jak-vznikl-karusel.html",
+  "title": "Jak vznikl Modeck",
+  "desc": "Příběh značky v osmi obrazech: od dreamjobu přes skici a prototypy až po magnety. Vše vede na nový článek na blogu.",
+  "music": "Echo LaRoux – Autumn in London, licence Artlist",
+  "cover": "assets/kampane-3/jak-vznikl-modeck/2_thumbnaily/thumbnail_YouTube_1920x1080.jpg",
+  "zip": "modeck-jak-vznikl-modeck.zip",
+  "all": [
+   "assets/kampane-3/jak-vznikl-modeck/1_videa/video_9x16_Reels-Stories-TikTok-Shorts_1080x1920.mp4",
+   "assets/kampane-3/jak-vznikl-modeck/1_videa/video_4x5_Instagram-Facebook-LinkedIn_1080x1350.mp4",
+   "assets/kampane-3/jak-vznikl-modeck/1_videa/video_1x1_Facebook-LinkedIn-X_1080x1080.mp4",
+   "assets/kampane-3/jak-vznikl-modeck/1_videa/video_16x9_YouTube-web_1920x1080.mp4",
+   "assets/kampane-3/jak-vznikl-modeck/2_thumbnaily/thumbnail_Shorts-Reels-TikTok_1080x1920.jpg",
+   "assets/kampane-3/jak-vznikl-modeck/2_thumbnaily/thumbnail_YouTube_1920x1080.jpg",
+   "assets/kampane-3/jak-vznikl-modeck/2_thumbnaily/thumbnail_mrizka-Instagram_1080x1440.jpg",
+   "assets/kampane-3/jak-vznikl-modeck/2_thumbnaily/thumbnail_Facebook-LinkedIn_1080x1350.jpg",
+   "assets/kampane-3/jak-vznikl-modeck/2_thumbnaily/thumbnail_ctverec_1080x1080.jpg",
+   "assets/kampane-3/jak-vznikl-modeck/3_karusely/karusel_4x5/karusel_4x5_1.jpg",
+   "assets/kampane-3/jak-vznikl-modeck/3_karusely/karusel_4x5/karusel_4x5_2.jpg",
+   "assets/kampane-3/jak-vznikl-modeck/3_karusely/karusel_4x5/karusel_4x5_3.jpg",
+   "assets/kampane-3/jak-vznikl-modeck/3_karusely/karusel_4x5/karusel_4x5_4.jpg",
+   "assets/kampane-3/jak-vznikl-modeck/3_karusely/karusel_4x5/karusel_4x5_5.jpg",
+   "assets/kampane-3/jak-vznikl-modeck/3_karusely/karusel_4x5/karusel_4x5_6.jpg",
+   "assets/kampane-3/jak-vznikl-modeck/3_karusely/karusel_4x5/karusel_4x5_7.jpg",
+   "assets/kampane-3/jak-vznikl-modeck/3_karusely/karusel_4x5/karusel_4x5_8.jpg",
+   "assets/kampane-3/jak-vznikl-modeck/3_karusely/karusel_1x1/karusel_1x1_1.jpg",
+   "assets/kampane-3/jak-vznikl-modeck/3_karusely/karusel_1x1/karusel_1x1_2.jpg",
+   "assets/kampane-3/jak-vznikl-modeck/3_karusely/karusel_1x1/karusel_1x1_3.jpg",
+   "assets/kampane-3/jak-vznikl-modeck/3_karusely/karusel_1x1/karusel_1x1_4.jpg",
+   "assets/kampane-3/jak-vznikl-modeck/3_karusely/karusel_1x1/karusel_1x1_5.jpg",
+   "assets/kampane-3/jak-vznikl-modeck/3_karusely/karusel_1x1/karusel_1x1_6.jpg",
+   "assets/kampane-3/jak-vznikl-modeck/3_karusely/karusel_1x1/karusel_1x1_7.jpg",
+   "assets/kampane-3/jak-vznikl-modeck/3_karusely/karusel_1x1/karusel_1x1_8.jpg",
+   "assets/kampane-3/jak-vznikl-modeck/3_karusely/stories_9x16/stories_9x16_1.jpg",
+   "assets/kampane-3/jak-vznikl-modeck/3_karusely/stories_9x16/stories_9x16_2.jpg",
+   "assets/kampane-3/jak-vznikl-modeck/3_karusely/stories_9x16/stories_9x16_3.jpg",
+   "assets/kampane-3/jak-vznikl-modeck/3_karusely/stories_9x16/stories_9x16_4.jpg",
+   "assets/kampane-3/jak-vznikl-modeck/3_karusely/stories_9x16/stories_9x16_5.jpg",
+   "assets/kampane-3/jak-vznikl-modeck/3_karusely/stories_9x16/stories_9x16_6.jpg",
+   "assets/kampane-3/jak-vznikl-modeck/3_karusely/stories_9x16/stories_9x16_7.jpg",
+   "assets/kampane-3/jak-vznikl-modeck/3_karusely/stories_9x16/stories_9x16_8.jpg",
+   "assets/kampane-3/jak-vznikl-modeck/3_karusely/LinkedIn_karusel_4x5.pdf",
+   "assets/kampane-3/jak-vznikl-modeck/5_animace/animace_do_e-mailu_540x540.gif",
+   "assets/kampane-3/jak-vznikl-modeck/5_animace/animovany-banner_300x250.gif",
+   "assets/kampane-3/jak-vznikl-modeck/5_animace/animovany-banner_300x600.gif",
+   "assets/kampane-3/jak-vznikl-modeck/5_animace/animovany-banner_160x600.gif",
+   "assets/kampane-3/jak-vznikl-modeck/5_animace/animovany-banner_728x90.gif",
+   "assets/kampane-3/jak-vznikl-modeck/5_animace/animovany-banner_480x480.gif",
+   "assets/kampane-3/jak-vznikl-modeck/4_bannery/banner_1200x628.jpg",
+   "assets/kampane-3/jak-vznikl-modeck/4_bannery/banner_1200x1200.jpg",
+   "assets/kampane-3/jak-vznikl-modeck/4_bannery/banner_960x1200.jpg",
+   "assets/kampane-3/jak-vznikl-modeck/4_bannery/banner_1000x1500.jpg",
+   "assets/kampane-3/jak-vznikl-modeck/4_bannery/banner_300x250.jpg",
+   "assets/kampane-3/jak-vznikl-modeck/4_bannery/banner_336x280.jpg",
+   "assets/kampane-3/jak-vznikl-modeck/4_bannery/banner_300x600.jpg",
+   "assets/kampane-3/jak-vznikl-modeck/4_bannery/banner_160x600.jpg",
+   "assets/kampane-3/jak-vznikl-modeck/4_bannery/banner_728x90.jpg",
+   "assets/kampane-3/jak-vznikl-modeck/4_bannery/banner_970x250.jpg",
+   "assets/kampane-3/jak-vznikl-modeck/4_bannery/banner_320x100.jpg",
+   "assets/kampane-3/jak-vznikl-modeck/4_bannery/banner_480x480.jpg",
+   "assets/kampane-3/jak-vznikl-modeck/6_texty/texty-pro-site.txt"
+  ],
+  "bytes": 18832977,
+  "txt": "assets/kampane-3/jak-vznikl-modeck/6_texty/texty-pro-site.txt",
+  "srt": "",
+  "items": [
+   {
+    "kind": "video",
+    "title": "Reels, Stories, TikTok a Shorts",
+    "where": "Instagram, Facebook, TikTok, YouTube Shorts",
+    "dim": "1080 × 1920",
+    "note": "26 s · se zvukem",
+    "file": "assets/kampane-3/jak-vznikl-modeck/1_videa/video_9x16_Reels-Stories-TikTok-Shorts_1080x1920.mp4",
+    "ext": "MP4",
+    "bytes": 2653848,
+    "open": [
+     "assets/kampane-3/jak-vznikl-modeck/1_videa/video_9x16_Reels-Stories-TikTok-Shorts_1080x1920.mp4"
+    ],
+    "preview": "assets/kampane-3/jak-vznikl-modeck/_n/v9x16.mp4",
+    "thumb": "assets/kampane-3/jak-vznikl-modeck/_n/v9x16.webp"
+   },
+   {
+    "kind": "video",
+    "title": "Příspěvek na výšku",
+    "where": "LinkedIn, Instagram, Facebook",
+    "dim": "1080 × 1350",
+    "note": "26 s · se zvukem",
+    "file": "assets/kampane-3/jak-vznikl-modeck/1_videa/video_4x5_Instagram-Facebook-LinkedIn_1080x1350.mp4",
+    "ext": "MP4",
+    "bytes": 2780799,
+    "open": [
+     "assets/kampane-3/jak-vznikl-modeck/1_videa/video_4x5_Instagram-Facebook-LinkedIn_1080x1350.mp4"
+    ],
+    "preview": "assets/kampane-3/jak-vznikl-modeck/_n/v4x5.mp4",
+    "thumb": "assets/kampane-3/jak-vznikl-modeck/_n/v4x5.webp"
+   },
+   {
+    "kind": "video",
+    "title": "Čtverec",
+    "where": "Facebook Ads, LinkedIn, X",
+    "dim": "1080 × 1080",
+    "note": "26 s · se zvukem",
+    "file": "assets/kampane-3/jak-vznikl-modeck/1_videa/video_1x1_Facebook-LinkedIn-X_1080x1080.mp4",
+    "ext": "MP4",
+    "bytes": 2276391,
+    "open": [
+     "assets/kampane-3/jak-vznikl-modeck/1_videa/video_1x1_Facebook-LinkedIn-X_1080x1080.mp4"
+    ],
+    "preview": "assets/kampane-3/jak-vznikl-modeck/_n/v1x1.mp4",
+    "thumb": "assets/kampane-3/jak-vznikl-modeck/_n/v1x1.webp"
+   },
+   {
+    "kind": "video",
+    "title": "Na šířku",
+    "where": "YouTube, web, LinkedIn",
+    "dim": "1920 × 1080",
+    "note": "26 s · se zvukem",
+    "file": "assets/kampane-3/jak-vznikl-modeck/1_videa/video_16x9_YouTube-web_1920x1080.mp4",
+    "ext": "MP4",
+    "bytes": 3280316,
+    "open": [
+     "assets/kampane-3/jak-vznikl-modeck/1_videa/video_16x9_YouTube-web_1920x1080.mp4"
+    ],
+    "preview": "assets/kampane-3/jak-vznikl-modeck/_n/v16x9.mp4",
+    "thumb": "assets/kampane-3/jak-vznikl-modeck/_n/v16x9.webp"
+   },
+   {
+    "kind": "thumbnail",
+    "title": "Thumbnail pro Shorts a Reels",
+    "where": "YouTube Shorts, Instagram, Facebook, TikTok",
+    "dim": "1080 × 1920",
+    "note": "statický",
+    "file": "assets/kampane-3/jak-vznikl-modeck/2_thumbnaily/thumbnail_Shorts-Reels-TikTok_1080x1920.jpg",
+    "ext": "JPG",
+    "bytes": 155268,
+    "open": [
+     "assets/kampane-3/jak-vznikl-modeck/2_thumbnaily/thumbnail_Shorts-Reels-TikTok_1080x1920.jpg"
+    ],
+    "thumb": "assets/kampane-3/jak-vznikl-modeck/_n/tShorts-Reels-TikTok.webp"
+   },
+   {
+    "kind": "thumbnail",
+    "title": "Thumbnail pro YouTube",
+    "where": "YouTube, web",
+    "dim": "1920 × 1080",
+    "note": "statický",
+    "file": "assets/kampane-3/jak-vznikl-modeck/2_thumbnaily/thumbnail_YouTube_1920x1080.jpg",
+    "ext": "JPG",
+    "bytes": 195587,
+    "open": [
+     "assets/kampane-3/jak-vznikl-modeck/2_thumbnaily/thumbnail_YouTube_1920x1080.jpg"
+    ],
+    "thumb": "assets/kampane-3/jak-vznikl-modeck/_n/tYouTube.webp"
+   },
+   {
+    "kind": "thumbnail",
+    "title": "Thumbnail do mřížky profilu",
+    "where": "Instagram",
+    "dim": "1080 × 1440",
+    "note": "statický",
+    "file": "assets/kampane-3/jak-vznikl-modeck/2_thumbnaily/thumbnail_mrizka-Instagram_1080x1440.jpg",
+    "ext": "JPG",
+    "bytes": 156382,
+    "open": [
+     "assets/kampane-3/jak-vznikl-modeck/2_thumbnaily/thumbnail_mrizka-Instagram_1080x1440.jpg"
+    ],
+    "thumb": "assets/kampane-3/jak-vznikl-modeck/_n/tmrizka-Instagram.webp"
+   },
+   {
+    "kind": "thumbnail",
+    "title": "Thumbnail na výšku",
+    "where": "Facebook, LinkedIn",
+    "dim": "1080 × 1350",
+    "note": "statický",
+    "file": "assets/kampane-3/jak-vznikl-modeck/2_thumbnaily/thumbnail_Facebook-LinkedIn_1080x1350.jpg",
+    "ext": "JPG",
+    "bytes": 147336,
+    "open": [
+     "assets/kampane-3/jak-vznikl-modeck/2_thumbnaily/thumbnail_Facebook-LinkedIn_1080x1350.jpg"
+    ],
+    "thumb": "assets/kampane-3/jak-vznikl-modeck/_n/tFacebook-LinkedIn.webp"
+   },
+   {
+    "kind": "thumbnail",
+    "title": "Thumbnail čtverec",
+    "where": "Facebook, X, LinkedIn",
+    "dim": "1080 × 1080",
+    "note": "statický",
+    "file": "assets/kampane-3/jak-vznikl-modeck/2_thumbnaily/thumbnail_ctverec_1080x1080.jpg",
+    "ext": "JPG",
+    "bytes": 115127,
+    "open": [
+     "assets/kampane-3/jak-vznikl-modeck/2_thumbnaily/thumbnail_ctverec_1080x1080.jpg"
+    ],
+    "thumb": "assets/kampane-3/jak-vznikl-modeck/_n/tctverec.webp"
+   },
+   {
+    "kind": "karusel",
+    "title": "Karusel na výšku",
+    "where": "Instagram, Facebook",
+    "dim": "1080 × 1350",
+    "note": "8 obrázků",
+    "zip": "modeck-jak-vznikl-modeck-karusel_4x5.zip",
+    "files": [
+     "assets/kampane-3/jak-vznikl-modeck/3_karusely/karusel_4x5/karusel_4x5_1.jpg",
+     "assets/kampane-3/jak-vznikl-modeck/3_karusely/karusel_4x5/karusel_4x5_2.jpg",
+     "assets/kampane-3/jak-vznikl-modeck/3_karusely/karusel_4x5/karusel_4x5_3.jpg",
+     "assets/kampane-3/jak-vznikl-modeck/3_karusely/karusel_4x5/karusel_4x5_4.jpg",
+     "assets/kampane-3/jak-vznikl-modeck/3_karusely/karusel_4x5/karusel_4x5_5.jpg",
+     "assets/kampane-3/jak-vznikl-modeck/3_karusely/karusel_4x5/karusel_4x5_6.jpg",
+     "assets/kampane-3/jak-vznikl-modeck/3_karusely/karusel_4x5/karusel_4x5_7.jpg",
+     "assets/kampane-3/jak-vznikl-modeck/3_karusely/karusel_4x5/karusel_4x5_8.jpg"
+    ],
+    "bytes": 1462735,
+    "open": [
+     "assets/kampane-3/jak-vznikl-modeck/3_karusely/karusel_4x5/karusel_4x5_1.jpg",
+     "assets/kampane-3/jak-vznikl-modeck/3_karusely/karusel_4x5/karusel_4x5_2.jpg",
+     "assets/kampane-3/jak-vznikl-modeck/3_karusely/karusel_4x5/karusel_4x5_3.jpg",
+     "assets/kampane-3/jak-vznikl-modeck/3_karusely/karusel_4x5/karusel_4x5_4.jpg",
+     "assets/kampane-3/jak-vznikl-modeck/3_karusely/karusel_4x5/karusel_4x5_5.jpg",
+     "assets/kampane-3/jak-vznikl-modeck/3_karusely/karusel_4x5/karusel_4x5_6.jpg",
+     "assets/kampane-3/jak-vznikl-modeck/3_karusely/karusel_4x5/karusel_4x5_7.jpg",
+     "assets/kampane-3/jak-vznikl-modeck/3_karusely/karusel_4x5/karusel_4x5_8.jpg"
+    ],
+    "thumb": "assets/kampane-3/jak-vznikl-modeck/_n/karusel_4x5.webp"
+   },
+   {
+    "kind": "karusel",
+    "title": "Karusel čtverec",
+    "where": "Facebook Ads, Meta karusel",
+    "dim": "1080 × 1080",
+    "note": "8 obrázků",
+    "zip": "modeck-jak-vznikl-modeck-karusel_1x1.zip",
+    "files": [
+     "assets/kampane-3/jak-vznikl-modeck/3_karusely/karusel_1x1/karusel_1x1_1.jpg",
+     "assets/kampane-3/jak-vznikl-modeck/3_karusely/karusel_1x1/karusel_1x1_2.jpg",
+     "assets/kampane-3/jak-vznikl-modeck/3_karusely/karusel_1x1/karusel_1x1_3.jpg",
+     "assets/kampane-3/jak-vznikl-modeck/3_karusely/karusel_1x1/karusel_1x1_4.jpg",
+     "assets/kampane-3/jak-vznikl-modeck/3_karusely/karusel_1x1/karusel_1x1_5.jpg",
+     "assets/kampane-3/jak-vznikl-modeck/3_karusely/karusel_1x1/karusel_1x1_6.jpg",
+     "assets/kampane-3/jak-vznikl-modeck/3_karusely/karusel_1x1/karusel_1x1_7.jpg",
+     "assets/kampane-3/jak-vznikl-modeck/3_karusely/karusel_1x1/karusel_1x1_8.jpg"
+    ],
+    "bytes": 1094291,
+    "open": [
+     "assets/kampane-3/jak-vznikl-modeck/3_karusely/karusel_1x1/karusel_1x1_1.jpg",
+     "assets/kampane-3/jak-vznikl-modeck/3_karusely/karusel_1x1/karusel_1x1_2.jpg",
+     "assets/kampane-3/jak-vznikl-modeck/3_karusely/karusel_1x1/karusel_1x1_3.jpg",
+     "assets/kampane-3/jak-vznikl-modeck/3_karusely/karusel_1x1/karusel_1x1_4.jpg",
+     "assets/kampane-3/jak-vznikl-modeck/3_karusely/karusel_1x1/karusel_1x1_5.jpg",
+     "assets/kampane-3/jak-vznikl-modeck/3_karusely/karusel_1x1/karusel_1x1_6.jpg",
+     "assets/kampane-3/jak-vznikl-modeck/3_karusely/karusel_1x1/karusel_1x1_7.jpg",
+     "assets/kampane-3/jak-vznikl-modeck/3_karusely/karusel_1x1/karusel_1x1_8.jpg"
+    ],
+    "thumb": "assets/kampane-3/jak-vznikl-modeck/_n/karusel_1x1.webp"
+   },
+   {
+    "kind": "karusel",
+    "title": "Stories statické",
+    "where": "Instagram a Facebook Stories",
+    "dim": "1080 × 1920",
+    "note": "8 obrázků",
+    "zip": "modeck-jak-vznikl-modeck-stories_9x16.zip",
+    "files": [
+     "assets/kampane-3/jak-vznikl-modeck/3_karusely/stories_9x16/stories_9x16_1.jpg",
+     "assets/kampane-3/jak-vznikl-modeck/3_karusely/stories_9x16/stories_9x16_2.jpg",
+     "assets/kampane-3/jak-vznikl-modeck/3_karusely/stories_9x16/stories_9x16_3.jpg",
+     "assets/kampane-3/jak-vznikl-modeck/3_karusely/stories_9x16/stories_9x16_4.jpg",
+     "assets/kampane-3/jak-vznikl-modeck/3_karusely/stories_9x16/stories_9x16_5.jpg",
+     "assets/kampane-3/jak-vznikl-modeck/3_karusely/stories_9x16/stories_9x16_6.jpg",
+     "assets/kampane-3/jak-vznikl-modeck/3_karusely/stories_9x16/stories_9x16_7.jpg",
+     "assets/kampane-3/jak-vznikl-modeck/3_karusely/stories_9x16/stories_9x16_8.jpg"
+    ],
+    "bytes": 1401498,
+    "open": [
+     "assets/kampane-3/jak-vznikl-modeck/3_karusely/stories_9x16/stories_9x16_1.jpg",
+     "assets/kampane-3/jak-vznikl-modeck/3_karusely/stories_9x16/stories_9x16_2.jpg",
+     "assets/kampane-3/jak-vznikl-modeck/3_karusely/stories_9x16/stories_9x16_3.jpg",
+     "assets/kampane-3/jak-vznikl-modeck/3_karusely/stories_9x16/stories_9x16_4.jpg",
+     "assets/kampane-3/jak-vznikl-modeck/3_karusely/stories_9x16/stories_9x16_5.jpg",
+     "assets/kampane-3/jak-vznikl-modeck/3_karusely/stories_9x16/stories_9x16_6.jpg",
+     "assets/kampane-3/jak-vznikl-modeck/3_karusely/stories_9x16/stories_9x16_7.jpg",
+     "assets/kampane-3/jak-vznikl-modeck/3_karusely/stories_9x16/stories_9x16_8.jpg"
+    ],
+    "thumb": "assets/kampane-3/jak-vznikl-modeck/_n/stories_9x16.webp"
+   },
+   {
+    "kind": "karusel",
+    "title": "Karusel pro LinkedIn",
+    "where": "LinkedIn, nahrát jako dokument",
+    "dim": "1080 × 1350",
+    "note": "8 stran",
+    "file": "assets/kampane-3/jak-vznikl-modeck/3_karusely/LinkedIn_karusel_4x5.pdf",
+    "ext": "PDF",
+    "bytes": 1416361,
+    "open": [
+     "assets/kampane-3/jak-vznikl-modeck/3_karusely/karusel_4x5/karusel_4x5_1.jpg",
+     "assets/kampane-3/jak-vznikl-modeck/3_karusely/karusel_4x5/karusel_4x5_2.jpg",
+     "assets/kampane-3/jak-vznikl-modeck/3_karusely/karusel_4x5/karusel_4x5_3.jpg",
+     "assets/kampane-3/jak-vznikl-modeck/3_karusely/karusel_4x5/karusel_4x5_4.jpg",
+     "assets/kampane-3/jak-vznikl-modeck/3_karusely/karusel_4x5/karusel_4x5_5.jpg",
+     "assets/kampane-3/jak-vznikl-modeck/3_karusely/karusel_4x5/karusel_4x5_6.jpg",
+     "assets/kampane-3/jak-vznikl-modeck/3_karusely/karusel_4x5/karusel_4x5_7.jpg",
+     "assets/kampane-3/jak-vznikl-modeck/3_karusely/karusel_4x5/karusel_4x5_8.jpg"
+    ],
+    "thumb": "assets/kampane-3/jak-vznikl-modeck/_n/karusel_4x5.webp"
+   },
+   {
+    "kind": "animace",
+    "title": "Animace do e-mailu",
+    "where": "Newsletter, web",
+    "dim": "540 × 540",
+    "note": "smyčka",
+    "file": "assets/kampane-3/jak-vznikl-modeck/5_animace/animace_do_e-mailu_540x540.gif",
+    "ext": "GIF",
+    "bytes": 461645,
+    "open": [
+     "assets/kampane-3/jak-vznikl-modeck/5_animace/animace_do_e-mailu_540x540.gif"
+    ],
+    "thumb": "assets/kampane-3/jak-vznikl-modeck/_n/gif.webp"
+   },
+   {
+    "kind": "animace",
+    "title": "Animovaný banner",
+    "where": "Google Ads, Sklik",
+    "dim": "300 × 250",
+    "note": "4 záběry",
+    "file": "assets/kampane-3/jak-vznikl-modeck/5_animace/animovany-banner_300x250.gif",
+    "ext": "GIF",
+    "bytes": 149790,
+    "open": [
+     "assets/kampane-3/jak-vznikl-modeck/5_animace/animovany-banner_300x250.gif"
+    ],
+    "thumb": "assets/kampane-3/jak-vznikl-modeck/_n/a300x250.webp"
+   },
+   {
+    "kind": "animace",
+    "title": "Animovaný banner",
+    "where": "Google Ads, Sklik",
+    "dim": "300 × 600",
+    "note": "4 záběry",
+    "file": "assets/kampane-3/jak-vznikl-modeck/5_animace/animovany-banner_300x600.gif",
+    "ext": "GIF",
+    "bytes": 138965,
+    "open": [
+     "assets/kampane-3/jak-vznikl-modeck/5_animace/animovany-banner_300x600.gif"
+    ],
+    "thumb": "assets/kampane-3/jak-vznikl-modeck/_n/a300x600.webp"
+   },
+   {
+    "kind": "animace",
+    "title": "Animovaný banner",
+    "where": "Google Ads",
+    "dim": "160 × 600",
+    "note": "4 záběry",
+    "file": "assets/kampane-3/jak-vznikl-modeck/5_animace/animovany-banner_160x600.gif",
+    "ext": "GIF",
+    "bytes": 130522,
+    "open": [
+     "assets/kampane-3/jak-vznikl-modeck/5_animace/animovany-banner_160x600.gif"
+    ],
+    "thumb": "assets/kampane-3/jak-vznikl-modeck/_n/a160x600.webp"
+   },
+   {
+    "kind": "animace",
+    "title": "Animovaný banner",
+    "where": "Google Ads",
+    "dim": "728 × 90",
+    "note": "4 záběry",
+    "file": "assets/kampane-3/jak-vznikl-modeck/5_animace/animovany-banner_728x90.gif",
+    "ext": "GIF",
+    "bytes": 78649,
+    "open": [
+     "assets/kampane-3/jak-vznikl-modeck/5_animace/animovany-banner_728x90.gif"
+    ],
+    "thumb": "assets/kampane-3/jak-vznikl-modeck/_n/a728x90.webp"
+   },
+   {
+    "kind": "animace",
+    "title": "Animovaný banner",
+    "where": "Sklik",
+    "dim": "480 × 480",
+    "note": "4 záběry",
+    "file": "assets/kampane-3/jak-vznikl-modeck/5_animace/animovany-banner_480x480.gif",
+    "ext": "GIF",
+    "bytes": 139151,
+    "open": [
+     "assets/kampane-3/jak-vznikl-modeck/5_animace/animovany-banner_480x480.gif"
+    ],
+    "thumb": "assets/kampane-3/jak-vznikl-modeck/_n/a480x480.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Příspěvek s odkazem",
+    "where": "LinkedIn, Facebook, Google Ads",
+    "dim": "1200 × 628",
+    "note": "statický",
+    "file": "assets/kampane-3/jak-vznikl-modeck/4_bannery/banner_1200x628.jpg",
+    "ext": "JPG",
+    "bytes": 84553,
+    "open": [
+     "assets/kampane-3/jak-vznikl-modeck/4_bannery/banner_1200x628.jpg"
+    ],
+    "thumb": "assets/kampane-3/jak-vznikl-modeck/_n/b1200x628.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Čtverec",
+    "where": "Google Ads, Meta Ads",
+    "dim": "1200 × 1200",
+    "note": "statický",
+    "file": "assets/kampane-3/jak-vznikl-modeck/4_bannery/banner_1200x1200.jpg",
+    "ext": "JPG",
+    "bytes": 127526,
+    "open": [
+     "assets/kampane-3/jak-vznikl-modeck/4_bannery/banner_1200x1200.jpg"
+    ],
+    "thumb": "assets/kampane-3/jak-vznikl-modeck/_n/b1200x1200.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Na výšku",
+    "where": "Google Ads, Meta Ads",
+    "dim": "960 × 1200",
+    "note": "statický",
+    "file": "assets/kampane-3/jak-vznikl-modeck/4_bannery/banner_960x1200.jpg",
+    "ext": "JPG",
+    "bytes": 87083,
+    "open": [
+     "assets/kampane-3/jak-vznikl-modeck/4_bannery/banner_960x1200.jpg"
+    ],
+    "thumb": "assets/kampane-3/jak-vznikl-modeck/_n/b960x1200.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Pin",
+    "where": "Pinterest",
+    "dim": "1000 × 1500",
+    "note": "statický",
+    "file": "assets/kampane-3/jak-vznikl-modeck/4_bannery/banner_1000x1500.jpg",
+    "ext": "JPG",
+    "bytes": 122942,
+    "open": [
+     "assets/kampane-3/jak-vznikl-modeck/4_bannery/banner_1000x1500.jpg"
+    ],
+    "thumb": "assets/kampane-3/jak-vznikl-modeck/_n/b1000x1500.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Banner",
+    "where": "Google Ads, Sklik",
+    "dim": "300 × 250",
+    "note": "statický",
+    "file": "assets/kampane-3/jak-vznikl-modeck/4_bannery/banner_300x250.jpg",
+    "ext": "JPG",
+    "bytes": 16369,
+    "open": [
+     "assets/kampane-3/jak-vznikl-modeck/4_bannery/banner_300x250.jpg"
+    ],
+    "thumb": "assets/kampane-3/jak-vznikl-modeck/_n/b300x250.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Banner",
+    "where": "Google Ads",
+    "dim": "336 × 280",
+    "note": "statický",
+    "file": "assets/kampane-3/jak-vznikl-modeck/4_bannery/banner_336x280.jpg",
+    "ext": "JPG",
+    "bytes": 20617,
+    "open": [
+     "assets/kampane-3/jak-vznikl-modeck/4_bannery/banner_336x280.jpg"
+    ],
+    "thumb": "assets/kampane-3/jak-vznikl-modeck/_n/b336x280.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Banner na výšku",
+    "where": "Google Ads, Sklik",
+    "dim": "300 × 600",
+    "note": "statický",
+    "file": "assets/kampane-3/jak-vznikl-modeck/4_bannery/banner_300x600.jpg",
+    "ext": "JPG",
+    "bytes": 29244,
+    "open": [
+     "assets/kampane-3/jak-vznikl-modeck/4_bannery/banner_300x600.jpg"
+    ],
+    "thumb": "assets/kampane-3/jak-vznikl-modeck/_n/b300x600.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Skyscraper",
+    "where": "Google Ads",
+    "dim": "160 × 600",
+    "note": "statický",
+    "file": "assets/kampane-3/jak-vznikl-modeck/4_bannery/banner_160x600.jpg",
+    "ext": "JPG",
+    "bytes": 17015,
+    "open": [
+     "assets/kampane-3/jak-vznikl-modeck/4_bannery/banner_160x600.jpg"
+    ],
+    "thumb": "assets/kampane-3/jak-vznikl-modeck/_n/b160x600.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Leaderboard",
+    "where": "Google Ads",
+    "dim": "728 × 90",
+    "note": "statický",
+    "file": "assets/kampane-3/jak-vznikl-modeck/4_bannery/banner_728x90.jpg",
+    "ext": "JPG",
+    "bytes": 12638,
+    "open": [
+     "assets/kampane-3/jak-vznikl-modeck/4_bannery/banner_728x90.jpg"
+    ],
+    "thumb": "assets/kampane-3/jak-vznikl-modeck/_n/b728x90.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Billboard",
+    "where": "Google Ads",
+    "dim": "970 × 250",
+    "note": "statický",
+    "file": "assets/kampane-3/jak-vznikl-modeck/4_bannery/banner_970x250.jpg",
+    "ext": "JPG",
+    "bytes": 30996,
+    "open": [
+     "assets/kampane-3/jak-vznikl-modeck/4_bannery/banner_970x250.jpg"
+    ],
+    "thumb": "assets/kampane-3/jak-vznikl-modeck/_n/b970x250.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Mobilní banner",
+    "where": "Google Ads, Sklik",
+    "dim": "320 × 100",
+    "note": "statický",
+    "file": "assets/kampane-3/jak-vznikl-modeck/4_bannery/banner_320x100.jpg",
+    "ext": "JPG",
+    "bytes": 5818,
+    "open": [
+     "assets/kampane-3/jak-vznikl-modeck/4_bannery/banner_320x100.jpg"
+    ],
+    "thumb": "assets/kampane-3/jak-vznikl-modeck/_n/b320x100.webp"
+   },
+   {
+    "kind": "banner",
+    "title": "Čtverec",
+    "where": "Sklik",
+    "dim": "480 × 480",
+    "note": "statický",
+    "file": "assets/kampane-3/jak-vznikl-modeck/4_bannery/banner_480x480.jpg",
+    "ext": "JPG",
+    "bytes": 35094,
+    "open": [
+     "assets/kampane-3/jak-vznikl-modeck/4_bannery/banner_480x480.jpg"
+    ],
+    "thumb": "assets/kampane-3/jak-vznikl-modeck/_n/b480x480.webp"
+   }
+  ],
+  "texts": [
+   {
+    "title": "Instagram a Facebook · Reels",
+    "sub": "1_videa 9x16 + thumbnail Shorts-Reels-TikTok",
+    "body": "Jak vznikl Modeck? Za 25 vteřin. 🎬\nDreamjob, cesty, skici, designéři z Dánska, prototypy, které nefungovaly… a nakonec magnety. Cvak.\nCelý příběh i pětiminutové video najdeš v novém článku na blogu. Odkaz je v biu.\nVíce info na webu nebo v biu.\n\n#modeck #pribehznacky #vyrobenovcesku #homeoffice #workspace #desksetup #startup"
+   },
+   {
+    "title": "Instagram a Facebook · karusel",
+    "sub": "3_karusely/karusel_4x5 (8 obrázků)",
+    "body": "Jak vznikl Modeck? V osmi slidech. 👉\nDreamjob, cesty, skici, designéři z Dánska, prototypy, které nefungovaly… a nakonec magnety. Cvak.\nCelý příběh i pětiminutové video najdeš v novém článku na blogu. Odkaz je v biu.\nVíce info na webu nebo v biu.\n\n#modeck #pribehznacky #vyrobenovcesku #homeoffice #workspace #desksetup #startup"
+   },
+   {
+    "title": "Instagram a Facebook · Stories",
+    "sub": "video 9x16 nebo 3_karusely/stories_9x16",
+    "body": "1. snímek: Nálepka s otázkou: Co bys dělal, kdybys zítra skončil v práci?\n7. snímek: Anketa: Magnety, nebo šroubky? → Magnety 🧲 / Šroubky 🔩\n8. snímek: Odkaz (nálepka): Číst článek\nOdkaz: https://modeck.cz/blog/jak-vznikl-modeck-video?utm_source=instagram&utm_medium=stories&utm_campaign=jak-vznikl-modeck"
+   },
+   {
+    "title": "TikTok",
+    "sub": "video 9x16",
+    "body": "Opustil jsem dreamjob a dva a půl roku ladil jeden nápad. Tohle je Modeck 👀 Celý příběh je na webu. #modeck #pribehznacky #startup #desksetup #ceskydesign"
+   },
+   {
+    "title": "YouTube Shorts",
+    "sub": "video 9x16 + thumbnail Shorts",
+    "body": "Titulek: Jak vznikl Modeck za 25 vteřin #Shorts\n\nPopis:\nOd dreamjobu přes skici a prototypy až po magnety. Celý příběh: https://modeck.cz/blog/jak-vznikl-modeck-video?utm_source=youtube&utm_medium=shorts&utm_campaign=jak-vznikl-modeck\nCelé video: https://youtu.be/Bx3e6HMugDA\n#modeck #startup #vyrobenovcesku"
+   },
+   {
+    "title": "YouTube",
+    "sub": "video 16x9 + thumbnail YouTube 1920x1080",
+    "body": "Titulek: Jak vznikl Modeck · příběh v osmi obrazech\n\nPopis:\nDreamjob, cesty, skici, designéři z Dánska, desítky prototypů a nakonec magnety. Krátké shrnutí příběhu Modecku.\nCelý článek: https://modeck.cz/blog/jak-vznikl-modeck-video?utm_source=youtube&utm_medium=video&utm_campaign=jak-vznikl-modeck\nCelé pětiminutové video: https://youtu.be/Bx3e6HMugDA\n\nNavrženo v Dánsku. Vyrobeno v České republice.\n#modeck #pribehznacky #vyrobenovcesku"
+   },
+   {
+    "title": "LinkedIn · video",
+    "sub": "video 4x5 (nebo 1x1) + thumbnail Facebook-LinkedIn",
+    "body": "Jak vzniká český produkt od nápadu po výrobu? 👇\nOpustil jsem dreamjob v kreativní branži a dva a půl roku ladil jeden nápad: modulární systém, který postavíte na svůj stůl. Designéři z Dánska, desítky prototypů, které nefungovaly, a nakonec magnety.\nCelý příběh: https://modeck.cz/blog/jak-vznikl-modeck-video?utm_source=linkedin&utm_medium=video&utm_campaign=jak-vznikl-modeck\n\n#modeck #startup #vyrobenovcesku #produktovydesign"
+   },
+   {
+    "title": "LinkedIn · karusel (dokument)",
+    "sub": "3_karusely/LinkedIn_karusel_4x5.pdf, nahrát jako Dokument, název: Jak vznikl Modeck",
+    "body": "Dva a půl roku vývoje v osmi stranách. 👇\nOd dreamjobu přes skici, designéry z Dánska a nepovedené prototypy až po magnety, které všechno drží na svém místě.\nCelý příběh a pětiminutové video: https://modeck.cz/blog/jak-vznikl-modeck-video?utm_source=linkedin&utm_medium=karusel&utm_campaign=jak-vznikl-modeck\n\n#modeck #startup #vyrobenovcesku #homeoffice"
+   },
+   {
+    "title": "LinkedIn · obrázek s odkazem",
+    "sub": "banner_1200x628",
+    "body": "Nový článek na blogu: Jak vznikl Modeck. Dva a půl roku vývoje, desítky vzorků a jeden nápad.\nhttps://modeck.cz/blog/jak-vznikl-modeck-video?utm_source=linkedin&utm_medium=obrazek&utm_campaign=jak-vznikl-modeck"
+   },
+   {
+    "title": "X (Twitter)",
+    "sub": "video 16x9 nebo 1x1",
+    "body": "Dva a půl roku. Desítky prototypů. Jeden nápad. Jak vznikl Modeck 👉 https://modeck.cz/blog/jak-vznikl-modeck-video?utm_source=x&utm_medium=video&utm_campaign=jak-vznikl-modeck #modeck #startup"
+   },
+   {
+    "title": "Pinterest",
+    "sub": "banner_1000x1500",
+    "body": "Název: Jak vznikl Modeck – modulární systém na tvůj stůl\nPopis: Příběh českého modulárního systému na pracovní stůl. Od skic po magnetické držáky. Navrženo v Dánsku, vyrobeno v České republice.\nOdkaz: https://modeck.cz/blog/jak-vznikl-modeck-video?utm_source=pinterest&utm_medium=pin&utm_campaign=jak-vznikl-modeck"
+   },
+   {
+    "title": "Meta Ads",
+    "sub": "video 9x16, 4x5, 1x1 · karusel 1x1 · banner 1200x1200",
+    "body": "Hlavní text: Opustil jsem dreamjob a dva a půl roku ladil jeden nápad. Tohle je příběh Modecku.\nNadpis: Jak vznikl Modeck\nPopis: Článek + pětiminutové video\nTlačítko: Zjistit více\nOdkaz: https://modeck.cz/blog/jak-vznikl-modeck-video?utm_source=meta&utm_medium=reklama&utm_campaign=jak-vznikl-modeck"
+   },
+   {
+    "title": "Google Ads a Sklik",
+    "sub": "4_bannery, 5_animace · nadpisy do 30 znaků, popisky do 90",
+    "body": "Nadpisy: Jak vznikl Modeck | Příběh českého Modecku | Od skic po magnety | Navrženo v Dánsku | Vyrobeno v Česku\nPopisky: Dva a půl roku vývoje, desítky prototypů a jeden nápad. Přečti si celý příběh. | Modulární systém na tvůj stůl. Bez vrtání, bez šroubování. Celý příběh na blogu.\nCílová URL: https://modeck.cz/blog/jak-vznikl-modeck-video?utm_source=google&utm_medium=display&utm_campaign=jak-vznikl-modeck"
+   },
+   {
+    "title": "E-mail a newsletter",
+    "sub": "5_animace/animace_do_e-mailu_540x540.gif",
+    "body": "Předmět: Jak vznikl Modeck (a proč první návrh skončil v koši)\nPreheader: Dva a půl roku vývoje v jednom článku a pětiminutovém videu.\nText: Natočili jsme video o tom, jak Modeck vznikal. Od dreamjobu přes designéry z Dánska až po magnety, které všechno drží na svém místě.\nTlačítko: Přečíst příběh → https://modeck.cz/blog/jak-vznikl-modeck-video?utm_source=email&utm_medium=newsletter&utm_campaign=jak-vznikl-modeck"
+   },
+   {
+    "title": "Popisky pro nevidomé (ALT)",
+    "sub": "k jednotlivým slidům karuselu",
+    "body": "1: Dřevěný prototyp Modecku s vypáleným logem, nápis Jak vznikl Modeck – nový článek na blogu.\n2: Střižna s monitory, Petr opustil dreamjob v kreativní branži.\n3: Skupina cestovatelů v horách u sedla Thorung La.\n4: Papírové skici pracovní plochy s nápisy bordel a modulár.\n5: Návrh Modecku v CAD programu.\n6: Ruka drží dřevěný prototyp desky.\n7: Petr přichytí mobil magnetickým držákem k liště Modecku.\n8: Tlačítko Nový článek – Jak vznikl Modeck z bia a Modeck s deskou z překližky."
    }
   ]
  },
