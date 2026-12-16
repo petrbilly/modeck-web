@@ -14,7 +14,10 @@ import { tokenOAuth } from './ga.js';
 
 const datum = (d) => new Date(Date.now() - d * 864e5).toISOString().slice(0, 10);
 const NAKUP = ['omni_purchase', 'purchase', 'offsite_conversion.fb_pixel_purchase'];
-const akceN = (a) => { for (const t of NAKUP) { const x = (a || []).find((y) => y.action_type === t); if (x) return +x.value; } return 0; };
+const akceT = (a, typy) => { for (const t of typy) { const x = (a || []).find((y) => y.action_type === t); if (x) return +x.value; } return 0; };
+const akceN = (a) => akceT(a, NAKUP);
+const KOSIK = ['omni_add_to_cart', 'add_to_cart', 'offsite_conversion.fb_pixel_add_to_cart'];
+const LEAD = ['lead', 'onsite_conversion.lead_grouped', 'offsite_conversion.fb_pixel_lead', 'offsite_conversion.fb_pixel_complete_registration'];
 const CIL = { OUTCOME_TRAFFIC: 'Návštěvnost', OUTCOME_SALES: 'Prodej', OUTCOME_AWARENESS: 'Povědomí', OUTCOME_ENGAGEMENT: 'Interakce', OUTCOME_LEADS: 'Kontakty', OUTCOME_APP_PROMOTION: 'Aplikace', LINK_CLICKS: 'Návštěvnost', CONVERSIONS: 'Prodej' };
 const TYP = { SEARCH: 'Vyhledávání', PERFORMANCE_MAX: 'Performance Max', DEMAND_GEN: 'Demand Gen', SHOPPING: 'Shopping', DISPLAY: 'Obsahová síť', VIDEO: 'Video' };
 const MIN = 20, MAX = 20000;
@@ -49,7 +52,7 @@ async function gMutate(env, g, ops) {
 async function seznamMeta(env, dni) {
   const { tok, act } = await meta(env);
   const r = await graph(`/${act}/campaigns`, { token: tok, param: {
-    fields: `name,objective,status,effective_status,daily_budget,lifetime_budget,created_time,adsets.limit(50){name,status,effective_status,daily_budget,lifetime_budget},insights.time_range({"since":"${datum(dni)}","until":"${datum(0)}"}){spend,impressions,inline_link_clicks,actions}`,
+    fields: `name,objective,status,effective_status,daily_budget,lifetime_budget,created_time,adsets.limit(50){name,status,effective_status,daily_budget,lifetime_budget},insights.time_range({"since":"${datum(dni)}","until":"${datum(0)}"}){spend,impressions,reach,frequency,inline_link_clicks,actions,video_thruplay_watched_actions}`,
     effective_status: ['ACTIVE', 'PAUSED', 'IN_PROCESS', 'WITH_ISSUES', 'CAMPAIGN_PAUSED', 'PENDING_REVIEW', 'DISAPPROVED', 'PREAPPROVED', 'PENDING_BILLING_INFO', 'ADSET_PAUSED'], limit: 100 } });
   const ucet = String(act).replace('act_', '');
   return (r.data || []).map((c) => {
@@ -62,7 +65,9 @@ async function seznamMeta(env, dni) {
       stav: c.status === 'ACTIVE' ? 'zapnuta' : 'pozastavena', detail: c.effective_status,
       rozpocetDen: rozp, rozpocetUprava: c.daily_budget ? 'kampan' : jedna ? 'sada' : c.lifetime_budget ? 'celkovy' : sady.length > 1 ? 'vic-sad' : 'zadny',
       sady: sady.length, vytvoreno: c.created_time,
-      ted: { utrata: +i.spend || 0, zobrazeni: +i.impressions || 0, kliky: +i.inline_link_clicks || 0, nakupy: akceN(i.actions) },
+      ted: { utrata: +i.spend || 0, zobrazeni: +i.impressions || 0, kliky: +i.inline_link_clicks || 0, nakupy: akceN(i.actions),
+        dosah: +i.reach || 0, frekvence: +i.frequency || 0, lp: akceT(i.actions, ['landing_page_view']), kosik: akceT(i.actions, KOSIK),
+        leady: akceT(i.actions, LEAD), thruplay: akceT(i.video_thruplay_watched_actions, ['video_view']) },
       odkaz: `https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=${ucet}&selected_campaign_ids=${c.id}`
     };
   });

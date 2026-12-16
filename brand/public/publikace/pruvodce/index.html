@@ -76,6 +76,22 @@ textarea{min-height:170px;resize:vertical;line-height:1.55}
 .stp{background:#fff;border:1px solid #E4DED7;border-radius:16px;padding:16px;position:relative}.stp::before{counter-increment:s;content:counter(s);position:absolute;top:14px;right:16px;font:600 28px 'Inter Tight',Inter,sans-serif;color:#E4DED7}
 .stp b{display:block;font:600 15.5px 'Inter Tight',Inter,sans-serif;margin-bottom:4px;padding-right:30px}.stp p{margin:0;font-size:13.5px;color:#3F3A35}.stp a{color:#8A5E3E;font-weight:600}
 .zdroje{font-size:12.5px;color:#6B6660;margin-top:40px}.zdroje a{color:#6B6660}
+/* plán spuštění */
+.ps-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:0 0 12px}
+.ps-sum{display:flex;flex-wrap:wrap;gap:8px;font:600 13px Inter,sans-serif}.ps-sum>span{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #E4DED7;border-radius:999px;padding:6px 12px}
+.ps-d{width:12px;height:12px;border-radius:50%;display:inline-block;flex:none}.ps-d.z{background:#2F9E5B}.ps-d.o{background:#E8A23A}.ps-d.c{background:#D2402F}.ps-d.s{background:#C9C2BA}
+.ps-list{display:flex;flex-direction:column;gap:10px}
+.ps{background:#fff;border:1px solid #E4DED7;border-left:6px solid #C9C2BA;border-radius:16px;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px 22px}
+.ps.z{border-left-color:#2F9E5B}.ps.o{border-left-color:#E8A23A}.ps.c{border-left-color:#D2402F}
+@media (max-width:860px){.ps{grid-template-columns:1fr}}
+.ps-h{display:flex;align-items:center;gap:10px;grid-column:1/-1}.ps-h .ps-n{font:600 26px 'Inter Tight',Inter,sans-serif;color:#C9C2BA;min-width:22px}.ps-h h3{margin:0;font:600 18px 'Inter Tight',Inter,sans-serif}.ps-h small{display:block;color:#6B6660;font:500 12.5px Inter,sans-serif}
+.ps-st{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font:700 12px Inter,sans-serif;letter-spacing:.03em;text-transform:uppercase;padding:6px 11px;border-radius:999px;background:#F1EBE4;color:#6B6660;white-space:nowrap}
+.ps-st.z{background:#E3F2E6;color:#1F6B33}.ps-st.o{background:#FBEFD9;color:#8A5300}.ps-st.c{background:#F8E1DD;color:#9B1C14}
+.ps dl{margin:0;display:grid;grid-template-columns:96px 1fr;gap:3px 10px;font-size:13.5px}.ps dt{color:#6B6660}.ps dd{margin:0;color:#2B2724}
+.ps-why{font-size:13.5px}.ps-why b{display:block;margin-bottom:4px}.ps-why ul{margin:0;padding-left:18px;color:#3F3A35}.ps-why li{margin:2px 0}
+.ps-mt{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:#4A4540;margin-top:8px}.ps-mt b{color:#111}
+.ps-kp{margin-top:8px;font-size:12.5px;color:#6B6660}.ps-kp a{color:#8A5E3E;font-weight:600}
+.ps-err{background:#FFE1E1;color:#9B1C14;border-radius:12px;padding:10px 14px;font-size:13.5px;margin:0 0 10px}
 </style><style>
 :root{--mw:248px}
 body{padding-left:var(--mw)}
@@ -116,7 +132,16 @@ body{padding-left:var(--mw)}
 <main class="wrap pvd">
 <p class="eb">Interní · reklamy</p><h1>Průvodce <em>kampaněmi</em></h1>
 <p class="lead">Co všechno Meta (Facebook, Instagram) a Google Ads nabízí a jak z toho stavět kampaně pro Modeck. Na konci najdeš, kde co uděláš přímo v brand manuálu.</p>
-<nav class="toc"><a href="#trychtyr">Trychtýř</a><a href="#meta">Meta</a><a href="#google">Google Ads</a><a href="#modeck">Struktura pro Modeck</a><a href="#semafor">Semafor a rytmus</a><a href="#postup">Jak na to tady</a></nav>
+<nav class="toc"><a href="#plan">Plán spuštění</a><a href="#trychtyr">Trychtýř</a><a href="#meta">Meta</a><a href="#google">Google Ads</a><a href="#modeck">Struktura pro Modeck</a><a href="#semafor">Semafor a rytmus</a><a href="#postup">Jak na to tady</a></nav>
+
+<h2 id="plan">Plán <em>spuštění</em></h2>
+<p class="sub">Modeck zatím nikdo nezná, takže nejdřív lidem ukážeme, co to je, a souběžně sháníme tvůrce, kteří ho vyzkouší a dají první recenze. Prodej dotáhne remarketing a Google. Každý krok má semafor, který se počítá sám z běžících kampaní na Metě a Googlu.</p>
+<div class="ps-top"><div class="ps-sum" id="psSum"><span>Načítám kampaně…</span></div>
+<div class="seg2" role="group" aria-label="Období"><button type="button" data-d="7" aria-pressed="true">7 dní</button><button type="button" data-d="28" aria-pressed="false">28 dní</button></div></div>
+<div id="psErr"></div>
+<div class="ps-list" id="psList"></div>
+<div class="cd" style="margin-top:12px"><h3>Jak semafor čte barvy</h3><ul class="lst"><li><span class="ps-d z"></span> <b>Zelená</b> – běží podle plánu, nic neměnit (nejvýš jedna úprava týdně).</li><li><span class="ps-d o"></span> <b>Oranžová</b> – bacha, něco upravit: kreativu, text, cílovou stránku nebo publikum. Rozpočet nezvyšovat.</li><li><span class="ps-d c"></span> <b>Červená</b> – průšvih: kampaň neutrácí, utrácí bez výsledku, nebo nefunguje web či měření. Zkontrolovat hned, případně zastavit.</li><li><span class="ps-d s"></span> <b>Šedá</b> – kampaň ještě není, je pozastavená, nebo má málo dat (pod 1 000 zobrazení).</li></ul>
+<p class="k" style="margin-top:6px">Kampaně se ke krokům přiřazují podle názvu: <b>CO JE</b> nebo <b>LAUNCH</b> → krok 2, <b>PARTACI</b> / <b>INFLUENCER</b> / <b>TVURCI</b> → krok 3, <b>REMARKETING</b> → krok 4, Google <b>Vyhledávání</b> nebo <b>SEARCH</b> → krok 5. Hranice jsou výchozí odhad pro český trh; po prvních dvou týdnech je doladíme podle vlastních dat.</p></div>
 
 <h2 id="trychtyr">Kampaně podle <em>fáze nákupu</em></h2>
 <p class="sub">Člověk Modeck nejdřív musí poznat, pak o něm přemýšlet a pak koupit. Každá fáze má jiné kampaně. Začínáme od spodu (nákup a hledání), nahoru přidáváme, až funguje měření.</p>
@@ -187,5 +212,86 @@ body{padding-left:var(--mw)}
 </div>
 
 <p class="zdroje">Stav k 13. 12. 2026. Zdroje: <a href="https://influee.co/blog/meta-campaign-objectives" rel="noopener">Influee – Meta campaign objectives (2026)</a> · <a href="https://adlibrary.com/posts/advantage-plus-sales-campaigns-2026" rel="noopener">AdLibrary – Advantage+ Sales 2026</a> · <a href="https://growth-onomics.com/meta-advantage-plus-placements-2026-changes/" rel="noopener">Growth-onomics – Advantage+ placements 2026</a> · <a href="https://support.google.com/google-ads/answer/10724817" rel="noopener">Google – Performance Max</a> · <a href="https://business.google.com/us/accelerate/announcements/google-ads-highlights-of-2026/" rel="noopener">Google Ads – highlights 2026</a> · rozpočet a semafor: projekt Modeck (MODECK_07, MODECK_08).</p>
+<script>
+(function(){
+var KROKY=[
+ {id:'mereni',t:'Měření',pod:'Před startem a pak každý týden',druh:'mereni',
+  cil:'Meta pixel vidí načtení stránky, košík i nákup; Google tag vidí nákup.',kde:'modeck.cz (Shopify) a web.modeck.cz',
+  kreativa:'–',rozp:'0 Kč',ok:'testovací objednávka se objeví v Metě i v Googlu'},
+ {id:'coje',t:'Co je Modeck',pod:'Kampaň 1 · Meta · Povědomí → zvažování',druh:'navstevnost',sit:'Meta',re:/co\s*je|launch/i,
+  cil:'Návštěvnost s optimalizací na načtení stránky (levný provoz pro nový pixel, sběr publika).',kde:'CZ, 22–45 let, široké nebo zájmy home office, programování, grafika, design',
+  kreativa:'karusel Co je Modeck + reely Vylepši si prostředí a Jeden systém (Online kampaně)',rozp:'150–230 Kč/den, 3 reklamy v 1 sadě',ok:'cena za klik do 15 Kč, proklikovost nad 1 %'},
+ {id:'partaci',t:'Hledáme parťáky',pod:'Kampaň 2 · Meta · nábor tvůrců a první recenze',druh:'nabor',sit:'Meta',re:/par[tť][aá]k|partac|influenc|tv[uů]rc/i,
+  cil:'Návštěvnost na modeck.cz/pro-influencery, nebo Kontakty s formulářem přímo na Metě.',kde:'CZ, 20–40 let, zájmy tvorba obsahu, YouTube, Instagram, desk setup, technologie',
+  kreativa:'teaser a trailer Hledáme parťáky (Patrik)',rozp:'80–100 Kč/den na 14 dní',ok:'cena za přihlášku do 200 Kč; souběžně oslovovat tvůrce napřímo'},
+ {id:'remarketing',t:'Remarketing',pod:'Kampaň 3 · Meta · nákup',druh:'prodej',sit:'Meta',re:/remarket|retarget/i,
+  cil:'Prodej. Publikum: návštěvníci webu, košík a kdo dokoukal video z kroku 2; vyloučit zákazníky.',kde:'Spustit, až má krok 2 aspoň ~1 000 návštěvníků webu nebo dokoukaných videí',
+  kreativa:'recenze a videa od parťáků, pozvánka do Prahy vyzkoušet, doprava zdarma',rozp:'50 Kč/den',ok:'cena za nákup do 1 000 Kč'},
+ {id:'google',t:'Google Vyhledávání',pod:'Kampaň 4 · Google · lidé, kteří už hledají',druh:'search',sit:'Google',re:/search|vyhled/i,typ:'Vyhledávání',
+  cil:'Značka „modeck“ a nákupní dotazy: organizér na stůl, podstavec pod monitor, polička na stůl.',kde:'CZ, čeština; vyloučit [psací stůl], [pracovní stůl], výškově nastavitelný',
+  kreativa:'textové reklamy (Nová reklama Google Ads)',rozp:'~83 Kč/den',ok:'cena za klik do 12 Kč, proklikovost nad 4 %'}
+];
+var kc=function(n){return Math.round(n).toLocaleString('cs-CZ')+' Kč'},pc=function(n){return (Math.round(n*10)/10).toLocaleString('cs-CZ')+' %'};
+var esc=function(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var NAZ={z:'Běží',o:'Bacha',c:'Průšvih',s:'Čeká'};
+function soucet(k){var a={utrata:0,zobrazeni:0,kliky:0,nakupy:0,dosah:0,lp:0,kosik:0,leady:0,thruplay:0};k.forEach(function(x){for(var i in a)a[i]+=+(x.ted&&x.ted[i])||0});return a}
+function prirad(d){var m=(d.meta&&d.meta.kampane)||[],g=(d.google&&d.google.kampane)||[],out={};
+ KROKY.forEach(function(k){if(!k.re)return;out[k.id]=(k.sit==='Meta'?m:g).filter(function(c){return k.re.test(c.nazev||'')||(k.typ&&c.typ===k.typ)})});return out}
+function hodnot(k,kamp,vse){
+ var r=[],b='z',hor=function(x,t){if(x==='c'||(x==='o'&&b!=='c'))b=x;r.push({b:x,t:t})};
+ if(k.druh==='mereni'){var a=soucet((vse.meta&&vse.meta.kampane)||[]);
+  if(!a.zobrazeni)return{b:'s',r:[{b:'s',t:'Zatím žádná data z Mety za období.'}],a:a};
+  if(a.kliky>=20&&!a.lp)hor('c','Lidé klikají ('+a.kliky+'×), ale pixel nehlásí načtení stránky. Zkontroluj pixel a cookie lištu.');
+  else if(a.kliky>=20&&a.lp/a.kliky<0.4)hor('o','Jen '+pc(a.lp/a.kliky*100)+' kliků skončí načtenou stránkou. Pomalý web nebo měření až po souhlasu s cookies.');
+  if(!a.kosik&&!a.nakupy)hor('o','Pixel zatím nevidí košík ani nákup. Udělej testovací objednávku a ověř ji v Metě.');
+  else if(!a.nakupy)hor('o','Košík se měří ('+a.kosik+'×), nákup zatím ne.');
+  if(!r.length)r.push({b:'z',t:'Pixel vidí stránku, košík i nákup.'});
+  return{b:b,r:r,a:a}}
+ if(!kamp.length)return{b:'s',r:[{b:'s',t:'Kampaň zatím není založená (nebo nemá v názvu klíčové slovo).'}],a:null};
+ var a=soucet(kamp),zap=kamp.filter(function(c){return c.stav==='zapnuta'});
+ if(!zap.length&&!a.utrata)return{b:'s',r:[{b:'s',t:'Kampaň je pozastavená, za období nic neutratila.'}],a:a};
+ if(zap.length&&!a.utrata)return{b:'c',r:[{b:'c',t:'Kampaň je zapnutá, ale neutrácí. Reklamy čekají na schválení nebo jsou zamítnuté.'}],a:a};
+ if(a.zobrazeni<1000){r.push({b:'s',t:'Sbírá data ('+a.zobrazeni+' zobrazení, hodnotí se od 1 000).'});if(a.utrata>=200&&!a.kliky)return{b:'c',r:[{b:'c',t:'Utraceno '+kc(a.utrata)+' bez jediného kliku.'}],a:a};return{b:'s',r:r,a:a}}
+ var ctr=a.kliky/a.zobrazeni*100,cpc=a.kliky?a.utrata/a.kliky:Infinity,fr=a.dosah?a.zobrazeni/a.dosah:0;
+ if(!a.kliky)hor('c','Utraceno '+kc(a.utrata)+' bez jediného kliku.');
+ var H={navstevnost:[15,25,1,0.6],nabor:[18,30,0.9,0.5],prodej:[20,35,1,0.6],search:[12,25,4,2]}[k.druh];
+ if(a.kliky){if(cpc>H[1])hor('c','Cena za klik '+kc(cpc)+' (limit '+H[1]+' Kč). Vyměnit kreativu nebo publikum, případně zastavit.');else if(cpc>H[0])hor('o','Cena za klik '+kc(cpc)+' (cíl do '+H[0]+' Kč). Zkusit jiný úvod videa nebo text.');}
+ if(ctr<H[3])hor('c','Proklikovost '+pc(ctr)+' (minimum '+H[3]+' %). Reklama lidi nezaujala.');else if(ctr<H[2])hor('o','Proklikovost '+pc(ctr)+' (cíl nad '+H[2]+' %). Otestovat nový hook v prvních 2 sekundách.');
+ if(k.sit==='Meta'&&fr>(k.druh==='prodej'?5:3))hor('o','Frekvence '+fr.toFixed(1)+': lidé vidí reklamu moc často, kreativa se unavuje.');
+ if(k.sit==='Meta'&&k.druh!=='prodej'&&a.kliky>=20&&a.lp/a.kliky<0.4)hor('o','Jen '+pc(a.lp/a.kliky*100)+' kliků načte stránku. Zkontrolovat rychlost webu a měření.');
+ if(k.druh==='nabor'){if(a.leady){var cpl=a.utrata/a.leady;if(cpl>400)hor('c','Přihláška stojí '+kc(cpl)+'.');else if(cpl>200)hor('o','Přihláška stojí '+kc(cpl)+' (cíl do 200 Kč).');else r.push({b:'z',t:'Přihlášky: '+a.leady+', cena za přihlášku '+kc(cpl)+'.'})}
+  else if(kamp.some(function(c){return c.typ==='Kontakty'})&&a.utrata>=1000)hor('c','Utraceno '+kc(a.utrata)+' a žádná přihláška.');
+  else r.push({b:'s',t:'Přihlášky z webu Meta nevidí: kontroluj e-maily a DM.'})}
+ if(k.druh==='prodej'||k.druh==='search'){if(a.nakupy){var cpa=a.utrata/a.nakupy;if(cpa>1400)hor('c','Cena za nákup '+kc(cpa)+' (limit 1 400 Kč).');else if(cpa>1000)hor('o','Cena za nákup '+kc(cpa)+' (cíl do 1 000 Kč).');else r.push({b:'z',t:'Nákupy: '+Math.round(a.nakupy*10)/10+', cena za nákup '+kc(cpa)+'.'})}
+  else if(a.utrata>=3000)hor('c','Utraceno '+kc(a.utrata)+' bez nákupu.');else if(a.utrata>=1500)hor('o','Utraceno '+kc(a.utrata)+', nákup zatím žádný.')}
+ if(!r.some(function(x){return x.b!=='s'}))r.unshift({b:'z',t:'Čísla jsou v plánu.'});
+ return{b:b,r:r,a:a}}
+function karta(k,i,kamp,v){
+ var a=v.a,mt='';
+ if(a&&a.zobrazeni){var x=[['Útrata',kc(a.utrata)],['Zobrazení',a.zobrazeni.toLocaleString('cs-CZ')],['Kliky',a.kliky]];
+  if(a.kliky)x.push(['Kč/klik',kc(a.utrata/a.kliky)],['Proklikovost',pc(a.kliky/a.zobrazeni*100)]);
+  if(a.dosah)x.push(['Frekvence',(a.zobrazeni/a.dosah).toFixed(1)]);if(a.thruplay)x.push(['Dokoukáno',a.thruplay]);if(a.lp)x.push(['Načtení stránky',a.lp]);if(a.kosik)x.push(['Košík',a.kosik]);if(a.leady)x.push(['Přihlášky',a.leady]);x.push(['Nákupy',Math.round(a.nakupy*10)/10]);
+  mt='<div class="ps-mt">'+x.map(function(y){return '<span>'+y[0]+' <b>'+esc(y[1])+'</b></span>'}).join('')+'</div>'}
+ var kp=k.druh==='mereni'?'<div class="ps-kp"><a href="/prehled/">Přehled</a> · Meta Events Manager · Shopify → Zákaznické události</div>':
+  '<div class="ps-kp">'+(kamp&&kamp.length?'Kampaně: '+kamp.map(function(c){return '<a href="'+esc(c.odkaz)+'" target="_blank" rel="noopener">'+esc(c.nazev)+'</a> ('+(c.stav==='zapnuta'?'běží':'pozastavená')+(c.rozpocetDen?', '+kc(c.rozpocetDen)+'/den':'')+')'}).join(' · ')+' · <a href="/publikace/kampane/">Správa kampaní</a>':
+  'Založit: '+(k.sit==='Google'?'<a href="/publikace/reklama-google/">Nová reklama Google Ads</a>':'<a href="/online.html">Online kampaně</a> nebo <a href="/reels.html">Reels</a> → Propagovat'))+'</div>';
+ return '<article class="ps '+v.b+'"><div class="ps-h"><span class="ps-n">'+(i+1)+'</span><div><h3>'+esc(k.t)+'</h3><small>'+esc(k.pod)+'</small></div><span class="ps-st '+v.b+'"><span class="ps-d '+v.b+'"></span>'+NAZ[v.b]+'</span></div>'+
+  '<div><dl><dt>Cíl</dt><dd>'+esc(k.cil)+'</dd><dt>Komu / kde</dt><dd>'+esc(k.kde)+'</dd><dt>Kreativa</dt><dd>'+esc(k.kreativa)+'</dd><dt>Rozpočet</dt><dd>'+esc(k.rozp)+'</dd><dt>Úspěch</dt><dd>'+esc(k.ok)+'</dd></dl></div>'+
+  '<div class="ps-why"><b>Co říkají čísla</b><ul>'+v.r.map(function(x){return '<li><span class="ps-d '+x.b+'" style="width:9px;height:9px"></span> '+esc(x.t)+'</li>'}).join('')+'</ul>'+mt+kp+'</div></article>'}
+function vykresli(d){
+ var p=prirad(d),poc={z:0,o:0,c:0,s:0},err=[];
+ if(d.meta&&d.meta.chyba)err.push('Meta: '+d.meta.chyba);if(d.google&&d.google.chyba)err.push('Google: '+d.google.chyba);
+ document.getElementById('psErr').innerHTML=err.map(function(e){return '<p class="ps-err">'+esc(e)+'</p>'}).join('');
+ document.getElementById('psList').innerHTML=KROKY.map(function(k,i){var v=hodnot(k,p[k.id]||[],d);poc[v.b]++;return karta(k,i,p[k.id],v)}).join('');
+ document.getElementById('psSum').innerHTML=[['z','běží'],['o','bacha'],['c','průšvih'],['s','čeká']].map(function(x){return '<span><span class="ps-d '+x[0]+'"></span>'+poc[x[0]]+' '+x[1]+'</span>'}).join('')+'<span style="color:#6B6660;font-weight:500">aktualizováno '+new Date(d.kdy||Date.now()).toLocaleString('cs-CZ',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})+'</span>'}
+function nacti(dni){
+ document.getElementById('psSum').innerHTML='<span>Načítám kampaně…</span>';
+ fetch('/publikace/api/kampane-seznam?dni='+dni,{credentials:'same-origin'}).then(function(r){if(r.status===401)location.reload();return r.json()}).then(function(d){if(d.chyba)throw new Error(d.chyba);vykresli(d)}).catch(function(e){
+  document.getElementById('psErr').innerHTML='<p class="ps-err">Data kampaní se nenačetla: '+esc(e.message)+'</p>';vykresli({meta:{kampane:[]},google:{kampane:[]}})})}
+document.querySelectorAll('#plan ~ .ps-top .seg2 button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('#plan ~ .ps-top .seg2 button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});nacti(+b.dataset.d)})});
+window.__psTest={hodnot:hodnot,prirad:prirad,KROKY:KROKY,vykresli:vykresli};
+nacti(7);
+})();
+</script>
 </main>
 </body></html>
