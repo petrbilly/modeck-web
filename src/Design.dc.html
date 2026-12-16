@@ -354,6 +354,7 @@ a{color:#C89D7C}a:hover{color:#E0BB9C}
 .vd-txt>*{animation:vdTxt linear both;animation-timeline:--vid;animation-range:contain 1% contain 8%}
 .vd-txt>.vd-h{animation-range:contain 3% contain 10%}
 .vd-txt>.vd-p{animation-range:contain 5% contain 12%}
+.vd-txt>.yv-mini{animation-range:contain 7% contain 14%}
 }
 }
 /* mobilní menu */
@@ -369,6 +370,26 @@ a{color:#C89D7C}a:hover{color:#E0BB9C}
 .hd-m nav a{padding:14px 4px;color:#FFFFFF;text-decoration:none;font-size:17px;font-weight:500;border-top:1px solid rgba(255,255,255,.07)}
 html{scroll-padding-top:70px}
 }
+.yv-mini{all:unset;box-sizing:border-box;margin-top:26px;display:flex;align-items:center;gap:16px;max-width:420px;padding:10px 18px 10px 10px;border-radius:18px;background:rgba(13,12,11,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(200,157,124,.45);box-shadow:0 18px 40px rgba(0,0,0,.35);cursor:pointer;transition:transform .25s,border-color .25s,background .25s}
+.yv-mini:hover{transform:translateY(-2px);border-color:#C89D7C;background:rgba(13,12,11,.72)}
+.yv-mini:focus-visible{outline:2px solid #C89D7C;outline-offset:3px}
+.yv-th{position:relative;flex:0 0 132px;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#111}
+.yv-th img{width:100%;height:100%;object-fit:cover;display:block}
+.yv-pl{position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:#C89D7C;box-shadow:0 0 0 6px rgba(200,157,124,.28)}
+.yv-pl:after{content:"";position:absolute;left:15px;top:11px;border-left:12px solid #1A1612;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.yv-t{display:flex;flex-direction:column;gap:4px;color:#FFFFFF}
+.yv-t small{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#C89D7C}
+.yv-t b{font-size:17px;font-weight:600;letter-spacing:-.01em}
+.yv-t span{font-size:13px;color:#CFC8C0}
+.yv-big{all:unset;box-sizing:border-box;display:block;position:relative;margin-top:16px;width:100%;max-width:620px;aspect-ratio:16/9;border-radius:20px;overflow:hidden;cursor:pointer;background:#111;box-shadow:0 24px 50px rgba(17,17,17,.18)}
+.yv-big img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.yv-big:hover img{transform:scale(1.03)}
+.yv-big:focus-visible{outline:3px solid #8A5E3E;outline-offset:4px}
+.yv-big .yv-pl{width:76px;height:76px;margin:-38px 0 0 -38px;box-shadow:0 0 0 12px rgba(200,157,124,.3),0 14px 30px rgba(0,0,0,.4)}
+.yv-big .yv-pl:after{left:30px;top:22px;border-left-width:24px;border-top-width:16px;border-bottom-width:16px}
+.yv-cap{position:absolute;left:16px;bottom:14px;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(13,12,11,.66);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#FFFFFF;font-size:13px;font-weight:600}
+.yv-cap i{font-style:normal;color:#C89D7C}
+@media (max-width:720px){.yv-mini{max-width:none}.yv-th{flex-basis:104px}}
 </style>
 </helmet>
 <div class="pg" style="width: 100%; font-family: Inter, system-ui, sans-serif; color: #FFFFFF; background: #0D0C0B">
@@ -564,7 +585,7 @@ html{scroll-padding-top:70px}
 <div class="vd-stage">
 <div class="vd-card">
 <video class="vd-v" src="/_blob/498cb40b7d32b3a95f174cf08da09e7b" poster="/_blob/33aa168bb9d7159617bf0787cdc34a53" muted="" loop="" playsinline="" preload="auto" aria-label="Jak Modeck vzniká: svařování, ohýbání plechu, kompletace, skici, návrh na tabuli, konstrukce v SolidWorksu, broušení, lakování a hotový Modeck"></video>
-<div class="vd-txt"><p class="vd-k"><span class="vd-fl" role="img" aria-label="Česká vlajka"><span class="vd-fl-s" style="--i:0"></span><span class="vd-fl-s" style="--i:1"></span><span class="vd-fl-s" style="--i:2"></span><span class="vd-fl-s" style="--i:3"></span><span class="vd-fl-s" style="--i:4"></span><span class="vd-fl-s" style="--i:5"></span><span class="vd-fl-s" style="--i:6"></span><span class="vd-fl-s" style="--i:7"></span><span class="vd-fl-s" style="--i:8"></span><span class="vd-fl-s" style="--i:9"></span></span>Poctivě a lokálně</p><h2 class="vd-h">Celý Modeck vzniká v&nbsp;Česku</h2><p class="vd-p">Kov řežeme, ohýbáme a lakujeme na Moravě. Dubové desky brousíme a olejujeme ručně. Každý kus projde rukama lidí, kteří ho navrhli, a ne linkou na druhém konci světa.</p></div>
+<div class="vd-txt"><p class="vd-k"><span class="vd-fl" role="img" aria-label="Česká vlajka"><span class="vd-fl-s" style="--i:0"></span><span class="vd-fl-s" style="--i:1"></span><span class="vd-fl-s" style="--i:2"></span><span class="vd-fl-s" style="--i:3"></span><span class="vd-fl-s" style="--i:4"></span><span class="vd-fl-s" style="--i:5"></span><span class="vd-fl-s" style="--i:6"></span><span class="vd-fl-s" style="--i:7"></span><span class="vd-fl-s" style="--i:8"></span><span class="vd-fl-s" style="--i:9"></span></span>Poctivě a lokálně</p><h2 class="vd-h">Celý Modeck vzniká v&nbsp;Česku</h2><p class="vd-p">Kov řežeme, ohýbáme a lakujeme na Moravě. Dubové desky brousíme a olejujeme ručně. Každý kus projde rukama lidí, kteří ho navrhli, a ne linkou na druhém konci světa.</p><button type="button" class="yv-mini" data-yt="__YTID__" aria-label="Přehrát video Jak vznikl Modeck (5 minut)"><span class="yv-th"><img src="/_blob/568efadf5581408354d28b87d9de8f4f" alt="" loading="lazy"><span class="yv-pl" aria-hidden="true"></span></span><span class="yv-t"><small>Nové video · 5:10</small><b>Jak vznikl Modeck</b><span>Od nápadu po výrobu v Česku</span></span></button></div>
 <div class="vd-shade" aria-hidden="true"></div>
 <button type="button" class="vd-x" onClick="{{closeVid}}"><span class="vd-xi" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 18 18"><path d="M3 3 L15 15 M15 3 L3 15" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" fill="none"></path></svg></span>Zavřít video</button>
 </div>
@@ -664,6 +685,7 @@ html{scroll-padding-top:70px}
 <p style="margin: 0; font-size: 13px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: #8A5E3E">Kontakt</p>
 <h2 style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-size: 56px; line-height: 1.04; font-weight: 600; letter-spacing: -0.03em">Stav se za námi.</h2>
 <p style="margin: 0; font-size: 17px; line-height: 1.7; color: #3A3A3A">Nejsme korporát. Jsme lidi, co nesnáší bordel na stole. Chápeme, že modulární systém a magnetické vychytávky člověk nechce kupovat jako zajíce v pytli. Pracovní stůl je věc, kterou si potřebuješ osahat, vyzkoušet ten slastný pocit při docvaknutí magnetu a vidět všechno na vlastní oči. Stav se za námi do našeho pražského kanclu. Stačí dát předem vědět – uvaříme ti pořádné kafe, necháme tě MODECK otestovat ze všech úhlů a ty odejdeš s klidem na duši i čistou hlavou, že si pořizuješ workspace, který ti reálně změní každodenní fungování.</p>
+<button type="button" class="yv-big" data-yt="__YTID__" aria-label="Přehrát video Jak vznikl Modeck (5 minut)"><img src="/_blob/568efadf5581408354d28b87d9de8f4f" alt="Petr zacvakává magnetický držák s mobilem do lišty Modecku" loading="lazy"><span class="yv-pl" aria-hidden="true"></span><span class="yv-cap">Než přijdeš, pusť si, jak Modeck vznikal <i>· 5:10</i></span></button>
 </div>
 <form data-kontakt="1" style="flex: 1 1 440px; background: #FFFFFF; border-radius: 24px; padding: 36px; display: flex; flex-direction: column; gap: 16px">
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #3A3A3A">Jméno a příjmení *<input type="text" name="jmeno" required="" autocomplete="name" style="font: inherit; font-size: 15px; font-weight: 400; padding: 14px 16px; border: 1px solid #D9D4CE; border-radius: 12px; background: #FAF9F7"></label>
