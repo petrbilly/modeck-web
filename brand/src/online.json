@@ -1,5 +1,102 @@
 [
  {
+  "page": "online-co-je-modeck-karusel.html",
+  "title": "Co je Modeck · karusel",
+  "desc": "Co je Modeck a k čemu slouží v osmi slidech. Na konci pozvánka do konfigurátoru a na kafe do kanceláře v Praze 5.",
+  "cover": "assets/kampane-2/co-je-modeck-karusel/2_thumbnaily/obal_16x9_1920x1080.jpg",
+  "zip": "modeck-co-je-modeck-karusel.zip",
+  "all": [
+   "assets/kampane-2/co-je-modeck-karusel/3_karusely/karusel_4x5/karusel_4x5_1.jpg",
+   "assets/kampane-2/co-je-modeck-karusel/3_karusely/karusel_4x5/karusel_4x5_2.jpg",
+   "assets/kampane-2/co-je-modeck-karusel/3_karusely/karusel_4x5/karusel_4x5_3.jpg",
+   "assets/kampane-2/co-je-modeck-karusel/3_karusely/karusel_4x5/karusel_4x5_4.jpg",
+   "assets/kampane-2/co-je-modeck-karusel/3_karusely/karusel_4x5/karusel_4x5_5.jpg",
+   "assets/kampane-2/co-je-modeck-karusel/3_karusely/karusel_4x5/karusel_4x5_6.jpg",
+   "assets/kampane-2/co-je-modeck-karusel/3_karusely/karusel_4x5/karusel_4x5_7.jpg",
+   "assets/kampane-2/co-je-modeck-karusel/3_karusely/karusel_4x5/karusel_4x5_8.jpg",
+   "assets/kampane-2/co-je-modeck-karusel/3_karusely/LinkedIn_karusel_4x5.pdf",
+   "assets/kampane-2/co-je-modeck-karusel/2_thumbnaily/obal_16x9_1920x1080.jpg",
+   "assets/kampane-2/co-je-modeck-karusel/6_texty/texty-pro-site.txt"
+  ],
+  "bytes": 3261601,
+  "txt": "assets/kampane-2/co-je-modeck-karusel/6_texty/texty-pro-site.txt",
+  "items": [
+   {
+    "kind": "karusel",
+    "title": "Karusel na výšku",
+    "where": "Instagram, Facebook",
+    "dim": "1080 × 1350",
+    "note": "8 obrázků",
+    "zip": "modeck-co-je-modeck-karusel-karusel_4x5.zip",
+    "files": [
+     "assets/kampane-2/co-je-modeck-karusel/3_karusely/karusel_4x5/karusel_4x5_1.jpg",
+     "assets/kampane-2/co-je-modeck-karusel/3_karusely/karusel_4x5/karusel_4x5_2.jpg",
+     "assets/kampane-2/co-je-modeck-karusel/3_karusely/karusel_4x5/karusel_4x5_3.jpg",
+     "assets/kampane-2/co-je-modeck-karusel/3_karusely/karusel_4x5/karusel_4x5_4.jpg",
+     "assets/kampane-2/co-je-modeck-karusel/3_karusely/karusel_4x5/karusel_4x5_5.jpg",
+     "assets/kampane-2/co-je-modeck-karusel/3_karusely/karusel_4x5/karusel_4x5_6.jpg",
+     "assets/kampane-2/co-je-modeck-karusel/3_karusely/karusel_4x5/karusel_4x5_7.jpg",
+     "assets/kampane-2/co-je-modeck-karusel/3_karusely/karusel_4x5/karusel_4x5_8.jpg"
+    ],
+    "bytes": 1599100,
+    "open": [
+     "assets/kampane-2/co-je-modeck-karusel/3_karusely/karusel_4x5/karusel_4x5_1.jpg",
+     "assets/kampane-2/co-je-modeck-karusel/3_karusely/karusel_4x5/karusel_4x5_2.jpg",
+     "assets/kampane-2/co-je-modeck-karusel/3_karusely/karusel_4x5/karusel_4x5_3.jpg",
+     "assets/kampane-2/co-je-modeck-karusel/3_karusely/karusel_4x5/karusel_4x5_4.jpg",
+     "assets/kampane-2/co-je-modeck-karusel/3_karusely/karusel_4x5/karusel_4x5_5.jpg",
+     "assets/kampane-2/co-je-modeck-karusel/3_karusely/karusel_4x5/karusel_4x5_6.jpg",
+     "assets/kampane-2/co-je-modeck-karusel/3_karusely/karusel_4x5/karusel_4x5_7.jpg",
+     "assets/kampane-2/co-je-modeck-karusel/3_karusely/karusel_4x5/karusel_4x5_8.jpg"
+    ],
+    "thumb": "assets/kampane-2/co-je-modeck-karusel/_n/karusel_4x5.webp"
+   },
+   {
+    "kind": "karusel",
+    "title": "Karusel pro LinkedIn",
+    "where": "LinkedIn, nahrát jako dokument",
+    "dim": "1080 × 1350",
+    "note": "8 stran",
+    "file": "assets/kampane-2/co-je-modeck-karusel/3_karusely/LinkedIn_karusel_4x5.pdf",
+    "ext": "PDF",
+    "bytes": 1459404,
+    "open": [
+     "assets/kampane-2/co-je-modeck-karusel/3_karusely/karusel_4x5/karusel_4x5_1.jpg",
+     "assets/kampane-2/co-je-modeck-karusel/3_karusely/karusel_4x5/karusel_4x5_2.jpg",
+     "assets/kampane-2/co-je-modeck-karusel/3_karusely/karusel_4x5/karusel_4x5_3.jpg",
+     "assets/kampane-2/co-je-modeck-karusel/3_karusely/karusel_4x5/karusel_4x5_4.jpg",
+     "assets/kampane-2/co-je-modeck-karusel/3_karusely/karusel_4x5/karusel_4x5_5.jpg",
+     "assets/kampane-2/co-je-modeck-karusel/3_karusely/karusel_4x5/karusel_4x5_6.jpg",
+     "assets/kampane-2/co-je-modeck-karusel/3_karusely/karusel_4x5/karusel_4x5_7.jpg",
+     "assets/kampane-2/co-je-modeck-karusel/3_karusely/karusel_4x5/karusel_4x5_8.jpg"
+    ],
+    "thumb": "assets/kampane-2/co-je-modeck-karusel/_n/karusel_4x5.webp"
+   }
+  ],
+  "texts": [
+   {
+    "title": "Instagram a Facebook · karusel",
+    "sub": "3_karusely karusel_4x5 (8 slidů)",
+    "body": "Co je Modeck? 👉 Osm slidů a víš všechno.\nNení to stůl. Je to modulární základna, kterou postavíš na svůj stůl. Lišta po celé hraně, doplňky zasuneš, kam chceš a kolik chceš. Bez vrtání, bez šroubování, bez ničení desky.\n\n🖥️ Poskládej si ho v konfigurátoru na web.modeck.cz\n☕ Nebo přijď na kafe do Prahy 5 a vyzkoušej všechno naživo. Kafe je na nás.\nOdkaz na konfigurátor i kontakt najdeš v biu.\nVíce info na webu nebo v biu.\n\n#modeck #homeoffice #workspace #desksetup #ergonomie #vyrobenovcesku #pracovnimisto"
+   },
+   {
+    "title": "Facebook · karusel s odkazem",
+    "sub": "stejné slidy, na Facebooku přímý odkaz",
+    "body": "Co je Modeck? 👉 Osm slidů a víš všechno.\nNení to stůl. Je to modulární základna, kterou postavíš na svůj stůl. Doplňky zasuneš do lišty, kam chceš a kolik chceš.\n\n🖥️ Poskládej si ho online: https://web.modeck.cz/?utm_source=facebook&utm_medium=karusel&utm_campaign=co-je-modeck#konfigurator\n☕ Nebo přijď na kafe a vyzkoušej všechno naživo: Pekařská 621/7, Praha 5, po domluvě. Zvedne to Petr: +420 774 789 054. Kafe je na nás.\n\n#modeck #homeoffice #desksetup #vyrobenovcesku"
+   },
+   {
+    "title": "LinkedIn · karusel (dokument)",
+    "sub": "LinkedIn_karusel_4x5.pdf, název dokumentu: Co je Modeck",
+    "body": "Trávíte u stolu hodiny? Tohle je Modeck. 👇\nModulární základna, kterou postavíte na stávající stůl. Monitor ve výšce očí, mobil a tablet na magnetech, notebook bokem. Doplňky se zasouvají do lišty po celé hraně desky, bez vrtání a šroubování. Navrženo v Dánsku, vyrobeno v České republice.\n\nSestavu si poskládáte v konfigurátoru: https://web.modeck.cz/?utm_source=linkedin&utm_medium=karusel&utm_campaign=co-je-modeck#konfigurator\nNebo se zastavte v naší kanceláři v Praze 5 a vyzkoušejte si všechno naživo. Kafe je na nás.\n\n#modeck #homeoffice #ergonomie #vyrobenovcesku #b2b"
+   },
+   {
+    "title": "Popisky pro nevidomé (ALT)",
+    "sub": "k jednotlivým slidům",
+    "body": "1: Modeck s dubovou deskou, magnetickým mobilem a tabletem, nápis Co je Modeck?\n2: Samotná základna Modeck s dubovou deskou, nápis Není to stůl, je to základna.\n3: Detail hrany desky a lišty.\n4: Modeck s doplňky a ceník: držák na mobil 599 Kč, na tablet 699 Kč, boční držák na notebook 829 Kč, polička 999 Kč, systém od 5 399 Kč.\n5: Pracovní místo s Modeckem, monitorem, mobilem a tabletem.\n6: Sestava programátora s Modeckem a seznam: programátoři, grafici, architekti, tvůrci obsahu, home office.\n7: Konfigurátor na web.modeck.cz s vybranými doplňky.\n8: Petr na videohovoru na monitoru na Modecku, pozvánka na kafe do kanceláře v Praze 5."
+   }
+  ]
+ },
+ {
   "page": "online-jak-vznikl-karusel.html",
   "title": "Jak vznikl Modeck · karusel",
   "desc": "Příběh značky v osmi slidech: od dreamjobu přes skici a prototypy až po magnety. Poslední slide a story posílají na nový článek v biu.",
