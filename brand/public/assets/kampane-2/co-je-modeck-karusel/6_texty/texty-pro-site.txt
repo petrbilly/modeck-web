@@ -35,11 +35,11 @@ Nebo se zastavte v naší kanceláři v Praze 5 a vyzkoušejte si všechno naži
 
 POPISKY PRO NEVIDOMÉ (ALT)
 
-1: Modeck s dubovou deskou, magnetickým mobilem a tabletem, nápis Co je Modeck?
-2: Samotná základna Modeck s dubovou deskou, nápis Není to stůl, je to základna.
-3: Detail hrany desky a lišty.
-4: Modeck s doplňky a ceník: držák na mobil 599 Kč, na tablet 699 Kč, boční držák na notebook 829 Kč, polička 999 Kč, systém od 5 399 Kč.
-5: Pracovní místo s Modeckem, monitorem, mobilem a tabletem.
-6: Sestava programátora s Modeckem a seznam: programátoři, grafici, architekti, tvůrci obsahu, home office.
+1: Modeck s březovou překližkovou deskou, magnetickým mobilem, tabletem, notebookem a poličkou, nápis Co je Modeck?
+2: Samotná základna Modeck s deskou z březové překližky, nápis Není to stůl, je to základna.
+3: Ruka zacvakne magnetický držák na hranu desky z překližky.
+4: Modeck z překližky s držáky a ceník: držák na mobil 599 Kč, na tablet 699 Kč, boční držák na notebook 829 Kč, polička 999 Kč, systém od 5 399 Kč.
+5: Modeck z překližky s monitorem, mobilem, tabletem a poličkou s knihou.
+6: Petr přichytí mobil k Modecku, seznam: programátoři, grafici, architekti, tvůrci obsahu, home office.
 7: Konfigurátor na web.modeck.cz s vybranými doplňky.
 8: Petr na videohovoru na monitoru na Modecku, pozvánka na kafe do kanceláře v Praze 5.
