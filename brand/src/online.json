@@ -1,5 +1,124 @@
 [
  {
+  "page": "online-jak-vznikl-karusel.html",
+  "title": "Jak vznikl Modeck · karusel",
+  "desc": "Příběh značky v osmi slidech: od dreamjobu přes skici a prototypy až po magnety. Poslední slide a story posílají na nový článek v biu.",
+  "cover": "assets/kampane-2/jak-vznikl-karusel/2_thumbnaily/obal_16x9_1920x1080.jpg",
+  "zip": "modeck-jak-vznikl-karusel.zip",
+  "all": [
+   "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_1.jpg",
+   "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_2.jpg",
+   "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_3.jpg",
+   "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_4.jpg",
+   "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_5.jpg",
+   "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_6.jpg",
+   "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_7.jpg",
+   "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_8.jpg",
+   "assets/kampane-2/jak-vznikl-karusel/3_karusely/stories_9x16/stories_9x16_1.jpg",
+   "assets/kampane-2/jak-vznikl-karusel/3_karusely/LinkedIn_karusel_4x5.pdf",
+   "assets/kampane-2/jak-vznikl-karusel/2_thumbnaily/obal_16x9_1920x1080.jpg",
+   "assets/kampane-2/jak-vznikl-karusel/6_texty/texty-pro-site.txt"
+  ],
+  "bytes": 3265179,
+  "txt": "assets/kampane-2/jak-vznikl-karusel/6_texty/texty-pro-site.txt",
+  "items": [
+   {
+    "kind": "karusel",
+    "title": "Karusel na výšku",
+    "where": "Instagram, Facebook",
+    "dim": "1080 × 1350",
+    "note": "8 obrázků",
+    "zip": "modeck-jak-vznikl-karusel-karusel_4x5.zip",
+    "files": [
+     "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_1.jpg",
+     "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_2.jpg",
+     "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_3.jpg",
+     "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_4.jpg",
+     "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_5.jpg",
+     "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_6.jpg",
+     "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_7.jpg",
+     "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_8.jpg"
+    ],
+    "bytes": 1530359,
+    "open": [
+     "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_1.jpg",
+     "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_2.jpg",
+     "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_3.jpg",
+     "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_4.jpg",
+     "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_5.jpg",
+     "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_6.jpg",
+     "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_7.jpg",
+     "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_8.jpg"
+    ],
+    "thumb": "assets/kampane-2/jak-vznikl-karusel/_n/karusel_4x5.webp"
+   },
+   {
+    "kind": "karusel",
+    "title": "Karusel pro LinkedIn",
+    "where": "LinkedIn, nahrát jako dokument",
+    "dim": "1080 × 1350",
+    "note": "8 stran",
+    "file": "assets/kampane-2/jak-vznikl-karusel/3_karusely/LinkedIn_karusel_4x5.pdf",
+    "ext": "PDF",
+    "bytes": 1402399,
+    "open": [
+     "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_1.jpg",
+     "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_2.jpg",
+     "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_3.jpg",
+     "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_4.jpg",
+     "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_5.jpg",
+     "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_6.jpg",
+     "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_7.jpg",
+     "assets/kampane-2/jak-vznikl-karusel/3_karusely/karusel_4x5/karusel_4x5_8.jpg"
+    ],
+    "thumb": "assets/kampane-2/jak-vznikl-karusel/_n/karusel_4x5.webp"
+   },
+   {
+    "kind": "karusel",
+    "title": "Story",
+    "where": "Instagram a Facebook Stories",
+    "dim": "1080 × 1920",
+    "note": "1 obrázek",
+    "zip": "modeck-jak-vznikl-karusel-stories_9x16.zip",
+    "files": [
+     "assets/kampane-2/jak-vznikl-karusel/3_karusely/stories_9x16/stories_9x16_1.jpg"
+    ],
+    "bytes": 164285,
+    "open": [
+     "assets/kampane-2/jak-vznikl-karusel/3_karusely/stories_9x16/stories_9x16_1.jpg"
+    ],
+    "thumb": "assets/kampane-2/jak-vznikl-karusel/_n/stories_9x16.webp"
+   }
+  ],
+  "texts": [
+   {
+    "title": "Instagram a Facebook · karusel",
+    "sub": "3_karusely karusel_4x5 (8 slidů)",
+    "body": "Jak vznikl Modeck? V osmi slidech. 👉\nDreamjob, cesty, skici, designéři z Dánska, prototypy, které nefungovaly… a nakonec magnety. Cvak.\nCelý příběh i pětiminutové video najdeš v novém článku na blogu. Odkaz je v biu.\nVíce info na webu nebo v biu.\n\n#modeck #pribehznacky #vyrobenovcesku #homeoffice #workspace #desksetup #startup"
+   },
+   {
+    "title": "Facebook · karusel s odkazem",
+    "sub": "stejné slidy, na Facebooku přímý odkaz",
+    "body": "Jak vznikl Modeck? V osmi slidech. 👉\nDreamjob, cesty, skici, designéři z Dánska, prototypy, které nefungovaly… a nakonec magnety. Cvak.\nCelý příběh i pětiminutové video najdeš v novém článku na blogu:\nhttps://modeck.cz/blog/jak-vznikl-modeck-video?utm_source=facebook&utm_medium=karusel&utm_campaign=jak-vznikl-modeck\n\n#modeck #pribehznacky #vyrobenovcesku"
+   },
+   {
+    "title": "Instagram a Facebook · Stories",
+    "sub": "stories_9x16 – upozornění na nový článek v biu",
+    "body": "Samolepka s odkazem (spodní třetina je volná):\nhttps://modeck.cz/blog/jak-vznikl-modeck-video?utm_source=instagram&utm_medium=story&utm_campaign=jak-vznikl-modeck\nText samolepky: Číst článek"
+   },
+   {
+    "title": "LinkedIn · karusel (dokument)",
+    "sub": "LinkedIn_karusel_4x5.pdf, název dokumentu: Jak vznikl Modeck",
+    "body": "Jak vzniká český produkt od nápadu po výrobu? 👇\nOpustil jsem dreamjob v kreativní branži a dva a půl roku ladil jeden nápad: modulární systém, který postavíš na svůj stůl. Designéři z Dánska, desítky prototypů, které nefungovaly, a nakonec magnety, které všechno drží na svém místě.\nCelý příběh a pětiminutové video jsou na blogu:\nhttps://modeck.cz/blog/jak-vznikl-modeck-video?utm_source=linkedin&utm_medium=karusel&utm_campaign=jak-vznikl-modeck\n\n#modeck #startup #vyrobenovcesku #produktovydesign #homeoffice"
+   },
+   {
+    "title": "Popisky pro nevidomé (ALT)",
+    "sub": "k jednotlivým slidům",
+    "body": "1: Dřevěný prototyp Modecku s vypáleným logem, nápis Jak vznikl Modeck – nový článek na blogu.\n2: Střižna s monitory, Petr opustil dreamjob v kreativní branži.\n3: Skupina cestovatelů v horách u sedla Thorung La.\n4: Papírové skici pracovní plochy s nápisy bordel a modulár.\n5: Návrh Modecku v CAD programu.\n6: Ruka drží dřevěný prototyp desky.\n7: Petr přichytí mobil magnetickým držákem k liště Modecku.\n8: Tlačítko Nový článek – Jak vznikl Modeck z bia a Modeck s doplňky."
+   }
+  ]
+ },
+ {
   "page": "online-vylepsi-prostredi.html",
   "title": "Vylepši si svoje pracovní prostředí",
   "desc": "Modeck je modulární základna. Začneš základnou a doplňky přidáš, až budeš chtít.",

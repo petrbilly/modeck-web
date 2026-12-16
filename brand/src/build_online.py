@@ -228,18 +228,18 @@ def build(out):
         cnt = {k: sum(1 for i in c['items'] if i['kind'] == k) for k, _ in TABS}
         forms = {'video': ('videa', 'videí'), 'thumbnail': ('thumbnaily', 'thumbnailů'), 'karusel': ('karusely', 'karuselů'),
                  'animace': ('animace', 'animací'), 'banner': ('bannery', 'bannerů')}
-        tg = ''.join(f'<span>{cnt[k]} {forms[k][0 if cnt[k] < 5 else 1]}</span>' for k, _ in TABS) + '<span>Texty a titulky</span>'
+        tg = ''.join(f'<span>{cnt[k]} {forms[k][0 if cnt[k] < 5 else 1]}</span>' for k, _ in TABS if cnt[k]) + ('<span>Texty a titulky</span>' if c.get('srt') else '<span>Texty</span>')
         cards += f'''<a class="ca" href="{c['page']}"><img src="{e(c['cover'])}" alt=""><div><h2>{e(c['title'])}</h2><p>{e(c['desc'])}</p><div class="tg">{tg}</div><span class="b s">Otevřít kampaň →</span></div></a>'''
         chips = f'<button type="button" class="chip" data-k="vse" aria-pressed="true">Vše<i>{len(c["items"])}</i></button>' + ''.join(
-            f'<button type="button" class="chip" data-k="{k}" aria-pressed="false">{t}<i>{cnt[k]}</i></button>' for k, t in TABS)
+            f'<button type="button" class="chip" data-k="{k}" aria-pressed="false">{t}<i>{cnt[k]}</i></button>' for k, t in TABS if cnt[k])
         texts = ''.join(f'<details{" open" if n == 0 else ""}><summary><b>{e(t["title"])}</b><small>{e(t["sub"])}</small></summary><div><pre>{e(t["body"])}</pre><button type="button" class="b s" data-copy>Kopírovat</button></div></details>'
                         for n, t in enumerate(c['texts']))
-        body = f'''<section class="hero"><div><a class="back" href="online.html">← Všechny kampaně</a><h1>{e(c['title'])}</h1><p class="lead">{e(c['desc'])} Najeď myší na video a přehraje se náhled, kliknutím otevřeš formát ve velkém.</p></div>
+        body = f'''<section class="hero"><div><a class="back" href="online.html">← Všechny kampaně</a><h1>{e(c['title'])}</h1><p class="lead">{e(c['desc'])} {'Najeď myší na video a přehraje se náhled, kliknutím' if any(i['kind'] == 'video' for i in c['items']) else 'Kliknutím na náhled'} otevřeš formát ve velkém.</p></div>
 <div class="acts"><button type="button" class="b" data-zip="{e(c['zip'])}" data-files="{jattr(c['all'])}">{DL}Stáhnout vše · {round(c['bytes'] / 1e6)} MB</button><a class="b o" href="#texty">Texty pro agenturu</a></div></section>
 <div class="bar"><div class="chips" role="group" aria-label="Filtr formátů">{chips}</div><div class="seg" role="group" aria-label="Zobrazení"><button type="button" data-view="grid" aria-pressed="true">{IC_GRID}Dlaždice</button><button type="button" data-view="rows" aria-pressed="false">{IC_ROWS}Řádky</button></div></div>
 <div class="grid">{''.join(item(i, c) for i in c['items'])}</div>
-<section class="txt" id="texty"><div class="hd"><div><h2>Texty pro agenturu</h2><p class="lead" style="margin-top:10px">Připravené pro každou síť. Klikni na Kopírovat a vlož.</p></div><div class="acts"><button type="button" class="b s" data-copyall>Kopírovat všechny texty</button><a class="b s o" href="{e(c['txt'])}" download>{DL}Texty TXT</a><a class="b s o" href="{e(c['srt'])}" download>{DL}Titulky SRT</a></div></div>{texts}
-<p class="lead" style="font-size:15px;margin-top:22px">Hudba ve videu: {e(c['music'])}</p></section>
+<section class="txt" id="texty"><div class="hd"><div><h2>Texty pro agenturu</h2><p class="lead" style="margin-top:10px">Připravené pro každou síť. Klikni na Kopírovat a vlož.</p></div><div class="acts"><button type="button" class="b s" data-copyall>Kopírovat všechny texty</button><a class="b s o" href="{e(c['txt'])}" download>{DL}Texty TXT</a>{f'<a class="b s o" href="{e(c["srt"])}" download>{DL}Titulky SRT</a>' if c.get('srt') else ''}</div></div>{texts}
+{f'<p class="lead" style="font-size:15px;margin-top:22px">Hudba ve videu: {e(c["music"])}</p>' if c.get('music') else ''}</section>
 <dialog aria-label="Náhled formátu"><div class="lb"><div class="st"></div><span class="cp"></span><div class="acts"><button type="button" class="b s o pr">← Předchozí</button><button type="button" class="b s o nx">Další →</button><a class="b s dl" download>{DL}Stáhnout</a><button type="button" class="b s o cl">Zavřít</button></div></div></dialog>'''
         open(os.path.join(out, c['page']), 'w', encoding='utf-8').write(page(c['title'], body))
         print('OK', c['page'])
