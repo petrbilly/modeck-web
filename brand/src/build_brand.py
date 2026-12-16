@@ -88,10 +88,7 @@ mountDC(Component, document.getElementById('tpl'), document.getElementById('app'
 </body>
 </html>
 '''
-    hotovo = menu.vloz(sub(page), ACTIVE[name])
-    if fn == 'index.html':  # zvoneček se žádostmi o přístup (jen pro Petra), viz src/zvonek.js
-        hotovo = hotovo.replace('</body>', '<script src="/zvonek.js" defer></script>\n</body>', 1)
-    open(os.path.join(out, fn), 'w', encoding='utf-8').write(hotovo)
+    open(os.path.join(out, fn), 'w', encoding='utf-8').write(menu.vloz(sub(page), ACTIVE[name]))
     print('OK', fn)
 
 shutil.copy(os.path.join(repo, 'src', 'runtime.js'), os.path.join(out, 'runtime.js'))

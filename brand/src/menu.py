@@ -3,6 +3,10 @@ build_brand.py (stránky z návrhu), build_online.py (kampaně) i Přehled a Pub
 
 LOGO = '/assets/ostatni/modeck-logo-tmave.svg'
 
+import hashlib, os
+# verze zvonečku podle obsahu (aby prohlížeč po změně nenačítal starý soubor)
+ZVONEK_V = hashlib.sha1(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'zvonek.js'), 'rb').read()).hexdigest()[:8]
+
 # (klíč, popisek, adresa) – None = nadpis skupiny
 NAV = [
     ('', 'Úvod', '/'),
@@ -89,6 +93,8 @@ def html(active):
 
 
 def vloz(page, active):
-    """Vloží menu do hotové stránky: CSS do <head>, HTML hned za <body>."""
+    """Vloží menu do hotové stránky: CSS do <head>, HTML hned za <body>,
+    zvoneček se žádostmi o přístup (jen pro Petra, src/zvonek.js) před </body>."""
     page = page.replace('</head>', f'<style>{CSS}</style>\n</head>', 1)
+    page = page.replace('</body>', f'<script src="/zvonek.js?v={ZVONEK_V}" defer></script>\n</body>', 1)
     return page.replace('<body>', '<body>\n' + html(active), 1)

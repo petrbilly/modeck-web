@@ -1,4 +1,4 @@
-/* Zvoneček na úvodu brand manuálu: žádosti pomocníků o přístup do interní části.
+/* Zvoneček u loga v levém menu brand manuálu (na mobilu v horní liště): žádosti pomocníků o přístup do interní části.
  * Ukáže se jen Petrovi – po přihlášení hlavním heslem dostane prohlížeč příznak modeck_spravce=1
  * (bez tajemství, skutečné oprávnění hlídá API /prehled/api/pristupy). Ostatní návštěvníci nic nenačítají. */
 (function () {
@@ -7,12 +7,13 @@
 
   var css = document.createElement('style');
   css.textContent = [
-    '.zv{position:fixed;top:18px;right:22px;z-index:60;font-family:Inter,system-ui,sans-serif;color:#111}.zv *{box-sizing:border-box}',
-    '.zv-b{position:relative;width:48px;height:48px;border-radius:50%;border:1px solid #E4DED7;background:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 20px rgba(17,17,17,.10);color:#111}',
-    '.zv-b:hover{border-color:#C89D7C}.zv-b svg{width:22px;height:22px}',
+    '.zv{position:absolute;top:18px;right:12px;z-index:60;font-family:Inter,system-ui,sans-serif;color:#111}.zv *{box-sizing:border-box}',
+    '.mnu-top .zv{position:static;margin:0 10px 0 auto}.mnu-top .zv .zv-b{display:grid;padding:0;min-height:0;gap:0;width:40px;height:40px;border:1px solid #E4DED7;border-radius:50%;background:#fff}',
+    '.zv-b{position:relative;width:40px;height:40px;border-radius:50%;border:1px solid #E4DED7;background:#fff;display:grid;place-items:center;cursor:pointer;color:#111}',
+    '.zv-b:hover{border-color:#C89D7C;background:#F4F0EB}.zv-b svg{width:20px;height:20px}',
     '.zv-b.ma svg{animation:zvh 1.2s ease 2;transform-origin:50% 8%}@keyframes zvh{0%,100%{transform:rotate(0)}20%{transform:rotate(14deg)}40%{transform:rotate(-12deg)}60%{transform:rotate(8deg)}80%{transform:rotate(-4deg)}}',
-    '.zv-n{position:absolute;top:-5px;right:-5px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:#B4443A;color:#fff;font:600 11.5px/18px Inter,sans-serif;text-align:center;border:2px solid #fff}',
-    '.zv-p{position:absolute;top:58px;right:0;width:min(400px,calc(100vw - 28px));max-height:min(640px,calc(100vh - 100px));overflow:auto;background:#fff;border:1px solid #E4DED7;border-radius:18px;box-shadow:0 24px 60px rgba(17,17,17,.16);padding:18px}',
+    '.zv-n{position:absolute;top:-5px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#B4443A;color:#fff;font:600 11px/16px Inter,sans-serif;text-align:center;border:2px solid #fff}',
+    '.zv-p{position:fixed;top:72px;left:16px;z-index:70;width:min(400px,calc(100vw - 28px));max-height:calc(100vh - 96px);overflow:auto;background:#fff;border:1px solid #E4DED7;border-radius:18px;box-shadow:0 24px 60px rgba(17,17,17,.16);padding:18px}',
     '.zv-p h2{font:600 18px/1.2 "Inter Tight",Inter,sans-serif;margin:0 0 4px;letter-spacing:-.01em}',
     '.zv-p h3{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#8C8680;margin:18px 0 8px}',
     '.zv-s{color:#6B6660;font-size:13.5px;margin:0}',
@@ -25,7 +26,7 @@
     '.zv-i{font-size:13px;margin-top:8px;color:#2F6B3A}.zv-i.e{color:#B4443A}.zv-i input{width:100%;margin-top:6px;font:12px ui-monospace,monospace;padding:8px;border:1px solid #D9D4CE;border-radius:8px}',
     '.zv-o{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:13px;color:#6B6660}.zv-o code{flex:1;font:12.5px ui-monospace,monospace;background:#F6F4F1;padding:8px 10px;border-radius:8px;color:#111;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
     '.zv :focus-visible{outline:3px solid #C89D7C;outline-offset:2px}',
-    '@media (max-width:900px){.zv{top:8px;right:104px}.zv-b{width:44px;height:44px;box-shadow:none}.zv-p{position:fixed;top:68px;left:14px;right:14px;width:auto}}',
+    '@media (max-width:900px){.zv-p{top:68px;left:14px;right:14px;width:auto}}',
     '@media (prefers-reduced-motion:reduce){.zv-b.ma svg{animation:none}}'
   ].join('');
   document.head.appendChild(css);
@@ -34,7 +35,11 @@
   var el = document.createElement('div');
   el.className = 'zv';
   el.innerHTML = '<button type="button" class="zv-b" aria-expanded="false" aria-controls="zv-p">' + BELL + '</button><div class="zv-p" id="zv-p" role="dialog" aria-label="Žádosti o přístup" hidden></div>';
-  document.body.appendChild(el);
+  var mnu = document.querySelector('.mnu'), top = document.querySelector('.mnu-top');
+  if (!mnu) return;
+  var uzky = matchMedia('(max-width:900px)');
+  var umisti = function () { if (uzky.matches && top) top.insertBefore(el, top.querySelector('button')); else mnu.appendChild(el); };
+  umisti(); uzky.addEventListener('change', umisti);
   var btn = el.querySelector('.zv-b'), panel = el.querySelector('.zv-p');
 
   var e = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
