@@ -14,7 +14,8 @@
    "assets/karusely-1/je-to-jedno/karusel_4x5/Modeck_karusel_je-to-jedno_04_4x5.jpg",
    "assets/karusely-1/je-to-jedno/video/Modeck_karusel_je-to-jedno_video-s-hudbou_1080x1920.mp4",
    "assets/karusely-1/je-to-jedno/hudba/Anton-Vlasov_Current_usek-karusel.mp3",
-   "assets/karusely-1/je-to-jedno/texty/texty-karusel-je-to-jedno.txt"
+   "assets/karusely-1/je-to-jedno/texty/texty-karusel-je-to-jedno.txt",
+   "assets/karusely-1/je-to-jedno/2_thumbnaily/thumbnail_Shorts-Reels-TikTok_1080x1920.jpg"
   ],
   "txt": "assets/karusely-1/je-to-jedno/texty/texty-karusel-je-to-jedno.txt",
   "srt": "",
@@ -105,7 +106,7 @@
     "body": "Slide 1: Tři portréty – střihač s nůžkami, fotograf s fotoaparátem a právník v saku, nápis Jsi střihač, fotograf, právník, nebo…? (ve videu 9:16 se portréty hýbou)\nSlide 2: Pracovní místo s Modeckem a monitorem v tmavém studiu, nápis Je to vlastně jedno. Pokud chceš skvělé pracovní prostředí, listuj dál.\nSlide 3: Konfigurátor Modecku s výběrem desky, doplňků a cenou, nápis Poskládej si svůj Modeck.\nSlide 4: Modeck s březovou deskou a monitorem na stole, nápis Prostor, který pracuje s tebou, a tlačítko Poskládej si svůj Modeck."
    }
   ],
-  "bytes": 5437069
+  "bytes": 5648941
  },
  {
   "page": "karusel-jak-to-zacalo.html",
@@ -123,9 +124,10 @@
    "assets/karusely-1/jak-to-zacalo/karusel_4x5/Modeck_karusel_jak-to-zacalo_06_4x5.jpg",
    "assets/karusely-1/jak-to-zacalo/video/Modeck_karusel_jak-to-zacalo_video-s-hudbou_1080x1920.mp4",
    "assets/karusely-1/jak-to-zacalo/hudba/Echo-LaRoux_Autumn-in-London_usek-karusel.mp3",
-   "assets/karusely-1/jak-to-zacalo/texty/texty-karusel-jak-to-zacalo.txt"
+   "assets/karusely-1/jak-to-zacalo/texty/texty-karusel-jak-to-zacalo.txt",
+   "assets/karusely-1/jak-to-zacalo/2_thumbnaily/thumbnail_Shorts-Reels-TikTok_1080x1920.jpg"
   ],
-  "bytes": 7690536,
+  "bytes": 7845368,
   "txt": "assets/karusely-1/jak-to-zacalo/texty/texty-karusel-jak-to-zacalo.txt",
   "srt": "",
   "items": [
