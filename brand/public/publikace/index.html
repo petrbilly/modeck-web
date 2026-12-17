@@ -109,6 +109,14 @@ textarea{min-height:190px;resize:vertical;line-height:1.55}textarea:focus,input:
 .mat{display:grid;grid-template-columns:1fr;gap:16px}.mat.dva{grid-template-columns:1fr 1fr}@media(max-width:700px){.mat.dva{grid-template-columns:1fr}}
 .mat .drop{min-height:118px;display:flex;flex-direction:column;justify-content:center}
 .mat [hidden]{display:none!important}.obal .f{margin-top:14px}.obal .f img{aspect-ratio:auto;max-height:240px;object-fit:contain;background:#111}
+.bmd{border:0;border-radius:16px;padding:0;width:min(1100px,94vw);max-height:90vh;box-shadow:0 30px 80px rgba(0,0,0,.3)}.bmd::backdrop{background:rgba(17,17,17,.55)}
+.bmh{position:sticky;top:0;background:#fff;padding:18px 22px 12px;border-bottom:1px solid var(--l);display:flex;flex-wrap:wrap;gap:10px;align-items:center;z-index:1}
+.bmh h2{font:800 20px/1.2 'Inter Tight',Inter,sans-serif;margin:0 auto 0 0}.bmh input{max-width:260px;padding:9px 12px;border:1px solid #c9c9c9;border-radius:9px}
+.bmb{padding:16px 22px 22px}.bmg{font:800 13px/1 'Inter Tight',Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--g2);margin:18px 0 10px}
+.bml{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.bmi{border:1px solid var(--l);border-radius:12px;overflow:hidden;background:#fff;cursor:pointer;text-align:left;padding:0;display:flex;flex-direction:column}.bmi:hover,.bmi:focus-visible{border-color:var(--k)}
+.bmi .im{aspect-ratio:4/5;background:#1a1816 center/cover no-repeat;position:relative}.bmi .im span{position:absolute;left:6px;top:6px;background:rgba(255,255,255,.92);border-radius:99px;font:700 11px/1 Inter,sans-serif;padding:4px 8px}
+.bmi .tx{padding:8px 10px 10px}.bmi b{display:block;font:700 13px/1.25 Inter,sans-serif}.bmi small{color:var(--g);font-size:12px}
 </style><style>
 :root{--mw:248px}
 body{padding-left:var(--mw)}
@@ -159,7 +167,7 @@ body{padding-left:var(--mw)}
  </div><p class="hint" id="fmth"></p>
 </section>
 
-<section class="card" aria-labelledby="h1"><div class="h"><b>02</b><h2 id="h1">Materiál</h2><span id="mh"></span></div>
+<section class="card" aria-labelledby="h1"><div class="h"><b>02</b><h2 id="h1">Materiál</h2><span id="mh"></span><button class="btn o s" id="bmbtn" type="button" style="align-self:center">Vybrat z brand manuálu</button></div>
  <div class="mat" id="mat">
   <div><div class="drop" id="drop" role="button" tabindex="0" aria-describedby="dropi"><strong id="dropt">Přetáhni sem video nebo fotky</strong><small id="dropi">nebo klikni a vyber · MP4, MOV, JPG, PNG, WebP</small></div>
    <div class="files" id="files"></div></div>
@@ -202,6 +210,7 @@ body{padding-left:var(--mw)}
  <section class="card" id="kal"><div class="h"><h2>Kalendář</h2><span id="kaln"></span></div><div id="cal"></div><ul class="pl" id="pl"><li class="empty" style="display:block">Načítám…</li></ul></section>
 </aside></div>
 
+<dialog class="bmd" id="bmd" aria-labelledby="bmt"><div class="bmh"><h2 id="bmt">Vybrat z brand manuálu</h2><input type="search" id="bmq" placeholder="Hledat…" aria-label="Hledat"><div class="seg" id="bmf" role="group" aria-label="Skupina"><button data-g="" aria-pressed="true">Vše</button><button data-g="Reels" aria-pressed="false">Reels</button><button data-g="Karusely" aria-pressed="false">Karusely</button><button data-g="Online kampaně" aria-pressed="false">Online kampaně</button></div><button class="btn o s" id="bmx" type="button">Zavřít</button></div><div class="bmb" id="bml"><p class="empty">Načítám…</p></div></dialog>
 <script>
 const SIT={instagram:{n:'Instagram',c:'#C13584',z:'IG'},facebook:{n:'Facebook',c:'#1877F2',z:'FB'},youtube:{n:'YouTube',c:'#FF0000',z:'YT'}};
 const TYPY={reel:{n:'Reel / Short',s:['instagram','facebook','youtube']},prispevek:{n:'Příspěvek',s:['instagram','facebook']},story:{n:'Story',s:['instagram','facebook']},video:{n:'Video na YouTube',s:['youtube','facebook']}};
@@ -501,8 +510,8 @@ function sleduj(){clearTimeout(sledovani);const b=S.prispevky.filter(p=>p.stav==
 setInterval(()=>{if(!document.hidden)nactiPrispevky()},120e3);
 window.addEventListener('beforeunload',e=>{if(S.soubory.some(s=>s.stav==='nahrávám')||S.odesila){e.preventDefault();e.returnValue=''}});
 /* Předvyplnění z brand manuálu (tlačítko Publikovat na stránce Reels): materiál se stáhne z brand manuálu a nahraje jako by ho přetáhl uživatel. */
-async function predvyplnit(){try{const q=JSON.parse(localStorage.getItem('modeck:propagovat')||'null');if(q&&Date.now()-(q.t||0)<6e5){location.href='/publikace/reklama/';return}}catch{}let d;try{d=JSON.parse(localStorage.getItem('modeck:publikovat')||'null')}catch{}
- if(!d||!(d.url||(d.urls&&d.urls.length))||Date.now()-(d.t||0)>6*36e5)return;try{localStorage.removeItem('modeck:publikovat')}catch{}
+async function predvyplnit(dd){let d=dd;if(!d){try{const q=JSON.parse(localStorage.getItem('modeck:propagovat')||'null');if(q&&Date.now()-(q.t||0)<6e5){location.href='/publikace/reklama/';return}}catch{}try{d=JSON.parse(localStorage.getItem('modeck:publikovat')||'null')}catch{}
+ if(!d||!(d.url||(d.urls&&d.urls.length))||Date.now()-(d.t||0)>6*36e5)return;try{localStorage.removeItem('modeck:publikovat')}catch{}}
  S.zdroj=d.zdroj||null;const t=TYPY[d.typ]?d.typ:'reel';document.querySelector(`[data-typ="${t}"]`).click();
  tx.value=d.text||'';$('#ytn').value=(d.ytNazev||'').slice(0,100);S.texty={};for(const k in (d.texty||{}))if(d.texty[k])S.texty[k]=d.texty[k];
  const n=$('#zdrojn');n.hidden=false;n.innerHTML=`<b>Z brand manuálu:</b> ${esc(d.nazev||'materiál')}. Načítám soubor…`;
@@ -514,5 +523,16 @@ async function predvyplnit(){try{const q=JSON.parse(localStorage.getItem('modeck
   n.innerHTML=`<b>Z brand manuálu:</b> ${esc(d.nazev||'materiál')}. Text je předvyplněný a čas je nastavený na doporučený. Zkontroluj to a naplánuj.${esc(ob)}`;
  }catch(e){n.innerHTML=`<b>Soubor se nepodařilo načíst</b> (${esc(e.message)}). Stáhni ho v brand manuálu a přetáhni sem.`}
  vse()}
+/* Výběr materiálu přímo z brand manuálu (katalog /publikace/zdroje.json generuje build_zdroje.py). */
+let BM=null,bmG='';const bmd=$('#bmd');
+function bmKresli(){const q=$('#bmq').value.trim().toLowerCase(),L=(BM||[]).filter(z=>(!bmG||z.skupina===bmG)&&(!q||(z.nazev+' '+(z.popis||'')).toLowerCase().includes(q)));
+ if(!BM){$('#bml').innerHTML='<p class="empty">Načítám…</p>';return}if(!L.length){$('#bml').innerHTML='<p class="empty">Nic nenalezeno.</p>';return}
+ const sk={};L.forEach((z,i)=>{(sk[z.skupina]=sk[z.skupina]||[]).push(z)});
+ $('#bml').innerHTML=Object.keys(sk).map(g=>`<p class="bmg">${esc(g)}</p><div class="bml">`+sk[g].map(z=>`<button type="button" class="bmi" data-i="${BM.indexOf(z)}"><div class="im" style="background-image:url('${esc(z.thumb||'')}')"><span>${esc(TYPY[z.typ]?TYPY[z.typ].n:z.typ)}</span></div><div class="tx"><b>${esc(z.nazev)}</b><small>${esc(z.popis||'')}</small></div></button>`).join('')+'</div>').join('');
+ document.querySelectorAll('.bmi').forEach(b=>b.onclick=()=>bmVyber(BM[+b.dataset.i]))}
+async function bmOtevri(){bmd.showModal();if(!BM){try{const r=await fetch('/publikace/zdroje.json',{credentials:'same-origin',cache:'no-store'});BM=await r.json()}catch(e){$('#bml').innerHTML=`<p class="warn">Katalog se nepodařilo načíst (${esc(e.message)}).</p>`;return}}bmKresli()}
+function bmVyber(z){bmd.close();if(S.soubory.some(s=>s.stav==='nahrávám'))return;S.soubory.slice().forEach(odebrat);odebratObal();predvyplnit({...z.pub,t:Date.now()})}
+$('#bmbtn').onclick=bmOtevri;$('#bmx').onclick=()=>bmd.close();$('#bmq').oninput=bmKresli;bmd.onclick=e=>{if(e.target===bmd)bmd.close()};
+document.querySelectorAll('#bmf button').forEach(b=>b.onclick=()=>{bmG=b.dataset.g;document.querySelectorAll('#bmf button').forEach(x=>x.setAttribute('aria-pressed',x===b));bmKresli()});
 nactiUcty();nactiPrispevky();predvyplnit();
 </script></body></html>

@@ -102,6 +102,9 @@ build_online.build(out)
 import build_karusely  # sekce Karusely, viz src/build_karusely.py
 build_karusely.build(out)
 
+import build_zdroje  # katalog materiálů pro Publikaci (Vybrat z brand manuálu), viz src/build_zdroje.py
+build_zdroje.build(out)
+
 import build_utm  # UTM pro agenturu, viz src/build_utm.py
 build_utm.build(out)
 
