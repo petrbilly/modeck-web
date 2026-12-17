@@ -8,11 +8,17 @@ const KANAL = 'UClLiNNtWy9qYYbwgll69tLg';
 const RSS = 'https://www.youtube.com/feeds/videos.xml?channel_id=' + KANAL;
 const SHOP = 'https://xmjjsu-hx.myshopify.com/api/2026-10/graphql.json';
 const SHOP_TOKEN = '200c8872ba288896e205e1132fd0d432'; // veřejný Storefront token (je vidět v HTML modeck.cz)
-const CACHE_KLIC = 'https://bio.modeck.cz/__novinky-v1';
+const CACHE_KLIC = 'https://bio.modeck.cz/__novinky-v2';
 const CACHE_S = 600;      // 10 min
 const CACHE_CHYBA_S = 60; // když zdroj neodpoví, zkusit znovu za minutu
 
 const DEN = 86400000;
+
+// Připnuté video: neveřejné (skryté) video v RSS kanálu není, proto ho doplníme ručně.
+// Zobrazí se, dokud na kanálu nevyjde novější dlouhé video. Starší verze (NAHRAZUJE) se v seznamu vymění za něj.
+// 17. 12. 2026: „Jak vznikl Modeck“ v17 (https://youtu.be/-q7zrqKKumE) místo v13 (Bx3e6HMugDA).
+const PRIPNUTE = { id: '-q7zrqKKumE', nazev: 'Jak vznikl Modeck', datum: '2026-12-16T12:00:00+00:00', short: false };
+const NAHRAZUJE = ['Bx3e6HMugDA'];
 export const NOVE_DNI = 14;     // kolik dní se video počítá do kolečka u ikony YouTube
 export const CERSTVE_DNI = 30;  // kolik dní svítí štítek „Nové video“ / „Nový článek“
 
@@ -65,7 +71,9 @@ export async function nactiNovinky(ctx) {
 
   const [v, c] = await Promise.allSettled([videa(), clanek()]);
   const chyby = [v, c].filter((x) => x.status === 'rejected').map((x) => String(x.reason?.message || x.reason));
-  const vsechna = v.status === 'fulfilled' ? v.value : [];
+  let vsechna = (v.status === 'fulfilled' ? v.value : []).filter((x) => x.id !== PRIPNUTE.id && !NAHRAZUJE.includes(x.id));
+  vsechna.push(PRIPNUTE);
+  vsechna.sort((a, b) => b.datum.localeCompare(a.datum));
   const data = {
     nacteno: new Date().toISOString(),
     videa: vsechna.slice(0, 15).map(({ id, datum, short }) => ({ id, datum, short })),
