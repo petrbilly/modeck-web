@@ -119,6 +119,15 @@ helmet += '''
 @media (prefers-reduced-motion:reduce){.kolecko::after{animation:none;display:none}}
 </style>'''
 
+# Tlačítko „Hledáme tebe“ v menu bliká (pulzuje bílá ↔ dub se září), aby si ho lidi všimli.
+hacek(r'<a class="btn" (href="https://modeck\.cz/pro-influencery")', r'<a class="btn blik" \1', 'tlačítko Hledáme tebe')
+helmet += '''
+<style>
+.blik{position:relative;animation:blik 1.6s ease-in-out infinite}
+@keyframes blik{0%,100%{background-color:#FFFFFF;box-shadow:0 0 0 0 rgba(200,157,124,0)}50%{background-color:#C89D7C;box-shadow:0 0 14px 2px rgba(200,157,124,.75)}}
+@media (prefers-reduced-motion:reduce){.blik{animation:none;background-color:#C89D7C!important}}
+</style>'''
+
 # Kolečko: ukázat jen videa, která člověk ještě neviděl (klik na ikonu YouTube nebo kartu videa).
 KOLECKO = '''<script>
 (function () {

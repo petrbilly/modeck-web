@@ -47,6 +47,11 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
 @keyframes kolecko{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.9)}}
 @media (prefers-reduced-motion:reduce){.kolecko::after{animation:none;display:none}}
 </style>
+<style>
+.blik{position:relative;animation:blik 1.6s ease-in-out infinite}
+@keyframes blik{0%,100%{background-color:#FFFFFF;box-shadow:0 0 0 0 rgba(200,157,124,0)}50%{background-color:#C89D7C;box-shadow:0 0 14px 2px rgba(200,157,124,.75)}}
+@media (prefers-reduced-motion:reduce){.blik{animation:none;background-color:#C89D7C!important}}
+</style>
 </head>
 <body>
 <div style="position: relative; width: 100%; max-width: 480px; margin: 0 auto; min-height: 100vh; min-height: 100dvh; overflow: hidden; box-sizing: border-box; background: #111111; color: #FFFFFF; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column">
@@ -92,7 +97,7 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
 <a class="btn" href="https://modeck.cz/obchod" style="flex: 1 1 auto; display: flex; align-items: center; justify-content: center; text-align: center; min-height: 40px; padding: 0 3px; box-sizing: border-box; border-radius: 8px; white-space: nowrap; background: #C89D7C; color: #111111; text-decoration: none; font-size: 10px; line-height: 1; font-weight: 700; text-transform: uppercase">E-shop</a>
 <a class="btn" href="https://web.modeck.cz/" style="flex: 1 1 auto; display: flex; align-items: center; justify-content: center; text-align: center; min-height: 40px; padding: 0 3px; box-sizing: border-box; border-radius: 8px; white-space: nowrap; background: #FFFFFF; color: #111111; text-decoration: none; font-size: 10px; line-height: 1; font-weight: 700; text-transform: uppercase">Konfigurátor</a>
 <a class="btn" href="https://modeck.cz/o-nas" style="flex: 1 1 auto; display: flex; align-items: center; justify-content: center; text-align: center; min-height: 40px; padding: 0 3px; box-sizing: border-box; border-radius: 8px; white-space: nowrap; background: #FFFFFF; color: #111111; text-decoration: none; font-size: 10px; line-height: 1; font-weight: 700; text-transform: uppercase">Co je Modeck</a>
-<a class="btn" href="https://modeck.cz/pro-influencery" style="flex: 1 1 auto; display: flex; align-items: center; justify-content: center; text-align: center; min-height: 40px; padding: 0 3px; box-sizing: border-box; border-radius: 8px; white-space: nowrap; background: #FFFFFF; color: #111111; text-decoration: none; font-size: 10px; line-height: 1; font-weight: 700; text-transform: uppercase">Hledáme tebe</a>
+<a class="btn blik" href="https://modeck.cz/pro-influencery" style="flex: 1 1 auto; display: flex; align-items: center; justify-content: center; text-align: center; min-height: 40px; padding: 0 3px; box-sizing: border-box; border-radius: 8px; white-space: nowrap; background: #FFFFFF; color: #111111; text-decoration: none; font-size: 10px; line-height: 1; font-weight: 700; text-transform: uppercase">Hledáme tebe</a>
 </nav>
 
 <!-- ===== 4. DLAŽDICE NOVINEK ===== -->
