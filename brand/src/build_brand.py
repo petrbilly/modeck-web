@@ -99,6 +99,9 @@ shutil.copy(os.path.join(repo, 'public', 'assets', 'modeck-piktogram.svg'), os.p
 import build_online  # sekce Online (kampaně), viz src/build_online.py
 build_online.build(out)
 
+import build_karusely  # sekce Karusely, viz src/build_karusely.py
+build_karusely.build(out)
+
 import build_utm  # UTM pro agenturu, viz src/build_utm.py
 build_utm.build(out)
 

@@ -1,0 +1,116 @@
+[
+ {
+  "page": "karusel-jak-to-zacalo.html",
+  "title": "Jak to všechno začalo",
+  "desc": "Příběh Modecku v šesti slidech podle videa „Jak to vše začalo“: od dreamjobu přes skici a prototypy až k magnetům. Poslední slide vede na článek na blogu.",
+  "music": "Echo LaRoux – Autumn in London (stejná skladba jako ve videu), licence Artlist",
+  "cover": "assets/karusely-1/jak-to-zacalo/karusel_4x5/Modeck_karusel_jak-to-zacalo_01_4x5.jpg",
+  "zip": "modeck-karusel-jak-to-zacalo.zip",
+  "all": [
+   "assets/karusely-1/jak-to-zacalo/karusel_4x5/Modeck_karusel_jak-to-zacalo_01_4x5.jpg",
+   "assets/karusely-1/jak-to-zacalo/karusel_4x5/Modeck_karusel_jak-to-zacalo_02_4x5.jpg",
+   "assets/karusely-1/jak-to-zacalo/karusel_4x5/Modeck_karusel_jak-to-zacalo_03_4x5.jpg",
+   "assets/karusely-1/jak-to-zacalo/karusel_4x5/Modeck_karusel_jak-to-zacalo_04_4x5.jpg",
+   "assets/karusely-1/jak-to-zacalo/karusel_4x5/Modeck_karusel_jak-to-zacalo_05_4x5.jpg",
+   "assets/karusely-1/jak-to-zacalo/karusel_4x5/Modeck_karusel_jak-to-zacalo_06_4x5.jpg",
+   "assets/karusely-1/jak-to-zacalo/video/Modeck_karusel_jak-to-zacalo_video-s-hudbou_1080x1350.mp4",
+   "assets/karusely-1/jak-to-zacalo/hudba/Echo-LaRoux_Autumn-in-London_usek-karusel.mp3",
+   "assets/karusely-1/jak-to-zacalo/texty/texty-karusel-jak-to-zacalo.txt"
+  ],
+  "bytes": 8381649,
+  "txt": "assets/karusely-1/jak-to-zacalo/texty/texty-karusel-jak-to-zacalo.txt",
+  "srt": "",
+  "items": [
+   {
+    "kind": "karusel",
+    "title": "Karusel na výšku",
+    "where": "Instagram, Facebook, LinkedIn",
+    "dim": "1080 × 1350",
+    "note": "6 obrázků",
+    "zip": "modeck-karusel-jak-to-zacalo_4x5.zip",
+    "files": [
+     "assets/karusely-1/jak-to-zacalo/karusel_4x5/Modeck_karusel_jak-to-zacalo_01_4x5.jpg",
+     "assets/karusely-1/jak-to-zacalo/karusel_4x5/Modeck_karusel_jak-to-zacalo_02_4x5.jpg",
+     "assets/karusely-1/jak-to-zacalo/karusel_4x5/Modeck_karusel_jak-to-zacalo_03_4x5.jpg",
+     "assets/karusely-1/jak-to-zacalo/karusel_4x5/Modeck_karusel_jak-to-zacalo_04_4x5.jpg",
+     "assets/karusely-1/jak-to-zacalo/karusel_4x5/Modeck_karusel_jak-to-zacalo_05_4x5.jpg",
+     "assets/karusely-1/jak-to-zacalo/karusel_4x5/Modeck_karusel_jak-to-zacalo_06_4x5.jpg"
+    ],
+    "bytes": 1313106,
+    "open": [
+     "assets/karusely-1/jak-to-zacalo/karusel_4x5/Modeck_karusel_jak-to-zacalo_01_4x5.jpg",
+     "assets/karusely-1/jak-to-zacalo/karusel_4x5/Modeck_karusel_jak-to-zacalo_02_4x5.jpg",
+     "assets/karusely-1/jak-to-zacalo/karusel_4x5/Modeck_karusel_jak-to-zacalo_03_4x5.jpg",
+     "assets/karusely-1/jak-to-zacalo/karusel_4x5/Modeck_karusel_jak-to-zacalo_04_4x5.jpg",
+     "assets/karusely-1/jak-to-zacalo/karusel_4x5/Modeck_karusel_jak-to-zacalo_05_4x5.jpg",
+     "assets/karusely-1/jak-to-zacalo/karusel_4x5/Modeck_karusel_jak-to-zacalo_06_4x5.jpg"
+    ],
+    "thumb": "assets/karusely-1/jak-to-zacalo/_n/karusel_4x5.webp"
+   },
+   {
+    "kind": "video",
+    "title": "Karusel jako video s hudbou",
+    "where": "Instagram, Facebook, LinkedIn",
+    "dim": "1080 × 1350",
+    "note": "26 s · se zvukem",
+    "file": "assets/karusely-1/jak-to-zacalo/video/Modeck_karusel_jak-to-zacalo_video-s-hudbou_1080x1350.mp4",
+    "ext": "MP4",
+    "bytes": 6244770,
+    "open": [
+     "assets/karusely-1/jak-to-zacalo/video/Modeck_karusel_jak-to-zacalo_video-s-hudbou_1080x1350.mp4"
+    ],
+    "preview": "assets/karusely-1/jak-to-zacalo/_n/v4x5.mp4",
+    "thumb": "assets/karusely-1/jak-to-zacalo/_n/v4x5.webp"
+   },
+   {
+    "kind": "hudba",
+    "title": "Hudba z videa",
+    "where": "Echo LaRoux – Autumn in London",
+    "dim": "MP3 · 26 s",
+    "note": "−14 LUFS",
+    "file": "assets/karusely-1/jak-to-zacalo/hudba/Echo-LaRoux_Autumn-in-London_usek-karusel.mp3",
+    "ext": "MP3",
+    "bytes": 821805,
+    "open": [
+     "assets/karusely-1/jak-to-zacalo/video/Modeck_karusel_jak-to-zacalo_video-s-hudbou_1080x1350.mp4"
+    ],
+    "thumb": "assets/karusely-1/jak-to-zacalo/_n/hudba.webp"
+   }
+  ],
+  "utm": "jak-to-zacalo",
+  "cil": "https://modeck.cz/blog/jak-vznikl-modeck-video",
+  "datum": "17. 12. 2026",
+  "texts": [
+   {
+    "title": "Instagram a Facebook · karusel",
+    "sub": "Instagram, s dovětkem a hashtagy",
+    "body": "Jak to všechno začalo? 👉\nDreamjob, cesty po světě, papírové skici, designér z Dánska, prototypy, které nefungovaly… a pak magnety. Cvak. Povedlo se.\nVlastně je to celé hrozně jednoduché. Jenže to trvalo dva a půl roku.\nCelý příběh i pětiminutové video najdeš na blogu. Odkaz je v biu.\nVíce info na webu nebo v biu.\n\n#modeck #pribehznacky #vyrobenovcesku #homeoffice #workspace #desksetup #startup"
+   },
+   {
+    "title": "Instagram a Facebook · Reels",
+    "sub": "text k videu s hudbou",
+    "body": "Jak to všechno začalo? 👉\nDreamjob, cesty po světě, papírové skici, designér z Dánska, prototypy, které nefungovaly… a pak magnety. Cvak. Povedlo se.\nVlastně je to celé hrozně jednoduché. Jenže to trvalo dva a půl roku.\nCelý příběh i pětiminutové video najdeš na blogu. Odkaz je v biu.\nVíce info na webu nebo v biu.\n\n#modeck #pribehznacky #vyrobenovcesku #homeoffice #workspace #desksetup #startup"
+   },
+   {
+    "title": "Facebook",
+    "sub": "s odkazem na blog (UTM)",
+    "body": "Jak to všechno začalo? 👉\nDreamjob, cesty po světě, papírové skici, designér z Dánska, prototypy, které nefungovaly… a pak magnety. Cvak. Povedlo se.\nVlastně je to celé hrozně jednoduché. Jenže to trvalo dva a půl roku.\nCelý příběh i pětiminutové video:\nhttps://modeck.cz/blog/jak-vznikl-modeck-video?utm_source=facebook&utm_medium=karusel&utm_campaign=jak-to-zacalo\n\n#modeck #pribehznacky #vyrobenovcesku"
+   },
+   {
+    "title": "LinkedIn · karusel (dokument)",
+    "sub": "s odkazem na blog (UTM)",
+    "body": "Jak to všechno začalo? Dva a půl roku od nápadu k hotovému produktu – v šesti slidech.\nCelý příběh: https://modeck.cz/blog/jak-vznikl-modeck-video?utm_source=linkedin&utm_medium=karusel&utm_campaign=jak-to-zacalo"
+   },
+   {
+    "title": "Hudba",
+    "sub": "jak přidat hudbu ke karuselu",
+    "body": "Na Instagramu přidej ke karuselu hudbu přímo v aplikaci (Přidat hudbu → Echo LaRoux – Autumn in London), nebo zveřejni video s hudbou.\nSoubor MP3 je úsek 26 s ze stejné skladby, která hraje ve videu „Jak to vše začalo“. Licence Artlist."
+   },
+   {
+    "title": "Popisky pro nevidomé (ALT)",
+    "sub": "6 slidů",
+    "body": "Slide 1: Petr sedí u stolu a tužkou kreslí první skici Modecku, nápis Jak to všechno začalo.\nSlide 2: Skupina cestovatelů v horách u sedla Thorung La a nástěnné hodiny, nápis Nejdražší komodita je čas.\nSlide 3: Papírové skici s nápisy pracovní plocha, bordel a modulár, nápis Míň bordelu, víc prostoru.\nSlide 4: Testování prvního prototypu v zasedačce, nápis Krásné, ale nefungovalo to.\nSlide 5: Magnetický držák se zacvakává do lišty, nápis Pak přišly magnety. Cvak.\nSlide 6: Hotový Modeck s březovou deskou a dvěma držáky, nápis Povedlo se. Tohle je Modeck. a tlačítko Přečti si celý příběh."
+   }
+  ]
+ }
+]

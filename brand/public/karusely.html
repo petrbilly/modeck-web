@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modeck – brand manuál · Karusely</title>
+<meta name="description" content="Online kampaně Modeck: videa, thumbnaily, karusely, bannery a texty ke stažení.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#F6F4F1;color:#111111;font-family:Inter,system-ui,sans-serif;line-height:1.55}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid #C89D7C;outline-offset:3px}
+.top{background:rgba(13,12,11,.96);border-bottom:1px solid #E4DED7;padding:16px 48px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:16px;text-decoration:none}.brand img{height:30px;display:block}
+.brand span{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#6B6660;border-left:1px solid #D9D4CE;padding-left:16px}
+.top nav{display:flex;flex-wrap:wrap;gap:4px}
+.top nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;text-decoration:none;font-size:15px;font-weight:500;color:#5A5550}
+.top nav a:hover,.top nav a[aria-current=page]{background:#ECE7E1;color:#111111}.top nav a[aria-current=page]{font-weight:600}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;border:0;background:#C89D7C;color:#111;font-weight:600;font-size:16px;text-decoration:none}
+.b:hover{background:#D9B293}.b.o{background:transparent;color:#111111;box-shadow:inset 0 0 0 1.5px #111111}.b.o:hover{background:#ECE7E1}
+.b.s{min-height:44px;padding:0 18px;font-size:14px}.b[disabled]{opacity:.7;cursor:wait}
+.wrap{max-width:1344px;margin:0 auto;padding:0 48px 88px}
+h1,h2,h3{font-family:'Inter Tight',Inter,sans-serif;font-weight:600;letter-spacing:-.025em;margin:0;text-wrap:balance}
+h1{font-size:clamp(42px,6vw,72px);line-height:1;letter-spacing:-.035em}.ey{font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#8A5E3E;margin:0}
+.lead{margin:0;font-size:18px;line-height:1.6;color:#5A5550;max-width:680px}
+.hero{padding:64px 0 36px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:28px}.hero>div:first-child{display:flex;flex-direction:column;gap:16px;max-width:760px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.back{display:inline-flex;gap:8px;align-items:center;text-decoration:none;font-weight:600;font-size:15px;color:#8A5E3E;min-height:44px}
+.bar{position:sticky;top:0;z-index:5;background:rgba(246,244,241,.94);backdrop-filter:blur(10px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #E4DED7}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #D9D4CE;background:transparent;font-weight:600;font-size:14px}
+.chip i{font-style:normal;opacity:.65;margin-left:6px}.chip:hover{border-color:#C89D7C}.chip[aria-pressed=true]{background:#C89D7C;border-color:#C89D7C;color:#111}
+.seg{display:flex;padding:4px;gap:4px;border-radius:999px;background:#FFFFFF;border:1px solid #E4DED7}.seg button{display:inline-flex;gap:8px;align-items:center;min-height:38px;padding:0 16px;border:0;border-radius:999px;background:transparent;font-weight:600;font-size:14px}.seg button[aria-pressed=true]{background:#C89D7C;color:#111}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px;padding-top:28px}
+.it{background:#FFFFFF;border:1px solid #E4DED7;border-radius:22px;overflow:hidden;display:flex;flex-direction:column}.it[hidden]{display:none}
+.pv{position:relative;display:flex;align-items:center;justify-content:center;height:340px;padding:22px;background:#ECE7E1;border:0;width:100%}
+.pv img,.pv video{max-width:100%;max-height:100%;border-radius:8px;display:block;box-shadow:0 10px 34px rgba(0,0,0,.45)}
+.pv video{position:absolute;inset:22px;width:calc(100% - 44px);height:calc(100% - 44px);object-fit:contain;box-shadow:none;opacity:0;transition:opacity .25s}.pv video.on{opacity:1}
+.pv .k{position:absolute;top:14px;left:14px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.92);color:#111111;font-size:12px;font-weight:700;z-index:2}@media(max-width:900px){.bar{top:60px}}
+.pv .pl{position:absolute;width:60px;height:60px;border-radius:50%;background:#C89D7C;color:#111;display:flex;align-items:center;justify-content:center;transition:opacity .2s}.pv:hover .pl{opacity:0}
+.tx{padding:20px 20px 22px;display:flex;flex-direction:column;gap:5px;flex:1}.tx h3{font-size:19px;letter-spacing:-.01em}.tx p{margin:0;font-size:14px;color:#5A5550}.tx .m{font-size:13px;color:#6B6660;margin-bottom:12px}.tx .b{margin-top:auto;align-self:flex-start}
+.grid.rows{grid-template-columns:1fr;gap:10px}.rows .it{flex-direction:row;align-items:stretch;border-radius:18px}.rows .pv{width:170px;height:120px;padding:12px;flex:none}.rows .pv .k,.rows .pv .pl{display:none}.rows .pv video{display:none}.rows .tx{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 24px;padding:14px 22px}.rows .tx h3{flex:1 1 210px}.rows .tx p{flex:1 1 220px}.rows .tx .m{margin:0;flex:0 1 190px}.rows .tx .b{margin:0;align-self:center}
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:26px}
+.bdg{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;padding:6px 14px 6px 12px;border-radius:999px;background:#E3F5E8;border:1px solid #9FD9B0;color:#17703A;font-size:14px;font-weight:700;line-height:1.2}.bdg:before{content:'';width:8px;height:8px;border-radius:50%;background:#22A653;box-shadow:0 0 0 3px rgba(34,166,83,.2)}
+.ca{background:#FFFFFF;border:1px solid #E4DED7;border-radius:26px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column}.ca>img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}.ca:hover{border-color:#C89D7C}
+.ca div{padding:26px 28px 28px;display:flex;flex-direction:column;gap:12px}.ca h2{font-size:32px;line-height:1.05}.ca p{margin:0;color:#5A5550}.ca .tg{padding:0;flex-direction:row;flex-wrap:wrap;gap:6px}.tg span{padding:5px 12px;border-radius:999px;background:#ECE7E1;font-size:13px;font-weight:600;color:#4A4540}.ca .b{align-self:flex-start;margin-top:8px}
+.txt{padding-top:72px;scroll-margin-top:20px}.txt .hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px}.txt h2{font-size:clamp(32px,4vw,46px)}
+details{background:#FFFFFF;border:1px solid #E4DED7;border-radius:18px;margin-bottom:10px}summary{list-style:none;cursor:pointer;padding:18px 24px;display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline}summary::-webkit-details-marker{display:none}summary b{font-family:'Inter Tight',Inter,sans-serif;font-size:19px;font-weight:600}summary small{font-size:14px;color:#6B6660}summary::after{content:"+";margin-left:auto;font-size:24px;line-height:1;color:#8A5E3E}details[open] summary::after{content:"–"}
+details>div{padding:0 24px 24px}pre{margin:0 0 16px;white-space:pre-wrap;overflow-wrap:anywhere;font:400 15px/1.65 Inter,sans-serif;color:#4A4540;max-width:760px}
+footer{border-top:1px solid #E4DED7;padding:40px 48px;font-size:14px;color:#6B6660}footer>div{max-width:1248px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px}footer img{height:26px}footer a{font-weight:600;color:#8A5E3E}
+dialog{border:0;padding:0;background:transparent;color:#111111;max-width:96vw;max-height:96vh;overflow:visible}dialog::backdrop{background:rgba(8,7,6,.93)}
+.lb{display:flex;flex-direction:column;align-items:center;gap:16px}.lb img,.lb video{max-width:92vw;max-height:76vh;border-radius:14px;display:block;background:#000}.lb .acts{justify-content:center}
+@media(max-width:760px){.top,.wrap,footer{padding-left:20px;padding-right:20px}.hero{padding-top:36px}.bar{position:static}.rows .it{flex-direction:column}.rows .pv{width:100%;height:180px}.acts .b{flex:1 1 auto}}
+.bt{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}.tx .bt .b{margin:0}.b.pb{background:#111111;color:#FFFFFF}.b.pb:hover{background:#2A2724}
+.sb{position:absolute;top:14px;right:14px;z-index:2;display:flex;flex-direction:column;align-items:flex-end;gap:6px}.sr2{display:none;flex-wrap:wrap;gap:6px}
+.bd{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;font:700 12px Inter,sans-serif;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.bd.ok{background:#DDF5E8;color:#067A43}.bd.pl{background:#FFE7CC;color:#9A4A00}.bd.er{background:#FFE1E1;color:#B1080E}
+.rows .sb{display:none}.rows .tx{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,.8fr) auto;align-items:center;gap:8px 22px}.rows .tx h3,.rows .tx p,.rows .tx .m{flex:none;margin:0}.rows .sr2{display:flex;grid-column:1/4;grid-row:2}.rows .sr2:empty{display:none}.rows .tx .bt,.rows .tx>.b{grid-column:4;grid-row:1/span 2;margin:0;justify-self:end;flex-wrap:nowrap}
+@media(max-width:1100px){.rows .tx{grid-template-columns:minmax(0,1fr) auto}.rows .tx p,.rows .tx .m{grid-column:1}.rows .sr2{grid-column:1;grid-row:auto}.rows .tx .bt,.rows .tx>.b{grid-column:2;grid-row:1/span 4}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.it[data-k=hudba] .pv{background:#1A1816}.cg{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),420px))}.ca>img{aspect-ratio:4/5!important;max-height:none!important}</style>
+<style>
+:root{--mw:248px}
+body{padding-left:var(--mw)}
+.mnu{position:fixed;inset:0 auto 0 0;width:var(--mw);z-index:50;display:flex;flex-direction:column;background:#FFFFFF;border-right:1px solid #E4DED7;font-family:Inter,system-ui,sans-serif;box-sizing:border-box;padding:22px 14px 18px;overflow-y:auto}
+.mnu *{box-sizing:border-box}
+.mnu .br{display:flex;flex-direction:column;gap:8px;padding:4px 10px 22px;text-decoration:none}
+.mnu .br img{height:24px;width:auto;align-self:flex-start;display:block}
+.mnu .br span{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#8A5E3E}
+.mnu nav{display:flex;flex-direction:column;gap:2px;flex:1}
+.mnu .sk{margin:16px 10px 6px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#8C8680;display:flex;align-items:center;gap:6px}
+.mnu .sk svg{width:12px;height:12px}
+.mnu nav a{position:relative;display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:10px;text-decoration:none;font-size:15px;font-weight:500;color:#3F3A35}
+.mnu nav a:hover{background:#F4F0EB;color:#111111}
+.mnu nav a[aria-current=page]{background:#F1EBE4;color:#111111;font-weight:600}
+.mnu nav a[aria-current=page]::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:3px;background:#C89D7C}
+.mnu nav a.sub{min-height:0;padding:7px 12px 7px 24px;margin-left:12px;border-left:1px solid #E4DED7;border-radius:0 10px 10px 0;flex-direction:column;align-items:flex-start;gap:1px;font-size:14px}
+.mnu nav a.sub small{font-size:11.5px;font-weight:400;color:#8C8680;line-height:1.3}
+.mnu nav a.sub[aria-current=page]::before{top:6px;bottom:6px;left:-1px}
+.mnu nav a.rod{font-weight:600;color:#111111}
+.mnu .ft{display:flex;flex-direction:column;gap:8px;padding:18px 4px 0}
+.mnu .shop{display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;border-radius:999px;background:#C89D7C;color:#111111;text-decoration:none;font-size:14px;font-weight:600}
+.mnu .shop:hover{background:#D9B293}
+.mnu .ft .wl{font-size:13px;color:#6B6660;text-decoration:none;padding:0 8px}.mnu .ft .wl:hover{color:#111111}
+.mnu-top{display:none}
+.mnu a:focus-visible,.mnu-top button:focus-visible{outline:3px solid #C89D7C;outline-offset:2px}
+@media (max-width:900px){
+ body{padding-left:0;padding-top:60px}
+ .mnu-top{display:flex;position:fixed;inset:0 0 auto 0;height:60px;z-index:51;align-items:center;justify-content:space-between;padding:0 16px;background:rgba(255,255,255,.96);border-bottom:1px solid #E4DED7;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+ .mnu-top img{height:22px;display:block}
+ .mnu-top button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid #D9D4CE;border-radius:999px;background:#FFFFFF;font:600 14px Inter,sans-serif;color:#111111;cursor:pointer}
+ .mnu{top:60px;transform:translateX(-100%);transition:transform .25s ease;box-shadow:0 20px 50px rgba(17,17,17,.12)}
+ body.mnu-on .mnu{transform:none}
+}
+@media (prefers-reduced-motion:reduce){.mnu{transition:none}}
+</style>
+</head>
+<body>
+<div class="mnu-top"><a href="/" aria-label="Modeck – úvod brand manuálu"><img src="/assets/ostatni/modeck-logo-tmave.svg" alt="Modeck"></a><button type="button" aria-expanded="false" aria-controls="mnu" onclick="var o=document.body.classList.toggle('mnu-on');this.setAttribute('aria-expanded',o)">Menu</button></div><aside class="mnu" id="mnu"><a class="br" href="/" aria-label="Modeck – úvod brand manuálu"><img src="/assets/ostatni/modeck-logo-tmave.svg" alt="Modeck"><span>Brand manuál</span></a><nav aria-label="Sekce brand manuálu"><a href="/">Úvod</a><div class="sk">Značka</div><a href="/logo.html">Logo a barvy</a><div class="sk">Kampaně</div><a href="/online.html">Online kampaně</a><a href="/reels.html">Reels</a><a href="/karusely.html" aria-current="page">Karusely</a><a href="/utm.html">UTM pro agenturu</a><div class="sk">Obsah</div><a href="/fotky.html">Fotky</a><a href="/videa.html">Videa</a><a href="/kontakt.html">Kontakt</a><div class="sk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Interní</div><a href="/prehled/">Přehled webu</a><a href="/publikace/">Publikace na sítě</a><a class="sub" href="/publikace/">Publikování na sítě<small>Instagram · Facebook · YouTube · LinkedIn</small></a><a class="sub" href="/publikace/reklama/">Nová reklama Meta<small>Facebook a Instagram</small></a><a class="sub" href="/publikace/reklama-google/">Nová reklama Google Ads<small>Vyhledávání · Performance Max · Demand Gen</small></a><a class="sub" href="/publikace/kampane/">Správa kampaní<small>zapnout, pozastavit, rozpočet · Meta i Google</small></a><a class="sub" href="/publikace/pruvodce/">Průvodce kampaněmi<small>co Meta a Google nabízí · struktura pro Modeck</small></a></nav><div class="ft"><a class="shop" href="https://www.modeck.cz" target="_blank" rel="noopener">E-shop ↗</a><a class="wl" href="https://web.modeck.cz" target="_blank" rel="noopener">web.modeck.cz ↗</a></div></aside>
+<main class="wrap">
+<section class="hero"><div><p class="ey">03 · Kampaně</p><h1>Karusely</h1><p class="lead">Karusely pro Instagram, Facebook a LinkedIn. U každého najdeš slidy, video s hudbou, samotnou hudbu a texty k příspěvku.</p></div></section>
+<div class="cg"><a class="ca" href="karusel-jak-to-zacalo.html"><img src="assets/karusely-1/jak-to-zacalo/karusel_4x5/Modeck_karusel_jak-to-zacalo_01_4x5.jpg" alt=""><div><p style="font-size:13px;font-weight:600;color:#8A5E3E">17. 12. 2026</p><h2>Jak to všechno začalo</h2><p>Příběh Modecku v šesti slidech podle videa „Jak to vše začalo“: od dreamjobu přes skici a prototypy až k magnetům. Poslední slide vede na článek na blogu.</p><div class="tg"><span>6 obrázků</span><span>Video s hudbou</span><span>Hudba MP3</span><span>Texty</span></div><span class="b s">Otevřít karusel →</span></div></a></div>
+</main>
+<footer><div><img src="assets/ostatni/modeck-logo-tmave.svg" alt="Modeck"><span>Modeck, s.r.o. · Pekařská 621/7, Praha 5 · +420 774 789 054 · petr@modeck.cz</span><a href="https://www.modeck.cz" target="_blank" rel="noopener">www.modeck.cz ↗</a></div></footer>
+
+</body>
+</html>

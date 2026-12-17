@@ -11,6 +11,7 @@ NAV = [
     (None, 'Kampaně', None),
     ('online', 'Online kampaně', '/online.html'),
     ('reels', 'Reels', '/reels.html'),
+    ('karusely', 'Karusely', '/karusely.html'),
     ('utm', 'UTM pro agenturu', '/utm.html'),
     (None, 'Obsah', None),
     ('fotky', 'Fotky', '/fotky.html'),
