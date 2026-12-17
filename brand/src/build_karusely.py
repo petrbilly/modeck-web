@@ -34,7 +34,7 @@ def build(out):
     for c in data:
         cnt = {k: sum(1 for i in c['items'] if i['kind'] == k) for k, _ in TABS}
         slidu = next((i['note'] for i in c['items'] if i['kind'] == 'karusel'), '')
-        tg = ''.join(f'<span>{t}</span>' for t in (slidu, 'Video s hudbou' if cnt['video'] else '', 'Hudba MP3' if cnt['hudba'] else '', 'Texty') if t)
+        tg = ''.join(f'<span>{t}</span>' for t in (slidu, 'Video 9:16 s hudbou' if cnt['video'] else '', 'Hudba MP3' if cnt['hudba'] else '', 'Texty') if t)
         cards += (f'<a class="ca" href="{c["page"]}"><img src="{e(c["cover"])}" alt="">'
                   f'<div><p style="font-size:13px;font-weight:600;color:#8A5E3E">{e(c.get("datum", ""))}</p><h2>{e(c["title"])}</h2><p>{e(c["desc"])}</p>'
                   f'<div class="tg">{tg}</div><span class="b s">Otevřít karusel →</span></div></a>')

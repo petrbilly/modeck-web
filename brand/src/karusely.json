@@ -2,7 +2,7 @@
  {
   "page": "karusel-jak-to-zacalo.html",
   "title": "Jak to všechno začalo",
-  "desc": "Příběh Modecku v šesti slidech podle videa „Jak to vše začalo“: od dreamjobu přes skici a prototypy až k magnetům. Poslední slide vede na článek na blogu.",
+  "desc": "Příběh Modecku v šesti slidech podle videa „Jak to vše začalo“: od dreamjobu přes skici a prototypy až k magnetům. Dva formáty: karusel 4:5 bez hudby do feedu a video karusel 9:16 s hudbou do Reels. Poslední slide vede na článek na blogu.",
   "music": "Echo LaRoux – Autumn in London (stejná skladba jako ve videu), licence Artlist",
   "cover": "assets/karusely-1/jak-to-zacalo/karusel_4x5/Modeck_karusel_jak-to-zacalo_01_4x5.jpg",
   "zip": "modeck-karusel-jak-to-zacalo.zip",
@@ -13,11 +13,11 @@
    "assets/karusely-1/jak-to-zacalo/karusel_4x5/Modeck_karusel_jak-to-zacalo_04_4x5.jpg",
    "assets/karusely-1/jak-to-zacalo/karusel_4x5/Modeck_karusel_jak-to-zacalo_05_4x5.jpg",
    "assets/karusely-1/jak-to-zacalo/karusel_4x5/Modeck_karusel_jak-to-zacalo_06_4x5.jpg",
-   "assets/karusely-1/jak-to-zacalo/video/Modeck_karusel_jak-to-zacalo_video-s-hudbou_1080x1350.mp4",
+   "assets/karusely-1/jak-to-zacalo/video/Modeck_karusel_jak-to-zacalo_video-s-hudbou_1080x1920.mp4",
    "assets/karusely-1/jak-to-zacalo/hudba/Echo-LaRoux_Autumn-in-London_usek-karusel.mp3",
    "assets/karusely-1/jak-to-zacalo/texty/texty-karusel-jak-to-zacalo.txt"
   ],
-  "bytes": 8381649,
+  "bytes": 7690536,
   "txt": "assets/karusely-1/jak-to-zacalo/texty/texty-karusel-jak-to-zacalo.txt",
   "srt": "",
   "items": [
@@ -49,18 +49,18 @@
    },
    {
     "kind": "video",
-    "title": "Karusel jako video s hudbou",
-    "where": "Instagram, Facebook, LinkedIn",
-    "dim": "1080 × 1350",
+    "title": "Video karusel s hudbou",
+    "where": "Instagram a Facebook Reels, Stories, TikTok, YouTube Shorts",
+    "dim": "1080 × 1920",
     "note": "26 s · se zvukem",
-    "file": "assets/karusely-1/jak-to-zacalo/video/Modeck_karusel_jak-to-zacalo_video-s-hudbou_1080x1350.mp4",
+    "file": "assets/karusely-1/jak-to-zacalo/video/Modeck_karusel_jak-to-zacalo_video-s-hudbou_1080x1920.mp4",
     "ext": "MP4",
-    "bytes": 6244770,
+    "bytes": 5553657,
     "open": [
-     "assets/karusely-1/jak-to-zacalo/video/Modeck_karusel_jak-to-zacalo_video-s-hudbou_1080x1350.mp4"
+     "assets/karusely-1/jak-to-zacalo/video/Modeck_karusel_jak-to-zacalo_video-s-hudbou_1080x1920.mp4"
     ],
-    "preview": "assets/karusely-1/jak-to-zacalo/_n/v4x5.mp4",
-    "thumb": "assets/karusely-1/jak-to-zacalo/_n/v4x5.webp"
+    "preview": "assets/karusely-1/jak-to-zacalo/_n/v9x16.mp4",
+    "thumb": "assets/karusely-1/jak-to-zacalo/_n/v9x16.webp"
    },
    {
     "kind": "hudba",
@@ -72,7 +72,7 @@
     "ext": "MP3",
     "bytes": 821805,
     "open": [
-     "assets/karusely-1/jak-to-zacalo/video/Modeck_karusel_jak-to-zacalo_video-s-hudbou_1080x1350.mp4"
+     "assets/karusely-1/jak-to-zacalo/video/Modeck_karusel_jak-to-zacalo_video-s-hudbou_1080x1920.mp4"
     ],
     "thumb": "assets/karusely-1/jak-to-zacalo/_n/hudba.webp"
    }
@@ -88,7 +88,7 @@
    },
    {
     "title": "Instagram a Facebook · Reels",
-    "sub": "text k videu s hudbou",
+    "sub": "text k video karuselu 9:16 s hudbou",
     "body": "Jak to všechno začalo? 👉\nDreamjob, cesty po světě, papírové skici, designér z Dánska, prototypy, které nefungovaly… a pak magnety. Cvak. Povedlo se.\nVlastně je to celé hrozně jednoduché. Jenže to trvalo dva a půl roku.\nCelý příběh i pětiminutové video najdeš na blogu. Odkaz je v biu.\nVíce info na webu nebo v biu.\n\n#modeck #pribehznacky #vyrobenovcesku #homeoffice #workspace #desksetup #startup"
    },
    {
@@ -104,7 +104,7 @@
    {
     "title": "Hudba",
     "sub": "jak přidat hudbu ke karuselu",
-    "body": "Na Instagramu přidej ke karuselu hudbu přímo v aplikaci (Přidat hudbu → Echo LaRoux – Autumn in London), nebo zveřejni video s hudbou.\nSoubor MP3 je úsek 26 s ze stejné skladby, která hraje ve videu „Jak to vše začalo“. Licence Artlist."
+    "body": "Karusel 4:5 do feedu je bez hudby. Do Reels dej video karusel 9:16 – hudba už je v něm.\nSoubor MP3 je úsek 26 s ze stejné skladby, která hraje ve videu „Jak to vše začalo“. Licence Artlist."
    },
    {
     "title": "Popisky pro nevidomé (ALT)",
