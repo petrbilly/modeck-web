@@ -1,5 +1,113 @@
 [
  {
+  "page": "karusel-je-to-jedno.html",
+  "title": "Je to vlastně jedno",
+  "desc": "Střihač, fotograf, právník – na profesi nezáleží, na pracovním prostředí ano. Čtyři slidy od Patrikových rolí přes konfigurátor až k CTA na modeck.cz. Dva formáty: karusel 4:5 bez hudby do feedu a video karusel 9:16 s hudbou do Reels.",
+  "music": "Anton Vlasov – Current (závěr skladby), licence Artlist",
+  "datum": "17. 12. 2026",
+  "cover": "assets/karusely-1/je-to-jedno/karusel_4x5/Modeck_karusel_je-to-jedno_01_4x5.jpg",
+  "zip": "modeck-karusel-je-to-jedno.zip",
+  "all": [
+   "assets/karusely-1/je-to-jedno/karusel_4x5/Modeck_karusel_je-to-jedno_01_4x5.jpg",
+   "assets/karusely-1/je-to-jedno/karusel_4x5/Modeck_karusel_je-to-jedno_02_4x5.jpg",
+   "assets/karusely-1/je-to-jedno/karusel_4x5/Modeck_karusel_je-to-jedno_03_4x5.jpg",
+   "assets/karusely-1/je-to-jedno/karusel_4x5/Modeck_karusel_je-to-jedno_04_4x5.jpg",
+   "assets/karusely-1/je-to-jedno/video/Modeck_karusel_je-to-jedno_video-s-hudbou_1080x1920.mp4",
+   "assets/karusely-1/je-to-jedno/hudba/Anton-Vlasov_Current_usek-karusel.mp3",
+   "assets/karusely-1/je-to-jedno/texty/texty-karusel-je-to-jedno.txt"
+  ],
+  "txt": "assets/karusely-1/je-to-jedno/texty/texty-karusel-je-to-jedno.txt",
+  "srt": "",
+  "utm": "je-to-jedno",
+  "cil": "https://modeck.cz",
+  "items": [
+   {
+    "kind": "karusel",
+    "title": "Karusel na výšku",
+    "where": "Instagram, Facebook, LinkedIn",
+    "dim": "1080 × 1350",
+    "note": "4 obrázky",
+    "zip": "modeck-karusel-je-to-jedno_4x5.zip",
+    "files": [
+     "assets/karusely-1/je-to-jedno/karusel_4x5/Modeck_karusel_je-to-jedno_01_4x5.jpg",
+     "assets/karusely-1/je-to-jedno/karusel_4x5/Modeck_karusel_je-to-jedno_02_4x5.jpg",
+     "assets/karusely-1/je-to-jedno/karusel_4x5/Modeck_karusel_je-to-jedno_03_4x5.jpg",
+     "assets/karusely-1/je-to-jedno/karusel_4x5/Modeck_karusel_je-to-jedno_04_4x5.jpg"
+    ],
+    "bytes": 844081,
+    "open": [
+     "assets/karusely-1/je-to-jedno/karusel_4x5/Modeck_karusel_je-to-jedno_01_4x5.jpg",
+     "assets/karusely-1/je-to-jedno/karusel_4x5/Modeck_karusel_je-to-jedno_02_4x5.jpg",
+     "assets/karusely-1/je-to-jedno/karusel_4x5/Modeck_karusel_je-to-jedno_03_4x5.jpg",
+     "assets/karusely-1/je-to-jedno/karusel_4x5/Modeck_karusel_je-to-jedno_04_4x5.jpg"
+    ],
+    "thumb": "assets/karusely-1/je-to-jedno/_n/karusel_4x5.webp"
+   },
+   {
+    "kind": "video",
+    "title": "Video karusel s hudbou",
+    "where": "Instagram a Facebook Reels, Stories, TikTok, YouTube Shorts",
+    "dim": "1080 × 1920",
+    "note": "17 s · se zvukem",
+    "file": "assets/karusely-1/je-to-jedno/video/Modeck_karusel_je-to-jedno_video-s-hudbou_1080x1920.mp4",
+    "ext": "MP4",
+    "bytes": 4038715,
+    "open": [
+     "assets/karusely-1/je-to-jedno/video/Modeck_karusel_je-to-jedno_video-s-hudbou_1080x1920.mp4"
+    ],
+    "preview": "assets/karusely-1/je-to-jedno/_n/v9x16.mp4",
+    "thumb": "assets/karusely-1/je-to-jedno/_n/v9x16.webp"
+   },
+   {
+    "kind": "hudba",
+    "title": "Hudba",
+    "where": "Anton Vlasov – Current",
+    "dim": "MP3 · 17 s",
+    "note": "−14 LUFS",
+    "file": "assets/karusely-1/je-to-jedno/hudba/Anton-Vlasov_Current_usek-karusel.mp3",
+    "ext": "MP3",
+    "bytes": 552346,
+    "open": [
+     "assets/karusely-1/je-to-jedno/video/Modeck_karusel_je-to-jedno_video-s-hudbou_1080x1920.mp4"
+    ],
+    "thumb": "assets/karusely-1/je-to-jedno/_n/hudba.webp"
+   }
+  ],
+  "texts": [
+   {
+    "title": "Instagram a Facebook · karusel",
+    "sub": "Instagram, s dovětkem a hashtagy",
+    "body": "Jsi střihač, fotograf, právník, nebo…? 👉\nJe to vlastně jedno. Pokud chceš skvělé pracovní prostředí, poskládej si svůj Modeck.\nVyber desku, přidej doplňky a hned vidíš cenu. Bez vrtání, bez šroubování.\nOdkaz je v biu.\nVíce info na webu nebo v biu.\n\n#modeck #homeoffice #workspace #desksetup #pracovniprostredi #vyrobenovcesku #strihac #fotograf"
+   },
+   {
+    "title": "Instagram a Facebook · Reels",
+    "sub": "text k video karuselu 9:16 s hudbou",
+    "body": "Jsi střihač, fotograf, právník, nebo…? 👉\nJe to vlastně jedno. Pokud chceš skvělé pracovní prostředí, poskládej si svůj Modeck.\nVyber desku, přidej doplňky a hned vidíš cenu. Bez vrtání, bez šroubování.\nOdkaz je v biu.\nVíce info na webu nebo v biu.\n\n#modeck #homeoffice #workspace #desksetup #pracovniprostredi #vyrobenovcesku #strihac #fotograf"
+   },
+   {
+    "title": "Facebook",
+    "sub": "s odkazem na modeck.cz (UTM)",
+    "body": "Jsi střihač, fotograf, právník, nebo…? 👉\nJe to vlastně jedno. Pokud chceš skvělé pracovní prostředí, poskládej si svůj Modeck.\nVyber desku, přidej doplňky a hned vidíš cenu:\nhttps://modeck.cz/?utm_source=facebook&utm_medium=karusel&utm_campaign=je-to-jedno\n\n#modeck #homeoffice #vyrobenovcesku"
+   },
+   {
+    "title": "LinkedIn · karusel (dokument)",
+    "sub": "s odkazem na modeck.cz (UTM)",
+    "body": "Střihač, fotograf, právník… Na profesi nezáleží. Na pracovním prostředí ano.\nModeck je modulární systém na tvůj stůl – poskládej si ho podle toho, jak pracuješ.\nhttps://modeck.cz/?utm_source=linkedin&utm_medium=karusel&utm_campaign=je-to-jedno"
+   },
+   {
+    "title": "Hudba",
+    "sub": "feed bez hudby, Reels s hudbou",
+    "body": "Karusel 4:5 do feedu je bez hudby. Do Reels dej video karusel 9:16 – hudba už je v něm (Anton Vlasov – Current, závěr skladby, licence Artlist)."
+   },
+   {
+    "title": "Popisky pro nevidomé (ALT)",
+    "sub": "4 slidy",
+    "body": "Slide 1: Tři portréty – střihač s nůžkami, fotograf s fotoaparátem a právník v saku, nápis Jsi střihač, fotograf, právník, nebo…? (ve videu 9:16 se portréty hýbou)\nSlide 2: Pracovní místo s Modeckem a monitorem v tmavém studiu, nápis Je to vlastně jedno. Pokud chceš skvělé pracovní prostředí, listuj dál.\nSlide 3: Konfigurátor Modecku s výběrem desky, doplňků a cenou, nápis Poskládej si svůj Modeck.\nSlide 4: Modeck s březovou deskou a monitorem na stole, nápis Prostor, který pracuje s tebou, a tlačítko Poskládej si svůj Modeck."
+   }
+  ],
+  "bytes": 5437069
+ },
+ {
   "page": "karusel-jak-to-zacalo.html",
   "title": "Jak to všechno začalo",
   "desc": "Příběh Modecku v šesti slidech podle videa „Jak to vše začalo“: od dreamjobu přes skici a prototypy až k magnetům. Dva formáty: karusel 4:5 bez hudby do feedu a video karusel 9:16 s hudbou do Reels. Poslední slide vede na článek na blogu.",
