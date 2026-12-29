@@ -4,6 +4,7 @@
 import { beh } from '../lib/pub/site.js';
 import { zaznamenat } from '../lib/socialni.js';
 import { merit } from '../lib/pub/uceni.js';
+import { obnovitDalsi } from '../lib/pub/instagram.js';
 export async function onRequest({ request, env }) {
   const h = { 'cache-control': 'no-store', 'content-type': 'application/json' };
   const ted = Date.now();
@@ -15,6 +16,7 @@ export async function onRequest({ request, env }) {
     const v = await beh(env, { origin: new URL(request.url).origin });
     v.sledujici = await zaznamenat(env).catch((e) => 'chyba: ' + e.message); /* jednou denně stav sledujících FB a IG */
     v.zmereno = await merit(env, 3).catch((e) => 'chyba: ' + e.message); /* učení: výkon zveřejněných příspěvků (doporučený čas) */
+    v.igUcty = await obnovitDalsi(env).catch((e) => 'chyba: ' + e.message); /* Instagram strategie: jeden sledovaný účet za běh, každý jednou denně */
     return new Response(JSON.stringify(v), { headers: h });
   }
   catch (e) { return new Response(JSON.stringify({ chyba: e.message }), { status: 500, headers: h }); }

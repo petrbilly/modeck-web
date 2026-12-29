@@ -142,6 +142,11 @@ os.makedirs(os.path.join(out, 'publikace', 'pruvodce'), exist_ok=True)
 t = open(os.path.join(here, 'interni', 'pruvodce.html'), encoding='utf-8').read()
 open(os.path.join(out, 'publikace', 'pruvodce', 'index.html'), 'w', encoding='utf-8').write(menu.vloz(t, 'pub-pruvodce'))
 print('OK publikace/pruvodce/index.html')
+# Instagram strategie (konkurence, co funguje, náměty, strategie, komentáře) – /publikace/instagram/
+os.makedirs(os.path.join(out, 'publikace', 'instagram'), exist_ok=True)
+t = open(os.path.join(here, 'interni', 'instagram.html'), encoding='utf-8').read()
+open(os.path.join(out, 'publikace', 'instagram', 'index.html'), 'w', encoding='utf-8').write(menu.vloz(t, 'pub-ig'))
+print('OK publikace/instagram/index.html')
 # Widget statistik (malé okno, instalovatelné jako aplikace na Macu i Windows) – /prehled/widget/, bez menu
 os.makedirs(os.path.join(out, 'prehled', 'widget'), exist_ok=True)
 shutil.copy(os.path.join(here, 'interni', 'widget.html'), os.path.join(out, 'prehled', 'widget', 'index.html'))

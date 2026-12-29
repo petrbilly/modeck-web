@@ -42,6 +42,7 @@ Složka `brand/` je samostatný web pro Cloudflare projekt `modeck-brand` (Root 
 - `brand/src/project/*.dc.html` – zdroj stránek z návrhu (Úvod, Logo, Reels, Fotky, Videa, Kontakt + komponenta Header)
 - `brand/src/build_online.py` + `brand/src/online.json` – sekce Online (přehled a detail kampaní), soubory v `brand/public/assets/kampane-1/` (dlouhá cache, při změně souborů založ novou složku)
 - `brand/src/build_brand.py` – vygeneruje `brand/public/*.html`
+- `brand/src/interni/instagram.html` + `brand/lib/pub/instagram.js` – Instagram strategie (`/publikace/instagram/`, po přihlášení): konkurence, co funguje, náměty, strategie, komentáře. Repo je veřejné: konkurenty a texty strategie sem nepiš, jsou jen v D1 (tabulky `ig_*`)
 - `brand/src/downloads.js` – stahování souborů a ZIP balíčků mimo Claude
 - `brand/blobmap.json` – převod `/_blob/<id>` na soubory v `brand/public/assets/`
 

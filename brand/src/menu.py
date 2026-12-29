@@ -22,6 +22,7 @@ NAV = [
     ('publikace', 'Publikace na sítě', '/publikace/'),
     # podmenu Publikace na sítě: (klíč, popisek, adresa, 'sub', drobný popis)
     ('pub-site', 'Publikování na sítě', '/publikace/', 'sub', 'Instagram · Facebook · YouTube · LinkedIn'),
+    ('pub-ig', 'Instagram strategie', '/publikace/instagram/', 'sub', 'konkurence · náměty · komentáře'),
     ('pub-meta', 'Nová reklama Meta', '/publikace/reklama/', 'sub', 'Facebook a Instagram'),
     ('pub-google', 'Nová reklama Google Ads', '/publikace/reklama-google/', 'sub', 'Vyhledávání · Performance Max · Demand Gen'),
     ('pub-sprava', 'Správa kampaní', '/publikace/kampane/', 'sub', 'zapnout, pozastavit, rozpočet · Meta i Google'),
