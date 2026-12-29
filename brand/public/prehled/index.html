@@ -447,6 +447,11 @@ $('#obdobi').addEventListener('click',function(e){var b=e.target.closest('button
  this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});vse()});
 $('#web').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;WEB=b.dataset.w;
  this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});we();fi()});
+/* Odkaz z úvodu brand manuálu: ?dni=7|28|90 nastaví období, #s-… drží sekci v záběru, než se karty nad ní donačtou. */
+(function(){var d=+new URLSearchParams(location.search).get('dni');if([7,28,90].indexOf(d)>=0){D=d;document.querySelectorAll('#obdobi button').forEach(function(x){x.setAttribute('aria-pressed',+x.dataset.d===d)})}
+ var c=/^#s-\w+$/.test(location.hash)&&document.querySelector(location.hash);if(!c)return;
+ var i=setInterval(function(){c.scrollIntoView()},250),stop=function(){clearInterval(i)};setTimeout(stop,8000);
+ ['wheel','touchstart','pointerdown','keydown'].forEach(function(u){window.addEventListener(u,stop,{passive:true,once:true})})})();
 vse();
 })();
 </script>

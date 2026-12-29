@@ -7,7 +7,7 @@ Použití (z kořene repozitáře): python3 brand/src/build_brand.py
 - /_blob/<id> se nahradí soubory z brand/public/assets podle brand/blobmap.json,
 - odkazy mezi stránkami (Logo.dc.html …) se přepíšou na logo.html …
 """
-import json, os, re, shutil
+import hashlib, json, os, re, shutil
 
 here = os.path.dirname(os.path.abspath(__file__))
 brand = os.path.dirname(here)
@@ -49,6 +49,9 @@ def parts(name):
     return scripts, helmet, xdc, logic
 
 
+# Pás se statistikami na úvodu (src/pas.js), verze v adrese kvůli cache
+PAS = hashlib.md5(open(os.path.join(here, 'pas.js'), 'rb').read()).hexdigest()[:8]
+
 comp = {c: parts(c) for c in COMPONENTS}
 os.makedirs(out, exist_ok=True)
 for name, fn in PAGES.items():
@@ -59,6 +62,7 @@ for name, fn in PAGES.items():
         f"registerDC('{c}', (function () {{\n{comp[c][3].strip()}\nreturn Component;\n}})(), document.getElementById('tpl-{c}'));"
         for c in COMPONENTS)
     script_tags = '\n'.join(f'<script src="{s}"></script>' for s in scripts)
+    pas = f'\n<script src="pas.js?v={PAS}"></script>' if name == 'Main' else ''
     page = f'''<!doctype html>
 <html lang="cs">
 <head>
@@ -84,7 +88,7 @@ for name, fn in PAGES.items():
 {logic.strip()}
 mountDC(Component, document.getElementById('tpl'), document.getElementById('app'));
 }})();
-</script>
+</script>{pas}
 </body>
 </html>
 '''
@@ -93,6 +97,7 @@ mountDC(Component, document.getElementById('tpl'), document.getElementById('app'
 
 shutil.copy(os.path.join(repo, 'src', 'runtime.js'), os.path.join(out, 'runtime.js'))
 shutil.copy(os.path.join(repo, 'src', 'morphdom.min.js'), os.path.join(out, 'morphdom.min.js'))
+shutil.copy(os.path.join(here, 'pas.js'), os.path.join(out, 'pas.js'))
 shutil.copy(os.path.join(here, 'downloads.js'), os.path.join(out, 'downloads.js'))
 shutil.copy(os.path.join(repo, 'public', 'assets', 'modeck-piktogram.svg'), os.path.join(out, 'favicon.svg'))
 
