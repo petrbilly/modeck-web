@@ -20,7 +20,7 @@
   function api(c) {
     return fetch('/prehled/api/' + c, { credentials: 'same-origin', cache: 'no-store' }).then(function (r) {
       if (r.status === 401) { var e = new Error('Přihlášení vypršelo'); e.login = true; throw e; }
-      return r.json().then(function (d) { if (!r.ok || d.chyba) throw new Error(d.chyba || 'Chyba ' + r.status); return d; });
+      return r.json().catch(function () { throw new Error('Data teď nejdou načíst'); }).then(function (d) { if (!r.ok || d.chyba) throw new Error(d.chyba || 'Chyba ' + r.status); return d; });
     });
   }
   function odhlaseny() {
@@ -47,7 +47,7 @@
       ostatni();
     })).catch(plati(function (e) {
       if (e.login) return odhlaseny();
-      if (!document.getElementById('pas-web')) kostra();
+      if (!document.getElementById('pas-web')) return; /* neznámý návštěvník: zůstane řádek s přihlášením */
       dl('web', '–', esc(e.message).slice(0, 80)); ostatni();
     }));
 
